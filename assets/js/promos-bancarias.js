@@ -84,5 +84,5 @@ window.DONCOCO_PROMOS = {
     }
   ],
 
-  legal: 'Descuentos sobre el precio de lista de consumidor final. No se suman a otras promociones (Black Coco, liquidaciones) ni a la Lista Club. Sujeto a la aprobación de la entidad emisora de la tarjeta. Pagando en efectivo o transferencia, te conviene el precio de contado.'
+  legal: 'Descuentos sobre el precio de lista de consumidor final. No se suman a otras promociones (liquidaciones) ni a la Lista Club. Sujeto a la aprobación de la entidad emisora de la tarjeta. Pagando en efectivo o transferencia, te conviene el precio de contado.'
 };
