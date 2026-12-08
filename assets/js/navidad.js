@@ -8,6 +8,10 @@
 (function () {
   'use strict';
   var DESDE = '2026-12-14', HASTA = '2026-12-26';
+  // PRECIOS DE NAVIDAD: apagados hasta el evento (Jesús, 8/12: "los precios dejalos como estaban; cuando sea el evento
+  // publicalos con los descuentos"). Antes de prenderlos: control de precios y stock en PalJet y regenerar
+  // black-coco-productos.js. Con false, la web ambientada muestra el contado de siempre y el aviso [data-nav-aviso-precios].
+  var PRECIOS = false;
   var FACTOR = 0.77; // 23% menos sobre el precio de lista, de contado o transferencia
   var MARCAS = { jadever: 1, lusqtoff: 1, mozart: 1, peirano: 1, tinacos: 1, roca: 1, megaflex: 1 };
   // Dentro de esas marcas, solo lo que entra en el rubro del calendario
@@ -36,7 +40,8 @@
     activa: function () { return vigente(DESDE, HASTA); },
     antes: function () { return vigente(null, '2026-12-13'); },
     // Precio de Navidad de un artículo (lista × 0,77) o null si no entra
-    precio: function (p, marcaId) { return entra(p, marcaId) ? Math.round(p.lista * FACTOR * 100) / 100 : null; },
+    conPrecios: function () { return PRECIOS; },
+    precio: function (p, marcaId) { return PRECIOS && entra(p, marcaId) ? Math.round(p.lista * FACTOR * 100) / 100 : null; },
     entra: entra
   };
 })();
@@ -66,6 +71,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav-num-lab]'), function (el) {
       el.textContent = faltan > 0 ? (faltan === 1 ? 'día' : 'días') : (quedan === 0 ? 'último día' : 'quedan');
     });
+    // Aviso mientras los Precios de Navidad no están cargados
+    Array.prototype.forEach.call(document.querySelectorAll('[data-nav-aviso-precios]'), function (el) { el.hidden = N.conPrecios(); });
     // El árbol de ladrillos se apila cuando entra en pantalla (una sola vez)
     var arboles = document.querySelectorAll('.ladrillos:not(.ladrillos--mudo)');
     if ('IntersectionObserver' in window) {
