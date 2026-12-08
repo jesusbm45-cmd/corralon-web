@@ -1,0 +1,156 @@
+/* ==========================================================
+   Don Coco — Navidad a lo grande (14 al 26/12/2026)
+   Marca de campaña: árbol de 3 techos de Don Coco apilados (47°) con estrella amarilla y bolitas;
+   "NAVIDAD A LO" en Barlow Condensed espaciado y "grande" en Montserrat Black, más del doble de grande.
+   Colores de la campaña: rojo, verde #1F7A3A / #17602D, amarillo, blanco y cemento.
+   La cinta de obra se vuelve bastón de caramelo (rojo y blanco). Papelitos y estrellitas alrededor del precio.
+   Todo lo de la campaña se prende con html.es-navidad (lo pone navidad.js del 14 al 26/12)
+   y los bloques del HTML aparecen y se van solos con data-desde / data-hasta (vigencia.js).
+   ========================================================== */
+:root{--verde-nav:#1F7A3A;--verde-nav-osc:#17602D;--baston:repeating-linear-gradient(-47deg,var(--rojo) 0 14px,var(--blanco) 14px 28px)}
+
+/* ---------- árbol y marca ---------- */
+.arbol{display:block;width:100%;height:auto;overflow:visible}
+.arbol__techo{fill:var(--arbol-techo,var(--blanco))}
+.arbol__estrella{fill:var(--amarillo)}
+.arbol__bola1{fill:var(--arbol-bola1,var(--amarillo))}
+.arbol__bola2{fill:var(--arbol-bola2,var(--blanco))}
+.nav-marca{display:inline-grid;grid-template-columns:auto auto;align-items:end;column-gap:.32em;font-size:var(--nm,64px);line-height:1;color:var(--blanco)}
+.nav-marca .arbol{width:1.32em;grid-row:1/3}
+.nav-marca__a{font:800 .36em/1 var(--display);letter-spacing:.24em;text-transform:uppercase;color:var(--amarillo);padding-bottom:.08em}
+.nav-marca__g{font:900 1em/.82 var(--texto);letter-spacing:-.045em;text-transform:lowercase;padding-bottom:.16em}
+.nav-marca--apilada{grid-template-columns:auto;justify-items:center;text-align:center}
+.nav-marca--apilada .arbol{grid-row:auto;width:1.6em;margin-bottom:.18em}
+.nav-marca--clara{color:var(--negro);--arbol-techo:var(--verde-nav);--arbol-bola1:var(--rojo);--arbol-bola2:var(--amarillo)}
+.nav-marca--clara .nav-marca__a{color:var(--rojo)}
+.nav-marca--clara .arbol__estrella{stroke:var(--negro);stroke-width:2}
+
+/* bastón de caramelo y papelitos */
+.baston{height:14px;background:var(--baston)}
+.papelitos{position:absolute;inset:0;pointer-events:none;z-index:0;background:url(../img/navidad/papelitos.svg) 0 0/640px auto repeat;opacity:.9}
+.papelitos--suaves{opacity:.7}
+@media (prefers-reduced-motion:no-preference){
+  .papelitos--mueve{animation:papelitos 40s linear infinite}
+  @keyframes papelitos{to{background-position:0 480px}}
+}
+
+/* ---------- el sitio ambientado (14 al 26/12) ---------- */
+.es-navidad .topbar{background:var(--rojo);color:var(--blanco);position:relative}
+.es-navidad .topbar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--baston);background-size:auto}
+.topbar__aviso--nav .lab{background:var(--verde-nav);color:var(--blanco);padding:3px 8px}
+.es-navidad .topbar__aviso--nav .lab{background:var(--amarillo);color:var(--negro)}
+.nav .nav__navidad{position:relative;color:var(--amarillo);font-weight:800}
+.nav .nav__navidad::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--verde-nav);transform:rotate(45deg);vertical-align:1px;box-shadow:0 0 0 2px var(--amarillo)}
+/* la cinta de obra se vuelve bastón */
+.es-navidad .slide__visual--pago::after,.es-navidad .slide__visual--envio::after,.es-navidad .promo__cuerpo::before{background:var(--baston)}
+.es-navidad .cinta{background:var(--verde-nav);color:var(--blanco);border-color:var(--negro)}
+.es-navidad .cinta li::after{background:var(--amarillo)}
+.es-navidad .producto__chip--nav,.producto__chip--nav{background:var(--verde-nav);color:var(--blanco)}
+
+/* ---------- placas del carrusel del inicio ---------- */
+.slide--nav{background:var(--rojo);color:var(--blanco);position:relative}
+.slide--nav-verde{background:var(--verde-nav);color:var(--blanco)}
+.hero .slide__visual--nav{background:var(--rojo);display:flex;align-items:center;justify-content:center;gap:18px;padding:18px 18px 28px}
+.slide--nav-verde .slide__visual--nav{background:var(--verde-nav-osc)}
+.hero .slide__visual--nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--baston);z-index:2}
+.slide__visual--nav .papelitos{background-size:420px auto}
+.slide__visual--nav .nav-marca{position:relative;z-index:1;--nm:clamp(48px,6.4vw,74px)}
+.slide__visual--nav .nav-marca--apilada{--nm:clamp(40px,4.6vw,58px)}
+.slide__fecha-nav{position:relative;z-index:1;justify-self:start;background:var(--amarillo);color:var(--negro);font:800 clamp(20px,1.9vw,26px)/1 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:8px 12px 6px;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--negro)}
+.slide--nav .slide__titulo .amarillo,.slide--nav-verde .slide__titulo .amarillo{color:var(--amarillo)}
+.slide--nav .slide__titulo{font:900 clamp(38px,3.8vw,58px)/.92 var(--texto);text-transform:none;letter-spacing:-.035em}
+.slide__cuenta{position:relative;z-index:1;display:grid;place-content:center;text-align:center;width:118px;height:118px;border-radius:50%;background:var(--amarillo);color:var(--negro);transform:rotate(-8deg);box-shadow:0 8px 22px rgba(0,0,0,.35);flex:0 0 auto}
+.slide__cuenta .d{font-size:56px;line-height:.82}
+.slide__cuenta .lab{font-size:12px;letter-spacing:.12em}
+/* regalos: tres fotos en placas blancas con moño verde */
+.hero .slide__visual--regalos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 16px 28px;align-items:stretch;background:var(--verde-nav-osc)}
+.slide__visual--regalos figure{position:relative;z-index:1;margin:0;background:var(--blanco);display:grid;place-items:center;min-height:0;border-top:10px solid var(--rojo)}
+.slide__visual--regalos img{width:100%;height:100%;min-height:0;object-fit:contain;padding:10px}
+.slide__visual--regalos .slide__sello{z-index:2;background:var(--amarillo);font-size:26px;line-height:.9}
+.slide__visual--regalos .slide__sello span{font-size:14px}
+/* horarios de las fiestas */
+.fiestas{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+.fiestas li{background:var(--blanco);color:var(--negro);display:grid;gap:4px;align-content:start;padding:10px 8px 12px;text-align:center;border-top:8px solid var(--verde-nav)}
+.fiestas li:nth-child(2n){border-top-color:var(--rojo)}
+.fiestas .d{font-size:clamp(34px,3.4vw,46px);line-height:.85}
+.fiestas .lab{font-size:11px;letter-spacing:.1em}
+.fiestas p:last-child{font-size:12px;font-weight:700;line-height:1.25}
+.fiestas .fiestas__cerrado{background:var(--negro);color:var(--blanco)}
+.fiestas .fiestas__cerrado .d{color:var(--amarillo)}
+@media (max-width:620px){
+  .fiestas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero .slide__visual--fiestas{height:auto!important;padding-bottom:28px}
+}
+
+/* ---------- sección del inicio ---------- */
+.navidad{position:relative;isolation:isolate;overflow:hidden;background:var(--rojo);color:var(--blanco);padding-block:clamp(56px,8vw,112px)}
+.navidad::before,.navidad::after{content:"";position:absolute;left:0;right:0;height:16px;background:var(--baston);z-index:1}
+.navidad::before{top:0}.navidad::after{bottom:0}
+.navidad .papelitos{z-index:-1}
+.navidad__techos{position:absolute;right:-6%;bottom:-8%;width:min(62vw,760px);z-index:-1;opacity:.12;--arbol-techo:var(--rojo-osc,#B8000F);--arbol-bola1:transparent;--arbol-bola2:transparent}
+.navidad__techos .arbol__estrella{fill:transparent}
+.navidad__techos .arbol__techo{fill:#8A0009}
+.navidad__grilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:start}
+.navidad__marca{--nm:clamp(56px,7vw,104px)}
+.navidad__fecha{display:inline-block;margin-top:22px;background:var(--amarillo);color:var(--negro);font:800 clamp(22px,2.4vw,32px)/1 var(--display);letter-spacing:.04em;text-transform:uppercase;padding:10px 16px 8px;box-shadow:6px 6px 0 var(--negro)}
+.navidad__titulo{font:900 clamp(46px,6.4vw,96px)/.9 var(--texto);letter-spacing:-.04em;margin-top:28px;text-wrap:balance}
+.navidad__titulo .amarillo{color:var(--amarillo)}
+.navidad .bajada{color:var(--blanco);margin-top:18px}
+.navidad .acciones{margin-top:26px}
+.navidad__estado{display:inline-block;margin-top:18px;font:800 20px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--amarillo)}
+.rubros-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rubros-nav li{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--blanco);color:var(--negro);padding:10px 12px 10px 14px;font-weight:700;font-size:15px;line-height:1.2;min-height:48px}
+.rubros-nav li:nth-child(4n+1),.rubros-nav li:nth-child(4n+4){border-left:6px solid var(--verde-nav)}
+.rubros-nav li:nth-child(4n+2),.rubros-nav li:nth-child(4n+3){border-left:6px solid var(--amarillo)}
+.rubros-nav .pct{flex:0 0 auto;font:900 22px/1 var(--display);background:var(--verde-nav);color:var(--blanco);padding:5px 7px 3px}
+.rubros-nav .pct--20{background:var(--negro);color:var(--amarillo)}
+.rubros-nav a{color:inherit;text-decoration:none}
+.rubros-nav a:hover{text-decoration:underline}
+.rubros-nav__cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.rubros-nav__cab .lab{color:var(--amarillo)}
+.navidad__liq{margin-top:14px;background:var(--negro);color:var(--blanco);padding:14px 16px;font-weight:600;font-size:15px;line-height:1.45}
+.navidad__liq strong{color:var(--amarillo);font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:14px;margin-right:6px}
+.navidad__legal{margin-top:12px;font-size:12px;font-weight:600;opacity:.92;max-width:70ch}
+@media (max-width:900px){.navidad__grilla{grid-template-columns:1fr}}
+@media (max-width:460px){.rubros-nav{grid-template-columns:1fr}.rubros-nav li{font-size:14px}}
+
+/* ---------- navidad.html: portada ---------- */
+.nav-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--rojo);color:var(--blanco);padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,96px)}
+.nav-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:var(--baston)}
+.nav-hero .papelitos{z-index:-1}
+.nav-hero__grilla{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center}
+.nav-hero .nav-marca{--nm:clamp(58px,7.4vw,112px)}
+.nav-hero h1{font:900 clamp(44px,5.6vw,86px)/.92 var(--texto);letter-spacing:-.04em;margin-top:24px;text-transform:none}
+.nav-hero h1 .amarillo{color:var(--amarillo)}
+.nav-hero .bajada{color:var(--blanco);margin-top:16px}
+.nav-hero .acciones{margin-top:24px}
+.nav-hero .btn--linea{color:var(--blanco);border-color:var(--blanco)}
+/* los días de la campaña, como un almanaque de adviento */
+.adviento{background:var(--blanco);color:var(--negro);padding:clamp(16px,2vw,24px);box-shadow:10px 10px 0 var(--verde-nav-osc);transform:rotate(1.2deg)}
+.adviento__cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--negro);padding-bottom:10px;margin-bottom:12px}
+.adviento__cab .lab{color:var(--verde-nav)}
+.adviento__estado{font-size:clamp(28px,3vw,40px);color:var(--rojo)}
+.adviento ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.dianav{display:grid;gap:2px;justify-items:center;padding:8px 2px 9px;background:var(--crema);border-top:6px solid var(--verde-nav);text-align:center;min-width:0}
+.dianav:nth-child(2n){border-top-color:var(--rojo)}
+.dianav .lab{font-size:11px;letter-spacing:.08em}
+.dianav .d{font-size:clamp(30px,3vw,42px);line-height:.85}
+.dianav small{font-size:10.5px;font-weight:700;line-height:1.15}
+.dianav--corto small{color:var(--rojo)}
+.dianav--cerrado{background:var(--negro);color:var(--blanco);border-top-color:var(--amarillo)!important}
+.dianav--cerrado .d{color:var(--amarillo)}
+.dianav--hoy{background:var(--amarillo);outline:3px solid var(--negro);outline-offset:-3px;position:relative}
+.dianav--hoy::after{content:"Hoy";position:absolute;top:-12px;right:-4px;background:var(--rojo);color:var(--blanco);font:800 11px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;padding:4px 6px 3px;transform:rotate(8deg)}
+.dianav--paso{opacity:.4}
+.dianav--paso .d{text-decoration:line-through;text-decoration-thickness:3px}
+.adviento__pie{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12.5px;font-weight:700}
+.adviento__pie li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--rojo);margin-right:6px;transform:rotate(45deg);vertical-align:1px}
+@media (max-width:900px){.nav-hero__grilla{grid-template-columns:1fr}.adviento{transform:none}}
+@media (max-width:460px){.adviento ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* aviso antes del 14/12 en navidad.html */
+.nav-aviso{background:var(--amarillo);color:var(--negro);border:2px solid var(--negro);padding:14px 16px;font-weight:700;margin-bottom:22px}
+
+/* pestañas: las marcas con Precio de Navidad llevan el chip verde */
+.es-navidad .marca__chip{background:var(--verde-nav);color:var(--blanco)}
+.es-navidad .marca[aria-selected="true"] .marca__chip{background:var(--amarillo);color:var(--negro)}

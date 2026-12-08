@@ -1,6 +1,9 @@
 /* Don Coco — precios por marca (sistema v3). Arma las pestañas de marcas, los destacados con foto,
    la lista completa por grupo y el buscador, con los datos de black-coco-productos.js. Sin dependencias.
-   Dos modos, según <body data-bc-modo>:
+   Tres modos, según <body data-bc-modo>:
+   - "navidad" (navidad.html, y jadever.html y las marcas durante la campaña): Navidad a lo grande, 14 al 26/12/2026.
+     Las reglas (qué artículos llevan 23% menos) están en navidad.js. Antes del 14/12 la página muestra el precio de
+     contado de siempre; desde el 27/12 manda a precios.html. Del 14 al 26/12 precios.html manda a navidad.html.
    - "black" (black-coco.html): precio Black Coco (23% OFF en Jadever, Lusqtoff y Mozart). Vale hasta el 28/11.
    - "contado" (precios.html): precio de contado o transferencia de siempre (campo contado_normal). Desde el 29/11.
    black-coco.html manda a precios.html desde el 29/11. Hasta el 28/11, precios.html muestra solo los rubros nuevos
@@ -15,12 +18,20 @@
   var vigente = window.DONCOCO_VIGENTE || function () { return true; };
   // Página de una sola marca (jadever.html, <body data-bc-marca="jadever">): precio Black Coco hasta el 28/11 y de contado después, sin redirigir
   var soloMarca = document.body.getAttribute('data-bc-marca');
-  var modo = soloMarca ? (vigente(null, '2026-11-28') ? 'black' : 'contado')
-    : document.body.getAttribute('data-bc-modo') === 'contado' ? 'contado' : 'black';
+  var NAV = window.DONCOCO_NAVIDAD || null;
+  var enNavidad = !!(NAV && NAV.activa());
+  var pagina = document.body.getAttribute('data-bc-modo');
+  var modo = soloMarca ? (vigente(null, '2026-11-28') ? 'black' : enNavidad ? 'navidad' : 'contado')
+    : pagina === 'navidad' ? (enNavidad ? 'navidad' : 'contado')
+    : pagina === 'contado' ? 'contado' : 'black';
   if (!soloMarca && !/[?&]previa/.test(location.search)) {
     var enBlack = vigente(null, '2026-11-28');
     if (modo === 'black' && !enBlack) { location.replace('precios.html' + location.hash); return; }
+    // Durante Navidad a lo grande, la lista con precios de Navidad está en navidad.html; después, de vuelta a precios.html
+    if (pagina === 'contado' && enNavidad) { location.replace('navidad.html' + location.hash); return; }
+    if (pagina === 'navidad' && NAV && !enNavidad && !NAV.antes()) { location.replace('precios.html' + location.hash); return; }
   }
+  // En la vista previa (?previa=...) también se ve navidad.html con el modo que corresponde a esa fecha
   // Hasta el 28/11, precios.html muestra solo los rubros nuevos (tipo "contado"); las 5 marcas del evento están en black-coco.html
   if (!soloMarca && modo === 'contado' && vigente(null, '2026-11-28') && !/[?&]previa/.test(location.search))
     datos.marcas = datos.marcas.filter(function (m) { return m.tipo === 'contado'; });
@@ -34,14 +45,28 @@
   todas.forEach(function (m) {
     m.productos.forEach(function (p) {
       p._m = m;
+      p._nav = modo === 'navidad' && NAV ? NAV.precio(p, m.id) : null;
       p._sub = CAT ? CAT.subDe(p) : { id: p.grupo, nombre: '' };
       p._base = CAT ? CAT.base(p) : p.codigo;
     });
   });
   // Precio grande de cada artículo y chip de cada marca según el modo
-  function contado(p) { return modo === 'contado' && p.contado_normal ? p.contado_normal : p.contado; }
-  function chip(m) { return modo === 'contado' && m.tipo !== 'liq' ? 'Contado' : m.chip; }
-  function esPromo(m) { return modo === 'black' && m.tipo === '23'; }
+  function contado(p) {
+    if (modo === 'navidad') return p._nav != null ? p._nav : (p.contado_normal || p.contado);
+    return modo === 'contado' && p.contado_normal ? p.contado_normal : p.contado;
+  }
+  // Marca con artículos de Navidad (23% menos) en la campaña
+  function marcaNav(m) { return modo === 'navidad' && m.productos.some(function (p) { return p._nav != null; }); }
+  function chip(m) {
+    if (modo === 'navidad') return marcaNav(m) ? '23% menos' : m.tipo === 'liq' ? m.chip : 'Contado';
+    return modo === 'contado' && m.tipo !== 'liq' ? 'Contado' : m.chip;
+  }
+  // ¿Este artículo lleva el precio de la campaña? (Black Coco: toda la marca; Navidad: artículo por artículo)
+  function esPromo(m, p) {
+    if (modo === 'navidad') return p ? p._nav != null : marcaNav(m);
+    return modo === 'black' && m.tipo === '23';
+  }
+  var NOMBRE_PROMO = modo === 'navidad' ? 'Precio de Navidad' : 'Precio Black Coco';
   function deLista(m) { return m.tipo !== 'liq'; }
 
   var WA_LUISA = '5493874742440';
@@ -82,7 +107,7 @@
 
   function linkWhatsApp(p, m) {
     var msj = 'Hola Don Coco, quiero consultar por ' + p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + ' ' + m.nombre +
-      ', cód. ' + p.codigo + '. ' + (esPromo(m) ? 'Precio Black Coco' : deLista(m) ? 'Precio' : 'Precio de liquidación') + ': ' + pesos(contado(p)) + ' de contado o transferencia.';
+      ', cód. ' + p.codigo + '. ' + (esPromo(m, p) ? NOMBRE_PROMO : deLista(m) ? 'Precio' : 'Precio de liquidación') + ': ' + pesos(contado(p)) + ' de contado o transferencia.';
     return 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent(msj);
   }
 
@@ -95,7 +120,7 @@
     var caja = crear('div', clase);
     caja.appendChild(crear('p', 'lab', deLista(m) ? 'Contado o transf.' : 'Liquidación'));
     // En Black Coco, arriba y tachado el precio de contado de siempre
-    if (esPromo(m) && p.contado_normal) {
+    if (esPromo(m, p) && p.contado_normal && p.contado_normal > contado(p)) {
       var antes = crear('p', 'precio__antes');
       antes.appendChild(crear('span', 'precio__antes-lab', 'Antes '));
       var del_ = crear('del', null, pesos(p.contado_normal));
@@ -151,7 +176,7 @@
   function tarjeta(p, m) {
     var art = crear('article', 'producto');
     var foto = crear('div', 'producto__foto');
-    if (esPromo(m) || !deLista(m)) foto.appendChild(crear('span', 'lab producto__chip' + (deLista(m) ? '' : ' producto__chip--liq'), m.chip));
+    if (esPromo(m, p) || !deLista(m)) foto.appendChild(crear('span', 'lab producto__chip' + (deLista(m) ? '' : ' producto__chip--liq') + (modo === 'navidad' && deLista(m) ? ' producto__chip--nav' : ''), modo === 'navidad' && deLista(m) ? '23% menos' : m.chip));
     var verFoto = crear('button', 'producto__ver');
     verFoto.type = 'button';
     verFoto.setAttribute('aria-label', 'Ver detalle y qué va bien con: ' + p.nombre + ' ' + m.nombre);
@@ -395,9 +420,14 @@
     }
     if (titulo) titulo.textContent = m.rubro + ' ' + m.nombre;
     if (subtitulo) subtitulo.textContent = cantidad(m.productos.length) + ' · ' +
-      (esPromo(m) ? '23% OFF de contado o transferencia' : deLista(m) ? 'Precio de contado o transferencia' : 'Liquidación de contado o transferencia, hasta agotar stock');
+      (modo === 'navidad' && esPromo(m) ? (m.productos.every(function (q) { return q._nav != null; }) ? '23% menos' : 'Hasta 23% menos') + ' de contado o transferencia, del 14 al 26/12'
+        : esPromo(m) ? '23% OFF de contado o transferencia' : deLista(m) ? 'Precio de contado o transferencia' : 'Liquidación de contado o transferencia, hasta agotar stock');
     if (nota) {
-      nota.textContent = esPromo(m)
+      nota.textContent = modo === 'navidad' && esPromo(m)
+        ? 'Precio grande: Precio de Navidad, de contado o transferencia, con 23% menos sobre el precio de lista, del lunes 14 al sábado 26/12/2026. Arriba, tachado, el de contado de siempre. No se suma a combos, promos ni liquidación. Cuotas con Mercado Pago sobre el precio de lista (sin el 23%): 3 cuotas −9,94 % y 6 cuotas −5,20 %. Pueden cambiar sin aviso y dependen del stock.'
+        : modo === 'navidad' && !deLista(m)
+          ? 'Liquidación: precio de contado o transferencia, hasta agotar stock. Sin cambio, salvo falla. Cuotas con Mercado Pago sobre el precio de lista. Pueden cambiar sin aviso.'
+        : esPromo(m)
         ? 'Precio grande: contado o transferencia con el 23% OFF de Black Coco, del 26 al 28/11/2026. Arriba, tachado, el de contado de siempre. Cuotas con Mercado Pago sobre el precio de lista (sin el 23%): 3 cuotas −9,94 % y 6 cuotas −5,20 %. Pueden cambiar sin aviso y dependen del stock.'
         : deLista(m)
           ? 'Precio grande: contado o transferencia. Cuotas con Mercado Pago sobre el precio de lista: 3 cuotas −9,94 % y 6 cuotas −5,20 %. Pueden cambiar sin aviso y dependen del stock.'

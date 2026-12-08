@@ -134,16 +134,18 @@
     });
     elegidos.sort(function (x, y) { return x.p.vidriera - y.p.vidriera; }).forEach(function (e) {
       var p = e.p, m = e.m, promo = m.tipo === '23';
-      var precio = vigenteBC ? p.contado : (p.contado_normal || p.contado);
-      var rotulo = !promo ? 'Liquidación' : vigenteBC ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
+      // Navidad a lo grande (14 al 26/12): Precio de Navidad con 23% menos en lo que entra (reglas en navidad.js)
+      var NV = window.DONCOCO_NAVIDAD, nav = NV && NV.activa() ? NV.precio(p, m.id) : null;
+      var precio = nav != null ? nav : vigenteBC ? p.contado : (p.contado_normal || p.contado);
+      var rotulo = nav != null ? 'Precio de Navidad · 14 al 26/12' : !promo ? 'Liquidación' : vigenteBC ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
       vid.appendChild(tarjetaProducto({
         img: 'assets/img/black-coco/' + p.foto, nombre: p.nombre, detalle: p.detalle, cat: grupoBC(p.grupo),
         marca: m.nombre, logo: LOGOS[m.id],
-        chip: promo ? (vigenteBC ? '23% OFF' : '') : 'Liquidación', chipLiq: !promo,
+        chip: nav != null ? '23% menos' : promo ? (vigenteBC ? '23% OFF' : '') : 'Liquidación', chipLiq: nav == null && !promo,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
-        antes: promo && vigenteBC ? p.contado_normal : null,
+        antes: nav != null ? p.contado_normal : promo && vigenteBC ? p.contado_normal : null,
         msj: 'Hola Don Coco, quiero consultar por ' + p.nombre + ' ' + m.nombre + ' (cód. ' + p.codigo + '). ' +
-          (promo && vigenteBC ? 'Precio Black Coco: ' : promo ? 'Precio: ' : 'Precio de liquidación: ') + pesos(precio) + ' de contado o transferencia.'
+          (nav != null ? 'Precio de Navidad: ' : promo && vigenteBC ? 'Precio Black Coco: ' : promo ? 'Precio: ' : 'Precio de liquidación: ') + pesos(precio) + ' de contado o transferencia.'
       }));
     });
   } else if (J && vid) {

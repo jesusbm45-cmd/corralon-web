@@ -20,13 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261125i">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261208a">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261208a">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HardwareStore","name":"Don Coco — Corralón y Ferretería","url":"https://cdoncoco.com/",
    "telephone":"+5493874742440","address":{"@type":"PostalAddress","streetAddress":"Barrio 31 de Octubre, Mza. 1B Lote 1","addressLocality":"Salta","addressRegion":"Salta","addressCountry":"AR"},
    "openingHours":"Mo-Fr 08:30-18:00, Sa 08:30-14:00","logo":"https://cdoncoco.com/assets/img/iconos/apple-touch-icon.png","image":"https://cdoncoco.com/assets/img/og-don-coco.jpg","areaServed":{"@type":"City","name":"Salta"},"geo":{"@type":"GeoCoordinates","latitude":-24.8555159,"longitude":-65.4599909},"hasMap":"https://www.google.com/maps?cid=16507912379036645513","currenciesAccepted":"ARS","paymentAccepted":"Efectivo, transferencia, tarjeta de débito y crédito, Mercado Pago","sameAs":["https://www.google.com/maps?cid=16507912379036645513","https://instagram.com/corralon.doncoco","https://facebook.com/doncoco.corralonyferreteria"]}
   </script>
-  <script src="assets/js/medicion.js?v=20261125i" defer></script>
+  <script src="assets/js/medicion.js?v=20261208a" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -34,7 +35,10 @@
 <div class="topbar">
   <div class="contenedor topbar__fila">
     <a class="topbar__aviso" href="black-coco.html" data-hasta="2026-11-28"><span class="lab">Black Coco</span><span>Jueves 26 al sábado 28/11 · hasta 23% en 5 marcas →</span></a>
-    <span class="topbar__aviso" data-desde="2026-11-29"><span>Envío a domicilio: te lo llevamos a la obra</span></span>
+    <span class="topbar__aviso" data-desde="2026-11-29" data-hasta="2026-12-08"><span>Envío a domicilio: te lo llevamos a la obra</span></span>
+    <a class="topbar__aviso topbar__aviso--nav" href="#navidad" data-desde="2026-12-09" data-hasta="2026-12-13"><span class="lab">Se viene</span><span>Navidad a lo grande · del lunes 14 al sábado 26/12 →</span></a>
+    <a class="topbar__aviso topbar__aviso--nav" href="navidad.html" data-desde="2026-12-14" data-hasta="2026-12-26"><span class="lab">Navidad a lo grande</span><span>Hasta 23% menos en 16 rubros · hasta el sáb 26/12 →</span></a>
+    <span class="topbar__aviso" data-desde="2026-12-27"><span>Envío a domicilio: te lo llevamos a la obra</span></span>
     <span class="topbar__datos"><span>Lun a vie 8:30 a 18 · Sáb 8:30 a 14</span><a href="tel:+5493874742440">387 474-2440</a></span>
   </div>
 </div>
@@ -46,6 +50,7 @@
       <a href="#catalogo">Catálogo</a>
       <a href="jadever.html">Jadever</a>
       <a href="black-coco.html" data-hasta="2026-11-28">Black Coco</a>
+      <a class="nav__navidad" href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad</a>
       <a href="precios.html">Precios</a>
       <a href="#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
@@ -81,6 +86,69 @@
            las de tarjeta salen de promos-bancarias.js (vitrina: true) y las inserta v3.js donde está el template. -->
       <div class="hero__visual carrusel" aria-roledescription="carrusel" aria-label="Promociones">
         <div class="carrusel__pista" data-pista tabindex="0">
+
+          <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026): 4 placas que aparecen y se van solas.
+               Se viene (9 al 13) · Lanzamiento (14 al 26) · Ideal para regalar (14 al 24) · Horarios de las fiestas (14/12 al 1/1) -->
+          <article class="slide slide--nav" data-desde="2026-12-09" data-hasta="2026-12-13" aria-roledescription="diapositiva">
+            <div class="slide__visual slide__visual--nav">
+              <div class="papelitos" aria-hidden="true"></div>
+              <p class="nav-marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p>
+              <p class="slide__cuenta"><span class="d" data-nav-num>5</span><span class="lab" data-nav-num-lab>días</span></p>
+            </div>
+            <div class="slide__texto">
+              <p class="lab slide__etiqueta slide__etiqueta--amarilla">Se viene · lunes 14</p>
+              <p class="d slide__titulo">Hasta <span class="amarillo">23% menos</span> en 16 rubros</p>
+              <p class="slide__bajada">Del lunes 14 al sábado 26 de diciembre. Para dejar la casa lista para las fiestas y para regalar. De contado o transferencia.</p>
+              <div class="acciones"><a class="btn btn--amarillo" href="#navidad">Ver qué entra</a></div>
+            </div>
+          </article>
+
+          <article class="slide slide--nav" data-desde="2026-12-14" data-hasta="2026-12-26" aria-roledescription="diapositiva">
+            <div class="slide__visual slide__visual--nav">
+              <div class="papelitos" aria-hidden="true"></div>
+              <p class="nav-marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p>
+              <p class="slide__cuenta"><span class="d">23%</span><span class="lab">menos</span></p>
+            </div>
+            <div class="slide__texto">
+              <p class="slide__fecha-nav">Del 14 al 26 de diciembre</p>
+              <p class="d slide__titulo">Hasta <span class="amarillo">23% menos</span> en 16 rubros</p>
+              <p class="slide__bajada">Herramientas Jadever y Lusqtoff, griferías Mozart y Peirano, tanques Tinacos, sanitarios y más. Liquidación de TOTAL y FV. De contado o transferencia.</p>
+              <div class="acciones"><a class="btn btn--amarillo" href="navidad.html">Ver los precios</a></div>
+            </div>
+          </article>
+
+          <article class="slide slide--nav-verde" data-desde="2026-12-14" data-hasta="2026-12-24" aria-roledescription="diapositiva">
+            <div class="slide__visual slide__visual--regalos">
+              <figure><img src="assets/img/black-coco/NTJ001.webp" alt="Taladro percutor inalámbrico 20 V Jadever" width="400" height="400" loading="lazy"></figure>
+              <figure><img src="assets/img/black-coco/TAQ002.webp" alt="Taladro percutor atornillador 450 W Lusqtoff" width="400" height="400" loading="lazy"></figure>
+              <figure><img src="assets/img/black-coco/SCQ002.webp" alt="Sierra caladora 710 W Lusqtoff" width="400" height="400" loading="lazy"></figure>
+              <p class="d slide__sello" aria-hidden="true">23%<span>menos</span></p>
+            </div>
+            <div class="slide__texto">
+              <p class="lab slide__etiqueta">Ideal para regalar</p>
+              <p class="d slide__titulo">El regalo <span class="amarillo">está acá</span></p>
+              <p class="slide__bajada">Herramientas Jadever y Lusqtoff con 23% menos de contado o transferencia hasta el sábado 26. Para el que arregla todo en casa.</p>
+              <div class="acciones"><a class="btn btn--amarillo" href="navidad.html#jadever">Ver herramientas</a></div>
+            </div>
+          </article>
+
+          <article class="slide slide--crema" data-desde="2026-12-14" data-hasta="2027-01-01" aria-roledescription="diapositiva">
+            <div class="slide__visual slide__visual--nav slide__visual--fiestas">
+              <div class="papelitos papelitos--suaves" aria-hidden="true"></div>
+              <ol class="fiestas" aria-label="Horarios de las fiestas">
+                <li><p class="lab">Jue</p><p class="d">24/12</p><p>8:30 a 14 h<br>sin entregas</p></li>
+                <li class="fiestas__cerrado"><p class="lab">Vie</p><p class="d">25/12</p><p>Cerrado</p></li>
+                <li><p class="lab">Jue</p><p class="d">31/12</p><p>8:30 a 14 h<br>sin entregas</p></li>
+                <li class="fiestas__cerrado"><p class="lab">Vie</p><p class="d">1/1</p><p>Cerrado</p></li>
+              </ol>
+            </div>
+            <div class="slide__texto">
+              <p class="lab slide__etiqueta">Horarios de las fiestas</p>
+              <p class="d slide__titulo">Pedí con tiempo</p>
+              <p class="slide__bajada">El 24 y el 31 abrimos de 8:30 a 14 h y no hacemos entregas. El 25 y el 1 de enero, cerrado. Si necesitás el material antes de las fiestas, pedilo hoy.</p>
+              <div class="acciones"><a class="btn btn--negro" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido%20para%20antes%20de%20las%20fiestas">Pedir por WhatsApp</a></div>
+            </div>
+          </article>
   
           <article class="slide slide--negro grano" data-hasta="2026-11-28" aria-roledescription="diapositiva">
             <div class="slide__visual slide__visual--trio">
@@ -151,6 +219,50 @@
   <div class="cinta" role="region" aria-label="Beneficios">
     <ul class="cinta__pista"><li>Envío a domicilio</li><li>Asesoramiento sin cargo</li><li>Presupuesto en el día</li><li>Hasta 12 cuotas</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Hasta 12 cuotas</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Hasta 12 cuotas</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Hasta 12 cuotas</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Hasta 12 cuotas</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Hasta 12 cuotas</li></ul>
   </div>
+
+  <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026): del 9 al 13 anuncia, del 14 al 26 lleva a los precios. Rubros y % del
+       Calendario Comercial (oct-dic 2026). En diciembre no se dice "descuento", "oferta" ni "feria": se dice "menos". -->
+  <section class="navidad" id="navidad" data-desde="2026-12-09" data-hasta="2026-12-26" aria-labelledby="titulo-navidad">
+    <div class="papelitos papelitos--suaves" aria-hidden="true"></div>
+    <div class="navidad__techos" aria-hidden="true"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg></div>
+    <div class="contenedor navidad__grilla">
+      <div>
+        <p class="nav-marca navidad__marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p>
+        <p><span class="navidad__fecha">Del lunes 14 al sábado 26 de diciembre</span></p>
+        <h2 class="navidad__titulo" id="titulo-navidad">Hasta <span class="amarillo">23% menos</span> en 16 rubros</h2>
+        <p class="navidad__estado" data-nav-faltan></p>
+        <p class="bajada">Dejá la casa lista para las fiestas: electricidad, iluminación, sanitarios, griferías, cerámicos y más. Y si buscás regalo, las herramientas también entran. Precio de contado o transferencia, en el corralón o por WhatsApp.</p>
+        <div class="acciones">
+          <a class="btn btn--amarillo" href="navidad.html" data-desde="2026-12-14">Ver los precios de Navidad</a>
+          <a class="btn btn--amarillo" href="navidad.html" data-hasta="2026-12-13">Ver las marcas</a>
+          <a class="btn btn--linea" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20por%20Navidad%20a%20lo%20grande">Consultar por WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <div class="rubros-nav__cab"><p class="lab">Los 16 rubros</p><p class="lab">De contado o transferencia</p></div>
+        <ul class="rubros-nav">
+          <li><span><a href="navidad.html#jadever">Herramientas Jadever</a></span><span class="pct">23%</span></li>
+          <li><span><a href="navidad.html#lusqtoff">Herramientas Lusqtoff</a></span><span class="pct">23%</span></li>
+          <li><span><a href="navidad.html#mozart">Griferías Mozart y Peirano</a></span><span class="pct">23%</span></li>
+          <li><span><a href="navidad.html#tinacos">Tanques Tinacos</a></span><span class="pct">23%</span></li>
+          <li><span><a href="navidad.html#roca">Sanitarios</a></span><span class="pct">23%</span></li>
+          <li><span>Construcción en seco</span><span class="pct">23%</span></li>
+          <li><span>Membranas líquidas</span><span class="pct">23%</span></li>
+          <li><span><a href="navidad.html#megaflex">Pinturas asfálticas</a></span><span class="pct">23%</span></li>
+          <li><span>Electricidad</span><span class="pct">23%</span></li>
+          <li><span>Instalación eléctrica</span><span class="pct">23%</span></li>
+          <li><span>Iluminación</span><span class="pct">23%</span></li>
+          <li><span>Herrajes</span><span class="pct">23%</span></li>
+          <li><span>Mediasombras</span><span class="pct">23%</span></li>
+          <li><span>Carretillas</span><span class="pct">23%</span></li>
+          <li><span>Cerámicos</span><span class="pct pct--20">20%</span></li>
+          <li><span>Metalúrgico</span><span class="pct pct--20">20%</span></li>
+        </ul>
+        <p class="navidad__liq"><strong>Liquidación</strong>Herramientas TOTAL y HAMILTON, griferías FV y pinturas seleccionadas, hasta agotar stock.</p>
+        <p class="navidad__legal">Del 14 al 26/12/2026, sobre el precio de lista, de contado o transferencia. No se suma a combos, promos, liquidación ni a la Lista Club. El 24/12 abrimos de 8:30 a 14 h sin entregas y el 25/12 está cerrado. Hasta agotar stock.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- PROMOS CON TARJETA (las arma v3.js con promos-bancarias.js) -->
   <section class="seccion seccion--crema" id="tarjetas" aria-labelledby="titulo-tarjetas">
@@ -435,6 +547,7 @@
         <a href="#catalogo">Catálogo por rubro</a>
         <a href="jadever.html">Herramientas Jadever</a>
         <a href="black-coco.html" data-hasta="2026-11-28">Black Coco: precios por marca</a>
+        <a href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad a lo grande: precios</a>
         <a href="precios.html">Precios por marca</a>
         <a href="club.html">Club Don Coco</a>
       </div>
@@ -463,10 +576,11 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261125i" defer></script>
+<script src="assets/js/vigencia.js?v=20261208a" defer></script>
+<script src="assets/js/navidad.js?v=20261208a" defer></script>
 <script src="assets/js/promos-bancarias.js?v=20261130a" defer></script>
-<script src="assets/js/jadever-productos.js?v=20261125i" defer></script>
-<script src="assets/js/black-coco-productos.js?v=20261125i" defer></script>
-<script src="assets/js/v3.js?v=20261125i" defer></script>
+<script src="assets/js/jadever-productos.js?v=20261208a" defer></script>
+<script src="assets/js/black-coco-productos.js?v=20261208a" defer></script>
+<script src="assets/js/v3.js?v=20261208a" defer></script>
 </body>
 </html>
