@@ -66,6 +66,14 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-nav-num-lab]'), function (el) {
       el.textContent = faltan > 0 ? (faltan === 1 ? 'día' : 'días') : (quedan === 0 ? 'último día' : 'quedan');
     });
+    // El árbol de ladrillos se apila cuando entra en pantalla (una sola vez)
+    var arboles = document.querySelectorAll('.ladrillos:not(.ladrillos--mudo)');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ladrillos--vista'); io.unobserve(e.target); } });
+      }, { threshold: 0.35 });
+      Array.prototype.forEach.call(arboles, function (el) { el.classList.add('ladrillos--anim'); io.observe(el); });
+    }
     Array.prototype.forEach.call(document.querySelectorAll('[data-dia-nav]'), function (el) {
       var d = el.getAttribute('data-dia-nav');
       if (d < hoy) el.classList.add('dianav--paso');

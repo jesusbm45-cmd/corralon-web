@@ -154,3 +154,106 @@
 /* pestañas: las marcas con Precio de Navidad llevan el chip verde */
 .es-navidad .marca__chip{background:var(--verde-nav);color:var(--blanco)}
 .es-navidad .marca[aria-selected="true"] .marca__chip{background:var(--amarillo);color:var(--negro)}
+
+/* ==========================================================
+   v2 (8/12): EL ÁRBOL DE LADRILLOS. Los 16 rubros son 16 ladrillos apilados en 1 + 3 + 5 + 7,
+   con la estrella arriba y la liquidación como tronco. Verde = 23% menos · amarillo = 20% menos.
+   Es lo único llamativo: lo demás va quieto (sin papelitos). Única animación: el árbol se apila al verse.
+   ========================================================== */
+.ladrillos{--g:5px;--bw:calc((100% - 6 * var(--g)) / 7);position:relative;display:grid;gap:var(--g);justify-items:center;width:100%;max-width:780px;margin-inline:auto}
+.ladrillos__estrella{width:clamp(54px,7vw,84px);height:auto;fill:var(--amarillo);margin-bottom:6px;filter:drop-shadow(0 0 0 transparent)}
+.ladrillos__fila{display:flex;justify-content:center;gap:var(--g);width:100%}
+.ladrillo{flex:0 0 var(--bw);min-width:0}
+.ladrillo>a,.ladrillo>.ladrillo__n{color:inherit;text-decoration:none}
+.ladrillo>a,.ladrillo{display:flex}
+.ladrillo>a,.ladrillo:not(:has(a)){flex-direction:column;justify-content:space-between;gap:4px;width:100%;min-height:68px;padding:8px 8px 9px;background:var(--verde-nav-osc);color:var(--blanco);border-bottom:6px solid #0E4520;text-align:left}
+.ladrillo:has(a){padding:0;background:none;border:0}
+.ladrillo--20>a,.ladrillo--20:not(:has(a)){background:var(--amarillo);color:var(--negro);border-bottom-color:#C9B400}
+.ladrillo__n{font:700 12px/1.18 var(--texto);hyphens:manual;overflow-wrap:normal}
+.ladrillo__p{font:800 19px/1 var(--display);color:var(--amarillo)}
+.ladrillo--20 .ladrillo__p{color:var(--rojo-profundo,#B8000F)}
+.ladrillo>a:hover,.ladrillo>a:focus-visible{background:var(--negro);border-bottom-color:var(--negro);outline:none}
+.ladrillo>a:focus-visible{box-shadow:0 0 0 3px var(--amarillo)}
+.ladrillos__tronco{margin-top:2px;width:calc(var(--bw) * 3 + var(--g) * 2);min-height:52px;display:grid;place-items:center;text-align:center;background:var(--negro);color:var(--blanco);font:800 14px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:8px 10px;border-bottom:6px solid #000}
+.ladrillos__ley{display:flex;gap:18px;justify-content:center;margin-top:14px;font-size:13px;font-weight:700}
+.ladrillos__ley span::before{content:"";display:inline-block;width:18px;height:11px;margin-right:7px;vertical-align:-1px;background:var(--verde-nav-osc);border-bottom:3px solid #0E4520}
+.ladrillos__ley span+span::before{background:var(--amarillo);border-bottom-color:#C9B400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* se apila: abajo primero, la estrella al final */
+@media (prefers-reduced-motion:no-preference){
+  .ladrillos--anim:not(.ladrillos--vista) .ladrillos__fila,.ladrillos--anim:not(.ladrillos--vista) .ladrillos__estrella,.ladrillos--anim:not(.ladrillos--vista) .ladrillos__tronco{opacity:0}
+  .ladrillos--vista .ladrillos__tronco{animation:apilar .45s cubic-bezier(.2,.9,.3,1.25) both}
+  .ladrillos--vista .ladrillos__fila--4{animation:apilar .45s .12s cubic-bezier(.2,.9,.3,1.25) both}
+  .ladrillos--vista .ladrillos__fila--3{animation:apilar .45s .24s cubic-bezier(.2,.9,.3,1.25) both}
+  .ladrillos--vista .ladrillos__fila--2{animation:apilar .45s .36s cubic-bezier(.2,.9,.3,1.25) both}
+  .ladrillos--vista .ladrillos__fila--1{animation:apilar .45s .48s cubic-bezier(.2,.9,.3,1.25) both}
+  .ladrillos--vista .ladrillos__estrella{animation:prender .6s .7s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes apilar{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+  @keyframes prender{from{opacity:0;transform:scale(.2) rotate(-40deg)}60%{opacity:1}to{opacity:1;transform:none}}
+}
+/* árbol mudo (placa del carrusel): sin rótulos */
+.ladrillos--mudo{--g:3px;max-width:300px}
+.ladrillos--mudo .ladrillo:not(:has(a)){min-height:22px;padding:0;border-bottom-width:4px}
+.ladrillos--mudo .ladrillos__tronco{min-height:18px;padding:0;border-bottom-width:4px}
+.ladrillos--mudo .ladrillos__estrella{width:44px;margin-bottom:2px}
+/* el remito: la lista de rubros en celular */
+.remito{display:none}
+.remito li{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.3);font-weight:700;font-size:15px}
+.remito li span:first-child{flex:0 1 auto}
+.remito li::after{content:"";order:1;flex:1 1 auto;border-bottom:2px dotted rgba(255,255,255,.55);transform:translateY(-4px)}
+.remito__pct{order:2;flex:0 0 auto;font:800 17px/1 var(--display);text-transform:uppercase;color:var(--amarillo)}
+.remito__pct--20{color:var(--blanco)}
+@media (max-width:700px){
+  .ladrillos{max-width:330px;--g:3px}
+  .ladrillo>a,.ladrillo:not(:has(a)){min-height:26px;padding:0;border-bottom-width:4px}
+  .ladrillo__n,.ladrillo__p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ladrillos__tronco{min-height:22px;font-size:0;padding:0;border-bottom-width:4px}
+  .ladrillos__estrella{width:46px}
+  .ladrillos__ley{display:none}
+  .remito{display:block;margin-top:22px}
+}
+
+/* "grande", grande: la palabra ocupa el ancho */
+.grande-xl{display:block;font:900 clamp(96px,21vw,320px)/.74 var(--texto);letter-spacing:-.065em;text-transform:lowercase;color:var(--blanco);margin-left:-.04em;white-space:nowrap;padding-bottom:.16em}
+.grande-xl__a{display:block;font:800 clamp(18px,2.4vw,34px)/1 var(--display);letter-spacing:.42em;text-transform:uppercase;color:var(--amarillo);margin-bottom:.5em}
+
+/* ---------- navidad.html v2 ---------- */
+.nh2{position:relative;background:var(--rojo);color:var(--blanco);padding-block:clamp(36px,5vw,72px) 0;overflow:hidden}
+.nh2__grilla{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(22px,3vw,44px);padding-bottom:clamp(36px,4vw,56px)}
+.nh2__fecha{font:800 clamp(26px,2.8vw,40px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--amarillo)}
+.nh2 h1{font:800 clamp(26px,2.6vw,38px)/1.12 var(--texto);letter-spacing:-.02em;text-transform:none;margin-top:14px;max-width:20ch}
+.nh2 .bajada{color:var(--blanco);margin-top:14px;max-width:46ch}
+.nh2 .acciones{margin-top:22px}
+.nh2 .btn--linea{color:var(--blanco);border-color:var(--blanco)}
+.nh2__estado{margin-top:18px;font:800 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.nh2__dias{background:var(--negro);color:var(--blanco)}
+.nh2__dias ol{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.nh2__dias .dianav{background:transparent;border-top:0;border-bottom:5px solid var(--verde-nav);padding:12px 2px 10px}
+.nh2__dias .dianav:nth-child(2n){border-bottom-color:var(--rojo)}
+.nh2__dias .dianav small{color:rgba(255,255,255,.8)}
+.nh2__dias .dianav--corto small{color:var(--amarillo)}
+.nh2__dias .dianav--cerrado{background:transparent;color:rgba(255,255,255,.55);border-bottom-color:#555!important}
+.nh2__dias .dianav--cerrado .d{color:inherit}
+.nh2__dias .dianav--hoy{background:var(--amarillo);color:var(--negro);outline:0}
+.nh2__dias .dianav--hoy small{color:var(--negro)}
+.nh2__dias .dianav--hoy::after{top:-8px}
+.nh2__dias .dianav--paso{opacity:.35}
+@media (max-width:900px){.nh2__grilla{grid-template-columns:1fr;align-items:start}.nh2__dias ol{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ---------- sección del inicio v2 ---------- */
+.navidad--v2{padding-block:clamp(48px,6vw,96px)}
+.navidad--v2::before,.navidad--v2::after{display:none}
+.navidad--v2 .navidad__grilla{align-items:end;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.navidad--v2 .navidad__texto{font:800 clamp(24px,2.4vw,34px)/1.15 var(--texto);letter-spacing:-.02em;margin-top:22px;max-width:22ch}
+.navidad--v2 .navidad__fecha{background:none;box-shadow:none;padding:0;color:var(--amarillo);margin-top:26px}
+.navidad--v2 .navidad__estado{color:var(--blanco)}
+.navidad--v2 .grande-xl{font-size:clamp(88px,13vw,200px)}
+@media (max-width:900px){.navidad--v2 .navidad__grilla{grid-template-columns:1fr}.navidad--v2 .grande-xl{font-size:clamp(80px,26vw,200px)}}
+
+/* ---------- placa v2 ---------- */
+.hero .slide__visual--arbol{background:var(--rojo);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px;padding:18px 22px 0}
+.slide__visual--arbol .grande-xl{font-size:clamp(56px,6vw,96px);align-self:center}
+.slide__visual--arbol .grande-xl__a{font-size:clamp(13px,1.2vw,18px)}
+.slide__visual--arbol .ladrillos--mudo{width:clamp(120px,11vw,170px)}
+.slide__visual--arbol .grande-xl{padding-bottom:.12em}
+@media (max-width:620px){.hero .slide__visual--arbol{padding:14px 14px 0;gap:10px}.slide__visual--arbol .ladrillos--mudo{width:128px}}
