@@ -699,3 +699,20 @@ ul,ol{padding:0;list-style:none}
 .opiniones__texto .titulo{font-size:clamp(40px,5vw,76px)}
 @media (max-width:820px){.opiniones{grid-template-columns:1fr}.opiniones__nota{justify-self:start}}
 @media (max-width:420px){.opiniones__nota{padding:22px;gap:14px}.estrellas{width:120px}}
+
+/* ---------- Inicio: vidriera por rubro (9/12/2026) ---------- */
+.marcas-mas{grid-template-columns:repeat(9,minmax(0,1fr))}
+.marcas-mas__logo--alto{height:44px}
+.producto__marca--texto{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase;color:var(--blanco)}
+.vidriera-rubros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.vidriera-rubros__tab{min-height:44px;padding:10px 16px;border:2px solid var(--negro);border-radius:4px;background:transparent;color:var(--negro);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.vidriera-rubros__tab:hover{background:var(--blanco)}
+.vidriera-rubros__tab[aria-selected="true"]{background:var(--negro);color:var(--amarillo)}
+.vidriera-rubros__tab:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.vidriera__ver{margin:20px 0 0;text-align:center}
+@media (max-width:900px){
+  .marcas-mas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .marcas-mas__logo--alto{height:34px}
+  .vidriera-rubros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding:0 max(16px, env(safe-area-inset-left, 0px)) 6px;scrollbar-width:thin}
+  .vidriera-rubros__tab{flex:0 0 auto;font-size:15px;padding:8px 12px}
+}

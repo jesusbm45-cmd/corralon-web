@@ -82,11 +82,13 @@
   var BC = window.DONCOCO_BLACKCOCO;
   var pesos = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
   var vigenteBC = (window.DONCOCO_VIGENTE || function () { return true; })(null, '2026-11-28');
-  var LOGOS = { jadever: 'jadever-blanco.svg', lusqtoff: 'lusqtoff-blanco.svg', mozart: 'mozart-blanco.png', total: 'total-blanco.png', fv: 'fv-blanco.png' };
+  var LOGOS = { jadever: 'jadever-blanco.svg', lusqtoff: 'lusqtoff-blanco.svg', mozart: 'mozart-blanco.png', total: 'total-blanco.png', fv: 'fv-blanco.png',
+    polacrin: 'polacrin-blanco.png', talento: 'talento-blanco.png', peirano: 'peirano-blanco.png', roca: 'roca-blanco.svg', oblak: 'oblak-blanco.png', cielofacil: 'cielofacil.png' };
   var tarjetaProducto = function (o) {
     var a = crear('article', 'producto aparece');
     var foto = crear('div', 'producto__foto');
     if (o.chip) foto.appendChild(crear('span', 'lab producto__chip' + (o.chipLiq ? ' producto__chip--liq' : ''), o.chip));
+    if (!o.logo && o.marca) foto.appendChild(crear('span', 'producto__marca producto__marca--texto', o.marca));
     if (o.logo) {
       var placa = crear('span', 'producto__marca');
       var lg = document.createElement('img');
@@ -127,27 +129,101 @@
     return a;
   };
   if (vid && BC) {
+    // Desde el 9/12: la vidriera va por rubro, con pestañas (Jesús: «exhibí más productos y clasificá por rubros»).
+    // En cada rubro, hasta 8 artículos de sus marcas, alternando marca por marca: primero los marcados con "vidriera",
+    // después los "destacado", después el resto con foto; los "A pedido" van al final.
+    var RUBROS = [
+      { id: 'herramientas', nombre: 'Herramientas', marcas: ['jadever', 'lusqtoff', 'total'] },
+      { id: 'griferias', nombre: 'Griferías', marcas: ['mozart', 'peirano', 'fv'] },
+      { id: 'sanitarios', nombre: 'Sanitarios', marcas: ['roca'] },
+      { id: 'pinturas', nombre: 'Pinturas y membranas', marcas: ['polacrin', 'talento', 'megaflex'] },
+      { id: 'agua', nombre: 'Tanques y biodigestores', marcas: ['tinacos', 'mym'] },
+      { id: 'terminaciones', nombre: 'Puertas y cielorrasos', marcas: ['oblak', 'cielofacil'] }
+    ];
+    var POR_RUBRO = 8;
+    var vigente = window.DONCOCO_VIGENTE || function () { return true; };
     var grupoBC = function (id) { for (var i = 0; i < BC.grupos.length; i++) if (BC.grupos[i].id === id) return BC.grupos[i].nombre; return ''; };
-    var elegidos = [];
-    BC.marcas.forEach(function (m) {
-      m.productos.forEach(function (p) { if (p.vidriera != null && p.foto) elegidos.push({ p: p, m: m }); });
-    });
-    elegidos.sort(function (x, y) { return x.p.vidriera - y.p.vidriera; }).forEach(function (e) {
-      var p = e.p, m = e.m, promo = m.tipo === '23';
-      // Navidad a lo grande (14 al 26/12): Precio de Navidad con 23% menos en lo que entra (reglas en navidad.js)
+    var marcaBC = function (id) { for (var i = 0; i < BC.marcas.length; i++) if (BC.marcas[i].id === id) return BC.marcas[i]; return null; };
+    var orden = function (p) { return (p.pedido ? 1000 : 0) + (p.vidriera != null ? p.vidriera : p.destacado != null ? 20 + p.destacado : 100); };
+    var elegir = function (r) {
+      var colas = r.marcas.map(marcaBC).filter(function (m) { return m && vigente(m.desde || null, null); }).map(function (m) {
+        return m.productos.filter(function (p) { return p.foto; }).slice().sort(function (x, y) { return orden(x) - orden(y); }).map(function (p) { return { p: p, m: m }; });
+      });
+      var sale = [], vistos = {};
+      // alternando marcas; dentro de cada marca, lo que es a pedido va último
+      [null].forEach(function () {
+        var hay = true;
+        while (sale.length < POR_RUBRO && hay) {
+          hay = false;
+          colas.forEach(function (c) {
+            if (sale.length >= POR_RUBRO) return;
+            for (var i = 0; i < c.length; i++) {
+              var e = c[i], k = e.m.id + e.p.codigo;
+              if (vistos[k]) continue;
+              // una sola presentación por artículo (mismo nombre)
+              var kn = e.m.id + '|' + e.p.nombre;
+              if (vistos[kn]) { vistos[k] = 1; continue; }
+              vistos[k] = vistos[kn] = 1; sale.push(e); hay = true; break;
+            }
+          });
+        }
+      });
+      return sale;
+    };
+    var tarjetaBC = function (e) {
+      var p = e.p, m = e.m, promo = m.tipo === '23', liq = m.tipo === 'liq';
       var NV = window.DONCOCO_NAVIDAD, nav = NV && NV.activa() ? NV.precio(p, m.id) : null;
-      var precio = nav != null ? nav : vigenteBC ? p.contado : (p.contado_normal || p.contado);
-      var rotulo = nav != null ? 'Precio de Navidad · 14 al 26/12' : !promo ? 'Liquidación' : vigenteBC ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
-      vid.appendChild(tarjetaProducto({
+      var bc = promo && vigenteBC;
+      var precio = nav != null ? nav : bc ? p.contado : (p.contado_normal || p.contado);
+      var rotulo = nav != null ? 'Precio de Navidad · 14 al 26/12' : liq ? 'Liquidación' : bc ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
+      return tarjetaProducto({
         img: 'assets/img/black-coco/' + p.foto, nombre: p.nombre, detalle: p.detalle, cat: grupoBC(p.grupo),
         marca: m.nombre, logo: LOGOS[m.id],
-        chip: nav != null ? '23% menos' : promo ? (vigenteBC ? '23% OFF' : '') : 'Liquidación', chipLiq: nav == null && !promo,
+        chip: nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
-        antes: nav != null ? p.contado_normal : promo && vigenteBC ? p.contado_normal : null,
-        msj: 'Hola Don Coco, quiero consultar por ' + p.nombre + ' ' + m.nombre + ' (cód. ' + p.codigo + '). ' +
-          (nav != null ? 'Precio de Navidad: ' : promo && vigenteBC ? 'Precio Black Coco: ' : promo ? 'Precio: ' : 'Precio de liquidación: ') + pesos(precio) + ' de contado o transferencia.'
-      }));
-    });
+        antes: nav != null ? p.contado_normal : bc ? p.contado_normal : null,
+        msj: 'Hola Don Coco, quiero consultar por ' + p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + ' ' + m.nombre + ' (cód. ' + p.codigo + '). ' +
+          (nav != null ? 'Precio de Navidad: ' : bc ? 'Precio Black Coco: ' : liq ? 'Precio de liquidación: ' : 'Precio: ') + pesos(precio) + ' de contado o transferencia.'
+      });
+    };
+    var tabs = document.querySelector('[data-vidriera-rubros]');
+    var rubros = RUBROS.map(function (r) { return { r: r, items: elegir(r) }; }).filter(function (x) { return x.items.length; });
+    var ver = crear('p', 'vidriera__ver');
+    var verA = crear('a', 'btn btn--linea btn--chico', '');
+    ver.appendChild(verA);
+    vid.id = 'vidriera-panel';
+    vid.setAttribute('role', 'tabpanel');
+    vid.parentNode.insertBefore(ver, vid.nextSibling);
+    var mostrar = function (i, foco) {
+      var x = rubros[i];
+      vid.innerHTML = '';
+      x.items.forEach(function (e) { var t = tarjetaBC(e); t.classList.add('visto'); vid.appendChild(t); });
+      verA.textContent = 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
+      var primera = x.items[0].m.id;
+      verA.href = 'precios.html#' + primera;
+      if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
+        b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+        b.tabIndex = j === i ? 0 : -1;
+        if (j === i) { vid.setAttribute('aria-labelledby', b.id); if (foco) b.focus(); }
+      });
+    };
+    if (tabs) {
+      tabs.setAttribute('role', 'tablist');
+      tabs.setAttribute('aria-label', 'Rubros');
+      rubros.forEach(function (x, i) {
+        var b = crear('button', 'vidriera-rubros__tab', x.r.nombre);
+        b.type = 'button'; b.id = 'vr-' + x.r.id;
+        b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'vidriera-panel');
+        b.addEventListener('click', function () { mostrar(i); });
+        b.addEventListener('keydown', function (ev) {
+          var n = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : null;
+          if (n == null) return;
+          ev.preventDefault(); mostrar((n + rubros.length) % rubros.length, true);
+        });
+        tabs.appendChild(b);
+      });
+    }
+    mostrar(0);
   } else if (J && vid) {
     var promoJ = J.promo && J.promo.activa;
     var nombreGrupo = function (id) { for (var i = 0; i < J.grupos.length; i++) if (J.grupos[i].id === id) return J.grupos[i].nombre; return ''; };
