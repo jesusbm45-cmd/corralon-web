@@ -4,7 +4,7 @@
    "NAVIDAD A LO" en Barlow Condensed espaciado y "grande" en Montserrat Black, más del doble de grande.
    Colores de la campaña: rojo, verde #1F7A3A / #17602D, amarillo, blanco y cemento.
    La cinta de obra se vuelve bastón de caramelo (rojo y blanco). Papelitos y estrellitas alrededor del precio.
-   Todo lo de la campaña se prende con html.es-navidad (lo pone navidad.js del 14 al 26/12)
+   Todo lo de la campaña se prende con html.es-navidad (lo pone navidad.js del 9 al 26/12)
    y los bloques del HTML aparecen y se van solos con data-desde / data-hasta (vigencia.js).
    ========================================================== */
 :root{--verde-nav:#1F7A3A;--verde-nav-osc:#17602D;--baston:repeating-linear-gradient(-47deg,var(--rojo) 0 14px,var(--blanco) 14px 28px)}
@@ -269,3 +269,11 @@
 .nh2--mezcla h1.nh2__titulo{font-size:clamp(42px,4.8vw,76px)}
 .navidad--mezcla .navidad__grilla{align-items:center}
 @media (max-width:700px){.papelitos--bordes{display:none}}
+
+/* ---------- ambientación desde el 9/12: bastón bajo el menú y sobre el footer ---------- */
+.es-navidad .header{position:sticky;box-shadow:none}
+.es-navidad .header::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--baston);pointer-events:none}
+.es-navidad .footer{position:relative}
+.es-navidad .footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--baston)}
+.es-navidad .nav .nav__navidad::before{display:none}
+.nav__arbol{display:inline-block;width:15px;height:17px;margin-right:6px;vertical-align:-2px;--arbol-techo:var(--verde-nav);--arbol-bola1:var(--amarillo);--arbol-bola2:var(--blanco)}

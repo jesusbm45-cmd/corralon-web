@@ -46,7 +46,7 @@
   };
 })();
 
-/* Ambientación: html.es-navidad del 14 al 26/12 (html.es-navidad-previa del 9 al 13/12), cuenta regresiva
+/* Ambientación: html.es-navidad del 9 al 26/12 (y html.es-navidad-previa del 9 al 13/12), cuenta regresiva
    ([data-nav-faltan]) y el almanaque de los días de la campaña ([data-nav-dias]: marca hoy y tacha los que pasaron). */
 (function () {
   'use strict';
@@ -54,8 +54,9 @@
   if (!N) return;
   var hoy = window.DONCOCO_HOY || new Date().toISOString().slice(0, 10);
   var raiz = document.documentElement;
-  if (N.activa()) raiz.classList.add('es-navidad');
-  else if (hoy >= '2026-12-09' && hoy < N.desde) raiz.classList.add('es-navidad-previa');
+  // Ambientación desde el 9/12 (Jesús, 9/12: «ambientame la web anticipando»); los precios y las redirecciones siguen del 14 al 26
+  if (hoy >= '2026-12-09' && hoy <= N.hasta) raiz.classList.add('es-navidad');
+  if (hoy >= '2026-12-09' && hoy < N.desde) raiz.classList.add('es-navidad-previa');
   var dias = function (a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5); };
   function listo() {
     var faltan = dias(hoy, N.desde), quedan = dias(hoy, N.hasta);
