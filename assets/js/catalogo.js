@@ -103,6 +103,7 @@
       ['puerta-tek', 'Puertas Tekstura', /tekstura/],
       ['puerta', 'Puertas Practika', /./]
     ],
+    cielo: [['cielo-pvc', 'Revestimientos EcoPVC', /./]],
     caj: [['caja', 'Cajas, bolsos y cartucheras', /./]],
     cand: [['candado', 'Candados', /./]],
     hog: [
@@ -113,6 +114,7 @@
   };
 
   var VAN_CON = {
+    'cielo-pvc': ['escalera', 'medicion', 'corte-man', 'taladro'],
     'latex-color': ['prep', 'latex', 'masilla', 'pintar', 'escalera'],
     'latex': ['prep', 'masilla', 'latex-color', 'pintar', 'escalera'],
     'esmalte': ['lijadora', 'pintar', 'cepillo', 'prep'],

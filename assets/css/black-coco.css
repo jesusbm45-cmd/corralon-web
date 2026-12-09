@@ -52,12 +52,12 @@ h4{margin:0}
 .bc-hero__lista span:last-child{font-weight:700;font-size:14px}
 
 /* ---------- pestañas de marcas ---------- */
-.marcas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:2px solid var(--negro);background:var(--blanco)}
-/* precios.html: 11 marcas en dos filas de 6 */
-body[data-bc-modo="contado"] .marcas{grid-template-columns:repeat(6,minmax(0,1fr))}
-body[data-bc-modo="contado"] .marca:nth-child(6n+1){border-left:0}
-body[data-bc-modo="contado"] .marca:nth-child(n+7){border-top:2px solid var(--negro)}
-body[data-bc-modo="contado"] .marca__nombre{font-size:clamp(30px,2.6vw,40px)}
+.marcas{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--negro);background:var(--blanco)}
+/* 13 marcas en dos filas de 7 (en escritorio) */
+.marcas .marca:nth-child(7n+1){border-left:0}
+.marcas .marca:nth-child(n+8){border-top:2px solid var(--negro)}
+.marcas .marca__nombre{font-size:clamp(24px,2.1vw,34px)}
+.marcas .marca{padding-inline:14px}
 .marca{display:grid;gap:8px;align-content:start;justify-items:start;text-align:left;padding:16px 18px 18px;min-height:44px;border:0;border-left:2px solid var(--negro);
   background:transparent;color:var(--negro);font:inherit;cursor:pointer;transition:background .15s,color .15s}
 .marca:first-child{border-left:0}
@@ -142,11 +142,11 @@ body[data-bc-modo="contado"] .marca__nombre{font-size:clamp(30px,2.6vw,40px)}
 /* ---------- responsive ---------- */
 @media (max-width:1100px){
   .marcas{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .marca:nth-child(4){border-left:0}
-  .marca:nth-child(n+4){border-top:2px solid var(--negro)}
-  body[data-bc-modo="contado"] .marcas{grid-template-columns:repeat(3,minmax(0,1fr))}
-  body[data-bc-modo="contado"] .marca:nth-child(6n+1){border-left:2px solid var(--negro)}
-  body[data-bc-modo="contado"] .marca:nth-child(3n+1){border-left:0}
+  .marcas .marca:nth-child(n){border-left:2px solid var(--negro);border-top:0}
+  .marcas .marca:nth-child(4n+1){border-left:0}
+  .marcas .marca:nth-child(n+5){border-top:2px solid var(--negro)}
+  .marcas .marca:last-child:nth-child(4n+1){grid-column:1 / -1}
+  .marcas .marca__nombre{font-size:clamp(26px,3.4vw,34px)}
 }
 @media (max-width:960px){
   .bc-hero__fecha{max-width:560px}
@@ -269,3 +269,7 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 .specs__ver{justify-self:start;align-self:start;margin:6px 0 4px;padding:8px 0;min-height:44px;background:none;border:0;color:var(--negro);font:800 14px/1 var(--display,'Barlow Condensed',sans-serif);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .specs__ver:hover{color:var(--rojo)}
 .articulo__specs{font-size:13px;margin-top:6px}
+
+/* Disponibilidad: artículos sin stock que se traen a pedido (campo "pedido" en black-coco-productos.js) */
+.disp{display:inline-block;align-self:flex-start;justify-self:start;width:max-content;margin:4px 0 6px;padding:3px 8px;border:1.5px solid var(--negro);border-radius:4px;background:var(--blanco);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--negro);line-height:1.2}
+.visor__pie .disp{margin:6px 0 2px}

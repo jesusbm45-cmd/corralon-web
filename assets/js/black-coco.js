@@ -188,6 +188,7 @@
     cuerpo.appendChild(crear('p', 'lab producto__cat', p._sub && p._sub.nombre && p._sub.nombre !== 'Otros' ? p._sub.nombre : nombreGrupo(p.grupo)));
     cuerpo.appendChild(crear('h4', 'producto__nombre', p.nombre));
     if (p.detalle) cuerpo.appendChild(crear('p', 'producto__detalle', p.detalle));
+    if (p.pedido) cuerpo.appendChild(crear('p', 'lab disp disp--pedido', 'A pedido'));
     var sp = listaClaves(p, 3, 'specs producto__specs');
     if (sp) {
       cuerpo.appendChild(sp);
@@ -225,6 +226,7 @@
     var pie = crear('figcaption', 'visor__pie');
     pie.appendChild(crear('p', 'lab visor__marca', m.nombre + ' · Cód. ' + p.codigo));
     pie.appendChild(crear('p', 'visor__nombre', p.nombre + (p.detalle ? ' · ' + p.detalle : '')));
+    if (p.pedido) pie.appendChild(crear('p', 'lab disp disp--pedido', 'A pedido'));
     var abajo = crear('div', 'visor__abajo');
     abajo.appendChild(precio(p, m, 'visor__precio'));
     abajo.appendChild(boton(p, m, 'btn--rojo btn--sin-flecha'));
@@ -394,6 +396,7 @@
       } else if (q.detalle) texto.appendChild(crear('p', 'articulo__detalle', q.detalle));
       var sq = listaClaves(q, 2, 'specs articulo__specs');
       if (sq) texto.appendChild(sq);
+      if (q.pedido) texto.appendChild(crear('p', 'lab disp disp--pedido', 'A pedido'));
       texto.appendChild(crear('p', 'lab articulo__codigo', 'Cód. ' + q.codigo));
       li.appendChild(texto);
       li.appendChild(precio(q, m, 'articulo__precio'));

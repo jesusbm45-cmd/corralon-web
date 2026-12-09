@@ -114,6 +114,10 @@ window.DONCOCO_BLACKCOCO = {
   {
    "id": "abe",
    "nombre": "Puertas placa"
+  },
+  {
+   "id": "cielo",
+   "nombre": "Cielorrasos de PVC"
   }
  ],
  "marcas": [
@@ -6734,6 +6738,63 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 268245.76,
      "contado_normal": 268245.76,
      "foto": "APT031.webp"
+    }
+   ]
+  },
+  {
+   "id": "cielofacil",
+   "nombre": "Cielofácil",
+   "rubro": "Cielorrasos",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 09/12/2026",
+   "productos": [
+    {
+     "codigo": "CCF010",
+     "nombre": "Placa EcoPVC blanco 200 × 8 mm",
+     "detalle": "4 m",
+     "grupo": "cielo",
+     "lista": 20048.79,
+     "contado": 16570.32,
+     "contado_normal": 16570.32,
+     "foto": "CCF010.webp",
+     "pedido": true,
+     "destacado": 0
+    },
+    {
+     "codigo": "CCF011",
+     "nombre": "Placa EcoPVC blanco 200 × 8 mm",
+     "detalle": "6 m",
+     "grupo": "cielo",
+     "lista": 30073.38,
+     "contado": 24855.65,
+     "contado_normal": 24855.65,
+     "foto": "CCF011.webp",
+     "pedido": true
+    },
+    {
+     "codigo": "CCF014",
+     "nombre": "Placa EcoPVC nogal 200 × 8 mm",
+     "detalle": "4 m",
+     "grupo": "cielo",
+     "lista": 26769.52,
+     "contado": 22125.01,
+     "contado_normal": 22125.01,
+     "foto": "CCF014.webp",
+     "pedido": true,
+     "destacado": 1
+    },
+    {
+     "codigo": "CCF015",
+     "nombre": "Placa EcoPVC nogal 200 × 8 mm",
+     "detalle": "6 m",
+     "grupo": "cielo",
+     "lista": 40154.28,
+     "contado": 33187.51,
+     "contado_normal": 33187.51,
+     "foto": "CCF015.webp",
+     "pedido": true
     }
    ]
   }
