@@ -274,6 +274,31 @@
       vid.setAttribute('aria-label', 'Video de la marca: cómo se instala el ' + p.nombre);
       vid.width = 848; vid.height = 480;
       vs.appendChild(vid);
+      // Paso a paso, materiales, terreno y cuidados (fichas.js: DONCOCO_INSTALACION), con los datos del modelo
+      var guia = (window.DONCOCO_INSTALACION || {})[p.video], md = (window.DONCOCO_INSTALACION_MODELOS || {})[p.codigo] || {};
+      if (guia) {
+        var llenar = function (t) { return t.replace('{pozo}', md.pozo || 'el tamaño que indica la guía').replace('{lecho}', md.lecho || 'los metros que indica la guía'); };
+        var bloque = function (titulo, items, abierto, ordenada) {
+          if (!items || !items.length) return;
+          var d = crear('details', 'instal');
+          if (abierto) d.open = true;
+          d.appendChild(crear('summary', 'instal__titulo', titulo));
+          var l = crear(ordenada ? 'ol' : 'ul', 'instal__lista' + (ordenada ? ' instal__lista--pasos' : ''));
+          items.forEach(function (t) { l.appendChild(crear('li', null, llenar(t))); });
+          d.appendChild(l);
+          vs.appendChild(d);
+        };
+        bloque('Paso a paso' + (md.modelo ? ' (' + md.modelo + ')' : ''), guia.pasos, true, true);
+        bloque('Materiales que vas a necesitar', guia.materiales);
+        bloque('El terreno', guia.terreno);
+        bloque('Puesta en marcha y cuidados', guia.cuidados);
+        if (md.pdf) {
+          var g = crear('a', 'btn btn--linea btn--chico instal__pdf', 'Guía de instalación del fabricante (PDF)');
+          g.href = 'assets/docs/' + md.pdf; g.target = '_blank'; g.rel = 'noopener';
+          vs.appendChild(g);
+        }
+        vs.appendChild(crear('p', 'instal__nota', 'M&M recomienda instaladores certificados por la marca. Ante cualquier duda, consultanos por WhatsApp.'));
+      }
       pie.appendChild(vs);
     }
 

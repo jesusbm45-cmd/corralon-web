@@ -275,3 +275,14 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 .visor__pie .disp{margin:6px 0 2px}
 .visor__video{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--negro)}
 .visor__video video{width:100%;height:auto;aspect-ratio:848/480;background:var(--negro);display:block}
+/* Instalación paso a paso (biodigestores M&M) */
+.instal{border-top:1px solid rgba(20,20,20,.18)}
+.instal__titulo{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;letter-spacing:.04em;text-transform:uppercase}
+.instal__titulo::marker{color:var(--rojo)}
+.instal__lista{margin:0 0 14px;padding-left:22px;display:grid;gap:8px;font-size:15px;line-height:1.45}
+.instal__lista--pasos li::marker{font-family:'Barlow Condensed',sans-serif;font-weight:800;color:var(--rojo)}
+.instal__pdf{justify-self:start;margin-top:6px}
+.instal__nota{font-size:13px;color:var(--grafito);margin:4px 0 0}
+.instal__lista--pasos{list-style:decimal}
+.instal__lista:not(.instal__lista--pasos){list-style:square}
+.instal__lista li{display:list-item;padding-left:4px}
