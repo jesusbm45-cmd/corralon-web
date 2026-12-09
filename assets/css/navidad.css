@@ -288,8 +288,8 @@
 .nh2--foto .nh2__grilla{margin-top:clamp(28px,3.5vw,48px)}
 .navidad--foto{padding-top:0}
 .navidad--foto .navidad__grilla{margin-top:clamp(32px,4vw,56px)}
-.navidad--foto .nav-foto__img{object-position:40% 12%}
-@media (max-width:620px){.navidad--foto .nav-foto__img{object-position:50% 0%}}
+.navidad--foto .nav-foto__img{object-position:62% 66%}
+@media (max-width:620px){.navidad--foto .nav-foto__img{object-position:50% 75%}}
 @media (max-width:620px){
   .nav-foto{height:min(108vw,440px)}
   .nav-foto__img{object-position:50% 50%}
