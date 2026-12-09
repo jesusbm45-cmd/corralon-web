@@ -277,3 +277,28 @@
 .es-navidad .footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--baston)}
 .es-navidad .nav .nav__navidad::before{display:none}
 .nav__arbol{display:inline-block;width:15px;height:17px;margin-right:6px;vertical-align:-2px;--arbol-techo:var(--verde-nav);--arbol-bola1:var(--amarillo);--arbol-bola2:var(--blanco)}
+
+/* ---------- Fotos de ambiente (9/12/2026): banda de foto arriba de la portada y de #navidad, y fondo de placas ---------- */
+.nav-foto{position:relative;z-index:0;height:clamp(280px,31vw,460px);background:var(--negro);overflow:hidden}
+.nav-foto picture,.nav-foto__img{position:absolute;inset:0;width:100%;height:100%}
+.nav-foto__img{object-fit:cover;object-position:62% 55%}
+.nav-foto__pie{position:relative;height:100%;display:flex;align-items:flex-end}
+.nav-foto .nav-marca{background:var(--rojo);padding:.22em .32em .1em .24em;margin-bottom:0}
+.nh2--foto{padding-top:0}
+.nh2--foto .nh2__grilla{margin-top:clamp(28px,3.5vw,48px)}
+.navidad--foto{padding-top:0}
+.navidad--foto .navidad__grilla{margin-top:clamp(32px,4vw,56px)}
+.navidad--foto .nav-foto__img{object-position:70% 55%}
+@media (max-width:620px){
+  .nav-foto{height:min(108vw,440px)}
+  .nav-foto__img{object-position:50% 50%}
+  .nav-foto .nav-marca{--nm:44px}
+}
+/* placa principal del carrusel: foto con "grande" sobre un cartel rojo */
+.hero .slide__visual--foto{position:relative;display:flex;align-items:flex-end;padding:0;background:var(--negro);overflow:hidden}
+.slide__foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 60%}
+.slide__visual--foto .grande-xl{position:relative;z-index:1;background:var(--rojo);margin:0;padding:.1em .22em .14em;align-self:auto}
+/* regalos: la foto de fondo y las tres herramientas en placas abajo */
+.hero .slide__visual--regalos{position:relative;align-items:end;background:var(--negro)}
+.slide__visual--regalos .slide__foto{object-position:65% 50%}
+.slide__visual--regalos figure{height:50%;align-self:end}
