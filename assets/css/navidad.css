@@ -303,3 +303,32 @@
 .hero .slide__visual--regalos{position:relative;align-items:end;background:var(--negro)}
 .slide__visual--regalos .slide__foto{object-position:65% 50%}
 .slide__visual--regalos figure{height:50%;align-self:end}
+
+/* ---------- Árbol de ladrillos, v3 (9/12/2026; Jesús: «la animación está muy Windows XP») ----------
+   Ladrillos con volumen suave (sin la franja gruesa de abajo), rótulos en Barlow Condensed,
+   y se colocan uno por uno, de abajo hacia arriba y de izquierda a derecha, como en la obra.
+   Sin rebote: entran despacio y se asientan. La estrella aparece al final. --i lo pone navidad.js. */
+.ladrillos{--g:6px}
+.ladrillo>a,.ladrillo:not(:has(a)){min-height:74px;padding:9px 7px 10px 8px;border-bottom:0;border-radius:2px;box-shadow:inset 0 2px 0 rgba(255,255,255,.14),inset 0 -4px 0 rgba(0,0,0,.28)}
+.ladrillo--20>a,.ladrillo--20:not(:has(a)){box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.16)}
+.ladrillo__n{font:700 clamp(11px,.9vw,13px)/1.08 var(--display);text-transform:uppercase;letter-spacing:.01em;hyphens:manual;overflow-wrap:normal;word-break:normal}
+.ladrillo__p{font:800 26px/.9 var(--display);letter-spacing:-.01em}
+.ladrillo>a{transition:background .2s,transform .2s}
+.ladrillo>a:hover,.ladrillo>a:focus-visible{transform:translateY(-3px)}
+.ladrillos__tronco{border-bottom:0;border-radius:2px;box-shadow:inset 0 2px 0 rgba(255,255,255,.1),inset 0 -4px 0 rgba(0,0,0,.5);font-size:15px}
+.ladrillos__estrella{width:clamp(40px,4.6vw,58px);margin-bottom:10px}
+.ladrillos__ley span::before{border-bottom:0;border-radius:2px}
+@media (prefers-reduced-motion:no-preference){
+  .ladrillos--anim .ladrillos__fila,.ladrillos--anim .ladrillos__tronco,.ladrillos--anim .ladrillos__estrella{opacity:1;animation:none}
+  .ladrillos--anim:not(.ladrillos--vista) .ladrillo,.ladrillos--anim:not(.ladrillos--vista) .ladrillos__tronco,.ladrillos--anim:not(.ladrillos--vista) .ladrillos__estrella{opacity:0}
+  .ladrillos--vista .ladrillo,.ladrillos--vista .ladrillos__tronco{animation:colocar .42s calc(var(--i, 0) * 55ms) cubic-bezier(.22,1,.36,1) both}
+  .ladrillos--vista .ladrillos__estrella{animation:estrella .7s calc(var(--i, 17) * 55ms + 120ms) cubic-bezier(.22,1,.36,1) both}
+  @keyframes colocar{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  @keyframes estrella{from{opacity:0;transform:translateY(6px) scale(.88)}to{opacity:1;transform:none}}
+}
+@media (max-width:700px){
+  .ladrillos{--g:4px}
+  .ladrillo>a,.ladrillo:not(:has(a)){min-height:28px;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -3px 0 rgba(0,0,0,.28)}
+  .ladrillos__tronco{min-height:22px;padding:0;font-size:0}
+}
+.ladrillos--mudo .ladrillo:not(:has(a)){min-height:22px;padding:0}

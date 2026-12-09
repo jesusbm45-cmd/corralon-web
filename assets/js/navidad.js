@@ -80,7 +80,16 @@
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ladrillos--vista'); io.unobserve(e.target); } });
       }, { threshold: 0.35 });
-      Array.prototype.forEach.call(arboles, function (el) { el.classList.add('ladrillos--anim'); io.observe(el); });
+      Array.prototype.forEach.call(arboles, function (el) {
+        // orden de colocación: el tronco, después cada fila de abajo hacia arriba, de izquierda a derecha; la estrella al final
+        var i = 0, tr = el.querySelector('.ladrillos__tronco');
+        if (tr) tr.style.setProperty('--i', i++);
+        var filas = Array.prototype.slice.call(el.querySelectorAll('.ladrillos__fila')).reverse();
+        filas.forEach(function (f) { Array.prototype.forEach.call(f.querySelectorAll('.ladrillo'), function (l) { l.style.setProperty('--i', i++); }); });
+        var es = el.querySelector('.ladrillos__estrella');
+        if (es) es.style.setProperty('--i', i);
+        el.classList.add('ladrillos--anim'); io.observe(el);
+      });
     }
     Array.prototype.forEach.call(document.querySelectorAll('[data-dia-nav]'), function (el) {
       var d = el.getAttribute('data-dia-nav');
