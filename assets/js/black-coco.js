@@ -197,6 +197,16 @@
       vc.addEventListener('click', function () { abrirFoto(p, m); });
       cuerpo.appendChild(vc);
     }
+    if (p.video) {
+      var vv = crear('button', 'specs__ver', 'Ver cómo se instala');
+      vv.type = 'button';
+      vv.addEventListener('click', function () {
+        abrirFoto(p, m);
+        var v = visor && visor.querySelector('.visor__video');
+        if (v) v.scrollIntoView({ block: 'start' });
+      });
+      cuerpo.appendChild(vv);
+    }
     cuerpo.appendChild(precio(p, m, 'producto__precio'));
     cuerpo.appendChild(boton(p, m, 'btn--negro'));
     art.appendChild(cuerpo);
@@ -216,6 +226,7 @@
       visor.appendChild(cerrar);
       visor.appendChild(crear('figure', 'visor__fig'));
       visor.addEventListener('click', function (e) { if (e.target === visor) visor.close(); });
+      visor.addEventListener('close', function () { Array.prototype.forEach.call(visor.querySelectorAll('video'), function (v) { v.pause(); }); });
       document.body.appendChild(visor);
     }
     var fig = visor.querySelector('.visor__fig');
@@ -248,6 +259,22 @@
       });
       pres.appendChild(fila_);
       pie.appendChild(pres);
+    }
+
+    // Video de la marca (cómo se instala): archivo propio en assets/video/<video>.mp4, se carga solo al darle play
+    if (p.video) {
+      var vs = crear('section', 'visor__video');
+      vs.appendChild(crear('p', 'lab', 'Cómo se instala'));
+      var vid = document.createElement('video');
+      vid.controls = true;
+      vid.preload = 'none';
+      vid.setAttribute('playsinline', '');
+      vid.poster = 'assets/video/' + p.video + '.webp';
+      vid.src = 'assets/video/' + p.video + '.mp4';
+      vid.setAttribute('aria-label', 'Video de la marca: cómo se instala el ' + p.nombre);
+      vid.width = 848; vid.height = 480;
+      vs.appendChild(vid);
+      pie.appendChild(vs);
     }
 
     // Características: salen de assets/js/fichas.js (sitio oficial de la marca o su tienda oficial)

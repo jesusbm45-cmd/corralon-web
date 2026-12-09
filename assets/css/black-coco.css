@@ -273,3 +273,5 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 /* Disponibilidad: artículos sin stock que se traen a pedido (campo "pedido" en black-coco-productos.js) */
 .disp{display:inline-block;align-self:flex-start;justify-self:start;width:max-content;margin:4px 0 6px;padding:3px 8px;border:1.5px solid var(--negro);border-radius:4px;background:var(--blanco);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--negro);line-height:1.2}
 .visor__pie .disp{margin:6px 0 2px}
+.visor__video{display:grid;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--negro)}
+.visor__video video{width:100%;height:auto;aspect-ratio:848/480;background:var(--negro);display:block}

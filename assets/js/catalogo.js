@@ -103,7 +103,11 @@
       ['puerta-tek', 'Puertas Tekstura', /tekstura/],
       ['puerta', 'Puertas Practika', /./]
     ],
-    cielo: [['cielo-pvc', 'Revestimientos EcoPVC', /./]],
+    cielo: [
+      ['cielo-placa', 'Placas EcoPVC', /placa/],
+      ['cielo-perfil', 'Perfiles EcoPVC', /./]
+    ],
+    bio: [['biodigestor', 'Biodigestores', /./]],
     caj: [['caja', 'Cajas, bolsos y cartucheras', /./]],
     cand: [['candado', 'Candados', /./]],
     hog: [
@@ -114,7 +118,9 @@
   };
 
   var VAN_CON = {
-    'cielo-pvc': ['escalera', 'medicion', 'corte-man', 'taladro'],
+    'cielo-placa': ['cielo-perfil', 'escalera', 'medicion', 'corte-man'],
+    'cielo-perfil': ['cielo-placa', 'corte-man', 'medicion'],
+    'biodigestor': ['tanque', 'cisterna', 'bomba'],
     'latex-color': ['prep', 'latex', 'masilla', 'pintar', 'escalera'],
     'latex': ['prep', 'masilla', 'latex-color', 'pintar', 'escalera'],
     'esmalte': ['lijadora', 'pintar', 'cepillo', 'prep'],

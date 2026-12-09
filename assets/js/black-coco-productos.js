@@ -118,6 +118,10 @@ window.DONCOCO_BLACKCOCO = {
   {
    "id": "cielo",
    "nombre": "Cielorrasos de PVC"
+  },
+  {
+   "id": "bio",
+   "nombre": "Biodigestores"
   }
  ],
  "marcas": [
@@ -5802,6 +5806,55 @@ window.DONCOCO_BLACKCOCO = {
    ]
   },
   {
+   "id": "mym",
+   "nombre": "M&M",
+   "rubro": "Biodigestores",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 09/12/2026",
+   "productos": [
+    {
+     "codigo": "BIM001",
+     "nombre": "Biodigestor M&M BIO + cámara séptica",
+     "detalle": "800 l",
+     "grupo": "bio",
+     "lista": 1425301.35,
+     "contado": 1178011.57,
+     "contado_normal": 1178011.57,
+     "foto": "BIM001.webp",
+     "pedido": true,
+     "destacado": 0,
+     "video": "mym-biodigestor-instalacion"
+    },
+    {
+     "codigo": "BIM002",
+     "nombre": "Biodigestor M&M BIO + cámara séptica",
+     "detalle": "1300 l",
+     "grupo": "bio",
+     "lista": 1805235.3,
+     "contado": 1492026.98,
+     "contado_normal": 1492026.98,
+     "foto": "BIM002.webp",
+     "destacado": 1,
+     "video": "mym-biodigestor-instalacion"
+    },
+    {
+     "codigo": "BIM003",
+     "nombre": "Biodigestor M&M BIO + cámara séptica",
+     "detalle": "3000 l",
+     "grupo": "bio",
+     "lista": 2791043.11,
+     "contado": 2306797.13,
+     "contado_normal": 2306797.13,
+     "foto": "BIM003.webp",
+     "pedido": true,
+     "destacado": 2,
+     "video": "mym-biodigestor-instalacion"
+    }
+   ]
+  },
+  {
    "id": "peirano",
    "nombre": "Peirano",
    "rubro": "Griferías",
@@ -6774,6 +6827,29 @@ window.DONCOCO_BLACKCOCO = {
      "pedido": true
     },
     {
+     "codigo": "CCF012",
+     "nombre": "Placa EcoPVC roble gris 200 × 8 mm",
+     "detalle": "4 m",
+     "grupo": "cielo",
+     "lista": 26769.52,
+     "contado": 22125.01,
+     "contado_normal": 22125.01,
+     "foto": "CCF012.webp",
+     "pedido": true,
+     "destacado": 1
+    },
+    {
+     "codigo": "CCF013",
+     "nombre": "Placa EcoPVC roble gris 200 × 8 mm",
+     "detalle": "6 m",
+     "grupo": "cielo",
+     "lista": 40154.28,
+     "contado": 33187.51,
+     "contado_normal": 33187.51,
+     "foto": "CCF013.webp",
+     "pedido": true
+    },
+    {
      "codigo": "CCF014",
      "nombre": "Placa EcoPVC nogal 200 × 8 mm",
      "detalle": "4 m",
@@ -6783,7 +6859,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 22125.01,
      "foto": "CCF014.webp",
      "pedido": true,
-     "destacado": 1
+     "destacado": 2
     },
     {
      "codigo": "CCF015",
@@ -6794,6 +6870,72 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 33187.51,
      "contado_normal": 33187.51,
      "foto": "CCF015.webp",
+     "pedido": true
+    },
+    {
+     "codigo": "CCF016",
+     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
+     "detalle": "blanco",
+     "grupo": "cielo",
+     "lista": 18014.35,
+     "contado": 14888.86,
+     "contado_normal": 14888.86,
+     "foto": "CCF016.webp",
+     "pedido": true
+    },
+    {
+     "codigo": "CCF017",
+     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
+     "detalle": "roble gris",
+     "grupo": "cielo",
+     "lista": 18014.35,
+     "contado": 14888.86,
+     "contado_normal": 14888.86,
+     "foto": "CCF017.webp",
+     "pedido": true
+    },
+    {
+     "codigo": "CCF018",
+     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
+     "detalle": "nogal",
+     "grupo": "cielo",
+     "lista": 18014.35,
+     "contado": 14888.86,
+     "contado_normal": 14888.86,
+     "foto": "CCF018.webp",
+     "pedido": true
+    },
+    {
+     "codigo": "CCF020",
+     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
+     "detalle": "blanco",
+     "grupo": "cielo",
+     "lista": 11432.18,
+     "contado": 9448.7,
+     "contado_normal": 9448.7,
+     "foto": "CCF020.webp",
+     "destacado": 3
+    },
+    {
+     "codigo": "CCF021",
+     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
+     "detalle": "roble gris",
+     "grupo": "cielo",
+     "lista": 11432.19,
+     "contado": 9448.71,
+     "contado_normal": 9448.71,
+     "foto": "CCF021.webp",
+     "pedido": true
+    },
+    {
+     "codigo": "CCF022",
+     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
+     "detalle": "nogal",
+     "grupo": "cielo",
+     "lista": 11432.18,
+     "contado": 9448.7,
+     "contado_normal": 9448.7,
+     "foto": "CCF022.webp",
      "pedido": true
     }
    ]
