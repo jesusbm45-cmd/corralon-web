@@ -79,10 +79,11 @@ window.DONCOCO_PROMOS = {
       dias: 'Todos los días',
       plan: 'De 1 a 12 cuotas',
       extra: 'con Mercado Pago',
-      para: 'Sobre el precio de lista. Hasta 6 cuotas pagás menos; en 9 y 12 cuotas hay recargo.',
+      para: 'Siempre sobre el precio de lista.',
       // Anexo de tarjetas del manual v16 (04/12/2026): MP −13,37 / −9,94 / −5,20 / +0,67 / +5,50 sobre lista.
       // Descuentos redondeados para abajo y recargos para arriba: nunca prometer de más.
-      tabla: [['1 pago', '13% menos'], ['3 cuotas', '9% menos'], ['6 cuotas', '5% menos'], ['9 cuotas', '0,7% más'], ['12 cuotas', '5,5% más']],
+      // Jesús, 11/12: siempre aclarar «sobre precio de lista»; donde hay recargo no se pone el %, solo «cuotas fijas».
+      tabla: [['1 pago', '13% OFF'], ['3 cuotas', '9% OFF'], ['6 cuotas', '5% OFF'], ['9 cuotas', 'Cuotas fijas'], ['12 cuotas', 'Cuotas fijas']],
       logos: ['mercadopago']
     }
   ],
