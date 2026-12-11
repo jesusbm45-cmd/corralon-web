@@ -147,6 +147,9 @@ ul,ol{padding:0;list-style:none}
 .promo__plan{font-size:clamp(46px,4.2vw,60px);line-height:.9}
 .promo__extra{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:30px;line-height:1;justify-self:start;background:var(--amarillo);color:var(--negro);padding:4px 10px 2px}
 .promo__para{font-size:14px}
+.promo__tabla{display:grid;margin:0;border-top:1px solid currentColor}
+.promo__fila{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid currentColor;font-family:var(--font-cond);font-weight:700;font-size:17px;text-transform:uppercase}
+.promo__fila dt,.promo__fila dd{margin:0}
 .promo__hasta{justify-self:start}
 .promo--rojo .promo__cuerpo{background:var(--rojo);color:var(--blanco)}
 .promo--rojo .promo__dias{background:var(--amarillo);color:var(--negro)}

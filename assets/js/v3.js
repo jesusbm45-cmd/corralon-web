@@ -67,6 +67,11 @@
       cuerpo.appendChild(crear('p', 'd promo__plan', p.plan));
       cuerpo.appendChild(crear('p', 'promo__extra', p.extra));
       cuerpo.appendChild(crear('p', 'promo__para', p.para));
+      if (p.tabla) { // 11/12: la tabla completa del plan (ej. Mercado Pago de 1 a 12 cuotas, con el recargo de 9 y 12)
+        var tb = crear('dl', 'promo__tabla');
+        p.tabla.forEach(function (f) { var fila = crear('div', 'promo__fila' + (/más/.test(f[1]) ? ' promo__fila--rec' : '')); fila.appendChild(crear('dt', null, f[0])); fila.appendChild(crear('dd', null, f[1])); tb.appendChild(fila); });
+        cuerpo.appendChild(tb);
+      }
       a.appendChild(cuerpo);
       if (p.hasta) { var f = p.hasta.split('-'); cuerpo.appendChild(crear('p', 'lab promo__hasta', 'Hasta el ' + Number(f[2]) + '/' + Number(f[1]))); }
       caja.appendChild(a);

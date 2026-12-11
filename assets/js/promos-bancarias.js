@@ -18,7 +18,7 @@
    ========================================================== */
 window.DONCOCO_PROMOS = {
 
-  actualizado: '18/11/2026',
+  actualizado: '11/12/2026',
 
   logos: {
     visa:        { src: 'assets/img/pagos/visa.svg',              alt: 'Visa',              ancho: 1000, alto: 325 },
@@ -77,12 +77,15 @@ window.DONCOCO_PROMOS = {
     {
       id: 'mercado-pago',
       dias: 'Todos los días',
-      plan: 'Hasta 6 cuotas',
-      extra: 'con descuento',
-      para: 'Pagando con Mercado Pago: 1 pago, 13% OFF · 3 cuotas, 9% OFF · 6 cuotas, 5% OFF.',
+      plan: 'De 1 a 12 cuotas',
+      extra: 'con Mercado Pago',
+      para: 'Sobre el precio de lista. Hasta 6 cuotas pagás menos; en 9 y 12 cuotas hay recargo.',
+      // Anexo de tarjetas del manual v16 (04/12/2026): MP −13,37 / −9,94 / −5,20 / +0,67 / +5,50 sobre lista.
+      // Descuentos redondeados para abajo y recargos para arriba: nunca prometer de más.
+      tabla: [['1 pago', '13% menos'], ['3 cuotas', '9% menos'], ['6 cuotas', '5% menos'], ['9 cuotas', '0,7% más'], ['12 cuotas', '5,5% más']],
       logos: ['mercadopago']
     }
   ],
 
-  legal: 'Descuentos sobre el precio de lista de consumidor final. No se suman a otras promociones (liquidaciones) ni a la Lista Club. Sujeto a la aprobación de la entidad emisora de la tarjeta. Pagando en efectivo o transferencia, te conviene el precio de contado.'
+  legal: 'Descuentos y recargos sobre el precio de lista de consumidor final. No se suman a otras promociones (liquidaciones) ni a la Lista Club. Sujeto a la aprobación de la entidad emisora de la tarjeta. Pagando en efectivo o transferencia, te conviene el precio de contado.'
 };
