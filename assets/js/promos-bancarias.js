@@ -33,7 +33,7 @@ window.DONCOCO_PROMOS = {
       dias: 'Miércoles y sábados',
       plan: '3 cuotas',
       extra: '+ 15% OFF',
-      para: 'Con tarjetas de crédito Visa y Mastercard de bancos argentinos.',
+      para: 'Con tarjetas de crédito Visa y Mastercard de bancos argentinos. Siempre sobre el precio de lista.',
       quien: 'con Visa y Mastercard',
       logos: ['visa', 'mastercard'],
       hasta: '2026-12-21',
@@ -44,7 +44,7 @@ window.DONCOCO_PROMOS = {
       dias: 'Viernes, pagando con QR',
       plan: '3 cuotas',
       extra: '+ 15% OFF',
-      para: 'Con Visa y Mastercard de bancos argentinos, desde cualquier billetera o app de tu banco.',
+      para: 'Con Visa y Mastercard de bancos argentinos, desde cualquier billetera o app de tu banco. Siempre sobre el precio de lista.',
       logos: ['visa', 'mastercard'],
       hasta: '2026-11-30'
     },
@@ -53,7 +53,7 @@ window.DONCOCO_PROMOS = {
       dias: 'Todos los días',
       plan: '3 cuotas',
       extra: '+ 15% OFF',
-      para: 'Con tarjetas Visa o Mastercard del Banco Hipotecario.',
+      para: 'Con tarjetas Visa o Mastercard del Banco Hipotecario. Siempre sobre el precio de lista.',
       quien: 'con el Banco Hipotecario',
       logos: ['hipotecario'],
       vitrina: true
@@ -63,7 +63,7 @@ window.DONCOCO_PROMOS = {
       dias: 'Jueves',
       plan: '6 cuotas',
       extra: '+ 15% OFF',
-      para: 'Con tarjetas Visa o Mastercard del Banco Hipotecario.',
+      para: 'Con tarjetas Visa o Mastercard del Banco Hipotecario. Siempre sobre el precio de lista.',
       logos: ['hipotecario']
     },
     {
@@ -71,7 +71,7 @@ window.DONCOCO_PROMOS = {
       dias: 'Todos los días',
       plan: '1 pago',
       extra: '15% OFF',
-      para: 'Con tarjeta de crédito Visa o Mastercard.',
+      para: 'Con tarjeta de crédito Visa o Mastercard. Siempre sobre el precio de lista.',
       logos: ['visa', 'mastercard']
     },
     {
