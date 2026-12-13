@@ -29,6 +29,7 @@ assets/js/jadever-productos.js  artículos y precios Jadever: única fuente (la 
 assets/js/jadever.js    arma la lista de jadever.html y los destacados del inicio; se carga antes que main.js
 assets/js/black-coco-productos.js  artículos y precios de Black Coco por marca: única fuente
 assets/js/black-coco.js arma black-coco.html (pestañas, 12 destacados por marca, lista, buscador); se carga antes que main.js
+assets/js/elegidos.js   bloque «Elegidos de la semana» del inicio (#elegidos): 12 artículos de los rubros que más margen dejan, salen de black-coco-productos.js y rotan cada lunes; va antes de v3.js
 assets/img/logo/        todas las versiones del logo en SVG
 assets/img/iconos/      favicon e íconos de app
 assets/img/fotos/       fotos reales del corralón (salón, mostrador, góndola Jadever), noviembre 2026
