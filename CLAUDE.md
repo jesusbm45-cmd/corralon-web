@@ -13,7 +13,7 @@ index.html              página principal (rutas relativas: assets/...)
 jadever.html            herramientas Jadever con precios (evento del 17/11/2026 y lista de artículos)
 club.html               página del Club Don Coco (programa de beneficios)
 black-coco.html         Black Coco (26 al 28/11/2026): precios por marca (Jadever, Lusqtoff, Mozart, TOTAL y FV)
-precios.html            la misma lista desde el 29/11, con el precio de contado o transferencia de siempre
+precios.html            la misma lista desde el 29/11, con el precio de contado o transferencia de siempre; desde el 13/12 ordenada por rubro (precios-rubros.js)
 navidad.html            Navidad a lo grande (14 al 26/12/2026): la misma lista con el Precio de Navidad (23% menos)
 404.html                página de error (rutas absolutas: /assets/...)
 assets/css/tokens.css   colores, tipografías, radios, sombras: única fuente de verdad
@@ -29,6 +29,7 @@ assets/js/jadever-productos.js  artículos y precios Jadever: única fuente (la 
 assets/js/jadever.js    arma la lista de jadever.html y los destacados del inicio; se carga antes que main.js
 assets/js/black-coco-productos.js  artículos y precios de Black Coco por marca: única fuente
 assets/js/black-coco.js arma black-coco.html (pestañas, 12 destacados por marca, lista, buscador); se carga antes que main.js
+assets/js/precios-rubros.js  arma precios.html como un solo catálogo por rubro (9 pestañas, buscador en todo el catálogo; precios.html#<marca> abre el rubro y busca la marca); sale de black-coco-productos.js; reemplaza a black-coco.js solo en precios.html
 assets/js/elegidos.js   bloque «Elegidos de la semana» del inicio (#elegidos): 12 artículos de los rubros que más margen dejan, salen de black-coco-productos.js y rotan cada lunes; va antes de v3.js
 assets/img/logo/        todas las versiones del logo en SVG
 assets/img/iconos/      favicon e íconos de app
