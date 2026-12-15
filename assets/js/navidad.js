@@ -11,7 +11,7 @@
   // PRECIOS DE NAVIDAD: apagados hasta el evento (Jesús, 8/12: "los precios dejalos como estaban; cuando sea el evento
   // publicalos con los descuentos"). Antes de prenderlos: control de precios y stock en PalJet y regenerar
   // black-coco-productos.js. Con false, la web ambientada muestra el contado de siempre y el aviso [data-nav-aviso-precios].
-  var PRECIOS = false;
+  var PRECIOS = true;
   var FACTOR = 0.77; // 23% menos sobre el precio de lista, de contado o transferencia
   var MARCAS = { jadever: 1, lusqtoff: 1, mozart: 1, peirano: 1, tinacos: 1, roca: 1, megaflex: 1 };
   // Dentro de esas marcas, solo lo que entra en el rubro del calendario

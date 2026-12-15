@@ -2,7 +2,7 @@
    Don Coco — Black Coco (jueves 26 al sábado 28/11/2026): precios por marca
    ÚNICA fuente de los artículos de black-coco.html (la arma black-coco.js).
 
-   Precios: Lista consumidor final de PalJet, consultada el 25/11/2026 (Inventario › Lista de precios - Consulta).
+   Precios: Lista consumidor final de PalJet, consultada el 15/12/2026 (Inventario › Lista de precios - Consulta).
    El 25/11 subieron Jadever y TOTAL (+2,19 %); Lusqtoff con 2 cambios sueltos; Mozart y FV sin cambios.
    Stock: Inventario › Stock › Existencias de artículos (Disponible sumando depósitos), 25/11/2026.
    "lista" = precio de lista (precio final con IVA) · "contado" = contado o transferencia.
@@ -132,16 +132,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 25/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "productos": [
     {
      "codigo": "FCJ002",
      "nombre": "Cepillo copa trenzado acerado 75 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 8614.25,
-     "contado": 6632.97,
-     "contado_normal": 7119.68,
+     "lista": 8693.52,
+     "contado": 6694.01,
+     "contado_normal": 7185.2,
      "foto": "FCJ002.webp"
     },
     {
@@ -149,9 +149,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cepillo copa ondulado bronceado 100 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 10080.5,
-     "contado": 7761.99,
-     "contado_normal": 8331.54,
+     "lista": 10173.27,
+     "contado": 7833.42,
+     "contado_normal": 8408.21,
      "foto": "FCP009.webp"
     },
     {
@@ -159,9 +159,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cepillo copa ondulado bronceado 75 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 7308.37,
-     "contado": 5627.44,
-     "contado_normal": 6040.36,
+     "lista": 7375.62,
+     "contado": 5679.22,
+     "contado_normal": 6095.94,
      "foto": "FCP010.webp"
     },
     {
@@ -169,9 +169,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cepillo copa trenzado acerado 100 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 11798.77,
-     "contado": 9085.05,
-     "contado_normal": 9751.69,
+     "lista": 11907.35,
+     "contado": 9168.66,
+     "contado_normal": 9841.43,
      "foto": "FCJ001.webp"
     },
     {
@@ -179,9 +179,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de cepillos copa de alambre para taladro 5 piezas",
      "detalle": "",
      "grupo": "cons",
-     "lista": 13831.57,
-     "contado": 10650.31,
-     "contado_normal": 11431.79,
+     "lista": 13958.86,
+     "contado": 10748.32,
+     "contado_normal": 11537.0,
      "foto": "FPJ001.webp"
     },
     {
@@ -189,9 +189,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Espátula para panel yeso 200 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 8546.95,
-     "contado": 6581.15,
-     "contado_normal": 7064.05,
+     "lista": 8625.6,
+     "contado": 6641.71,
+     "contado_normal": 7129.05,
      "foto": "FEH002.webp"
     },
     {
@@ -199,9 +199,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Candado aro largo de 50 mm",
      "detalle": "",
      "grupo": "cand",
-     "lista": 20297.04,
-     "contado": 15628.72,
-     "contado_normal": 16775.5,
+     "lista": 20483.82,
+     "contado": 15772.54,
+     "contado_normal": 16929.87,
      "foto": "HCO002.webp"
     },
     {
@@ -209,9 +209,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Candado aro largo de 40 mm",
      "detalle": "",
      "grupo": "cand",
-     "lista": 13509.88,
-     "contado": 10402.61,
-     "contado_normal": 11165.92,
+     "lista": 13634.2,
+     "contado": 10498.34,
+     "contado_normal": 11268.67,
      "foto": "HCO001.webp"
     },
     {
@@ -219,9 +219,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Candado latón bronceado 50 mm",
      "detalle": "",
      "grupo": "cand",
-     "lista": 19051.29,
-     "contado": 14669.5,
-     "contado_normal": 15745.89,
+     "lista": 19226.61,
+     "contado": 14804.5,
+     "contado_normal": 15890.79,
      "foto": "HCO007.webp"
     },
     {
@@ -229,9 +229,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Candado latón bronceado 60 mm",
      "detalle": "",
      "grupo": "cand",
-     "lista": 26697.59,
-     "contado": 20557.14,
-     "contado_normal": 22065.55,
+     "lista": 26943.27,
+     "contado": 20746.31,
+     "contado_normal": 22268.6,
      "foto": "HCO008.webp"
     },
     {
@@ -239,9 +239,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Candado de hierro para exterior funda goma 45 mm",
      "detalle": "",
      "grupo": "cand",
-     "lista": 11884.69,
-     "contado": 9151.21,
-     "contado_normal": 9822.69,
+     "lista": 11994.05,
+     "contado": 9235.42,
+     "contado_normal": 9913.08,
      "foto": "CNJ001.webp"
     },
     {
@@ -249,9 +249,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Candado de hierro para exterior funda goma 70 mm",
      "detalle": "",
      "grupo": "cand",
-     "lista": 19953.38,
-     "contado": 15364.11,
-     "contado_normal": 16491.47,
+     "lista": 20137.0,
+     "contado": 15505.5,
+     "contado_normal": 16643.23,
      "foto": "CNJ002.webp"
     },
     {
@@ -259,9 +259,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Linterna recargable batería Li-ion 1500 mAh 4 h",
      "detalle": "",
      "grupo": "hog",
-     "lista": 64452.94,
-     "contado": 49628.76,
-     "contado_normal": 53270.35,
+     "lista": 65046.06,
+     "contado": 50085.46,
+     "contado_normal": 53760.56,
      "foto": "FLJ001.webp"
     },
     {
@@ -269,9 +269,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pack silicona barra gruesa x 7 unidades",
      "detalle": "",
      "grupo": "cons",
-     "lista": 6682.15,
-     "contado": 5145.26,
-     "contado_normal": 5522.8,
+     "lista": 6743.64,
+     "contado": 5192.61,
+     "contado_normal": 5573.62,
      "foto": "ADH081.webp"
     },
     {
@@ -279,20 +279,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Motosierra 16\"",
      "detalle": "1,8 kW · Motor 2T",
      "grupo": "jar",
-     "lista": 323132.93,
-     "contado": 248812.36,
+     "lista": 326106.55,
+     "contado": 251102.05,
      "destacado": 8,
      "foto": "HXM001.webp",
-     "contado_normal": 267069.37
+     "contado_normal": 269527.07
     },
     {
      "codigo": "HXM002",
      "nombre": "Motosierra Oregon cilindrada 1,8 kW · 18\" motor 2T",
      "detalle": "",
      "grupo": "jar",
-     "lista": 430289.69,
-     "contado": 331323.06,
-     "contado_normal": 355634.43,
+     "lista": 434249.41,
+     "contado": 334372.04,
+     "contado_normal": 358907.14,
      "foto": "HXM002.webp"
     },
     {
@@ -300,9 +300,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Amoladora angular 1800 W 180 mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 296131.61,
-     "contado": 228021.34,
-     "contado_normal": 244752.78,
+     "lista": 298856.75,
+     "contado": 230119.7,
+     "contado_normal": 247005.11,
      "foto": "HAJ001.webp"
     },
     {
@@ -310,9 +310,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Amoladora angular 710 W 115 mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 111070.36,
-     "contado": 85524.17,
-     "contado_normal": 91799.65,
+     "lista": 112092.48,
+     "contado": 86311.2,
+     "contado_normal": 92644.43,
      "foto": "HEG002.webp"
     },
     {
@@ -320,20 +320,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Aspiradora 1200 W",
      "detalle": "25 litros",
      "grupo": "elec",
-     "lista": 294468.14,
-     "contado": 226740.47,
+     "lista": 297177.97,
+     "contado": 228827.04,
      "destacado": 10,
      "foto": "HSJ001.webp",
-     "contado_normal": 243377.92
+     "contado_normal": 245617.59
     },
     {
      "codigo": "HSJ002",
      "nombre": "Aspiradora 1600 W 1,8 L",
      "detalle": "",
      "grupo": "elec",
-     "lista": 306245.43,
-     "contado": 235808.98,
-     "contado_normal": 253111.85,
+     "lista": 309063.64,
+     "contado": 237979.0,
+     "contado_normal": 255441.1,
      "foto": "HSJ002.webp"
     },
     {
@@ -341,20 +341,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bordeadora 350 W",
      "detalle": "250 mm · Eje telescópico",
      "grupo": "jar",
-     "lista": 112152.77,
-     "contado": 86357.63,
+     "lista": 113184.85,
+     "contado": 87152.33,
      "destacado": 9,
      "foto": "IOJ001.webp",
-     "contado_normal": 92694.26
+     "contado_normal": 93547.27
     },
     {
      "codigo": "HCJ001",
      "nombre": "Lijadora de banda 920 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 234600.82,
-     "contado": 180642.64,
-     "contado_normal": 193897.58,
+     "lista": 236759.73,
+     "contado": 182305.0,
+     "contado_normal": 195681.92,
      "foto": "HCJ001.webp"
     },
     {
@@ -362,9 +362,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola pintar 550 W · 0,1-0,2 bar · 700 ml/min · 800 ml",
      "detalle": "",
      "grupo": "elec",
-     "lista": 117293.47,
-     "contado": 90315.97,
-     "contado_normal": 96943.05,
+     "lista": 118372.86,
+     "contado": 91147.1,
+     "contado_normal": 97835.17,
      "foto": "HPJ001.webp"
     },
     {
@@ -372,9 +372,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola pintar 450 W · 0,1-0,2 bar · 700 ml/min · 800 ml",
      "detalle": "",
      "grupo": "elec",
-     "lista": 93446,
-     "contado": 71953.42,
-     "contado_normal": 77233.12,
+     "lista": 94305.93,
+     "contado": 72615.57,
+     "contado_normal": 77943.85,
      "foto": "HPJ002.webp"
     },
     {
@@ -382,9 +382,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora de palma 240 W · 110 x 100 mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 156237.08,
-     "contado": 120302.55,
-     "contado_normal": 129129.94,
+     "lista": 157674.84,
+     "contado": 121409.63,
+     "contado_normal": 130318.25,
      "foto": "HLJ001.webp"
     },
     {
@@ -392,9 +392,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora orbital 320 W · 180 x 90 mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 135331.48,
-     "contado": 104205.24,
-     "contado_normal": 111851.47,
+     "lista": 136576.87,
+     "contado": 105164.19,
+     "contado_normal": 112880.78,
      "foto": "HLJ002.webp"
     },
     {
@@ -402,20 +402,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Mezclador 1200 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 336619.39,
-     "contado": 259196.93,
+     "lista": 339717.12,
+     "contado": 261582.18,
      "destacado": 5,
      "foto": "HMJ001.webp",
-     "contado_normal": 278215.93
+     "contado_normal": 280776.2
     },
     {
      "codigo": "HIJ001",
      "nombre": "Pistola de calor 2000 W 50-600°C",
      "detalle": "",
      "grupo": "elec",
-     "lista": 152830.37,
-     "contado": 117679.39,
-     "contado_normal": 126314.3,
+     "lista": 154236.79,
+     "contado": 118762.33,
+     "contado_normal": 127476.71,
      "foto": "HIJ001.webp"
     },
     {
@@ -423,9 +423,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola de calor 1800 W 480-560°C",
      "detalle": "",
      "grupo": "elec",
-     "lista": 66712.92,
-     "contado": 51368.95,
-     "contado_normal": 55138.23,
+     "lista": 67326.84,
+     "contado": 51841.67,
+     "contado_normal": 55645.63,
      "foto": "HIJ002.webp"
     },
     {
@@ -433,9 +433,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola encoladora silicona barra gruesa 45 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 40844.66,
-     "contado": 31450.39,
-     "contado_normal": 33758.11,
+     "lista": 41220.53,
+     "contado": 31739.81,
+     "contado_normal": 34068.77,
      "foto": "HKJ001.webp"
     },
     {
@@ -443,20 +443,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rotomartillo SDS Plus 800 W",
      "detalle": "2,5 J · Mandril intercambiable",
      "grupo": "elec",
-     "lista": 203075.7,
-     "contado": 156368.29,
+     "lista": 204944.49,
+     "contado": 157807.26,
      "destacado": 3,
      "foto": "HRJ002.webp",
-     "contado_normal": 167842.07
+     "contado_normal": 169386.62
     },
     {
      "codigo": "HRJ003",
      "nombre": "Rotomartillo 1050 W 4,5 J SDS Plus",
      "detalle": "",
      "grupo": "elec",
-     "lista": 220222.06,
-     "contado": 169570.99,
-     "contado_normal": 182013.53,
+     "lista": 222248.65,
+     "contado": 171131.46,
+     "contado_normal": 183688.51,
      "foto": "HRJ003.webp"
     },
     {
@@ -464,20 +464,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rotomartillo SDS Plus 1500 W",
      "detalle": "5,5 J",
      "grupo": "elec",
-     "lista": 265874.87,
-     "contado": 204723.65,
+     "lista": 268321.57,
+     "contado": 206607.61,
      "destacado": 2,
      "foto": "HRJ004.webp",
-     "contado_normal": 219745.58
+     "contado_normal": 221767.78
     },
     {
      "codigo": "HRJ005",
      "nombre": "Rotomartillo 1600 W 10 J SDS Plus",
      "detalle": "",
      "grupo": "elec",
-     "lista": 418770.08,
-     "contado": 322452.96,
-     "contado_normal": 346113.47,
+     "lista": 422623.79,
+     "contado": 325420.32,
+     "contado_normal": 349298.56,
      "foto": "HRJ005.webp"
     },
     {
@@ -485,9 +485,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rotomartillo 800 W 2,5 J SDS Plus",
      "detalle": "",
      "grupo": "elec",
-     "lista": 175468.26,
-     "contado": 135110.56,
-     "contado_normal": 145024.52,
+     "lista": 177083.0,
+     "contado": 136353.91,
+     "contado_normal": 146359.1,
      "foto": "HRJ001.webp"
     },
     {
@@ -495,9 +495,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra ingletadora 1200 W 6000 rpm 255 x 25,4 mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 448322.63,
-     "contado": 345208.42,
-     "contado_normal": 370538.65,
+     "lista": 452448.29,
+     "contado": 348385.18,
+     "contado_normal": 373948.51,
      "foto": "HNJ001.webp"
     },
     {
@@ -505,9 +505,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra ingletadora 1400 W 5000 rpm 210 x 25,4 mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 318294.68,
-     "contado": 245086.9,
-     "contado_normal": 263070.55,
+     "lista": 321223.77,
+     "contado": 247342.3,
+     "contado_normal": 265491.44,
      "foto": "HNJ002.webp"
     },
     {
@@ -515,20 +515,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Soldadora inverter MMA 20-160 A",
      "detalle": "Electrodos de 1,6 a 4 mm",
      "grupo": "sold",
-     "lista": 373262.46,
-     "contado": 287412.1,
+     "lista": 376697.4,
+     "contado": 290057.0,
      "destacado": 4,
      "foto": "HOJ002.webp",
-     "contado_normal": 308501.43
+     "contado_normal": 311340.41
     },
     {
      "codigo": "HJE001",
      "nombre": "Soldador eléctrico recto 60 W",
      "detalle": "",
      "grupo": "sold",
-     "lista": 18466.22,
-     "contado": 14218.99,
-     "contado_normal": 15262.33,
+     "lista": 18636.16,
+     "contado": 14349.84,
+     "contado_normal": 15402.79,
      "foto": "HJE001.webp"
     },
     {
@@ -536,9 +536,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Soplador 600 W",
      "detalle": "",
      "grupo": "jar",
-     "lista": 74346.32,
-     "contado": 57246.67,
-     "contado_normal": 61447.24,
+     "lista": 75030.49,
+     "contado": 57773.48,
+     "contado_normal": 62012.71,
      "foto": "ESJ001.webp"
     },
     {
@@ -546,9 +546,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro percutor 13 mm 850 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 111708.79,
-     "contado": 86015.77,
-     "contado_normal": 92327.31,
+     "lista": 112736.78,
+     "contado": 86807.32,
+     "contado_normal": 93176.94,
      "foto": "TAL001.webp"
     },
     {
@@ -556,9 +556,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Amoladora brushless 20 V (850 W) 115 mm con batería 4 Ah, cargador y maletín",
      "detalle": "",
      "grupo": "inal",
-     "lista": 259852.2,
-     "contado": 200086.2,
-     "contado_normal": 214767.84,
+     "lista": 262243.48,
+     "contado": 201927.49,
+     "contado_normal": 216744.23,
      "foto": "IAJ001.webp"
     },
     {
@@ -566,9 +566,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Atornillador durlero brushless 20 V",
      "detalle": "",
      "grupo": "inal",
-     "lista": 225468.95,
-     "contado": 173611.09,
-     "contado_normal": 186350.09,
+     "lista": 227543.82,
+     "contado": 175208.74,
+     "contado_normal": 188064.97,
      "foto": "ITJ001.webp"
     },
     {
@@ -576,9 +576,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Batería Li-ion 20 V 4,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 109933.34,
-     "contado": 84648.67,
-     "contado_normal": 90859.91,
+     "lista": 110945.0,
+     "contado": 85427.65,
+     "contado_normal": 91696.05,
      "foto": "IJT001.webp"
     },
     {
@@ -586,9 +586,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bordeadora 20 V · 300 mm con cargador y batería 2 Ah",
      "detalle": "",
      "grupo": "inal",
-     "lista": 252639.06,
-     "contado": 194532.07,
-     "contado_normal": 208806.18,
+     "lista": 254963.96,
+     "contado": 196322.24,
+     "contado_normal": 210727.71,
      "foto": "IBJ001.webp"
     },
     {
@@ -596,9 +596,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cargador de batería P20S 20 V 4,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 57311.39,
-     "contado": 44129.77,
-     "contado_normal": 47367.86,
+     "lista": 57838.79,
+     "contado": 44535.87,
+     "contado_normal": 47803.76,
      "foto": "ICT007.webp"
     },
     {
@@ -606,9 +606,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Clavadora 20 V",
      "detalle": "",
      "grupo": "inal",
-     "lista": 397761.09,
-     "contado": 306276.04,
-     "contado_normal": 328749.54,
+     "lista": 401421.47,
+     "contado": 309094.53,
+     "contado_normal": 331774.84,
      "foto": "ICJ001.webp"
     },
     {
@@ -616,9 +616,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortacerco inalámbrico 20 V · 480 mm con batería y cargador",
      "detalle": "",
      "grupo": "inal",
-     "lista": 230143.74,
-     "contado": 177210.68,
-     "contado_normal": 190213.8,
+     "lista": 232261.63,
+     "contado": 178841.46,
+     "contado_normal": 191964.24,
      "foto": "IXJ001.webp"
     },
     {
@@ -626,9 +626,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de herramientas 119 piezas + taladro atornillador 20 V",
      "detalle": "",
      "grupo": "inal",
-     "lista": 370573.08,
-     "contado": 285341.27,
-     "contado_normal": 306278.65,
+     "lista": 373983.26,
+     "contado": 287967.11,
+     "contado_normal": 309097.16,
      "foto": "IKJ001.webp"
     },
     {
@@ -636,9 +636,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lava tapizados 12 V · 90 W",
      "detalle": "",
      "grupo": "inal",
-     "lista": 298459.53,
-     "contado": 229813.84,
-     "contado_normal": 246676.8,
+     "lista": 301206.09,
+     "contado": 231928.69,
+     "contado_normal": 248946.83,
      "foto": "ILJ001.webp"
     },
     {
@@ -646,9 +646,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora roto orbital brushless 20 V 125 mm",
      "detalle": "",
      "grupo": "inal",
-     "lista": 192589.18,
-     "contado": 148293.67,
-     "contado_normal": 159174.96,
+     "lista": 194361.47,
+     "contado": 149658.33,
+     "contado_normal": 160639.76,
      "foto": "IRJ001.webp"
     },
     {
@@ -656,9 +656,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora orbital de palma 20 V",
      "detalle": "",
      "grupo": "inal",
-     "lista": 126417.97,
-     "contado": 97341.84,
-     "contado_normal": 104484.45,
+     "lista": 127581.33,
+     "contado": 98237.63,
+     "contado_normal": 105445.97,
      "foto": "IRJ002.webp"
     },
     {
@@ -666,9 +666,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora orbital 20 V · 110 x 100 mm",
      "detalle": "",
      "grupo": "inal",
-     "lista": 120457.73,
-     "contado": 92752.45,
-     "contado_normal": 99558.31,
+     "lista": 121566.24,
+     "contado": 93606.0,
+     "contado_normal": 100474.49,
      "foto": "IRJ003.webp"
     },
     {
@@ -676,9 +676,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Medidor de distancia láser · 100 m",
      "detalle": "",
      "grupo": "man",
-     "lista": 95399.66,
-     "contado": 73457.74,
-     "contado_normal": 78847.82,
+     "lista": 96277.57,
+     "contado": 74133.73,
+     "contado_normal": 79573.41,
      "foto": "IMJ001.webp"
     },
     {
@@ -686,9 +686,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Compresor de aire para auto 20 V · 150 PSI/10,5 bar",
      "detalle": "",
      "grupo": "inal",
-     "lista": 88204.41,
-     "contado": 67917.4,
-     "contado_normal": 72900.95,
+     "lista": 89016.11,
+     "contado": 68542.41,
+     "contado_normal": 73571.82,
      "foto": "NCJ001.webp"
     },
     {
@@ -696,9 +696,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Multiherramienta 20 V 5000-20000 rpm",
      "detalle": "",
      "grupo": "inal",
-     "lista": 140539.98,
-     "contado": 108215.79,
-     "contado_normal": 116156.3,
+     "lista": 141833.3,
+     "contado": 109211.65,
+     "contado_normal": 117225.23,
      "foto": "NMJ001.webp"
     },
     {
@@ -706,20 +706,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Nivel láser verde 30 m",
      "detalle": "Pilas AA",
      "grupo": "man",
-     "lista": 134081.61,
-     "contado": 103242.84,
+     "lista": 135315.49,
+     "contado": 104192.93,
      "destacado": 7,
      "foto": "NNJ001.webp",
-     "contado_normal": 110818.45
+     "contado_normal": 111838.25
     },
     {
      "codigo": "NRJ001",
      "nombre": "Rotomartillo brushless 20 V 2 J SDS Plus con batería 3 Ah y cargador",
      "detalle": "",
      "grupo": "inal",
-     "lista": 296833.12,
-     "contado": 228561.5,
-     "contado_normal": 245332.58,
+     "lista": 299564.72,
+     "contado": 230664.83,
+     "contado_normal": 247590.25,
      "foto": "NRJ001.webp"
     },
     {
@@ -727,20 +727,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rotomartillo inalámbrico SDS Plus",
      "detalle": "20 V · Brushless · 4,5 J",
      "grupo": "inal",
-     "lista": 289543.06,
-     "contado": 222948.15,
+     "lista": 292207.56,
+     "contado": 224999.81,
      "destacado": 1,
      "foto": "NRJ002.webp",
-     "contado_normal": 239307.34
+     "contado_normal": 241509.55
     },
     {
      "codigo": "SAH001",
      "nombre": "Soplador aspirador 20 V",
      "detalle": "",
      "grupo": "inal",
-     "lista": 63750.86,
-     "contado": 49088.16,
-     "contado_normal": 52690.08,
+     "lista": 64337.52,
+     "contado": 49539.89,
+     "contado_normal": 53174.95,
      "foto": "SAH001.webp"
     },
     {
@@ -748,11 +748,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro percutor inalámbrico 20 V",
      "detalle": "Brushless · 52 Nm · 2 baterías + cargador",
      "grupo": "inal",
-     "lista": 260496.55,
-     "contado": 200582.34,
+     "lista": 262893.76,
+     "contado": 202428.19,
      "destacado": 0,
      "foto": "NTJ001.webp",
-     "contado_normal": 215300.4,
+     "contado_normal": 217281.69,
      "vidriera": 2
     },
     {
@@ -760,9 +760,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Arco de sierra para troncos 53 cm",
      "detalle": "",
      "grupo": "jar",
-     "lista": 18534.1,
-     "contado": 14271.25,
-     "contado_normal": 15318.43,
+     "lista": 18704.65,
+     "contado": 14402.57,
+     "contado_normal": 15459.39,
      "foto": "HAS001.webp"
     },
     {
@@ -770,9 +770,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra de mano 6",
      "detalle": "",
      "grupo": "man",
-     "lista": 9368,
-     "contado": 7213.36,
-     "contado_normal": 7742.65,
+     "lista": 9454.2,
+     "contado": 7279.73,
+     "contado_normal": 7813.89,
      "foto": "HAS003.webp"
     },
     {
@@ -780,9 +780,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra de podar 11",
      "detalle": "",
      "grupo": "jar",
-     "lista": 17524.61,
-     "contado": 13493.95,
-     "contado_normal": 14484.09,
+     "lista": 17685.88,
+     "contado": 13618.13,
+     "contado_normal": 14617.38,
      "foto": "HAS005.webp"
     },
     {
@@ -790,9 +790,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Azada de mano jardinería 245 mm",
      "detalle": "",
      "grupo": "jar",
-     "lista": 7894.15,
-     "contado": 6078.5,
-     "contado_normal": 6524.52,
+     "lista": 7966.8,
+     "contado": 6134.44,
+     "contado_normal": 6584.57,
      "foto": "HZD003.webp"
     },
     {
@@ -800,9 +800,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bolsa para herramientas 16\" · 41 x 23 x 33 cm",
      "detalle": "",
      "grupo": "caj",
-     "lista": 64273.95,
-     "contado": 49490.94,
-     "contado_normal": 53122.42,
+     "lista": 64865.43,
+     "contado": 49946.38,
+     "contado_normal": 53611.28,
      "foto": "MOT007.webp"
     },
     {
@@ -810,9 +810,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bolso para herramientas 19\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 47932.51,
-     "contado": 36908.03,
-     "contado_normal": 39616.22,
+     "lista": 48373.61,
+     "contado": 37247.68,
+     "contado_normal": 39980.79,
      "foto": "MOT008.webp"
     },
     {
@@ -820,9 +820,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de herramienta metálica 404 x 205 x 160 mm",
      "detalle": "",
      "grupo": "caj",
-     "lista": 88651.88,
-     "contado": 68261.95,
-     "contado_normal": 73270.78,
+     "lista": 89467.69,
+     "contado": 68890.12,
+     "contado_normal": 73945.05,
      "foto": "HCH004.webp"
     },
     {
@@ -830,9 +830,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja herramienta plástico reforzado hebilla metálica 15,5\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 61105.9,
-     "contado": 47051.54,
-     "contado_normal": 50504.02,
+     "lista": 61668.22,
+     "contado": 47484.53,
+     "contado_normal": 50968.78,
      "foto": "HCH005.webp"
     },
     {
@@ -840,20 +840,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de herramientas 18,5\"",
      "detalle": "Plástico reforzado · Hebilla metálica",
      "grupo": "caj",
-     "lista": 87506.37,
-     "contado": 67379.9,
+     "lista": 88311.64,
+     "contado": 67999.96,
      "destacado": 11,
      "foto": "HCH006.webp",
-     "contado_normal": 72324.01
+     "contado_normal": 72989.57
     },
     {
      "codigo": "HCH007",
      "nombre": "Caja herramienta plástico hebilla metálica 16\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 44818.15,
-     "contado": 34509.98,
-     "contado_normal": 37042.2,
+     "lista": 45230.59,
+     "contado": 34827.56,
+     "contado_normal": 37383.08,
      "foto": "HCH007.webp"
     },
     {
@@ -861,9 +861,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortavidrios de alta resistencia",
      "detalle": "",
      "grupo": "man",
-     "lista": 9610.27,
-     "contado": 7399.91,
-     "contado_normal": 7942.89,
+     "lista": 9698.71,
+     "contado": 7468.01,
+     "contado_normal": 8015.99,
      "foto": "HRO001.webp"
     },
     {
@@ -871,9 +871,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortadora de cerámicos 60 cm",
      "detalle": "",
      "grupo": "man",
-     "lista": 86902.8,
-     "contado": 66915.16,
-     "contado_normal": 71825.16,
+     "lista": 87702.52,
+     "contado": 67530.94,
+     "contado_normal": 72486.13,
      "foto": "HCB002.webp"
     },
     {
@@ -881,9 +881,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortafierro 19 x 305 mm con recubrimiento",
      "detalle": "",
      "grupo": "man",
-     "lista": 13100.84,
-     "contado": 10087.64,
-     "contado_normal": 10827.84,
+     "lista": 13221.4,
+     "contado": 10180.47,
+     "contado_normal": 10927.48,
      "foto": "HRH003.webp"
     },
     {
@@ -891,9 +891,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortaperno 12",
      "detalle": "",
      "grupo": "man",
-     "lista": 22450.89,
-     "contado": 17287.18,
-     "contado_normal": 18555.66,
+     "lista": 22657.49,
+     "contado": 17446.26,
+     "contado_normal": 18726.41,
      "foto": "HTM003.webp"
     },
     {
@@ -901,9 +901,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de destornilladores · 4 piezas estándar",
      "detalle": "",
      "grupo": "man",
-     "lista": 13338.05,
-     "contado": 10270.3,
-     "contado_normal": 11023.9,
+     "lista": 13460.8,
+     "contado": 10364.82,
+     "contado_normal": 11125.35,
      "foto": "MDJ001.webp"
     },
     {
@@ -911,9 +911,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de destornilladores · 6 piezas estándar",
      "detalle": "",
      "grupo": "man",
-     "lista": 19910.43,
-     "contado": 15331.03,
-     "contado_normal": 16455.97,
+     "lista": 20093.65,
+     "contado": 15472.11,
+     "contado_normal": 16607.4,
      "foto": "MDJ002.webp"
     },
     {
@@ -921,9 +921,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de destornilladores · 4 piezas acero Cr-V",
      "detalle": "",
      "grupo": "man",
-     "lista": 10220.11,
-     "contado": 7869.49,
-     "contado_normal": 8446.92,
+     "lista": 10314.16,
+     "contado": 7941.91,
+     "contado_normal": 8524.65,
      "foto": "MDJ003.webp"
     },
     {
@@ -931,9 +931,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de destornilladores · 6 piezas acero Cr-V",
      "detalle": "",
      "grupo": "man",
-     "lista": 13960.93,
-     "contado": 10749.91,
-     "contado_normal": 11538.71,
+     "lista": 14089.4,
+     "contado": 10848.83,
+     "contado_normal": 11644.89,
      "foto": "MDJ004.webp"
     },
     {
@@ -941,9 +941,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Destornillador de 12 piezas",
      "detalle": "",
      "grupo": "man",
-     "lista": 6962.56,
-     "contado": 5361.17,
-     "contado_normal": 5754.56,
+     "lista": 7026.64,
+     "contado": 5410.51,
+     "contado_normal": 5807.52,
      "foto": "MDJ005.webp"
     },
     {
@@ -951,9 +951,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Disco diamantado turbo 115 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 6548.51,
-     "contado": 5042.35,
-     "contado_normal": 5412.34,
+     "lista": 6608.77,
+     "contado": 5088.75,
+     "contado_normal": 5462.14,
      "foto": "FDA005.webp"
     },
     {
@@ -961,9 +961,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Disco diamantado turbo 180 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 17545.42,
-     "contado": 13509.98,
-     "contado_normal": 14501.29,
+     "lista": 17706.88,
+     "contado": 13634.3,
+     "contado_normal": 14634.74,
      "foto": "FDA006.webp"
     },
     {
@@ -971,9 +971,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Disco corte sensitiva 355 x 3 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 17136.86,
-     "contado": 13195.38,
-     "contado_normal": 14163.61,
+     "lista": 17294.56,
+     "contado": 13316.81,
+     "contado_normal": 14293.95,
      "foto": "FSP001.webp"
     },
     {
@@ -981,9 +981,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pulverizador jardín 1.5 l",
      "detalle": "",
      "grupo": "jar",
-     "lista": 15103.19,
-     "contado": 11629.46,
-     "contado_normal": 12482.79,
+     "lista": 15242.18,
+     "contado": 11736.48,
+     "contado_normal": 12597.67,
      "foto": "JPZ001.webp"
     },
     {
@@ -991,9 +991,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Capa para lluvia 125x200 cm 100% PVC",
      "detalle": "",
      "grupo": "sold",
-     "lista": 23038.53,
-     "contado": 17739.67,
-     "contado_normal": 19041.35,
+     "lista": 23250.55,
+     "contado": 17902.93,
+     "contado_normal": 19216.58,
      "foto": "SCL001.webp"
     },
     {
@@ -1001,9 +1001,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra copa bimetálica 1 1/2 (38 mm)",
      "detalle": "",
      "grupo": "man",
-     "lista": 15578.96,
-     "contado": 11995.8,
-     "contado_normal": 12876.01,
+     "lista": 15722.33,
+     "contado": 12106.19,
+     "contado_normal": 12994.51,
      "foto": "FST001.webp"
     },
     {
@@ -1011,9 +1011,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra copa bimetálica 2 (50 mm)",
      "detalle": "",
      "grupo": "man",
-     "lista": 20197.66,
-     "contado": 15552.2,
-     "contado_normal": 16693.37,
+     "lista": 20383.53,
+     "contado": 15695.32,
+     "contado_normal": 16846.99,
      "foto": "FST003.webp"
     },
     {
@@ -1021,9 +1021,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortaperno 14",
      "detalle": "",
      "grupo": "man",
-     "lista": 26839.55,
-     "contado": 20666.45,
-     "contado_normal": 22182.89,
+     "lista": 27086.54,
+     "contado": 20856.63,
+     "contado_normal": 22387.03,
      "foto": "HTM001.webp"
     },
     {
@@ -1031,9 +1031,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Serrucho carpintero 20",
      "detalle": "",
      "grupo": "man",
-     "lista": 13143.96,
-     "contado": 10120.85,
-     "contado_normal": 10863.48,
+     "lista": 13264.92,
+     "contado": 10213.99,
+     "contado_normal": 10963.45,
      "foto": "HSH001.webp"
     },
     {
@@ -1041,9 +1041,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Serrucho carpintero 18",
      "detalle": "",
      "grupo": "man",
-     "lista": 16385.02,
-     "contado": 12616.47,
-     "contado_normal": 13542.22,
+     "lista": 16535.8,
+     "contado": 12732.57,
+     "contado_normal": 13666.84,
      "foto": "HSH002.webp"
     },
     {
@@ -1051,9 +1051,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Set 3 limas para madera 200 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 24429.47,
-     "contado": 18810.69,
-     "contado_normal": 20190.96,
+     "lista": 24654.28,
+     "contado": 18983.79,
+     "contado_normal": 20376.77,
      "foto": "HLM001.webp"
     },
     {
@@ -1061,9 +1061,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola para cartucho silicona estándar",
      "detalle": "",
      "grupo": "man",
-     "lista": 8387.32,
-     "contado": 6458.24,
-     "contado_normal": 6932.12,
+     "lista": 8464.51,
+     "contado": 6517.68,
+     "contado_normal": 6995.92,
      "foto": "HPT003.webp"
     },
     {
@@ -1071,9 +1071,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave ajustable 8",
      "detalle": "",
      "grupo": "man",
-     "lista": 11669.62,
-     "contado": 8985.6,
-     "contado_normal": 9644.94,
+     "lista": 11777.0,
+     "contado": 9068.28,
+     "contado_normal": 9733.69,
      "foto": "HLV001.webp"
     },
     {
@@ -1081,9 +1081,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave ajustable 10",
      "detalle": "",
      "grupo": "man",
-     "lista": 16636.27,
-     "contado": 12809.93,
-     "contado_normal": 13749.88,
+     "lista": 16789.36,
+     "contado": 12927.81,
+     "contado_normal": 13876.41,
      "foto": "HLV002.webp"
     },
     {
@@ -1091,9 +1091,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Punta hexagonal 19 x 300 con recubrimiento",
      "detalle": "",
      "grupo": "man",
-     "lista": 19282.78,
-     "contado": 14847.74,
-     "contado_normal": 15937.22,
+     "lista": 19460.23,
+     "contado": 14984.38,
+     "contado_normal": 16083.88,
      "foto": "HPS002.webp"
     },
     {
@@ -1101,9 +1101,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Mochila para herramientas 34x17x45 cm industrial",
      "detalle": "",
      "grupo": "caj",
-     "lista": 66976.65,
-     "contado": 51572.02,
-     "contado_normal": 55356.2,
+     "lista": 67592.99,
+     "contado": 52046.6,
+     "contado_normal": 55865.6,
      "foto": "MOT001.webp"
     },
     {
@@ -1111,9 +1111,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cartuchera porta herramientas 3 bolsillos",
      "detalle": "",
      "grupo": "caj",
-     "lista": 12839.28,
-     "contado": 9886.24,
-     "contado_normal": 10611.66,
+     "lista": 12957.43,
+     "contado": 9977.22,
+     "contado_normal": 10709.31,
      "foto": "MOT002.webp"
     },
     {
@@ -1121,9 +1121,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cartuchera porta taladro",
      "detalle": "",
      "grupo": "caj",
-     "lista": 27041.24,
-     "contado": 20821.75,
-     "contado_normal": 22349.58,
+     "lista": 27290.08,
+     "contado": 21013.36,
+     "contado_normal": 22555.25,
      "foto": "MOT003.webp"
     },
     {
@@ -1131,9 +1131,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Delantal porta herramientas 52x55 cm",
      "detalle": "",
      "grupo": "caj",
-     "lista": 18707.64,
-     "contado": 14404.88,
-     "contado_normal": 15461.86,
+     "lista": 18879.8,
+     "contado": 14537.44,
+     "contado_normal": 15604.15,
      "foto": "MOT004.webp"
     },
     {
@@ -1141,9 +1141,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Soldadora inverter MMA 10-160 A",
      "detalle": "Electrodos de 1,6 a 3,2 mm · Antiadherente",
      "grupo": "sold",
-     "lista": 293862.87,
-     "contado": 226274.41,
-     "contado_normal": 242877.66,
+     "lista": 296567.13,
+     "contado": 228356.69,
+     "contado_normal": 245112.73,
      "foto": "HOJ001.webp"
     },
     {
@@ -1151,9 +1151,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Soldadora inverter MMA 20-200 A",
      "detalle": "Electrodos de 1,6 a 4 mm · Antiadherente",
      "grupo": "sold",
-     "lista": 449347.99,
-     "contado": 345997.95,
-     "contado_normal": 371386.11,
+     "lista": 453483.09,
+     "contado": 349181.98,
+     "contado_normal": 374803.77,
      "foto": "HOJ003.webp"
     },
     {
@@ -1161,9 +1161,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Atornillador de impacto brushless 20 V",
      "detalle": "210 Nm · Con 2 baterías de 2 Ah, cargador y maletín",
      "grupo": "inal",
-     "lista": 265150.19,
-     "contado": 204165.65,
-     "contado_normal": 219146.64,
+     "lista": 267590.23,
+     "contado": 206044.48,
+     "contado_normal": 221163.33,
      "foto": "ITJ002.webp"
     },
     {
@@ -1171,9 +1171,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave Stillson",
      "detalle": "Para tubo de 8 a 27 mm",
      "grupo": "man",
-     "lista": 11204.54,
-     "contado": 8627.49,
-     "contado_normal": 9260.55,
+     "lista": 11307.65,
+     "contado": 8706.88,
+     "contado_normal": 9345.77,
      "foto": "MTJ001.webp"
     },
     {
@@ -1181,9 +1181,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave Stillson",
      "detalle": "Para tubo de 18 a 60 mm",
      "grupo": "man",
-     "lista": 31841.65,
-     "contado": 24518.07,
-     "contado_normal": 26317.12,
+     "lista": 32134.67,
+     "contado": 24743.7,
+     "contado_normal": 26559.3,
      "foto": "MTJ002.webp"
     },
     {
@@ -1191,9 +1191,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit pinzas y alicates 4 piezas de 6",
      "detalle": "",
      "grupo": "man",
-     "lista": 30776.08,
-     "contado": 23697.59,
-     "contado_normal": 25436.43,
+     "lista": 31059.3,
+     "contado": 23915.67,
+     "contado_normal": 25670.51,
      "foto": "MPJ001.webp"
     },
     {
@@ -1201,9 +1201,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de pinzas mango ranurado 3 piezas 6",
      "detalle": "",
      "grupo": "man",
-     "lista": 27683.2,
-     "contado": 21316.07,
-     "contado_normal": 22880.17,
+     "lista": 27937.96,
+     "contado": 21512.24,
+     "contado_normal": 23090.73,
      "foto": "MPJ002.webp"
     },
     {
@@ -1211,9 +1211,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pinza de fuerza curva CR-V 10",
      "detalle": "",
      "grupo": "man",
-     "lista": 21841.09,
-     "contado": 16817.64,
-     "contado_normal": 18051.66,
+     "lista": 22042.08,
+     "contado": 16972.4,
+     "contado_normal": 18217.78,
      "foto": "MPJ003.webp"
     },
     {
@@ -1221,9 +1221,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Engrapadora metálica 4-14 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 20254.08,
-     "contado": 15595.64,
-     "contado_normal": 16740,
+     "lista": 20440.47,
+     "contado": 15739.16,
+     "contado_normal": 16894.05,
      "foto": "GCC001.webp"
     },
     {
@@ -1231,9 +1231,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Maza 3 kg cabo fibra",
      "detalle": "",
      "grupo": "man",
-     "lista": 61302.78,
-     "contado": 47203.14,
-     "contado_normal": 50666.75,
+     "lista": 61866.92,
+     "contado": 47637.53,
+     "contado_normal": 51133.01,
      "foto": "HMG001.webp"
     },
     {
@@ -1241,9 +1241,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llana de yeso 230x100 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 8198.33,
-     "contado": 6312.72,
-     "contado_normal": 6775.92,
+     "lista": 8273.78,
+     "contado": 6370.82,
+     "contado_normal": 6838.28,
      "foto": "HLD007.webp"
     },
     {
@@ -1251,9 +1251,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Serrucho costilla 12",
      "detalle": "",
      "grupo": "man",
-     "lista": 12975.21,
-     "contado": 9990.91,
-     "contado_normal": 10724.01,
+     "lista": 13094.62,
+     "contado": 10082.86,
+     "contado_normal": 10822.7,
      "foto": "HSH004.webp"
     },
     {
@@ -1261,9 +1261,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra copa bimetálica 1 (25 mm)",
      "detalle": "",
      "grupo": "man",
-     "lista": 10923.6,
-     "contado": 8411.17,
-     "contado_normal": 9028.36,
+     "lista": 11024.12,
+     "contado": 8488.57,
+     "contado_normal": 9111.44,
      "foto": "FST002.webp"
     },
     {
@@ -1271,9 +1271,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Maza 5 kg cabo fibra",
      "detalle": "",
      "grupo": "man",
-     "lista": 70395.28,
-     "contado": 54204.37,
-     "contado_normal": 58181.7,
+     "lista": 71043.09,
+     "contado": 54703.18,
+     "contado_normal": 58717.11,
      "foto": "HMG002.webp"
     },
     {
@@ -1281,9 +1281,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tijera corta cerco extensible 550-750 mm",
      "detalle": "",
      "grupo": "jar",
-     "lista": 50039.78,
-     "contado": 38530.63,
-     "contado_normal": 41357.87,
+     "lista": 50500.26,
+     "contado": 38885.2,
+     "contado_normal": 41738.46,
      "foto": "HTW002.webp"
     },
     {
@@ -1291,9 +1291,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pala pocera cabo metal corto",
      "detalle": "",
      "grupo": "jar",
-     "lista": 23733.57,
-     "contado": 18274.85,
-     "contado_normal": 19615.8,
+     "lista": 23951.98,
+     "contado": 18443.03,
+     "contado_normal": 19796.32,
      "foto": "HPL009.webp"
     },
     {
@@ -1301,9 +1301,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pala cuadrada cabo metal corto",
      "detalle": "",
      "grupo": "jar",
-     "lista": 24664.3,
-     "contado": 18991.51,
-     "contado_normal": 20385.05,
+     "lista": 24891.27,
+     "contado": 19166.28,
+     "contado_normal": 20572.64,
      "foto": "HPL010.webp"
     },
     {
@@ -1311,9 +1311,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pala corazón cabo metal corto",
      "detalle": "",
      "grupo": "jar",
-     "lista": 25469.74,
-     "contado": 19611.7,
-     "contado_normal": 21050.74,
+     "lista": 25704.12,
+     "contado": 19792.17,
+     "contado_normal": 21244.46,
      "foto": "HPL011.webp"
     },
     {
@@ -1321,9 +1321,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escalera extensible de aluminio",
      "detalle": "3 tramos · Altura máxima 5,08 m",
      "grupo": "hog",
-     "lista": 592381.04,
-     "contado": 456133.4,
-     "contado_normal": 489602.93,
+     "lista": 597832.4,
+     "contado": 460330.95,
+     "contado_normal": 494108.48,
      "foto": "ERJ001.webp"
     },
     {
@@ -1331,9 +1331,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escalera multipropósito andamio",
      "detalle": "Altura máxima 3,37 m",
      "grupo": "hog",
-     "lista": 398459.49,
-     "contado": 306813.81,
-     "contado_normal": 329326.77,
+     "lista": 402126.3,
+     "contado": 309637.25,
+     "contado_normal": 332357.39,
      "foto": "ERJ002.webp"
     },
     {
@@ -1341,9 +1341,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escalera multipropósito andamio",
      "detalle": "Altura máxima 4,45 m",
      "grupo": "hog",
-     "lista": 493418.13,
-     "contado": 379931.96,
-     "contado_normal": 407810.08,
+     "lista": 497958.79,
+     "contado": 383428.27,
+     "contado_normal": 411562.94,
      "foto": "ERJ003.webp"
     },
     {
@@ -1351,9 +1351,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tijera corta cerco metálica 550 mm",
      "detalle": "",
      "grupo": "jar",
-     "lista": 30657.23,
-     "contado": 23606.07,
-     "contado_normal": 25338.2,
+     "lista": 30939.36,
+     "contado": 23823.31,
+     "contado_normal": 25571.38,
      "foto": "HTW003.webp"
     },
     {
@@ -1361,9 +1361,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave Stillson",
      "detalle": "Para tubo de 10 a 33 mm",
      "grupo": "man",
-     "lista": 13298.68,
-     "contado": 10239.98,
-     "contado_normal": 10991.36,
+     "lista": 13421.06,
+     "contado": 10334.21,
+     "contado_normal": 11092.51,
      "foto": "MTJ003.webp"
     },
     {
@@ -1371,9 +1371,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave Stillson",
      "detalle": "Para tubo de 12 a 42 mm",
      "grupo": "man",
-     "lista": 19330.51,
-     "contado": 14884.49,
-     "contado_normal": 15976.67,
+     "lista": 19508.4,
+     "contado": 15021.47,
+     "contado_normal": 16123.7,
      "foto": "MTJ004.webp"
     },
     {
@@ -1381,9 +1381,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave Stillson",
      "detalle": "Para tubo de 14 a 48 mm",
      "grupo": "man",
-     "lista": 24073.65,
-     "contado": 18536.71,
-     "contado_normal": 19896.87,
+     "lista": 24295.18,
+     "contado": 18707.29,
+     "contado_normal": 20079.96,
      "foto": "MTJ005.webp"
     },
     {
@@ -1391,9 +1391,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rastrillo 14 dientes con cabo 1.25 m",
      "detalle": "",
      "grupo": "jar",
-     "lista": 29819.11,
-     "contado": 22960.71,
-     "contado_normal": 24645.49,
+     "lista": 30093.51,
+     "contado": 23172.0,
+     "contado_normal": 24872.28,
      "foto": "HRE004.webp"
     },
     {
@@ -1401,9 +1401,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rastrillo 14 dientes con rienda con cabo 1.38 m",
      "detalle": "",
      "grupo": "jar",
-     "lista": 25953,
-     "contado": 19983.81,
-     "contado_normal": 21450.16,
+     "lista": 26191.83,
+     "contado": 20167.71,
+     "contado_normal": 21647.55,
      "foto": "HRE005.webp"
     },
     {
@@ -1411,9 +1411,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rastrillo de mano jardinería 240 mm",
      "detalle": "",
      "grupo": "jar",
-     "lista": 8183.25,
-     "contado": 6301.1,
-     "contado_normal": 6763.46,
+     "lista": 8258.56,
+     "contado": 6359.09,
+     "contado_normal": 6825.7,
      "foto": "HRE006.webp"
     },
     {
@@ -1421,9 +1421,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rastrillo de mano jardinería 380 mm",
      "detalle": "",
      "grupo": "jar",
-     "lista": 8075.86,
-     "contado": 6218.41,
-     "contado_normal": 6674.7,
+     "lista": 8150.18,
+     "contado": 6275.64,
+     "contado_normal": 6736.13,
      "foto": "HRE007.webp"
     },
     {
@@ -1431,9 +1431,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llana de goma fina 280x140 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 9739.08,
-     "contado": 7499.1,
-     "contado_normal": 8049.35,
+     "lista": 9828.71,
+     "contado": 7568.12,
+     "contado_normal": 8123.43,
      "foto": "HLD008.webp"
     },
     {
@@ -1441,9 +1441,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Prensa de esquina 90° de aluminio",
      "detalle": "Sujeción máx. 75 mm",
      "grupo": "man",
-     "lista": 10195.6,
-     "contado": 7850.62,
-     "contado_normal": 8426.67,
+     "lista": 10289.43,
+     "contado": 7922.87,
+     "contado_normal": 8504.22,
      "foto": "PHA011.webp"
     },
     {
@@ -1451,9 +1451,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra copa bimetálica 3/4 (19 mm)",
      "detalle": "",
      "grupo": "man",
-     "lista": 8650.91,
-     "contado": 6661.2,
-     "contado_normal": 7149.97,
+     "lista": 8730.51,
+     "contado": 6722.49,
+     "contado_normal": 7215.76,
      "foto": "FST004.webp"
     },
     {
@@ -1461,9 +1461,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escuadra acero inoxidable 300 mm mango aluminio",
      "detalle": "",
      "grupo": "man",
-     "lista": 14399.39,
-     "contado": 11087.53,
-     "contado_normal": 11901.1,
+     "lista": 14531.9,
+     "contado": 11189.56,
+     "contado_normal": 12010.62,
      "foto": "ECJ001.webp"
     },
     {
@@ -1471,9 +1471,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cinta de advertencia antideslizante",
      "detalle": "5 m",
      "grupo": "hog",
-     "lista": 9020.91,
-     "contado": 6946.1,
-     "contado_normal": 7455.78,
+     "lista": 9103.92,
+     "contado": 7010.02,
+     "contado_normal": 7524.39,
      "foto": "SEÑ005.webp"
     },
     {
@@ -1481,9 +1481,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola aplicadora de silicona industrial",
      "detalle": "Manga de aluminio",
      "grupo": "man",
-     "lista": 23948.26,
-     "contado": 18440.16,
-     "contado_normal": 19793.23,
+     "lista": 24168.64,
+     "contado": 18609.85,
+     "contado_normal": 19975.37,
      "foto": "HPT007.webp"
     },
     {
@@ -1491,9 +1491,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Soldadora inverter MMA 10-130 A",
      "detalle": "Electrodos de 1,6 a 3,2 mm · Antiadherente",
      "grupo": "sold",
-     "lista": 255720.38,
-     "contado": 196904.7,
-     "contado_normal": 211352.9,
+     "lista": 258073.64,
+     "contado": 198716.71,
+     "contado_normal": 213297.87,
      "foto": "HOJ004.webp"
     },
     {
@@ -1501,9 +1501,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de ingletes plástico 30x14x8 cm",
      "detalle": "",
      "grupo": "man",
-     "lista": 13067.87,
-     "contado": 10062.26,
-     "contado_normal": 10800.6,
+     "lista": 13188.13,
+     "contado": 10154.86,
+     "contado_normal": 10899.99,
      "foto": "HSH006.webp"
     },
     {
@@ -1511,9 +1511,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Machete de acero al carbono 20\"",
      "detalle": "",
      "grupo": "man",
-     "lista": 11956.76,
-     "contado": 9206.7,
-     "contado_normal": 9882.26,
+     "lista": 12066.79,
+     "contado": 9291.42,
+     "contado_normal": 9973.2,
      "foto": "HMH005.webp"
     },
     {
@@ -1521,9 +1521,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Machete de acero al carbono 22\"",
      "detalle": "",
      "grupo": "man",
-     "lista": 12495.15,
-     "contado": 9621.26,
-     "contado_normal": 10327.24,
+     "lista": 12610.13,
+     "contado": 9709.79,
+     "contado_normal": 10422.27,
      "foto": "HMH006.webp"
     },
     {
@@ -1531,9 +1531,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tijera corta caño PVC 3-35 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 12699.29,
-     "contado": 9778.45,
-     "contado_normal": 10495.96,
+     "lista": 12816.15,
+     "contado": 9868.43,
+     "contado_normal": 10592.54,
      "foto": "HTK002.webp"
     },
     {
@@ -1541,9 +1541,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Maza 1 kg cabo fibra",
      "detalle": "",
      "grupo": "man",
-     "lista": 18013.5,
-     "contado": 13870.4,
-     "contado_normal": 14888.16,
+     "lista": 18179.27,
+     "contado": 13998.04,
+     "contado_normal": 15025.17,
      "foto": "HMG003.webp"
     },
     {
@@ -1551,9 +1551,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Maza 2 kg cabo fibra",
      "detalle": "",
      "grupo": "man",
-     "lista": 28608.56,
-     "contado": 22028.59,
-     "contado_normal": 23644.98,
+     "lista": 28871.83,
+     "contado": 22231.31,
+     "contado_normal": 23862.57,
      "foto": "HMG004.webp"
     },
     {
@@ -1561,9 +1561,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Regadora plástica 5 l",
      "detalle": "",
      "grupo": "jar",
-     "lista": 35646.57,
-     "contado": 27447.86,
-     "contado_normal": 29461.89,
+     "lista": 35974.61,
+     "contado": 27700.45,
+     "contado_normal": 29733.02,
      "foto": "JRJ001.webp"
     },
     {
@@ -1571,9 +1571,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Regadora plástica 9 l",
      "detalle": "",
      "grupo": "jar",
-     "lista": 49836.72,
-     "contado": 38374.28,
-     "contado_normal": 41190.05,
+     "lista": 50295.34,
+     "contado": 38727.42,
+     "contado_normal": 41569.1,
      "foto": "JRJ002.webp"
     }
    ]
@@ -1585,16 +1585,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 25/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "productos": [
     {
      "codigo": "CCE001",
      "nombre": "Calefactor exterior tipo hongo negro gas JK-1008N",
      "detalle": "",
      "grupo": "hog",
-     "lista": 489391.72,
-     "contado": 376831.63,
-     "contado_normal": 404482.26,
+     "lista": 511304.78,
+     "contado": 393704.69,
+     "contado_normal": 422593.4,
      "foto": "CCE001.webp"
     },
     {
@@ -1602,9 +1602,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Anafe eléctrico 1 hornalla",
      "detalle": "",
      "grupo": "hog",
-     "lista": 59408.6,
-     "contado": 45744.62,
-     "contado_normal": 49101.21,
+     "lista": 49289.84,
+     "contado": 37953.18,
+     "contado_normal": 40738.05,
      "foto": "CAS002.webp"
     },
     {
@@ -1612,9 +1612,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Anafe portátil a gas butano 2493 kcal",
      "detalle": "",
      "grupo": "hog",
-     "lista": 50672.04,
-     "contado": 39017.47,
-     "contado_normal": 41880.44,
+     "lista": 52940.94,
+     "contado": 40764.52,
+     "contado_normal": 43755.69,
      "foto": "CAS005.webp"
     },
     {
@@ -1622,9 +1622,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lanza universal para hidrolavadora",
      "detalle": "",
      "grupo": "agua",
-     "lista": 41935.48,
-     "contado": 32290.32,
-     "contado_normal": 34659.68,
+     "lista": 43813.19,
+     "contado": 33736.16,
+     "contado_normal": 36211.61,
      "foto": "FCC010.webp"
     },
     {
@@ -1632,9 +1632,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Linterna LED recargable anti impacto multiposición",
      "detalle": "",
      "grupo": "hog",
-     "lista": 48135.31,
-     "contado": 37064.19,
-     "contado_normal": 39783.84,
+     "lista": 50290.62,
+     "contado": 38723.78,
+     "contado_normal": 41565.2,
      "foto": "FLL001.webp"
     },
     {
@@ -1642,20 +1642,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bordeadora profesional 1200 W",
      "detalle": "",
      "grupo": "jar",
-     "lista": 319735.93,
-     "contado": 246196.66,
+     "lista": 334052.46,
+     "contado": 257220.39,
      "destacado": 8,
      "foto": "HBU002.webp",
-     "contado_normal": 264261.74
+     "contado_normal": 276094.35
     },
     {
      "codigo": "CPR001",
      "nombre": "Calibre analógico",
      "detalle": "",
      "grupo": "man",
-     "lista": 41935.48,
-     "contado": 32290.32,
-     "contado_normal": 34659.68,
+     "lista": 43813.19,
+     "contado": 33736.16,
+     "contado_normal": 36211.61,
      "foto": "CPR001.webp"
     },
     {
@@ -1663,9 +1663,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Mezclador de pintura 100 x 600 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 12580.65,
-     "contado": 9687.1,
-     "contado_normal": 10397.9,
+     "lista": 13143.96,
+     "contado": 10120.85,
+     "contado_normal": 10863.48,
      "foto": "MZH001.webp"
     },
     {
@@ -1673,9 +1673,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Morsa de banco base giratoria 4\"",
      "detalle": "",
      "grupo": "man",
-     "lista": 107634.41,
-     "contado": 82878.5,
-     "contado_normal": 88959.84,
+     "lista": 112453.86,
+     "contado": 86589.48,
+     "contado_normal": 92943.12,
      "foto": "HML001.webp"
     },
     {
@@ -1683,9 +1683,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Morsa de banco base giratoria 5\"",
      "detalle": "",
      "grupo": "man",
-     "lista": 179390.68,
-     "contado": 138130.83,
-     "contado_normal": 148266.4,
+     "lista": 187423.1,
+     "contado": 144315.79,
+     "contado_normal": 154905.2,
      "foto": "HML002.webp"
     },
     {
@@ -1693,9 +1693,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola de pintar por succión estándar",
      "detalle": "",
      "grupo": "elec",
-     "lista": 46168.5,
-     "contado": 35549.75,
-     "contado_normal": 38158.27,
+     "lista": 48235.75,
+     "contado": 37141.53,
+     "contado_normal": 39866.85,
      "foto": "HPQ001.webp"
     },
     {
@@ -1703,9 +1703,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola de pintar látex o texturado profesional",
      "detalle": "",
      "grupo": "elec",
-     "lista": 71486.72,
-     "contado": 55044.77,
-     "contado_normal": 59083.77,
+     "lista": 74687.61,
+     "contado": 57509.46,
+     "contado_normal": 61729.31,
      "foto": "HPQ003.webp"
     },
     {
@@ -1713,9 +1713,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cartuchera porta herramientas con cinto 8 bolsillos",
      "detalle": "",
      "grupo": "caj",
-     "lista": 35743.36,
-     "contado": 27522.39,
-     "contado_normal": 29541.89,
+     "lista": 37343.81,
+     "contado": 28754.74,
+     "contado_normal": 30864.66,
      "foto": "MOT009.webp"
     },
     {
@@ -1723,9 +1723,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cartuchera porta herramientas con cinto 4 bolsillos",
      "detalle": "",
      "grupo": "caj",
-     "lista": 32616.49,
-     "contado": 25114.7,
-     "contado_normal": 26957.53,
+     "lista": 34076.93,
+     "contado": 26239.24,
+     "contado_normal": 28164.58,
      "foto": "MOT010.webp"
     },
     {
@@ -1733,9 +1733,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cartuchera porta taladro con cinto 6 compartimientos",
      "detalle": "",
      "grupo": "caj",
-     "lista": 39139.79,
-     "contado": 30137.63,
-     "contado_normal": 32349.03,
+     "lista": 40892.31,
+     "contado": 31487.07,
+     "contado_normal": 33797.49,
      "foto": "MOT011.webp"
     },
     {
@@ -1743,9 +1743,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Remachadora manual profesional",
      "detalle": "",
      "grupo": "man",
-     "lista": 31451.61,
-     "contado": 24217.74,
-     "contado_normal": 25994.76,
+     "lista": 32859.89,
+     "contado": 25302.12,
+     "contado_normal": 27158.7,
      "foto": "HRS003.webp"
     },
     {
@@ -1753,9 +1753,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tenaza armador 12",
      "detalle": "",
      "grupo": "man",
-     "lista": 18521.51,
-     "contado": 14261.56,
-     "contado_normal": 15308.02,
+     "lista": 19350.83,
+     "contado": 14900.14,
+     "contado_normal": 15993.45,
      "foto": "HTZ001.webp"
     },
     {
@@ -1763,9 +1763,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tenaza armador 9",
      "detalle": "",
      "grupo": "man",
-     "lista": 16774.19,
-     "contado": 12916.13,
-     "contado_normal": 13863.87,
+     "lista": 17525.28,
+     "contado": 13494.47,
+     "contado_normal": 14484.65,
      "foto": "HTZ002.webp"
     },
     {
@@ -1773,9 +1773,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Canasta térmica 38 L",
      "detalle": "",
      "grupo": "hog",
-     "lista": 55913.98,
-     "contado": 43053.76,
-     "contado_normal": 46212.9,
+     "lista": 58417.59,
+     "contado": 44981.54,
+     "contado_normal": 48282.13,
      "foto": "CAM004.webp"
     },
     {
@@ -1783,9 +1783,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Farol LED recargable con energía solar 360°",
      "detalle": "",
      "grupo": "hog",
-     "lista": 27956.99,
-     "contado": 21526.88,
-     "contado_normal": 23106.45,
+     "lista": 29208.79,
+     "contado": 22490.77,
+     "contado_normal": 24141.06,
      "foto": "CAM005.webp"
     },
     {
@@ -1793,9 +1793,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Regulador automático de presión",
      "detalle": "",
      "grupo": "agua",
-     "lista": 59572.26,
-     "contado": 45870.64,
-     "contado_normal": 49236.48,
+     "lista": 62239.68,
+     "contado": 47924.55,
+     "contado_normal": 51441.1,
      "foto": "SRI001.webp"
     },
     {
@@ -1803,9 +1803,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bomba centrífuga 3/4 HP",
      "detalle": "",
      "grupo": "agua",
-     "lista": 167741.94,
-     "contado": 129161.29,
-     "contado_normal": 138638.71,
+     "lista": 197159.37,
+     "contado": 151812.71,
+     "contado_normal": 162952.22,
      "foto": "BCQ001.webp"
     },
     {
@@ -1813,20 +1813,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Electrobomba centrífuga 750 W",
      "detalle": "",
      "grupo": "agua",
-     "lista": 241129.03,
-     "contado": 185669.36,
+     "lista": 186206.07,
+     "contado": 143378.68,
      "destacado": 10,
      "foto": "BCQ002.webp",
-     "contado_normal": 199293.15
+     "contado_normal": 153899.32
     },
     {
      "codigo": "SBQ001",
      "nombre": "Bomba periférica 220 V 1/2 HP",
      "detalle": "",
      "grupo": "agua",
-     "lista": 76881.72,
-     "contado": 59198.93,
-     "contado_normal": 63542.74,
+     "lista": 80324.19,
+     "contado": 61849.63,
+     "contado_normal": 66387.94,
      "foto": "SBQ001.webp"
     },
     {
@@ -1834,9 +1834,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Electrobomba periférica con regulador 220 V",
      "detalle": "",
      "grupo": "agua",
-     "lista": 125806.45,
-     "contado": 96870.97,
-     "contado_normal": 103979.03,
+     "lista": 131439.58,
+     "contado": 101208.48,
+     "contado_normal": 108634.81,
      "foto": "SBQ002.webp"
     },
     {
@@ -1844,20 +1844,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bomba presurizadora 260 W",
      "detalle": "Hasta 13 m",
      "grupo": "agua",
-     "lista": 174731.18,
-     "contado": 134543.01,
+     "lista": 182554.97,
+     "contado": 140567.33,
      "destacado": 11,
      "foto": "SBZ002.webp",
-     "contado_normal": 144415.32
+     "contado_normal": 150881.68
     },
     {
      "codigo": "SPR005",
      "nombre": "Protector facial",
      "detalle": "",
      "grupo": "sold",
-     "lista": 23828.91,
-     "contado": 18348.26,
-     "contado_normal": 19694.59,
+     "lista": 24895.87,
+     "contado": 19169.82,
+     "contado_normal": 20576.43,
      "foto": "SPR005.webp"
     },
     {
@@ -1865,9 +1865,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Disco diamantado corte madera 115 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 8828.52,
-     "contado": 6797.96,
-     "contado_normal": 7296.77,
+     "lista": 9223.83,
+     "contado": 7102.35,
+     "contado_normal": 7623.49,
      "foto": "FDA008.webp"
     },
     {
@@ -1885,9 +1885,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Disco diamantado porcellanato turbo fino 4,5",
      "detalle": "",
      "grupo": "cons",
-     "lista": 10397.23,
-     "contado": 8005.87,
-     "contado_normal": 8593.31,
+     "lista": 10862.77,
+     "contado": 8364.34,
+     "contado_normal": 8978.08,
      "foto": "FDH001.webp"
     },
     {
@@ -1895,20 +1895,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Amoladora de banco 375 W",
      "detalle": "6\"",
      "grupo": "elec",
-     "lista": 119179.69,
-     "contado": 91768.36,
+     "lista": 124516.1,
+     "contado": 95877.4,
      "destacado": 5,
      "foto": "ABQ001.webp",
-     "contado_normal": 98502.02
+     "contado_normal": 102912.56
     },
     {
      "codigo": "ABQ002",
      "nombre": "Amoladora de banco 550 W 8\"",
      "detalle": "",
      "grupo": "elec",
-     "lista": 163872.08,
-     "contado": 126181.5,
-     "contado_normal": 135440.27,
+     "lista": 171209.63,
+     "contado": 131831.41,
+     "contado_normal": 141504.75,
      "foto": "ABQ002.webp"
     },
     {
@@ -1916,9 +1916,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Atornillador con tope 710 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 156605.35,
-     "contado": 120586.12,
-     "contado_normal": 129434.32,
+     "lista": 163617.53,
+     "contado": 125985.5,
+     "contado_normal": 135229.89,
      "foto": "ALQ001.webp"
     },
     {
@@ -1926,20 +1926,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cepillo de carpintero 620 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 130504.46,
-     "contado": 100488.43,
+     "lista": 136347.94,
+     "contado": 104987.91,
      "destacado": 3,
      "foto": "HCQ001.webp",
-     "contado_normal": 107861.94
+     "contado_normal": 112691.58
     },
     {
      "codigo": "HCQ002",
      "nombre": "Cepillo de carpintero 1050 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 326261.15,
-     "contado": 251221.08,
-     "contado_normal": 269654.84,
+     "lista": 340869.86,
+     "contado": 262469.79,
+     "contado_normal": 281728.94,
      "foto": "HCQ002.webp"
     },
     {
@@ -1947,9 +1947,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortadora de césped eléctrica 16 1600 W",
      "detalle": "",
      "grupo": "jar",
-     "lista": 358887.26,
-     "contado": 276343.19,
-     "contado_normal": 296620.32,
+     "lista": 374956.84,
+     "contado": 288716.77,
+     "contado_normal": 309901.83,
      "foto": "CSL001.webp",
      "destacado": 9
     },
@@ -1958,9 +1958,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Hidrolavadora máx. 105 bar 1200 W",
      "detalle": "",
      "grupo": "agua",
-     "lista": 166851.57,
-     "contado": 128475.71,
-     "contado_normal": 137902.82,
+     "lista": 186719.03,
+     "contado": 143773.65,
+     "contado_normal": 154323.28,
      "foto": "HHL001.webp"
     },
     {
@@ -1968,20 +1968,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Hidrolavadora 1200 W + manguera de regalo",
      "detalle": "Manguera 1/2\" de 15 m con acople",
      "grupo": "agua",
-     "lista": 163974.61,
-     "contado": 126260.45,
+     "lista": 171942.84,
+     "contado": 132395.99,
      "destacado": 7,
      "foto": "XXC003.webp",
-     "contado_normal": 135525.01
+     "contado_normal": 142110.75
     },
     {
      "codigo": "HBF001",
      "nombre": "Lijadora de banda 810 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 195756.69,
-     "contado": 150732.65,
-     "contado_normal": 161792.9,
+     "lista": 221565.41,
+     "contado": 170605.36,
+     "contado_normal": 183123.81,
      "foto": "HBF001.webp"
     },
     {
@@ -1989,9 +1989,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora roto orbital 300 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 110928.79,
-     "contado": 85415.17,
-     "contado_normal": 91682.65,
+     "lista": 115895.75,
+     "contado": 89239.73,
+     "contado_normal": 95787.84,
      "foto": "HEJ001.webp"
     },
     {
@@ -1999,9 +1999,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lustra pulidora 1300 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 261008.92,
-     "contado": 200976.87,
-     "contado_normal": 215723.87,
+     "lista": 272695.89,
+     "contado": 209975.84,
+     "contado_normal": 225383.15,
      "foto": "HLQ001.webp"
     },
     {
@@ -2009,9 +2009,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra caladora 450 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 104403.57,
-     "contado": 80390.75,
-     "contado_normal": 86289.55,
+     "lista": 109078.35,
+     "contado": 83990.33,
+     "contado_normal": 90153.26,
      "foto": "SCQ001.webp"
     },
     {
@@ -2019,31 +2019,31 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra caladora 710 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 169655.8,
-     "contado": 130634.96,
+     "lista": 177252.33,
+     "contado": 136484.29,
      "destacado": 2,
      "foto": "SCQ002.webp",
-     "contado_normal": 140220.52
+     "contado_normal": 146499.05
     },
     {
      "codigo": "SIL002",
      "nombre": "Soldadora inverter Iron-140",
      "detalle": "120 A · Con máscara y 2 escuadras",
      "grupo": "sold",
-     "lista": 312846.69,
-     "contado": 240891.95,
+     "lista": 326854.75,
+     "contado": 251678.16,
      "destacado": 4,
      "foto": "SIL002.webp",
-     "contado_normal": 258567.79
+     "contado_normal": 270145.45
     },
     {
      "codigo": "SIL003",
      "nombre": "Soldador inverter Iron-180 (160 A)",
      "detalle": "",
      "grupo": "sold",
-     "lista": 327744.15,
-     "contado": 252363,
-     "contado_normal": 270880.54,
+     "lista": 342419.26,
+     "contado": 263662.83,
+     "contado_normal": 283009.52,
      "foto": "SIL003.webp"
     },
     {
@@ -2051,9 +2051,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro atornillador 10 mm con torque 300 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 81565.29,
-     "contado": 62805.27,
-     "contado_normal": 67413.71,
+     "lista": 85217.46,
+     "contado": 65617.44,
+     "contado_normal": 70432.23,
      "foto": "TAQ001.webp"
     },
     {
@@ -2061,20 +2061,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro percutor atornillador 450 W",
      "detalle": "13 mm",
      "grupo": "elec",
-     "lista": 146817.52,
-     "contado": 113049.49,
+     "lista": 153391.44,
+     "contado": 118111.41,
      "destacado": 1,
      "foto": "TAQ002.webp",
-     "contado_normal": 121344.68
+     "contado_normal": 126778.02
     },
     {
      "codigo": "TAQ003",
      "nombre": "Taladro percutor 13 mm · 600 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 84827.9,
-     "contado": 65317.48,
-     "contado_normal": 70110.26,
+     "lista": 88626.16,
+     "contado": 68242.14,
+     "contado_normal": 73249.52,
      "foto": "TAQ003.webp"
     },
     {
@@ -2082,9 +2082,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Termofusora 220 V-50 Hz · 800 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 71486.72,
-     "contado": 55044.77,
-     "contado_normal": 59083.77,
+     "lista": 74687.61,
+     "contado": 57509.46,
+     "contado_normal": 61729.31,
      "foto": "CTQ001.webp"
     },
     {
@@ -2092,9 +2092,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Anafe eléctrico 2 hornallas",
      "detalle": "",
      "grupo": "hog",
-     "lista": 83870.97,
-     "contado": 64580.65,
-     "contado_normal": 69319.36,
+     "lista": 87626.38,
+     "contado": 67472.32,
+     "contado_normal": 72423.21,
      "foto": "CAS003.webp"
     },
     {
@@ -2102,9 +2102,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Compresor de aire 1/3 HP 4 l",
      "detalle": "Sin aceite",
      "grupo": "elec",
-     "lista": 63827.42,
-     "contado": 49147.12,
-     "contado_normal": 52753.37,
+     "lista": 66685.37,
+     "contado": 51347.74,
+     "contado_normal": 55115.47,
      "foto": "FCQ001.webp"
     },
     {
@@ -2112,9 +2112,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Mandril para taladro 13 mm con llave",
      "detalle": "",
      "grupo": "man",
-     "lista": 12301.08,
-     "contado": 9471.83,
-     "contado_normal": 10166.84,
+     "lista": 12851.87,
+     "contado": 9895.94,
+     "contado_normal": 10622.07,
      "foto": "FCC007.webp"
     },
     {
@@ -2122,9 +2122,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola de pintar por gravedad STD",
      "detalle": "",
      "grupo": "elec",
-     "lista": 44679.2,
-     "contado": 34402.98,
-     "contado_normal": 36927.36,
+     "lista": 46679.76,
+     "contado": 35943.41,
+     "contado_normal": 38580.82,
      "foto": "HPQ002.webp"
     },
     {
@@ -2132,9 +2132,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escalera aluminio 5 escalones",
      "detalle": "",
      "grupo": "hog",
-     "lista": 163082.44,
-     "contado": 125573.48,
-     "contado_normal": 134787.64,
+     "lista": 170384.64,
+     "contado": 131196.17,
+     "contado_normal": 140822.91,
      "foto": "HEL002.webp"
     },
     {
@@ -2142,9 +2142,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escalera aluminio 6 escalones",
      "detalle": "",
      "grupo": "hog",
-     "lista": 189175.63,
-     "contado": 145665.23,
-     "contado_normal": 156353.66,
+     "lista": 197646.18,
+     "contado": 152187.55,
+     "contado_normal": 163354.57,
      "foto": "HEL003.webp"
     },
     {
@@ -2152,9 +2152,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escalera aluminio 4 escalones",
      "detalle": "",
      "grupo": "hog",
-     "lista": 143512.55,
-     "contado": 110504.66,
-     "contado_normal": 118613.12,
+     "lista": 149938.48,
+     "contado": 115452.63,
+     "contado_normal": 123924.15,
      "foto": "HEL001.webp"
     }
    ]
@@ -2166,7 +2166,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 25/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "productos": [
     {
      "codigo": "GMZ001",
@@ -3229,49 +3229,49 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 25/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "productos": [
     {
      "codigo": "IHT002",
      "nombre": "Hidrolavadora inalámbrica 20 V",
      "detalle": "24,8 bar · Con batería y cargador",
      "grupo": "inal",
-     "lista": 180787.07,
-     "contado": 149420.51,
+     "lista": 182450.75,
+     "contado": 150795.54,
      "destacado": 8,
      "foto": "IHT002.webp",
-     "contado_normal": 149420.51
+     "contado_normal": 150795.54
     },
     {
      "codigo": "ERT002",
      "nombre": "Lijadora orbital de palma 240 W",
      "detalle": "Industrial",
      "grupo": "elec",
-     "lista": 106196.37,
-     "contado": 87771.3,
+     "lista": 107173.64,
+     "contado": 88579.01,
      "destacado": 9,
      "foto": "ERT002.webp",
-     "contado_normal": 87771.3
+     "contado_normal": 88579.01
     },
     {
      "codigo": "ELT001",
      "nombre": "Pulidora 1400 W",
      "detalle": "Industrial",
      "grupo": "elec",
-     "lista": 261704.61,
-     "contado": 216298.86,
+     "lista": 264112.94,
+     "contado": 218289.34,
      "destacado": 7,
      "foto": "ELT001.webp",
-     "contado_normal": 216298.86
+     "contado_normal": 218289.34
     },
     {
      "codigo": "HNT001",
      "nombre": "Minitorno 130 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 83441.77,
-     "contado": 68964.63,
-     "contado_normal": 68964.63,
+     "lista": 84209.64,
+     "contado": 69599.27,
+     "contado_normal": 69599.27,
      "foto": "HNT001.webp"
     },
     {
@@ -3279,9 +3279,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit minitorno 8 V + 67 accesorios",
      "detalle": "",
      "grupo": "elec",
-     "lista": 84709.81,
-     "contado": 70012.66,
-     "contado_normal": 70012.66,
+     "lista": 85489.35,
+     "contado": 70656.95,
+     "contado_normal": 70656.95,
      "foto": "HNT002.webp"
     },
     {
@@ -3289,20 +3289,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Router 1600 W",
      "detalle": "Industrial",
      "grupo": "elec",
-     "lista": 251584.67,
-     "contado": 207934.73,
+     "lista": 253899.86,
+     "contado": 209848.23,
      "destacado": 6,
      "foto": "HUT002.webp",
-     "contado_normal": 207934.73
+     "contado_normal": 209848.23
     },
     {
      "codigo": "ETO001",
      "nombre": "Sierra sensitiva 2200 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 249398.06,
-     "contado": 206127.49,
-     "contado_normal": 206127.49,
+     "lista": 251693.13,
+     "contado": 208024.37,
+     "contado_normal": 208024.37,
      "foto": "ETO001.webp"
     },
     {
@@ -3310,11 +3310,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro percutor 1010 W",
      "detalle": "13 mm · Industrial",
      "grupo": "elec",
-     "lista": 126431.52,
-     "contado": 104495.65,
+     "lista": 127595.0,
+     "contado": 105457.27,
      "destacado": 4,
      "foto": "ETT001.webp",
-     "contado_normal": 104495.65,
+     "contado_normal": 105457.27,
      "vidriera": 3
     },
     {
@@ -3322,31 +3322,31 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Amoladora inalámbrica brushless 20 V",
      "detalle": "115 mm · Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 134013.64,
-     "contado": 110762.28,
+     "lista": 135246.9,
+     "contado": 111781.57,
      "destacado": 1,
      "foto": "HAT001.webp",
-     "contado_normal": 110762.28
+     "contado_normal": 111781.57
     },
     {
      "codigo": "IBT002",
      "nombre": "Batería 20 V 4 Ah",
      "detalle": "Industrial",
      "grupo": "bat",
-     "lista": 99875.66,
-     "contado": 82547.23,
+     "lista": 100794.76,
+     "contado": 83306.87,
      "destacado": 10,
      "foto": "IBT002.webp",
-     "contado_normal": 82547.23
+     "contado_normal": 83306.87
     },
     {
      "codigo": "IBT003",
      "nombre": "Batería 20 V 2,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 58155.8,
-     "contado": 48065.77,
-     "contado_normal": 48065.77,
+     "lista": 58690.97,
+     "contado": 48508.09,
+     "contado_normal": 48508.09,
      "foto": "IBT003.webp"
     },
     {
@@ -3354,9 +3354,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "2 baterías y cargador 4,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 259174.25,
-     "contado": 214207.52,
-     "contado_normal": 214207.52,
+     "lista": 261559.29,
+     "contado": 216178.76,
+     "contado_normal": 216178.76,
      "foto": "IBT005.webp"
     },
     {
@@ -3364,9 +3364,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bordeadora 20 V",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 122004.67,
-     "contado": 100836.86,
-     "contado_normal": 100836.86,
+     "lista": 123127.41,
+     "contado": 101764.8,
+     "contado_normal": 101764.8,
      "foto": "IRT001.webp"
     },
     {
@@ -3374,20 +3374,20 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cargador de batería 20 V 4 Ah",
      "detalle": "Industrial",
      "grupo": "bat",
-     "lista": 69534.8,
-     "contado": 57470.51,
+     "lista": 70174.69,
+     "contado": 57999.38,
      "destacado": 11,
      "foto": "ICT001.webp",
-     "contado_normal": 57470.51
+     "contado_normal": 57999.38
     },
     {
      "codigo": "ICT002",
      "nombre": "Cargador de batería 20 V 2,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 37927.79,
-     "contado": 31347.31,
-     "contado_normal": 31347.31,
+     "lista": 38276.81,
+     "contado": 31635.77,
+     "contado_normal": 31635.77,
      "foto": "ICT002.webp"
     },
     {
@@ -3395,9 +3395,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pulidora 20 V brushless 254 mm",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 265500.9,
-     "contado": 219436.5,
-     "contado_normal": 219436.5,
+     "lista": 267944.16,
+     "contado": 221455.85,
+     "contado_normal": 221455.85,
      "foto": "HAT002.webp"
     },
     {
@@ -3405,9 +3405,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rotomartillo SDS Plus 20 V 16 mm",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 127001.2,
-     "contado": 104966.49,
-     "contado_normal": 104966.49,
+     "lista": 128169.92,
+     "contado": 105932.44,
+     "contado_normal": 105932.44,
      "foto": "ILT001.webp"
     },
     {
@@ -3415,9 +3415,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra caladora 20 V brushless",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 198487.86,
-     "contado": 164050.21,
-     "contado_normal": 164050.21,
+     "lista": 200314.43,
+     "contado": 165559.87,
+     "contado_normal": 165559.87,
      "foto": "IST001.webp"
     },
     {
@@ -3425,31 +3425,31 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra circular inalámbrica brushless 20 V",
      "detalle": "165 mm · Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 225047.59,
-     "contado": 186001.84,
+     "lista": 227118.58,
+     "contado": 187713.51,
      "destacado": 2,
      "foto": "IST002.webp",
-     "contado_normal": 186001.84
+     "contado_normal": 187713.51
     },
     {
      "codigo": "IIT001",
      "nombre": "Sierra podadora inalámbrica 20 V",
      "detalle": "5\" · Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 101142.56,
-     "contado": 83594.33,
+     "lista": 102073.32,
+     "contado": 84363.6,
      "destacado": 3,
      "foto": "IIT001.webp",
-     "contado_normal": 83594.33
+     "contado_normal": 84363.6
     },
     {
      "codigo": "MOT005",
      "nombre": "Bolso de tela para herramientas 16\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 23514.41,
-     "contado": 19434.66,
-     "contado_normal": 19434.66,
+     "lista": 23730.8,
+     "contado": 19613.51,
+     "contado_normal": 19613.51,
      "foto": "MOT005.webp"
     },
     {
@@ -3457,9 +3457,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bolso de tela para herramientas 13\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 14537.82,
-     "contado": 12015.51,
-     "contado_normal": 12015.51,
+     "lista": 14671.61,
+     "contado": 12126.09,
+     "contado_normal": 12126.09,
      "foto": "MOT006.webp"
     },
     {
@@ -3477,9 +3477,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Estuche de herramientas de 9 piezas",
      "detalle": "",
      "grupo": "caj",
-     "lista": 67004.99,
-     "contado": 55379.62,
-     "contado_normal": 55379.62,
+     "lista": 67621.6,
+     "contado": 55889.25,
+     "contado_normal": 55889.25,
      "foto": "HKT001.webp"
     },
     {
@@ -3487,9 +3487,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de herramientas de 24 piezas",
      "detalle": "",
      "grupo": "caj",
-     "lista": 159302.87,
-     "contado": 131663.82,
-     "contado_normal": 131663.82,
+     "lista": 160768.84,
+     "contado": 132875.44,
+     "contado_normal": 132875.44,
      "foto": "HKT006.webp"
     },
     {
@@ -3497,9 +3497,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave de impacto brushless 20 V",
      "detalle": "500 Nm · Con cargador y 2 baterías de 4 Ah",
      "grupo": "inal",
-     "lista": 415967.59,
-     "contado": 343797.22,
-     "contado_normal": 343797.22,
+     "lista": 419795.52,
+     "contado": 346961.0,
+     "contado_normal": 346961.0,
      "foto": "HVT002.webp"
     }
    ]
@@ -3511,7 +3511,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 25/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "productos": [
     {
      "codigo": "GFV002",
@@ -3715,7 +3715,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -3723,9 +3723,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior beige",
      "detalle": "5 kg",
      "grupo": "pint",
-     "lista": 43563.36,
-     "contado": 36005.12,
-     "contado_normal": 36005.12,
+     "lista": 44910.66,
+     "contado": 37118.66,
+     "contado_normal": 37118.66,
      "foto": "PRP001.webp",
      "destacado": 3
     },
@@ -3734,9 +3734,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior beige",
      "detalle": "25 kg",
      "grupo": "pint",
-     "lista": 160019.61,
-     "contado": 132256.21,
-     "contado_normal": 132256.21,
+     "lista": 164968.58,
+     "contado": 136346.53,
+     "contado_normal": 136346.53,
      "foto": "PRP002.webp"
     },
     {
@@ -3744,9 +3744,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior arena",
      "detalle": "5 kg",
      "grupo": "pint",
-     "lista": 43563.36,
-     "contado": 36005.12,
-     "contado_normal": 36005.12,
+     "lista": 44910.66,
+     "contado": 37118.66,
+     "contado_normal": 37118.66,
      "foto": "PRP003.webp"
     },
     {
@@ -3754,9 +3754,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior arena",
      "detalle": "25 kg",
      "grupo": "pint",
-     "lista": 160019.61,
-     "contado": 132256.21,
-     "contado_normal": 132256.21,
+     "lista": 164968.58,
+     "contado": 136346.53,
+     "contado_normal": 136346.53,
      "foto": "PRP004.webp"
     },
     {
@@ -3764,9 +3764,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior gris",
      "detalle": "5 kg",
      "grupo": "pint",
-     "lista": 43563.36,
-     "contado": 36005.12,
-     "contado_normal": 36005.12,
+     "lista": 44910.66,
+     "contado": 37118.66,
+     "contado_normal": 37118.66,
      "foto": "PRP005.webp"
     },
     {
@@ -3774,9 +3774,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior gris",
      "detalle": "25 kg",
      "grupo": "pint",
-     "lista": 160019.61,
-     "contado": 132256.21,
-     "contado_normal": 132256.21,
+     "lista": 164968.58,
+     "contado": 136346.53,
+     "contado_normal": 136346.53,
      "foto": "PRP006.webp"
     },
     {
@@ -3784,9 +3784,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior teja",
      "detalle": "5 kg",
      "grupo": "pint",
-     "lista": 43563.36,
-     "contado": 36005.12,
-     "contado_normal": 36005.12,
+     "lista": 44910.66,
+     "contado": 37118.66,
+     "contado_normal": 37118.66,
      "foto": "PRP007.webp"
     },
     {
@@ -3794,9 +3794,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior teja",
      "detalle": "25 kg",
      "grupo": "pint",
-     "lista": 160019.61,
-     "contado": 132256.21,
-     "contado_normal": 132256.21,
+     "lista": 164968.58,
+     "contado": 136346.53,
+     "contado_normal": 136346.53,
      "foto": "PRP008.webp"
     },
     {
@@ -3804,9 +3804,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior terra",
      "detalle": "5 kg",
      "grupo": "pint",
-     "lista": 43563.36,
-     "contado": 36005.12,
-     "contado_normal": 36005.12,
+     "lista": 44910.66,
+     "contado": 37118.66,
+     "contado_normal": 37118.66,
      "foto": "PRP009.webp"
     },
     {
@@ -3814,9 +3814,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior terra",
      "detalle": "25 kg",
      "grupo": "pint",
-     "lista": 160019.61,
-     "contado": 132256.21,
-     "contado_normal": 132256.21,
+     "lista": 164968.58,
+     "contado": 136346.53,
+     "contado_normal": 136346.53,
      "foto": "PRP010.webp"
     },
     {
@@ -3824,9 +3824,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior terracota",
      "detalle": "5 kg",
      "grupo": "pint",
-     "lista": 43563.36,
-     "contado": 36005.12,
-     "contado_normal": 36005.12,
+     "lista": 44910.66,
+     "contado": 37118.66,
+     "contado_normal": 37118.66,
      "foto": "PRP011.webp"
     },
     {
@@ -3834,9 +3834,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco brillante Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP001.webp"
     },
     {
@@ -3844,9 +3844,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco brillante Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP002.webp"
     },
     {
@@ -3854,9 +3854,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco brillante Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP003.webp"
     },
     {
@@ -3864,9 +3864,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco satinado Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP004.webp"
     },
     {
@@ -3874,9 +3874,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco satinado Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP005.webp"
     },
     {
@@ -3884,9 +3884,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético amarillo Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP015.webp"
     },
     {
@@ -3894,9 +3894,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marrón tinaja Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP016.webp",
      "destacado": 2
     },
@@ -3905,9 +3905,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marrón tinaja Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP017.webp"
     },
     {
@@ -3915,9 +3915,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marrón tinaja Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP018.webp"
     },
     {
@@ -3925,9 +3925,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marrón Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP019.webp"
     },
     {
@@ -3935,9 +3935,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marrón Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP020.webp"
     },
     {
@@ -3945,9 +3945,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marrón Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP021.webp"
     },
     {
@@ -3955,9 +3955,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético naranja Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP022.webp"
     },
     {
@@ -3965,9 +3965,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético naranja Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP023.webp"
     },
     {
@@ -3975,9 +3975,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético naranja Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP024.webp"
     },
     {
@@ -3985,9 +3985,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético bermellón Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP025.webp"
     },
     {
@@ -3995,9 +3995,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco satinado Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP006.webp"
     },
     {
@@ -4005,9 +4005,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco mate Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP007.webp"
     },
     {
@@ -4015,9 +4015,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco mate Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP008.webp"
     },
     {
@@ -4025,9 +4025,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético blanco mate Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP009.webp"
     },
     {
@@ -4035,9 +4035,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marfil champagne Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP010.webp"
     },
     {
@@ -4045,9 +4045,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marfil champagne Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP011.webp"
     },
     {
@@ -4055,9 +4055,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético marfil champagne Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP012.webp"
     },
     {
@@ -4065,9 +4065,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético amarillo Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP013.webp"
     },
     {
@@ -4075,9 +4075,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético amarillo Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP014.webp"
     },
     {
@@ -4085,9 +4085,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético bermellón Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP026.webp"
     },
     {
@@ -4095,9 +4095,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético bermellón Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP027.webp"
     },
     {
@@ -4105,9 +4105,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético verde inglés Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP028.webp"
     },
     {
@@ -4115,9 +4115,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético verde inglés Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP029.webp"
     },
     {
@@ -4125,9 +4125,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético verde inglés Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP030.webp"
     },
     {
@@ -4135,9 +4135,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético azul Traful Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP031.webp"
     },
     {
@@ -4145,9 +4145,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético azul Traful Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP032.webp"
     },
     {
@@ -4155,9 +4155,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético azul Traful Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP033.webp"
     },
     {
@@ -4165,9 +4165,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético azul marino Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP034.webp"
     },
     {
@@ -4175,9 +4175,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético azul marino Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP035.webp"
     },
     {
@@ -4185,9 +4185,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético azul marino Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP036.webp"
     },
     {
@@ -4195,9 +4195,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro brillante Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP037.webp"
     },
     {
@@ -4205,9 +4205,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro brillante Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP038.webp"
     },
     {
@@ -4215,9 +4215,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro brillante Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP039.webp"
     },
     {
@@ -4225,9 +4225,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro satinado Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP040.webp"
     },
     {
@@ -4235,9 +4235,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro satinado Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP041.webp"
     },
     {
@@ -4245,9 +4245,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro satinado Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP042.webp"
     },
     {
@@ -4255,9 +4255,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro mate Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP043.webp"
     },
     {
@@ -4265,9 +4265,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro mate Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP044.webp"
     },
     {
@@ -4275,9 +4275,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético negro mate Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP045.webp"
     },
     {
@@ -4285,9 +4285,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético gris espacial Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 16708.88,
-     "contado": 13809.89,
-     "contado_normal": 13809.89,
+     "lista": 17225.64,
+     "contado": 14236.99,
+     "contado_normal": 14236.99,
      "foto": "PSP046.webp"
     },
     {
@@ -4295,9 +4295,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético gris espacial Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 23848.35,
-     "contado": 19710.66,
-     "contado_normal": 19710.66,
+     "lista": 24585.92,
+     "contado": 20320.26,
+     "contado_normal": 20320.26,
      "foto": "PSP047.webp"
     },
     {
@@ -4305,9 +4305,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético gris espacial Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 83550.33,
-     "contado": 69054.35,
-     "contado_normal": 69054.35,
+     "lista": 86134.32,
+     "contado": 71190.02,
+     "contado_normal": 71190.02,
      "foto": "PSP048.webp"
     },
     {
@@ -4315,9 +4315,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético gris Triple Acción",
      "detalle": "1/2 l",
      "grupo": "pint",
-     "lista": 15595.77,
-     "contado": 12889.9,
-     "contado_normal": 12889.9,
+     "lista": 16078.11,
+     "contado": 13288.55,
+     "contado_normal": 13288.55,
      "foto": "PSP049.webp"
     },
     {
@@ -4325,9 +4325,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético gris Triple Acción",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 21681.76,
-     "contado": 17919.97,
-     "contado_normal": 17919.97,
+     "lista": 22352.32,
+     "contado": 18474.19,
+     "contado_normal": 18474.19,
      "foto": "PSP050.webp"
     },
     {
@@ -4335,9 +4335,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Esmalte sintético gris Triple Acción",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 71615.41,
-     "contado": 59190.14,
-     "contado_normal": 59190.14,
+     "lista": 73830.28,
+     "contado": 61020.73,
+     "contado_normal": 61020.73,
      "foto": "PSP051.webp"
     },
     {
@@ -4345,9 +4345,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos fibrada blanco",
      "detalle": "4 l",
      "grupo": "imp",
-     "lista": 45920.18,
-     "contado": 37953.03,
-     "contado_normal": 37953.03,
+     "lista": 47340.37,
+     "contado": 39126.82,
+     "contado_normal": 39126.82,
      "foto": "PMP001.webp",
      "destacado": 4
     },
@@ -4356,9 +4356,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos fibrada blanco",
      "detalle": "10 l",
      "grupo": "imp",
-     "lista": 105170.41,
-     "contado": 86923.34,
-     "contado_normal": 86923.34,
+     "lista": 108423.05,
+     "contado": 89611.65,
+     "contado_normal": 89611.65,
      "foto": "PMP002.webp"
     },
     {
@@ -4366,9 +4366,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos fibrada blanco",
      "detalle": "20 l",
      "grupo": "imp",
-     "lista": 197284.2,
-     "contado": 163055.39,
-     "contado_normal": 163055.39,
+     "lista": 203385.67,
+     "contado": 168098.25,
+     "contado_normal": 168098.25,
      "foto": "PMP003.webp"
     },
     {
@@ -4376,9 +4376,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos fibrada rojo",
      "detalle": "4 l",
      "grupo": "imp",
-     "lista": 45920.18,
-     "contado": 37953.03,
-     "contado_normal": 37953.03,
+     "lista": 47340.37,
+     "contado": 39126.82,
+     "contado_normal": 39126.82,
      "foto": "PMP004.webp"
     },
     {
@@ -4386,9 +4386,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos fibrada rojo",
      "detalle": "10 l",
      "grupo": "imp",
-     "lista": 105170.42,
-     "contado": 86923.35,
-     "contado_normal": 86923.35,
+     "lista": 108423.06,
+     "contado": 89611.66,
+     "contado_normal": 89611.66,
      "foto": "PMP005.webp"
     },
     {
@@ -4396,9 +4396,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos fibrada rojo",
      "detalle": "20 l",
      "grupo": "imp",
-     "lista": 197284.2,
-     "contado": 163055.39,
-     "contado_normal": 163055.39,
+     "lista": 203385.67,
+     "contado": 168098.25,
+     "contado_normal": 168098.25,
      "foto": "PMP006.webp"
     },
     {
@@ -4406,9 +4406,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida en pasta blanco",
      "detalle": "4 l",
      "grupo": "imp",
-     "lista": 46689.33,
-     "contado": 38588.73,
-     "contado_normal": 38588.73,
+     "lista": 48133.31,
+     "contado": 39782.18,
+     "contado_normal": 39782.18,
      "foto": "PMP007.webp",
      "destacado": 5
     },
@@ -4417,9 +4417,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida en pasta blanco",
      "detalle": "10 l",
      "grupo": "imp",
-     "lista": 109671.58,
-     "contado": 90643.56,
-     "contado_normal": 90643.56,
+     "lista": 113063.43,
+     "contado": 93446.92,
+     "contado_normal": 93446.92,
      "foto": "PMP008.webp"
     },
     {
@@ -4427,9 +4427,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida en pasta blanco",
      "detalle": "20 l",
      "grupo": "imp",
-     "lista": 210165.81,
-     "contado": 173702.04,
-     "contado_normal": 173702.04,
+     "lista": 216665.67,
+     "contado": 179074.17,
+     "contado_normal": 179074.17,
      "foto": "PMP009.webp"
     },
     {
@@ -4437,9 +4437,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida en pasta rojo",
      "detalle": "4 l",
      "grupo": "imp",
-     "lista": 46689.33,
-     "contado": 38588.73,
-     "contado_normal": 38588.73,
+     "lista": 48133.31,
+     "contado": 39782.18,
+     "contado_normal": 39782.18,
      "foto": "PMP010.webp"
     },
     {
@@ -4447,9 +4447,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida en pasta rojo",
      "detalle": "10 l",
      "grupo": "imp",
-     "lista": 109671.58,
-     "contado": 90643.56,
-     "contado_normal": 90643.56,
+     "lista": 113063.43,
+     "contado": 93446.92,
+     "contado_normal": 93446.92,
      "foto": "PMP011.webp"
     },
     {
@@ -4457,9 +4457,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida en pasta rojo",
      "detalle": "20 l",
      "grupo": "imp",
-     "lista": 210165.81,
-     "contado": 173702.04,
-     "contado_normal": 173702.04,
+     "lista": 216665.67,
+     "contado": 179074.17,
+     "contado_normal": 179074.17,
      "foto": "PMP012.webp"
     },
     {
@@ -4467,9 +4467,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 12499.19,
-     "contado": 10330.58,
-     "contado_normal": 10330.58,
+     "lista": 12885.75,
+     "contado": 10650.07,
+     "contado_normal": 10650.07,
      "foto": "PLP001.webp",
      "destacado": 0
     },
@@ -4478,9 +4478,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 41222.75,
-     "contado": 34070.6,
-     "contado_normal": 34070.6,
+     "lista": 42497.66,
+     "contado": 35124.31,
+     "contado_normal": 35124.31,
      "foto": "PLP002.webp"
     },
     {
@@ -4488,9 +4488,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 93714.6,
-     "contado": 77455.12,
-     "contado_normal": 77455.12,
+     "lista": 96612.94,
+     "contado": 79850.6,
+     "contado_normal": 79850.6,
      "foto": "PLP003.webp"
     },
     {
@@ -4498,9 +4498,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 173790.96,
-     "contado": 143638.23,
-     "contado_normal": 143638.23,
+     "lista": 179165.85,
+     "contado": 148080.58,
+     "contado_normal": 148080.58,
      "foto": "PLP004.webp"
     },
     {
@@ -4508,9 +4508,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior borgoña",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP001.webp",
      "destacado": 1
     },
@@ -4519,9 +4519,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior borgoña",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP002.webp"
     },
     {
@@ -4529,9 +4529,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior borgoña",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP003.webp"
     },
     {
@@ -4539,9 +4539,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior borgoña",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP004.webp"
     },
     {
@@ -4549,9 +4549,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rojo teja",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP005.webp"
     },
     {
@@ -4559,9 +4559,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rojo teja",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP006.webp"
     },
     {
@@ -4569,9 +4569,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rojo teja",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP007.webp"
     },
     {
@@ -4579,9 +4579,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rojo teja",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP008.webp"
     },
     {
@@ -4589,9 +4589,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior violeta",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP009.webp"
     },
     {
@@ -4599,9 +4599,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior violeta",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP010.webp"
     },
     {
@@ -4609,9 +4609,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior violeta",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP011.webp"
     },
     {
@@ -4619,9 +4619,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior violeta",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP012.webp"
     },
     {
@@ -4629,9 +4629,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior ocre",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP013.webp"
     },
     {
@@ -4639,9 +4639,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior ocre",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP014.webp"
     },
     {
@@ -4649,9 +4649,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior ocre",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP015.webp"
     },
     {
@@ -4659,9 +4659,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior ocre",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP016.webp"
     },
     {
@@ -4669,9 +4669,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior amarillo",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP017.webp"
     },
     {
@@ -4679,9 +4679,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior amarillo",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP018.webp"
     },
     {
@@ -4689,9 +4689,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior amarillo",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP019.webp"
     },
     {
@@ -4699,9 +4699,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior amarillo",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP020.webp"
     },
     {
@@ -4709,9 +4709,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior bermellón",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP021.webp"
     },
     {
@@ -4719,9 +4719,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior bermellón",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP022.webp"
     },
     {
@@ -4729,9 +4729,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior bermellón",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP023.webp"
     },
     {
@@ -4739,9 +4739,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior bermellón",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP024.webp"
     },
     {
@@ -4749,9 +4749,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior azul",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP025.webp"
     },
     {
@@ -4759,9 +4759,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior azul",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP026.webp"
     },
     {
@@ -4769,9 +4769,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior azul",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP027.webp"
     },
     {
@@ -4779,9 +4779,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior azul",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP028.webp"
     },
     {
@@ -4789,9 +4789,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior naranja",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP029.webp"
     },
     {
@@ -4799,9 +4799,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior naranja",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP030.webp"
     },
     {
@@ -4809,9 +4809,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior naranja",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP031.webp"
     },
     {
@@ -4819,9 +4819,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior naranja",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP032.webp"
     },
     {
@@ -4829,9 +4829,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior marrón",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP033.webp"
     },
     {
@@ -4839,9 +4839,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior marrón",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP034.webp"
     },
     {
@@ -4849,9 +4849,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior marrón",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP035.webp"
     },
     {
@@ -4859,9 +4859,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior marrón",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP036.webp"
     },
     {
@@ -4869,9 +4869,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde manzana",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP037.webp"
     },
     {
@@ -4879,9 +4879,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde manzana",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP038.webp"
     },
     {
@@ -4889,9 +4889,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde manzana",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP039.webp"
     },
     {
@@ -4899,9 +4899,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde manzana",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP040.webp"
     },
     {
@@ -4909,9 +4909,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde foresta",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP041.webp"
     },
     {
@@ -4919,9 +4919,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde foresta",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP042.webp"
     },
     {
@@ -4929,9 +4929,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde foresta",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP043.webp"
     },
     {
@@ -4939,9 +4939,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior verde foresta",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP044.webp"
     },
     {
@@ -4949,9 +4949,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris cemento",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP045.webp"
     },
     {
@@ -4959,9 +4959,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris cemento",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP046.webp"
     },
     {
@@ -4969,9 +4969,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris cemento",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP047.webp"
     },
     {
@@ -4979,9 +4979,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior negro",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP049.webp"
     },
     {
@@ -4989,9 +4989,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior negro",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP050.webp"
     },
     {
@@ -4999,9 +4999,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior negro",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP051.webp"
     },
     {
@@ -5009,9 +5009,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior negro",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP052.webp"
     },
     {
@@ -5019,9 +5019,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Revestimiento plástico textura media interior/exterior terracota",
      "detalle": "25 kg",
      "grupo": "pint",
-     "lista": 160019.61,
-     "contado": 132256.21,
-     "contado_normal": 132256.21,
+     "lista": 164968.58,
+     "contado": 136346.53,
+     "contado_normal": 136346.53,
      "foto": "PRP012.webp"
     },
     {
@@ -5029,9 +5029,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rosa",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP053.webp"
     },
     {
@@ -5039,9 +5039,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rosa",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP054.webp"
     },
     {
@@ -5049,9 +5049,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rosa",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP055.webp"
     },
     {
@@ -5059,9 +5059,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior rosa",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP056.webp"
     },
     {
@@ -5069,9 +5069,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior beige",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP057.webp"
     },
     {
@@ -5079,9 +5079,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior beige",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP058.webp"
     },
     {
@@ -5089,9 +5089,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior beige",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP059.webp"
     },
     {
@@ -5099,9 +5099,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior beige",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP060.webp"
     },
     {
@@ -5109,9 +5109,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior celeste oscuro",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP061.webp"
     },
     {
@@ -5119,9 +5119,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior celeste oscuro",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP062.webp"
     },
     {
@@ -5129,9 +5129,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior celeste oscuro",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP063.webp"
     },
     {
@@ -5139,9 +5139,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior celeste oscuro",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP064.webp"
     },
     {
@@ -5149,9 +5149,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 14836.98,
-     "contado": 12262.76,
-     "contado_normal": 12262.76,
+     "lista": 15295.85,
+     "contado": 12642.02,
+     "contado_normal": 12642.02,
      "foto": "LCP065.webp"
     },
     {
@@ -5159,9 +5159,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 50904.33,
-     "contado": 42072.43,
-     "contado_normal": 42072.43,
+     "lista": 52478.67,
+     "contado": 43373.62,
+     "contado_normal": 43373.62,
      "foto": "LCP066.webp"
     },
     {
@@ -5169,9 +5169,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 123736.7,
-     "contado": 102268.38,
-     "contado_normal": 102268.38,
+     "lista": 127563.54,
+     "contado": 105431.26,
+     "contado_normal": 105431.26,
      "foto": "LCP067.webp"
     },
     {
@@ -5179,9 +5179,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP068.webp"
     },
     {
@@ -5189,9 +5189,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex Premium interior/exterior gris cemento",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 229511.62,
-     "contado": 189691.35,
-     "contado_normal": 189691.35,
+     "lista": 236609.8,
+     "contado": 195558.0,
+     "contado_normal": 195558.0,
      "foto": "LCP072.webp"
     }
    ]
@@ -5203,7 +5203,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -5211,9 +5211,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida frentes blanca",
      "detalle": "10 l",
      "grupo": "imp",
-     "lista": 84632.35,
-     "contado": 69948.64,
-     "contado_normal": 69948.64,
+     "lista": 87249.8,
+     "contado": 72111.96,
+     "contado_normal": 72111.96,
      "foto": "PFA001.webp",
      "destacado": 5
     },
@@ -5222,9 +5222,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida frentes blanca",
      "detalle": "20 l",
      "grupo": "imp",
-     "lista": 164936.99,
-     "contado": 136320.42,
-     "contado_normal": 136320.42,
+     "lista": 170038.05,
+     "contado": 140536.45,
+     "contado_normal": 140536.45,
      "foto": "PFA002.webp"
     },
     {
@@ -5232,9 +5232,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex interior/exterior lavable",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 7434.25,
-     "contado": 6144.41,
-     "contado_normal": 6144.41,
+     "lista": 7664.17,
+     "contado": 6334.44,
+     "contado_normal": 6334.44,
      "foto": "PLT001.webp",
      "destacado": 1
     },
@@ -5243,9 +5243,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex interior/exterior lavable",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 28002.14,
-     "contado": 23143.77,
-     "contado_normal": 23143.77,
+     "lista": 28868.17,
+     "contado": 23859.54,
+     "contado_normal": 23859.54,
      "foto": "PLT002.webp"
     },
     {
@@ -5253,9 +5253,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex interior/exterior lavable",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 61400.39,
-     "contado": 50747.42,
-     "contado_normal": 50747.42,
+     "lista": 63299.34,
+     "contado": 52316.9,
+     "contado_normal": 52316.9,
      "foto": "PLT003.webp"
     },
     {
@@ -5263,9 +5263,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Látex interior/exterior lavable",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 106661.13,
-     "contado": 88155.42,
-     "contado_normal": 88155.42,
+     "lista": 109959.87,
+     "contado": 90881.83,
+     "contado_normal": 90881.83,
      "foto": "PLT004.webp"
     },
     {
@@ -5273,9 +5273,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Enduido interior/exterior",
      "detalle": "1 l",
      "grupo": "pint",
-     "lista": 6241.57,
-     "contado": 5158.66,
-     "contado_normal": 5158.66,
+     "lista": 6434.61,
+     "contado": 5318.21,
+     "contado_normal": 5318.21,
      "foto": "PET001.webp",
      "destacado": 0
     },
@@ -5284,9 +5284,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Enduido interior/exterior",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 18504.71,
-     "contado": 15294.14,
-     "contado_normal": 15294.14,
+     "lista": 19077.02,
+     "contado": 15767.15,
+     "contado_normal": 15767.15,
      "foto": "PET002.webp"
     },
     {
@@ -5294,9 +5294,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Enduido interior/exterior",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 38958.89,
-     "contado": 32199.52,
-     "contado_normal": 32199.52,
+     "lista": 40163.78,
+     "contado": 33195.36,
+     "contado_normal": 33195.36,
      "foto": "PET003.webp"
     },
     {
@@ -5304,9 +5304,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Enduido interior/exterior",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 73051.33,
-     "contado": 60376.92,
-     "contado_normal": 60376.92,
+     "lista": 75310.61,
+     "contado": 62244.21,
+     "contado_normal": 62244.21,
      "foto": "PET004.webp"
     },
     {
@@ -5314,9 +5314,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Masilla para placas de yeso",
      "detalle": "6 kg",
      "grupo": "pint",
-     "lista": 13779.77,
-     "contado": 11388.98,
-     "contado_normal": 11388.98,
+     "lista": 14205.96,
+     "contado": 11741.23,
+     "contado_normal": 11741.23,
      "foto": "CMT002.webp",
      "destacado": 3
     },
@@ -5325,9 +5325,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Masilla para placas de yeso",
      "detalle": "32 kg",
      "grupo": "pint",
-     "lista": 57175.12,
-     "contado": 47255.24,
-     "contado_normal": 47255.24,
+     "lista": 58943.45,
+     "contado": 48716.76,
+     "contado_normal": 48716.76,
      "foto": "CMT003.webp"
     },
     {
@@ -5335,9 +5335,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Masilla para placas de yeso",
      "detalle": "15 kg",
      "grupo": "pint",
-     "lista": 30127.34,
-     "contado": 24900.25,
-     "contado_normal": 24900.25,
+     "lista": 31059.12,
+     "contado": 25670.37,
+     "contado_normal": 25670.37,
      "foto": "CMT004.webp"
     },
     {
@@ -5345,9 +5345,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta blanco",
      "detalle": "1 kg",
      "grupo": "imp",
-     "lista": 10589.8,
-     "contado": 8752.47,
-     "contado_normal": 8752.47,
+     "lista": 10917.32,
+     "contado": 9023.17,
+     "contado_normal": 9023.17,
      "foto": "PMT001.webp",
      "destacado": 2
     },
@@ -5356,9 +5356,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta blanco",
      "detalle": "4 kg",
      "grupo": "imp",
-     "lista": 33396.9,
-     "contado": 27602.54,
-     "contado_normal": 27602.54,
+     "lista": 34429.77,
+     "contado": 28456.21,
+     "contado_normal": 28456.21,
      "foto": "PMT002.webp"
     },
     {
@@ -5366,9 +5366,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta blanco",
      "detalle": "10 kg",
      "grupo": "imp",
-     "lista": 82381.26,
-     "contado": 68088.11,
-     "contado_normal": 68088.11,
+     "lista": 84929.09,
+     "contado": 70193.89,
+     "contado_normal": 70193.89,
      "foto": "PMT003.webp"
     },
     {
@@ -5376,9 +5376,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta blanco",
      "detalle": "20 kg",
      "grupo": "imp",
-     "lista": 154642.52,
-     "contado": 127812.04,
-     "contado_normal": 127812.04,
+     "lista": 159425.2,
+     "contado": 131764.92,
+     "contado_normal": 131764.92,
      "foto": "PMT004.webp"
     },
     {
@@ -5386,9 +5386,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta rojo",
      "detalle": "1 kg",
      "grupo": "imp",
-     "lista": 10589.8,
-     "contado": 8752.47,
-     "contado_normal": 8752.47,
+     "lista": 10917.32,
+     "contado": 9023.17,
+     "contado_normal": 9023.17,
      "foto": "PMT005.webp"
     },
     {
@@ -5396,9 +5396,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta rojo",
      "detalle": "4 kg",
      "grupo": "imp",
-     "lista": 33396.9,
-     "contado": 27602.54,
-     "contado_normal": 27602.54,
+     "lista": 34429.77,
+     "contado": 28456.21,
+     "contado_normal": 28456.21,
      "foto": "PMT006.webp"
     },
     {
@@ -5406,9 +5406,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta rojo",
      "detalle": "10 kg",
      "grupo": "imp",
-     "lista": 82381.32,
-     "contado": 68088.16,
-     "contado_normal": 68088.16,
+     "lista": 84929.15,
+     "contado": 70193.94,
+     "contado_normal": 70193.94,
      "foto": "PMT007.webp"
     },
     {
@@ -5416,9 +5416,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana líquida techos en pasta rojo",
      "detalle": "20 kg",
      "grupo": "imp",
-     "lista": 154642.52,
-     "contado": 127812.04,
-     "contado_normal": 127812.04,
+     "lista": 159425.2,
+     "contado": 131764.92,
+     "contado_normal": 131764.92,
      "foto": "PMT008.webp"
     },
     {
@@ -5426,9 +5426,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Fijador sellador al agua",
      "detalle": "4 l",
      "grupo": "pint",
-     "lista": 17072.51,
-     "contado": 14110.43,
-     "contado_normal": 14110.43,
+     "lista": 17600.52,
+     "contado": 14546.83,
+     "contado_normal": 14546.83,
      "foto": "PFT002.webp",
      "destacado": 4
     },
@@ -5437,9 +5437,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Fijador sellador al agua",
      "detalle": "10 l",
      "grupo": "pint",
-     "lista": 38769.34,
-     "contado": 32042.86,
-     "contado_normal": 32042.86,
+     "lista": 39968.37,
+     "contado": 33033.86,
+     "contado_normal": 33033.86,
      "foto": "PFT003.webp"
     },
     {
@@ -5447,9 +5447,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Fijador sellador al agua",
      "detalle": "20 l",
      "grupo": "pint",
-     "lista": 71678.93,
-     "contado": 59242.64,
-     "contado_normal": 59242.64,
+     "lista": 73895.77,
+     "contado": 61074.86,
+     "contado_normal": 61074.86,
      "foto": "PFT004.webp"
     }
    ]
@@ -5461,7 +5461,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -5480,9 +5480,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana asfáltica funda verde Geotrans",
      "detalle": "10 m · 40 kg",
      "grupo": "imp",
-     "lista": 137557.8,
-     "contado": 113691.52,
-     "contado_normal": 113691.52,
+     "lista": 141786.04,
+     "contado": 117186.16,
+     "contado_normal": 117186.16,
      "foto": "CMM005.webp"
     },
     {
@@ -5490,9 +5490,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana asfáltica funda verde Geotrans",
      "detalle": "10 m · 36 kg",
      "grupo": "imp",
-     "lista": 116019.95,
-     "contado": 95890.49,
-     "contado_normal": 95890.49,
+     "lista": 119583.5,
+     "contado": 98835.76,
+     "contado_normal": 98835.76,
      "foto": "CMM006.webp",
      "destacado": 3
     },
@@ -5501,9 +5501,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pintura asfáltica aluminizada",
      "detalle": "1 l",
      "grupo": "imp",
-     "lista": 14386.68,
-     "contado": 11890.59,
-     "contado_normal": 11890.59,
+     "lista": 15677.82,
+     "contado": 12957.72,
+     "contado_normal": 12957.72,
      "foto": "PAM001.webp",
      "destacado": 0
     },
@@ -5512,9 +5512,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Emulsión asfáltica tacho",
      "detalle": "18 l",
      "grupo": "imp",
-     "lista": 40303.37,
-     "contado": 33310.74,
-     "contado_normal": 33310.74,
+     "lista": 39944.17,
+     "contado": 33013.86,
+     "contado_normal": 33013.86,
      "foto": "PEM002.webp",
      "destacado": 1
     },
@@ -5523,9 +5523,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana asfáltica bajo piso funda azul",
      "detalle": "10 m · 35 kg",
      "grupo": "imp",
-     "lista": 83682.0,
-     "contado": 69163.17,
-     "contado_normal": 69163.17,
+     "lista": 86241.63,
+     "contado": 71278.7,
+     "contado_normal": 71278.7,
      "foto": "CMM007.webp",
      "destacado": 2
     },
@@ -5534,9 +5534,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Membrana asfáltica bajo piso funda azul",
      "detalle": "10 m · 40 kg",
      "grupo": "imp",
-     "lista": 93515.21,
-     "contado": 77290.32,
-     "contado_normal": 77290.32,
+     "lista": 96374.56,
+     "contado": 79653.57,
+     "contado_normal": 79653.57,
      "foto": "CMM008.webp"
     }
    ]
@@ -5548,7 +5548,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -5556,9 +5556,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque chato multicapa con equipamiento",
      "detalle": "600 l",
      "grupo": "tan",
-     "lista": 497205.03,
-     "contado": 410939.96,
-     "contado_normal": 410939.96,
+     "lista": 513778.53,
+     "contado": 424637.96,
+     "contado_normal": 424637.96,
      "foto": "TNQ002.webp",
      "destacado": 3
     },
@@ -5567,9 +5567,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa con equipamiento arena",
      "detalle": "1100 l",
      "grupo": "tan",
-     "lista": 568751.82,
-     "contado": 470073.38,
-     "contado_normal": 470073.38,
+     "lista": 587710.22,
+     "contado": 485742.5,
+     "contado_normal": 485742.5,
      "foto": "TNQ003.webp"
     },
     {
@@ -5577,9 +5577,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa con equipamiento",
      "detalle": "2750 l",
      "grupo": "tan",
-     "lista": 1220688.93,
-     "contado": 1008899.4,
-     "contado_normal": 1008899.4,
+     "lista": 1261378.56,
+     "contado": 1042529.38,
+     "contado_normal": 1042529.38,
      "foto": "TNQ004.webp",
      "destacado": 10
     },
@@ -5588,9 +5588,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa con equipamiento",
      "detalle": "400 l",
      "grupo": "tan",
-     "lista": 328954.13,
-     "contado": 271880.59,
-     "contado_normal": 271880.59,
+     "lista": 339919.26,
+     "contado": 280943.27,
+     "contado_normal": 280943.27,
      "foto": "TNQ005.webp",
      "destacado": 0
     },
@@ -5599,9 +5599,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa con equipamiento",
      "detalle": "600 l",
      "grupo": "tan",
-     "lista": 398555.27,
-     "contado": 329405.93,
-     "contado_normal": 329405.93,
+     "lista": 411840.44,
+     "contado": 340386.12,
+     "contado_normal": 340386.12,
      "foto": "TNQ006.webp"
     },
     {
@@ -5609,9 +5609,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa con equipamiento",
      "detalle": "850 l",
      "grupo": "tan",
-     "lista": 496953.96,
-     "contado": 410732.45,
-     "contado_normal": 410732.45,
+     "lista": 513519.09,
+     "contado": 424423.53,
+     "contado_normal": 424423.53,
      "foto": "TNQ007.webp"
     },
     {
@@ -5619,9 +5619,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cisterna azul con equipamiento completo",
      "detalle": "400 l",
      "grupo": "tan",
-     "lista": 378297.25,
-     "contado": 312662.68,
-     "contado_normal": 312662.68,
+     "lista": 390907.15,
+     "contado": 323084.76,
+     "contado_normal": 323084.76,
      "foto": "CIT001.webp",
      "destacado": 1
     },
@@ -5630,9 +5630,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cisterna azul con equipamiento completo",
      "detalle": "600 l",
      "grupo": "tan",
-     "lista": 458338.56,
-     "contado": 378816.82,
-     "contado_normal": 378816.82,
+     "lista": 473616.51,
+     "contado": 391444.05,
+     "contado_normal": 391444.05,
      "foto": "CIT002.webp"
     },
     {
@@ -5640,9 +5640,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cisterna azul con equipamiento completo",
      "detalle": "850 l",
      "grupo": "tan",
-     "lista": 530675.83,
-     "contado": 438603.57,
-     "contado_normal": 438603.57,
+     "lista": 548365.03,
+     "contado": 453223.69,
+     "contado_normal": 453223.69,
      "foto": "CIT003.webp"
     },
     {
@@ -5650,9 +5650,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cisterna azul con equipamiento completo",
      "detalle": "1100 l",
      "grupo": "tan",
-     "lista": 654064.6,
-     "contado": 540584.39,
-     "contado_normal": 540584.39,
+     "lista": 675866.75,
+     "contado": 558603.87,
+     "contado_normal": 558603.87,
      "foto": "CIT004.webp"
     },
     {
@@ -5660,9 +5660,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cisterna azul con equipamiento completo",
      "detalle": "2750 l",
      "grupo": "tan",
-     "lista": 1403792.27,
-     "contado": 1160234.31,
-     "contado_normal": 1160234.31,
+     "lista": 1450585.34,
+     "contado": 1198908.78,
+     "contado_normal": 1198908.78,
      "foto": "CIT005.webp",
      "destacado": 11
     },
@@ -5671,9 +5671,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cisterna azul abovedada con equipamiento completo",
      "detalle": "1250 l",
      "grupo": "tan",
-     "lista": 766700.19,
-     "contado": 633677.71,
-     "contado_normal": 633677.71,
+     "lista": 792256.86,
+     "contado": 654800.3,
+     "contado_normal": 654800.3,
      "foto": "CIT006.webp",
      "destacado": 7
     },
@@ -5682,9 +5682,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque chato multicapa con equipamiento",
      "detalle": "1100 l",
      "grupo": "tan",
-     "lista": 656350.01,
-     "contado": 542473.28,
-     "contado_normal": 542473.28,
+     "lista": 678228.35,
+     "contado": 560555.73,
+     "contado_normal": 560555.73,
      "foto": "TNQ012.webp",
      "destacado": 6
     },
@@ -5693,9 +5693,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque vertical agroindustrial negro",
      "detalle": "5750 l",
      "grupo": "agro",
-     "lista": 3504091.97,
-     "contado": 2896132.01,
-     "contado_normal": 2896132.01,
+     "lista": 3801939.68,
+     "contado": 3142303.14,
+     "contado_normal": 3142303.14,
      "foto": "STG001.webp"
     },
     {
@@ -5703,9 +5703,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque vertical agroindustrial negro",
      "detalle": "8000 l",
      "grupo": "agro",
-     "lista": 4891760.14,
-     "contado": 4043039.76,
-     "contado_normal": 4043039.76,
+     "lista": 5307559.58,
+     "contado": 4386698.0,
+     "contado_normal": 4386698.0,
      "foto": "STG003.webp"
     },
     {
@@ -5713,9 +5713,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque vertical agroindustrial negro",
      "detalle": "11000 l",
      "grupo": "agro",
-     "lista": 7186613.83,
-     "contado": 5939736.33,
-     "contado_normal": 5939736.33,
+     "lista": 7797476.03,
+     "contado": 6444613.94,
+     "contado_normal": 6444613.94,
      "foto": "STG004.webp"
     },
     {
@@ -5723,9 +5723,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque vertical agroindustrial negro",
      "detalle": "15000 l",
      "grupo": "agro",
-     "lista": 9342278.37,
-     "contado": 7721393.07,
-     "contado_normal": 7721393.07,
+     "lista": 10136371.82,
+     "contado": 8377711.31,
+     "contado_normal": 8377711.31,
      "foto": "STG005.webp"
     },
     {
@@ -5733,9 +5733,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque vertical agroindustrial negro",
      "detalle": "26000 l",
      "grupo": "agro",
-     "lista": 20527896.97,
-     "contado": 16966306.85,
-     "contado_normal": 16966306.85,
+     "lista": 15966274.04,
+     "contado": 13196125.5,
+     "contado_normal": 13196125.5,
      "foto": "STG006.webp"
     },
     {
@@ -5743,9 +5743,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque vertical agroindustrial negro",
      "detalle": "23000 l",
      "grupo": "agro",
-     "lista": 17725662.14,
-     "contado": 14650259.76,
-     "contado_normal": 14650259.76,
+     "lista": 13791575.03,
+     "contado": 11398736.76,
+     "contado_normal": 11398736.76,
      "foto": "STG007.webp"
     },
     {
@@ -5753,9 +5753,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa cuadrado con equipamiento",
      "detalle": "600 l",
      "grupo": "tan",
-     "lista": 628559.02,
-     "contado": 519504.03,
-     "contado_normal": 519504.03,
+     "lista": 649510.98,
+     "contado": 536820.82,
+     "contado_normal": 536820.82,
      "foto": "TNQ013.webp",
      "destacado": 5
     },
@@ -5764,9 +5764,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cámara séptica",
      "detalle": "1250 l",
      "grupo": "sept",
-     "lista": 795924.4,
-     "contado": 657831.52,
-     "contado_normal": 657831.52,
+     "lista": 822455.21,
+     "contado": 679759.23,
+     "contado_normal": 679759.23,
      "foto": "STC002.webp",
      "destacado": 8
     },
@@ -5775,9 +5775,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa con equipamiento negro",
      "detalle": "1100 l",
      "grupo": "tan",
-     "lista": 540314.23,
-     "contado": 446569.71,
-     "contado_normal": 446569.71,
+     "lista": 558324.71,
+     "contado": 461455.37,
+     "contado_normal": 461455.37,
      "foto": "TNQ014.webp",
      "destacado": 4
     },
@@ -5786,9 +5786,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque delgado multicapa con equipamiento",
      "detalle": "500 l",
      "grupo": "tan",
-     "lista": 417324.58,
-     "contado": 344918.77,
-     "contado_normal": 344918.77,
+     "lista": 431235.4,
+     "contado": 356416.06,
+     "contado_normal": 356416.06,
      "foto": "TNQ015.webp",
      "destacado": 2
     },
@@ -5797,9 +5797,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Tanque multicapa cuadrado con equipamiento",
      "detalle": "1000 l",
      "grupo": "tan",
-     "lista": 917970.11,
-     "contado": 758702.3,
-     "contado_normal": 758702.3,
+     "lista": 948569.11,
+     "contado": 783992.37,
+     "contado_normal": 783992.37,
      "foto": "TNQ016.webp",
      "destacado": 9
     }
@@ -5861,7 +5861,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6425,7 +6425,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6433,9 +6433,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bidet 3 agujeros Mónaco",
      "detalle": "",
      "grupo": "san",
-     "lista": 212901.32,
-     "contado": 175962.94,
-     "contado_normal": 175962.94,
+     "lista": 215366.4,
+     "contado": 178000.33,
+     "contado_normal": 178000.33,
      "foto": "LRM001.webp",
      "destacado": 2
     },
@@ -6444,9 +6444,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bidet 1 agujero Mónaco",
      "detalle": "",
      "grupo": "san",
-     "lista": 212901.32,
-     "contado": 175962.94,
-     "contado_normal": 175962.94,
+     "lista": 215366.4,
+     "contado": 178000.33,
+     "contado_normal": 178000.33,
      "foto": "LRM002.webp",
      "destacado": 3
     },
@@ -6455,9 +6455,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Inodoro corto Mónaco",
      "detalle": "",
      "grupo": "san",
-     "lista": 275062.03,
-     "contado": 227338.77,
-     "contado_normal": 227338.77,
+     "lista": 278246.85,
+     "contado": 229971.02,
+     "contado_normal": 229971.02,
      "foto": "LRM006.webp",
      "destacado": 0
     },
@@ -6466,9 +6466,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Depósito apoyo Mónaco",
      "detalle": "",
      "grupo": "san",
-     "lista": 265243.7,
-     "contado": 219223.92,
-     "contado_normal": 219223.92,
+     "lista": 268314.84,
+     "contado": 221762.22,
+     "contado_normal": 221762.22,
      "foto": "LRM009.webp",
      "destacado": 1
     }
@@ -6481,7 +6481,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 23/11/2026",
+   "pres": "Lista consumidor final de PalJet al 15/12/2026",
    "desde": "2026-11-29",
    "productos": [
     {
