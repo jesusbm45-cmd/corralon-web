@@ -116,10 +116,13 @@
       pr.appendChild(an);
     }
     pr.appendChild(crear('p', 'd', pesos(o.precio)));
+    if (o.antes && o.antes > o.precio) pr.appendChild(crear('p', 'producto__ahorro', 'Ahorrás ' + pesos(Math.round(o.antes) - Math.round(o.precio))));
     // Cuotas con Mercado Pago sobre el precio de lista (3 cuotas −9,94 %, 6 cuotas −5,20 %; no se suman al 23%)
     if (o.lista && o.cuotas) {
       var cu = crear('p', 'producto__cuotas');
-      cu.appendChild(crear('span', 'producto__antes-lab', 'Con Mercado Pago'));
+      var mpl = crear('span', 'producto__mp'), mpi = document.createElement('img');
+      mpi.src = 'assets/img/pagos/mercado-pago.png'; mpi.alt = 'Mercado Pago'; mpi.width = 276; mpi.height = 71; mpi.loading = 'lazy';
+      mpl.appendChild(mpi); cu.appendChild(mpl);
       cu.appendChild(crear('span', 'producto__cuota', '3 cuotas de ' + pesos(Math.ceil(o.lista * 0.9006 / 3))));
       cu.appendChild(crear('span', 'producto__cuota', '6 cuotas de ' + pesos(Math.ceil(o.lista * 0.948 / 6))));
       pr.appendChild(cu);

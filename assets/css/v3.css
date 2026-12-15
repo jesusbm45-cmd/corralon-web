@@ -719,3 +719,21 @@ ul,ol{padding:0;list-style:none}
   .vidriera-rubros{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1 * max(16px, env(safe-area-inset-left, 0px)));padding:0 max(16px, env(safe-area-inset-left, 0px)) 6px;scrollbar-width:thin}
   .vidriera-rubros__tab{flex:0 0 auto;font-size:15px;padding:8px 12px}
 }
+
+/* 15/12 (Jesús: «destacá más el descuento y los precios», logo de Mercado Pago) */
+.producto__chip{font-size:22px;padding:8px 14px;line-height:1}
+.producto__precio .d{font-size:54px;line-height:1;padding:8px 10px 4px}
+.producto__antes{font-size:17px;color:var(--negro)}
+.producto__antes-lab{font-size:14px}
+.producto__ahorro{justify-self:start;background:var(--rojo);color:var(--blanco);font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:18px;padding:4px 10px}
+.producto__cuotas{font-size:15px;gap:3px;margin-top:4px}
+.producto__mp{display:block;margin-bottom:2px}
+.producto__cuotas .producto__mp img{height:24px;width:auto;display:block}
+@media (max-width:700px){
+  .producto__chip{font-size:14px;padding:6px 7px;letter-spacing:.02em}
+  .producto__marca{height:26px;padding:6px 7px}
+  .producto__foto .producto__marca img{max-width:64px}
+  .producto__precio .d{font-size:40px}
+  .producto__ahorro{font-size:16px}
+  .producto__cuotas .producto__mp img{height:20px}
+}
