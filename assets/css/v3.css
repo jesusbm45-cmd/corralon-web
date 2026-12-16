@@ -737,3 +737,9 @@ ul,ol{padding:0;list-style:none}
   .producto__ahorro{font-size:16px}
   .producto__cuotas .producto__mp img{height:20px}
 }
+
+/* 15/12: tarjetas con precio, un poco más de presencia */
+.producto{transition:box-shadow .2s ease,transform .2s ease}
+@media (hover:hover){.producto:hover{box-shadow:var(--sombra-suave);transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.producto{transition:none}.producto:hover{transform:none}}
+#elegidos .encabezado,#marcas .encabezado{margin-bottom:8px}
