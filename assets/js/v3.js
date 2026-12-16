@@ -209,8 +209,22 @@
     vid.id = 'vidriera-panel';
     vid.setAttribute('role', 'tabpanel');
     vid.parentNode.insertBefore(ver, vid.nextSibling);
+    // Destacados de la semana (los arma elegidos.js en [data-elegidos]): primera pestaña
+    var dest = document.querySelector('[data-elegidos]');
+    if (dest && dest.children.length) { rubros.unshift({ r: { id: 'destacados', nombre: 'Destacados' }, dest: true }); dest.setAttribute('role', 'tabpanel'); dest.id = 'vidriera-destacados'; }
+    else if (dest) dest.hidden = true;
     var mostrar = function (i, foco) {
       var x = rubros[i];
+      if (dest) dest.hidden = !x.dest;
+      vid.hidden = !!x.dest;
+      if (x.dest) {
+        verA.textContent = 'Ver todos los precios'; verA.href = 'precios.html';
+        if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
+          b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1;
+          if (j === i) { dest.setAttribute('aria-labelledby', b.id); if (foco) b.focus(); }
+        });
+        return;
+      }
       vid.innerHTML = '';
       x.items.forEach(function (e) { var t = tarjetaBC(e); t.classList.add('visto'); vid.appendChild(t); });
       verA.textContent = 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
@@ -228,7 +242,7 @@
       rubros.forEach(function (x, i) {
         var b = crear('button', 'vidriera-rubros__tab', x.r.nombre);
         b.type = 'button'; b.id = 'vr-' + x.r.id;
-        b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'vidriera-panel');
+        b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', x.dest ? 'vidriera-destacados' : 'vidriera-panel');
         b.addEventListener('click', function () { mostrar(i); });
         b.addEventListener('keydown', function (ev) {
           var n = ev.key === 'ArrowRight' ? i + 1 : ev.key === 'ArrowLeft' ? i - 1 : null;
