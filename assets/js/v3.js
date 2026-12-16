@@ -102,10 +102,16 @@
     }
     var img = document.createElement('img');
     img.src = o.img; img.alt = o.nombre + ' ' + o.marca; img.width = 400; img.height = 400; img.loading = 'lazy';
-    foto.appendChild(img); a.appendChild(foto);
+    if (o.ver) { // 15/12: la foto y el nombre abren el detalle del artículo en precios.html
+      var fl = crear('a', 'producto__foto-link'); fl.href = o.ver; fl.setAttribute('aria-label', 'Ver detalle: ' + o.nombre);
+      fl.appendChild(img); foto.appendChild(fl);
+    } else foto.appendChild(img);
+    a.appendChild(foto);
     var c = crear('div', 'producto__cuerpo');
     c.appendChild(crear('p', 'lab producto__cat', o.cat));
-    c.appendChild(crear('h3', 'producto__nombre', o.nombre));
+    var h3 = crear('h3', 'producto__nombre');
+    if (o.ver) { var nl = crear('a', null, o.nombre); nl.href = o.ver; h3.appendChild(nl); } else h3.textContent = o.nombre;
+    c.appendChild(h3);
     if (o.detalle) c.appendChild(crear('p', 'producto__detalle', o.detalle));
     var pr = crear('div', 'producto__precio');
     pr.appendChild(crear('p', 'lab', o.rotulo));
@@ -189,6 +195,7 @@
         marca: m.nombre, logo: LOGOS[m.id],
         chip: nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
+        ver: 'precios.html?art=' + encodeURIComponent(p.codigo),
         antes: nav != null ? p.contado_normal : bc ? p.contado_normal : null,
         msj: 'Hola Don Coco, quiero consultar por ' + p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + ' ' + m.nombre + ' (cód. ' + p.codigo + '). ' +
           (nav != null ? 'Precio de Navidad: ' : bc ? 'Precio Black Coco: ' : liq ? 'Precio de liquidación: ' : 'Precio: ') + pesos(precio) + ' de contado o transferencia.'

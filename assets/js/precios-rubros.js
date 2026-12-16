@@ -119,7 +119,7 @@
   function precio(p, clase) {
     var m = p._m;
     var caja = crear('div', clase);
-    caja.appendChild(crear('p', 'lab', deLista(m) ? 'Contado o transf.' : 'Liquidación'));
+    caja.appendChild(crear('p', 'lab', p._nav != null ? 'Precio de Navidad · 14 al 26/12' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
     if (esPromo(p) && p.contado_normal && p.contado_normal > contado(p)) {
       var antes = crear('p', 'precio__antes');
       antes.appendChild(crear('span', 'precio__antes-lab', 'Antes '));
@@ -585,6 +585,13 @@
     filtrar();
   } else {
     mostrar(inicial);
+  }
+  // 15/12: precios.html?art=CÓDIGO (desde las tarjetas del inicio) abre el detalle de ese artículo
+  var art = (location.search.match(/[?&]art=([^&]+)/) || [])[1];
+  if (art) {
+    art = decodeURIComponent(art);
+    var pa = todos.filter(function (q) { return q.codigo === art; })[0];
+    if (pa) setTimeout(function () { abrirFoto(pa); }, 0);
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-bc-total]'), function (el) { el.textContent = todos.length; });
   Array.prototype.forEach.call(document.querySelectorAll('[data-cat-rubros]'), function (el) { el.textContent = RUBROS.length; });

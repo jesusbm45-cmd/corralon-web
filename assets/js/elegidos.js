@@ -63,10 +63,13 @@
     } else foto.appendChild(crear('span', 'producto__marca producto__marca--texto', m.nombre));
     var img = document.createElement('img');
     img.src = 'assets/img/black-coco/' + p.foto; img.alt = p.nombre + ' ' + m.nombre; img.width = 400; img.height = 400; img.loading = 'lazy';
-    foto.appendChild(img); a.appendChild(foto);
+    var ver = 'precios.html?art=' + encodeURIComponent(p.codigo);
+    var fl = crear('a', 'producto__foto-link'); fl.href = ver; fl.setAttribute('aria-label', 'Ver detalle: ' + p.nombre);
+    fl.appendChild(img); foto.appendChild(fl); a.appendChild(foto);
     var c = crear('div', 'producto__cuerpo');
     c.appendChild(crear('p', 'lab producto__cat', grupo(p.grupo)));
-    c.appendChild(crear('h3', 'producto__nombre', p.nombre));
+    var h3 = crear('h3', 'producto__nombre'), nl = crear('a', null, p.nombre); nl.href = ver; h3.appendChild(nl);
+    c.appendChild(h3);
     if (p.detalle) c.appendChild(crear('p', 'producto__detalle', p.detalle));
     var pr = crear('div', 'producto__precio');
     pr.appendChild(crear('p', 'lab', nav != null ? 'Precio de Navidad · 14 al 26/12' : liq ? 'Liquidación' : 'Contado o transf.'));

@@ -743,3 +743,7 @@ ul,ol{padding:0;list-style:none}
 @media (hover:hover){.producto:hover{box-shadow:0 10px 30px rgba(20,20,20,.12);transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.producto{transition:none}.producto:hover{transform:none}}
 #elegidos .encabezado,#marcas .encabezado{margin-bottom:8px}
+
+.producto__foto-link{display:block;cursor:zoom-in}
+.producto__nombre a{color:inherit;text-decoration:none}
+.producto__nombre a:hover,.producto__nombre a:focus-visible{text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px}
