@@ -740,6 +740,6 @@ ul,ol{padding:0;list-style:none}
 
 /* 15/12: tarjetas con precio, un poco más de presencia */
 .producto{transition:box-shadow .2s ease,transform .2s ease}
-@media (hover:hover){.producto:hover{box-shadow:var(--sombra-suave);transform:translateY(-3px)}}
+@media (hover:hover){.producto:hover{box-shadow:0 10px 30px rgba(20,20,20,.12);transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){.producto{transition:none}.producto:hover{transform:none}}
 #elegidos .encabezado,#marcas .encabezado{margin-bottom:8px}
