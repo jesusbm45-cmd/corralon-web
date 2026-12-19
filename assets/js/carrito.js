@@ -12,6 +12,8 @@
   var WA_DANTE = '5493874452416';
   var CUOTAS = [[3, 0.9006], [6, 0.948]];   // Mercado Pago sobre el precio de lista (igual que la lista de precios)
   var items = [];
+  var pago = 'contado';
+  try { pago = localStorage.getItem(CLAVE + '-pago') || 'contado'; } catch (e) {}
 
   try { items = JSON.parse(localStorage.getItem(CLAVE) || '[]') || []; } catch (e) { items = []; }
   if (!Array.isArray(items)) items = [];
@@ -98,7 +100,7 @@
       }
       var tx = crear('div', 'carrito__tx');
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
-      tx.appendChild(crear('p', 'carrito__meta', it.marca + ' · Cód. ' + it.codigo + ' · ' + pesos(it.precio) + ' c/u'));
+      tx.appendChild(crear('p', 'carrito__meta', it.marca + ' · Cód. ' + it.codigo + ' · ' + pesos(it.precio) + ' c/u de contado'));
       var cant = crear('div', 'carrito__cant');
       var menos = crear('button', 'carrito__mas-menos', '−'); menos.type = 'button';
       menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
@@ -117,17 +119,32 @@
       lista.appendChild(li);
     });
 
-    var tot = crear('div', 'carrito__total');
-    tot.appendChild(crear('span', 'carrito__total-lab', 'Total de contado o transferencia'));
-    tot.appendChild(crear('span', 'carrito__total-n', pesos(total('precio'))));
-    pie.appendChild(tot);
+    // Forma de pago: el cliente ve cómo le queda el total en cuotas (Mercado Pago, sobre el precio de lista)
     var lis = total('lista');
-    if (lis) {
-      var cu = crear('p', 'carrito__cuotas');
-      cu.textContent = 'Con Mercado Pago, sobre el precio de lista (' + pesos(lis) + '): ' +
-        CUOTAS.map(function (c) { return c[0] + ' cuotas de ' + pesos(Math.ceil(lis * c[1] / c[0])); }).join(' · ') + '.';
-      pie.appendChild(cu);
-    }
+    var opciones = [{ id: 'contado', txt: 'Contado o transferencia', total: total('precio'), cuotas: 1 }];
+    if (lis) CUOTAS.forEach(function (c) { opciones.push({ id: 'mp' + c[0], txt: c[0] + ' cuotas con Mercado Pago', total: Math.ceil(lis * c[1] / c[0]) * c[0], cuotas: c[0] }); });
+    if (!opciones.some(function (o) { return o.id === pago; })) pago = 'contado';
+    var grupo = crear('fieldset', 'carrito__pago');
+    grupo.appendChild(crear('legend', 'carrito__pago-tit', 'Cómo pagás'));
+    opciones.forEach(function (o) {
+      var lab = crear('label', 'carrito__op' + (o.id === pago ? ' carrito__op--activa' : ''));
+      var r = document.createElement('input');
+      r.type = 'radio'; r.name = 'carrito-pago'; r.value = o.id; r.checked = o.id === pago;
+      r.addEventListener('change', function () { pago = o.id; try { localStorage.setItem(CLAVE + '-pago', pago); } catch (e) {} pintar(); });
+      lab.appendChild(r);
+      var tx = crear('span', 'carrito__op-tx');
+      tx.appendChild(crear('span', 'carrito__op-nom', o.txt));
+      tx.appendChild(crear('span', 'carrito__op-det', o.cuotas > 1 ? o.cuotas + ' × ' + pesos(o.total / o.cuotas) + ' · total ' + pesos(o.total) : 'Total ' + pesos(o.total)));
+      lab.appendChild(tx);
+      grupo.appendChild(lab);
+    });
+    pie.appendChild(grupo);
+    var elegida = opciones.filter(function (o) { return o.id === pago; })[0];
+    var tot = crear('div', 'carrito__total');
+    tot.appendChild(crear('span', 'carrito__total-lab', elegida.cuotas > 1 ? elegida.cuotas + ' cuotas de' : 'Total de contado o transferencia'));
+    tot.appendChild(crear('span', 'carrito__total-n', pesos(elegida.cuotas > 1 ? elegida.total / elegida.cuotas : elegida.total)));
+    pie.appendChild(tot);
+    if (elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Total con Mercado Pago: ' + pesos(elegida.total) + ', calculado sobre el precio de lista (' + pesos(lis) + '). Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
     pie.appendChild(crear('p', 'carrito__nota', 'Tu asesor te confirma stock, precio final y envío por WhatsApp antes de cobrarte. El envío se cobra según la zona.'));
     var env = crear('a', 'btn btn--rojo carrito__enviar', 'Enviar pedido por WhatsApp');
     env.href = 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent(mensaje());
@@ -142,9 +159,14 @@
     var l = ['Hola Don Coco, quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + ' ' + it.marca +
-        ', cód. ' + it.codigo + ': ' + pesos(it.precio * it.cant));
+        ', cód. ' + it.codigo + (pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
     });
-    l.push('Total de contado o transferencia: ' + pesos(total('precio')) + '.');
+    var lis = total('lista'), c = null;
+    CUOTAS.forEach(function (x) { if ('mp' + x[0] === pago) c = x; });
+    if (c && lis) {
+      var t = Math.ceil(lis * c[1] / c[0]) * c[0];
+      l.push('Forma de pago: ' + c[0] + ' cuotas con Mercado Pago de ' + pesos(t / c[0]) + ' (total ' + pesos(t) + ').');
+    } else l.push('Forma de pago: contado o transferencia. Total: ' + pesos(total('precio')) + '.');
     l.push('Me confirman stock y envío, gracias.');
     return l.join('\n');
   }

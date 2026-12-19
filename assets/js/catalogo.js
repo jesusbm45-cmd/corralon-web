@@ -110,6 +110,19 @@
       ['cielo-perfil', 'Perfiles EcoPVC', /./]
     ],
     bio: [['biodigestor', 'Biodigestores', /./]],
+    fus: [
+      ['fus-cano', 'Caños', /\bcano\b|caño/],
+      ['fus-valv', 'Llaves y válvulas', /llave|valvula/],
+      ['fus-acc', 'Conexiones y accesorios', /./]
+    ],
+    des: [
+      ['des-reja', 'Rejillas y tapas', /reja|tapa/],
+      ['des-acc', 'Caños y accesorios de desagüe', /./]
+    ],
+    rep: [['rep-dep', 'Repuestos de depósito y flotantes', /./]],
+    can: [['canilla', 'Canillas', /./]],
+    pluv: [['canaleta', 'Canaletas', /./]],
+    term: [['term', 'Termotanques, calefones y duchas', /./]],
     bach: [
       ['bacha-coc', 'Bachas de cocina', /cocina/],
       ['bacha-bano', 'Bachas de baño', /./]
@@ -178,6 +191,13 @@
     'asiento': ['inodoro', 'acc-bano'],
     'lav-loza': ['lavatorio', 'inodoro', 'acc-bano'],
     'bacha-coc': ['coc-mesada', 'coc-pared'],
+    'fus-cano': ['fus-acc', 'fus-valv', 'termo'],
+    'fus-valv': ['fus-acc', 'fus-cano'],
+    'fus-acc': ['fus-cano', 'fus-valv', 'termo'],
+    'des-reja': ['des-acc', 'rejilla'],
+    'des-acc': ['des-reja'],
+    'rep-dep': ['inodoro', 'asiento'],
+    'canilla': ['fus-acc', 'fus-valv'],
     'bacha-bano': ['lavatorio', 'acc-bano'],
     'tanque': ['bomba', 'cisterna', 'termo'],
     'cisterna': ['bomba', 'tanque', 'termo'],

@@ -126,6 +126,30 @@ window.DONCOCO_BLACKCOCO = {
   {
    "id": "bach",
    "nombre": "Bachas de acero inoxidable"
+  },
+  {
+   "id": "fus",
+   "nombre": "Agua fría y caliente: fusión, roscado y válvulas"
+  },
+  {
+   "id": "des",
+   "nombre": "Desagües, rejillas y cámaras"
+  },
+  {
+   "id": "pluv",
+   "nombre": "Canaletas y zinguería"
+  },
+  {
+   "id": "rep",
+   "nombre": "Repuestos de depósito y flotantes"
+  },
+  {
+   "id": "can",
+   "nombre": "Canillas"
+  },
+  {
+   "id": "term",
+   "nombre": "Termotanques, calefones y duchas"
   }
  ],
  "marcas": [
@@ -6475,6 +6499,36 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 221762.22,
      "foto": "LRM009.webp",
      "destacado": 1
+    },
+    {
+     "codigo": "LRM004",
+     "nombre": "Lavatorio 1 agujero Mónaco",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 130690.36,
+     "contado": 108015.58,
+     "contado_normal": 108015.58,
+     "foto": "LRM004.webp"
+    },
+    {
+     "codigo": "LRM007",
+     "nombre": "Inodoro largo Mónaco",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 292406.36,
+     "contado": 241673.86,
+     "contado_normal": 241673.86,
+     "foto": "LRM007.webp"
+    },
+    {
+     "codigo": "LRM008",
+     "nombre": "Depósito a codo Mónaco",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 277437.54,
+     "contado": 229302.13,
+     "contado_normal": 229302.13,
+     "foto": "LRM008.webp"
     }
    ]
   },
@@ -7367,6 +7421,16 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 46963.79,
      "contado_normal": 46963.79,
      "foto": "SAI017.webp"
+    },
+    {
+     "codigo": "SAI018",
+     "nombre": "Asiento para inodoro Bari",
+     "detalle": "Urea · herraje cromado",
+     "grupo": "san",
+     "lista": 109237.58,
+     "contado": 90284.86,
+     "contado_normal": 90284.86,
+     "foto": "SAI018.webp"
     }
    ]
   },
@@ -7400,6 +7464,66 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 167160.63,
      "foto": "CAP005.webp",
      "destacado": 0
+    },
+    {
+     "codigo": "CAP002",
+     "nombre": "Columna Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 84223.44,
+     "contado": 69610.67,
+     "contado_normal": 69610.67,
+     "foto": "CAP002.webp"
+    },
+    {
+     "codigo": "CAP006",
+     "nombre": "Inodoro largo Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 246921.13,
+     "contado": 204080.31,
+     "contado_normal": 204080.31,
+     "foto": "CAP006.webp"
+    },
+    {
+     "codigo": "CAP007",
+     "nombre": "Lavatorio chico 3 agujeros Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 102104.53,
+     "contado": 84389.39,
+     "contado_normal": 84389.39,
+     "foto": "CAP007.webp"
+    },
+    {
+     "codigo": "CAP008",
+     "nombre": "Lavatorio grande 3 agujeros Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 115207.48,
+     "contado": 95218.98,
+     "contado_normal": 95218.98,
+     "foto": "CAP008.webp"
+    },
+    {
+     "codigo": "CAP001",
+     "nombre": "Bidet 3 agujeros Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 195186.96,
+     "contado": 161322.02,
+     "contado_normal": 161322.02,
+     "foto": "CAP001.webp"
+    },
+    {
+     "codigo": "CAP003",
+     "nombre": "Depósito a codo Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 177236.92,
+     "contado": 146486.31,
+     "contado_normal": 146486.31,
+     "foto": "CAP003.webp"
     }
    ]
   },
@@ -7553,6 +7677,486 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 225036.65,
      "foto": "BAM022.webp",
      "destacado": 1
+    }
+   ]
+  },
+  {
+   "id": "otrasmarcas",
+   "nombre": "Otras marcas",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "ACC043",
+     "nombre": "Soporte para canaleta moldura 15 cm",
+     "detalle": "",
+     "grupo": "pluv",
+     "lista": 5071.63,
+     "contado": 4191.7,
+     "contado_normal": 4191.7,
+     "foto": "ACC043.webp"
+    },
+    {
+     "codigo": "CNX026",
+     "nombre": "Válvula retención bronce 1",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 24028.56,
+     "contado": 19859.6,
+     "contado_normal": 19859.6,
+     "foto": "CNX026.webp"
+    },
+    {
+     "codigo": "CNX027",
+     "nombre": "Válvula retención bronce 1/2",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 11452.58,
+     "contado": 9465.56,
+     "contado_normal": 9465.56,
+     "foto": "CNX027.webp"
+    },
+    {
+     "codigo": "CNX028",
+     "nombre": "Válvula retención bronce 3/4",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 17697.29,
+     "contado": 14626.81,
+     "contado_normal": 14626.81,
+     "foto": "CNX028.webp"
+    },
+    {
+     "codigo": "FLX021",
+     "nombre": "Lluvia bidet 1/2",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 20559.43,
+     "contado": 16992.37,
+     "contado_normal": 16992.37,
+     "foto": "FLX021.webp"
+    },
+    {
+     "codigo": "FLX022",
+     "nombre": "Lluvia bidet 3/8",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 17030.5,
+     "contado": 14075.71,
+     "contado_normal": 14075.71,
+     "foto": "FLX022.webp"
+    },
+    {
+     "codigo": "SLB004",
+     "nombre": "Boya telgopor tanque alta presión 1/2",
+     "detalle": "",
+     "grupo": "rep",
+     "lista": 9931.58,
+     "contado": 8208.45,
+     "contado_normal": 8208.45,
+     "foto": "SLB004.webp"
+    },
+    {
+     "codigo": "SLF003",
+     "nombre": "Flotante bronce tanque alta presión 1/2",
+     "detalle": "",
+     "grupo": "rep",
+     "lista": 23101.97,
+     "contado": 19093.78,
+     "contado_normal": 19093.78,
+     "foto": "SLF003.webp"
+    }
+   ]
+  },
+  {
+   "id": "duke",
+   "nombre": "Duke",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "CNX024",
+     "nombre": "Válvula retención PVC 1",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 9954.26,
+     "contado": 8227.2,
+     "contado_normal": 8227.2,
+     "foto": "CNX024.webp"
+    },
+    {
+     "codigo": "CNX025",
+     "nombre": "Válvula retención PVC 3/4",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 8700.13,
+     "contado": 7190.66,
+     "contado_normal": 7190.66,
+     "foto": "CNX025.webp"
+    },
+    {
+     "codigo": "SVL010",
+     "nombre": "Válvula esférica PVC 1",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 10139.93,
+     "contado": 8380.65,
+     "contado_normal": 8380.65,
+     "foto": "SVL010.webp"
+    },
+    {
+     "codigo": "SVL011",
+     "nombre": "Válvula esférica PVC 1/2",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 5050.64,
+     "contado": 4174.35,
+     "contado_normal": 4174.35,
+     "foto": "SVL011.webp"
+    },
+    {
+     "codigo": "SVL012",
+     "nombre": "Válvula esférica PVC 3/4",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 7056.76,
+     "contado": 5832.41,
+     "contado_normal": 5832.41,
+     "foto": "SVL012.webp"
+    }
+   ]
+  },
+  {
+   "id": "duratop",
+   "nombre": "Duratop",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "DTP002",
+     "nombre": "Ramal 45° MH 50",
+     "detalle": "",
+     "grupo": "des",
+     "lista": 6463.42,
+     "contado": 5342.02,
+     "contado_normal": 5342.02,
+     "foto": "DTP002.webp"
+    }
+   ]
+  },
+  {
+   "id": "ips",
+   "nombre": "IPS",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "IPS022",
+     "nombre": "Brida para tanque con junta 3/4",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 6260.05,
+     "contado": 5173.93,
+     "contado_normal": 5173.93,
+     "foto": "IPS022.webp"
+    },
+    {
+     "codigo": "IPS029",
+     "nombre": "Codo 90° con inserto metálico hembra 1/2",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 6981.99,
+     "contado": 5770.61,
+     "contado_normal": 5770.61,
+     "foto": "IPS029.webp"
+    },
+    {
+     "codigo": "IPS042",
+     "nombre": "Cupla con inserto metálico hembra 1/2",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 6283.79,
+     "contado": 5193.55,
+     "contado_normal": 5193.55,
+     "foto": "IPS042.webp"
+    },
+    {
+     "codigo": "IPS054",
+     "nombre": "Cupla reducción con inserto metálico hembra 1/2x3/8",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 5530.78,
+     "contado": 4571.19,
+     "contado_normal": 4571.19,
+     "foto": "IPS054.webp"
+    },
+    {
+     "codigo": "IPS098",
+     "nombre": "Te reducción con inserto metálico hembra 3/4x1/2x3/4",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 6939.6,
+     "contado": 5735.58,
+     "contado_normal": 5735.58,
+     "foto": "IPS098.webp"
+    },
+    {
+     "codigo": "IPS102",
+     "nombre": "Unión doble MH 1",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 8128.91,
+     "contado": 6718.54,
+     "contado_normal": 6718.54,
+     "foto": "IPS102.webp"
+    }
+   ]
+  },
+  {
+   "id": "dealer",
+   "nombre": "Dealer",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "RPS072",
+     "nombre": "Válvula admisión americana",
+     "detalle": "",
+     "grupo": "rep",
+     "lista": 11670.18,
+     "contado": 9645.4,
+     "contado_normal": 9645.4,
+     "foto": "RPS072.webp"
+    },
+    {
+     "codigo": "RPS082",
+     "nombre": "Válvula admisión regulable 1/2",
+     "detalle": "",
+     "grupo": "rep",
+     "lista": 20956.47,
+     "contado": 17320.52,
+     "contado_normal": 17320.52,
+     "foto": "RPS082.webp"
+    }
+   ]
+  },
+  {
+   "id": "tubofusion",
+   "nombre": "Tubofusion",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "SFW001",
+     "nombre": "Caño fusión PN 20 - 20 mm x 4 m",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 9879.52,
+     "contado": 8165.42,
+     "contado_normal": 8165.42,
+     "foto": "SFW001.webp"
+    },
+    {
+     "codigo": "SFW045",
+     "nombre": "Te reducción central 50 × 32 × 50 mm",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 6764.34,
+     "contado": 5590.73,
+     "contado_normal": 5590.73,
+     "foto": "SFW045.webp"
+    },
+    {
+     "codigo": "SFW046",
+     "nombre": "Te reducción central 50 × 40 × 50 mm",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 7222.95,
+     "contado": 5969.77,
+     "contado_normal": 5969.77,
+     "foto": "SFW046.webp"
+    },
+    {
+     "codigo": "SFW104",
+     "nombre": "Codo 90º con inserto macho 25 mm x 3/4\"",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 6363.09,
+     "contado": 5259.09,
+     "contado_normal": 5259.09,
+     "foto": "SFW104.webp"
+    },
+    {
+     "codigo": "SFW106",
+     "nombre": "Codo 90º con inserto macho 32 mm x 1\"",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 11665.89,
+     "contado": 9641.86,
+     "contado_normal": 9641.86,
+     "foto": "SFW106.webp"
+    },
+    {
+     "codigo": "SFW109",
+     "nombre": "Codo 90º con inserto hembra 25 mm x 3/4\"",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 5136.33,
+     "contado": 4245.18,
+     "contado_normal": 4245.18,
+     "foto": "SFW109.webp"
+    },
+    {
+     "codigo": "SFW111",
+     "nombre": "Codo 90º con inserto hembra 32 mm x 1\"",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 10275.7,
+     "contado": 8492.87,
+     "contado_normal": 8492.87,
+     "foto": "SFW111.webp"
+    },
+    {
+     "codigo": "SFW125",
+     "nombre": "Llave de paso vástago bronce 20 mm",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 26598.87,
+     "contado": 21983.97,
+     "contado_normal": 21983.97,
+     "foto": "SFW125.webp"
+    },
+    {
+     "codigo": "SFW126",
+     "nombre": "Llave de paso vástago bronce 25 mm",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 32102.1,
+     "contado": 26532.39,
+     "contado_normal": 26532.39,
+     "foto": "SFW126.webp"
+    },
+    {
+     "codigo": "SFW128",
+     "nombre": "Llave de paso vástago PVC 20 mm",
+     "detalle": "",
+     "grupo": "fus",
+     "lista": 21095.61,
+     "contado": 17435.52,
+     "contado_normal": 17435.52,
+     "foto": "SFW128.webp"
+    }
+   ]
+  },
+  {
+   "id": "valforte",
+   "nombre": "Valforte",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "SNL006",
+     "nombre": "Canilla esférica metal mariposa 1/2",
+     "detalle": "",
+     "grupo": "can",
+     "lista": 16972.76,
+     "contado": 14027.99,
+     "contado_normal": 14027.99,
+     "foto": "SNL006.webp"
+    }
+   ]
+  },
+  {
+   "id": "casal",
+   "nombre": "Casal",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "SRJ010",
+     "nombre": "Tapa ciega acero inox. con marco 10 × 10",
+     "detalle": "",
+     "grupo": "des",
+     "lista": 9725.45,
+     "contado": 8038.08,
+     "contado_normal": 8038.08,
+     "foto": "SRJ010.webp"
+    },
+    {
+     "codigo": "SRJ011",
+     "nombre": "Tapa ciega acero inox. con marco 12 × 12",
+     "detalle": "",
+     "grupo": "des",
+     "lista": 10235.54,
+     "contado": 8459.67,
+     "contado_normal": 8459.67,
+     "foto": "SRJ011.webp"
+    }
+   ]
+  },
+  {
+   "id": "pluvius",
+   "nombre": "Pluvius",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "SBP001",
+     "nombre": "Bomba periférica 1/2 HP QB60",
+     "detalle": "",
+     "grupo": "agua",
+     "lista": 90225.18,
+     "contado": 74571.11,
+     "contado_normal": 74571.11,
+     "foto": "SBP001.webp"
+    }
+   ]
+  },
+  {
+   "id": "fame",
+   "nombre": "Fame",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "SDE001",
+     "nombre": "Ducha eléctrica 6800 W",
+     "detalle": "",
+     "grupo": "term",
+     "lista": 50637.69,
+     "contado": 41852.05,
+     "contado_normal": 41852.05,
+     "foto": "SDE001.webp"
     }
    ]
   }

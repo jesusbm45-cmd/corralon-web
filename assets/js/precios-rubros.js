@@ -22,7 +22,7 @@
     { id: 'ferreteria', nombre: 'Ferretería', grupos: ['cons', 'cand', 'hog'] },
     { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
     { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
-    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach'] },
+    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach', 'can', 'fus', 'des', 'rep', 'pluv', 'term'] },
     { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'imp'] },
     { id: 'agua', nombre: 'Tanques, bombas y agua', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
     { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }

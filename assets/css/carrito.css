@@ -60,3 +60,16 @@
   .articulo .carrito-acciones{grid-column:1/-1;flex-direction:row}
   .articulo .carrito-acciones>.btn{flex:1 1 0}
 }
+.carrito__pago{margin:0 0 12px;padding:0;border:0;display:grid;gap:6px}
+.carrito__pago-tit{margin-bottom:6px;font:800 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase}
+.carrito__op{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 12px;border:2px solid #8C877F;background:var(--blanco);cursor:pointer}
+.carrito__op--activa{border-color:var(--negro);background:var(--amarillo)}
+.carrito__op input{width:20px;height:20px;accent-color:var(--rojo);flex:none}
+.carrito__op-tx{display:grid;gap:2px}
+.carrito__op-nom{font:700 15px/1.2 var(--texto)}
+.carrito__op-det{font:500 13px/1.2 var(--texto);color:#45413C}
+.carrito__op:focus-within{outline:3px solid var(--rojo);outline-offset:2px}
+/* Todo el panel scrollea junto, así en el celular se ven los artículos y las formas de pago */
+.carrito{overflow:auto}
+.carrito__lista{flex:none;overflow:visible}
+.carrito__cab{position:sticky;top:0;z-index:1}
