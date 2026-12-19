@@ -73,3 +73,14 @@
 .carrito{overflow:auto}
 .carrito__lista{flex:none;overflow:visible}
 .carrito__cab{position:sticky;top:0;z-index:1}
+/* Filtros de la lista (precios.html): familia y marca, para armar el carrito más rápido */
+.filtros{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:0 0 20px;padding:14px 16px;background:var(--blanco);border:1px solid #8C877F}
+.filtros[hidden]{display:none}
+.filtros__campo{display:grid;gap:6px;flex:1 1 200px;min-width:0}
+.filtros__lab{font-size:12px;letter-spacing:.12em}
+.filtros__sel{width:100%;min-height:44px;padding:8px 36px 8px 12px;border:2px solid var(--negro);border-radius:4px;background:var(--blanco);color:var(--negro);font:600 15px/1.2 var(--texto)}
+.filtros__sel:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+.filtros__sel:disabled{opacity:.5}
+.filtros__limpiar{min-height:44px;padding:0 6px;border:0;background:none;color:#B8000F;font:700 14px/1 var(--texto);text-decoration:underline;cursor:pointer}
+.filtros__limpiar[hidden]{display:none}
+.articulo[hidden],.grupo[hidden],.sub[hidden],.cat-rubro[hidden]{display:none!important}

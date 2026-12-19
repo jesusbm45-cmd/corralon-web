@@ -362,6 +362,7 @@
     var m = p._m;
     vars = vars && vars.length ? vars : [p];
     var li = crear('li', 'articulo' + (p.foto ? '' : ' articulo--sin-foto') + (vars.length > 1 ? ' articulo--pres' : ''));
+    li.setAttribute('data-marca', m.id);
     li.setAttribute('data-texto', normal(vars.map(function (q) { return q.nombre + ' ' + q.detalle + ' ' + q.codigo; }).join(' ') + ' ' + m.nombre + ' ' + (p._sub ? p._sub.nombre : '') + ' ' + nombreGrupo(p.grupo)));
     function pintar(q) {
       li.textContent = '';
@@ -409,6 +410,36 @@
     pintar(p);
     return li;
   }
+
+  /* Filtros para armar el pedido: familia (subcategoría del rubro) y marca */
+  var filtros = crear('div', 'filtros');
+  filtros.setAttribute('role', 'group');
+  filtros.setAttribute('aria-label', 'Filtrar la lista');
+  function selector(id, texto) {
+    var caja = crear('div', 'filtros__campo');
+    var lab = crear('label', 'lab filtros__lab', texto);
+    lab.htmlFor = id;
+    var sel = document.createElement('select');
+    sel.id = id; sel.className = 'filtros__sel';
+    caja.appendChild(lab); caja.appendChild(sel);
+    filtros.appendChild(caja);
+    return sel;
+  }
+  var selFamilia = selector('filtro-familia', 'Familia');
+  var selMarca = selector('filtro-marca', 'Marca');
+  var limpiar = crear('button', 'filtros__limpiar', 'Ver todo');
+  limpiar.type = 'button';
+  limpiar.hidden = true;
+  filtros.appendChild(limpiar);
+  function opciones(sel, lista_, todos) {
+    sel.textContent = '';
+    var o = document.createElement('option'); o.value = ''; o.textContent = todos; sel.appendChild(o);
+    lista_.forEach(function (x) { var op = document.createElement('option'); op.value = x[0]; op.textContent = x[1]; sel.appendChild(op); });
+  }
+  selFamilia.addEventListener('change', filtrar);
+  selMarca.addEventListener('change', filtrar);
+  limpiar.addEventListener('click', function () { selFamilia.value = ''; selMarca.value = ''; filtrar(); });
+  lista.parentNode.insertBefore(filtros, lista);
 
   /* Arma todo el catálogo una sola vez: un bloque por rubro, dentro sus grupos y subrubros */
   lista.textContent = '';
@@ -502,6 +533,13 @@
       if (rot) rot.hidden = !elegidos.length;
     }
 
+    opciones(selFamilia, r.indice.map(function (x) { return [x.id, x.nombre + ' (' + x.n + ')']; }), 'Todas las familias');
+    opciones(selMarca, r.marcas.slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }).map(function (m) {
+      var n = r.productos.filter(function (p) { return p._m === m; }).length;
+      return [m.id, m.nombre + ' (' + n + ')'];
+    }), 'Todas las marcas');
+    filtros.hidden = r.indice.length < 2 && r.marcas.length < 2;
+
     if (indice) {
       indice.textContent = '';
       r.indice.forEach(function (x) {
@@ -518,6 +556,9 @@
     var q = buscador ? normal(buscador.value.trim()) : '';
     var palabras = q ? q.split(/\s+/) : [];
     var total = 0;
+    var marcaF = selMarca.value, familiaF = q ? '' : selFamilia.value;
+    selFamilia.disabled = !!q;
+    limpiar.hidden = !marcaF && !familiaF;
     Array.prototype.forEach.call(lista.querySelectorAll('.cat-rubro'), function (br) {
       // Sin búsqueda se ve solo el rubro elegido; con búsqueda, todo el catálogo
       var enRubro = 0;
@@ -527,6 +568,8 @@
         Array.prototype.forEach.call(sec.querySelectorAll('.articulo'), function (li) {
           var t = li.getAttribute('data-texto');
           var ok = palabras.every(function (w) { return t.indexOf(w) !== -1; });
+          if (ok && marcaF && li.getAttribute('data-marca') !== marcaF) ok = false;
+          if (ok && familiaF && !li.closest('[id="' + familiaF + '"]')) ok = false;
           li.hidden = !ok;
           if (ok) vis++;
         });
@@ -538,13 +581,13 @@
       br.querySelector('.cat-rubro__titulo').hidden = !q;
       total += enRubro;
     });
-    if (destacados) destacados.hidden = !!q;
+    if (destacados) destacados.hidden = !!(q || marcaF || familiaF);
     var rot = destacados && destacados.previousElementSibling;
     if (rot && q) rot.hidden = true;
     if (contador) {
       contador.textContent = q
         ? (total ? total + (total === 1 ? ' artículo encontrado en todo el catálogo' : ' artículos encontrados en todo el catálogo') : 'No encontramos ese artículo. Probá con otra palabra o el código.')
-        : cantidad(actual.productos.length) + ' en ' + actual.nombre;
+        : (marcaF || familiaF ? cantidad(total) + ' con ese filtro' : cantidad(actual.productos.length) + ' en ' + actual.nombre);
     }
   }
 
