@@ -682,7 +682,7 @@
       b.setAttribute('data-rubro', r.id);
       b.setAttribute('aria-controls', 'marca-panel');
       var conNav = modo === 'navidad' && r.productos.some(function (p) { return p._nav != null; });
-      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '15% menos' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
+      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
       b.appendChild(crear('span', 'd marca__nombre', r.nombre));
       b.appendChild(crear('span', 'marca__cant', cantidad(r.productos.length)));
       b.addEventListener('click', function () {

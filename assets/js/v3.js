@@ -203,7 +203,7 @@
       return tarjetaProducto({
         img: 'assets/img/black-coco/' + p.foto, nombre: p.nombre, detalle: p.detalle, cat: grupoBC(p.grupo),
         marca: m.nombre, logo: LOGOS[m.id],
-        chip: op ? 'Oportunidad' : nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
+        chip: op ? '25% menos' : nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
         ver: 'precios.html?art=' + encodeURIComponent(p.codigo),
         antes: op ? p.contado_normal : nav != null ? p.contado_normal : bc ? p.contado_normal : null,

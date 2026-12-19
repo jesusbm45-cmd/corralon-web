@@ -1474,9 +1474,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 460330.95,
      "contado_normal": 494108.48,
      "foto": "ERJ001.webp",
-     "stock": 3,
-     "oportunidad": 419992.21,
-     "oportunidad_orden": 16
+     "stock": 3
     },
     {
      "codigo": "ERJ002",
@@ -1663,9 +1661,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 198716.71,
      "contado_normal": 213297.87,
      "foto": "HOJ004.webp",
-     "stock": 8,
-     "oportunidad": 181303.19,
-     "oportunidad_orden": 9
+     "stock": 8
     },
     {
      "codigo": "HSH006",
@@ -2222,9 +2218,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 209975.84,
      "contado_normal": 225383.15,
      "foto": "HLQ001.webp",
-     "stock": 6,
-     "oportunidad": 191575.68,
-     "oportunidad_orden": 18
+     "stock": 6
     },
     {
      "codigo": "SCQ001",
@@ -2259,7 +2253,9 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 4,
      "foto": "SIL002.webp",
      "contado_normal": 270145.45,
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 245141.06,
+     "oportunidad_orden": 175
     },
     {
      "codigo": "SIL003",
@@ -4113,7 +4109,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 37118.66,
      "foto": "PRP001.webp",
      "destacado": 3,
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 33683.0,
+     "oportunidad_orden": 121
     },
     {
      "codigo": "PRP002",
@@ -4135,7 +4133,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37118.66,
      "contado_normal": 37118.66,
      "foto": "PRP003.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 33683.0,
+     "oportunidad_orden": 164
     },
     {
      "codigo": "PRP004",
@@ -4147,8 +4147,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 136346.53,
      "foto": "PRP004.webp",
      "stock": 12,
-     "oportunidad": 115894.55,
-     "oportunidad_orden": 11
+     "oportunidad": 123726.43,
+     "oportunidad_orden": 16
     },
     {
      "codigo": "PRP005",
@@ -4159,7 +4159,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37118.66,
      "contado_normal": 37118.66,
      "foto": "PRP005.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 33683.0,
+     "oportunidad_orden": 151
     },
     {
      "codigo": "PRP006",
@@ -4170,7 +4172,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 136346.53,
      "contado_normal": 136346.53,
      "foto": "PRP006.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 123726.43,
+     "oportunidad_orden": 60
     },
     {
      "codigo": "PRP007",
@@ -4181,7 +4185,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37118.66,
      "contado_normal": 37118.66,
      "foto": "PRP007.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 33683.0,
+     "oportunidad_orden": 135
     },
     {
      "codigo": "PRP008",
@@ -4193,8 +4199,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 136346.53,
      "foto": "PRP008.webp",
      "stock": 12,
-     "oportunidad": 115894.55,
-     "oportunidad_orden": 12
+     "oportunidad": 123726.43,
+     "oportunidad_orden": 17
     },
     {
      "codigo": "PRP009",
@@ -4205,7 +4211,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37118.66,
      "contado_normal": 37118.66,
      "foto": "PRP009.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 33683.0,
+     "oportunidad_orden": 136
     },
     {
      "codigo": "PRP010",
@@ -4217,8 +4225,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 136346.53,
      "foto": "PRP010.webp",
      "stock": 12,
-     "oportunidad": 115894.55,
-     "oportunidad_orden": 13
+     "oportunidad": 123726.43,
+     "oportunidad_orden": 18
     },
     {
      "codigo": "PRP011",
@@ -4229,7 +4237,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37118.66,
      "contado_normal": 37118.66,
      "foto": "PRP011.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 33683.0,
+     "oportunidad_orden": 137
     },
     {
      "codigo": "PSP001",
@@ -4273,7 +4283,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP004.webp",
-     "stock": 24
+     "stock": 24,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 83
     },
     {
      "codigo": "PSP005",
@@ -4295,7 +4307,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71190.02,
      "contado_normal": 71190.02,
      "foto": "PSP015.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 96
     },
     {
      "codigo": "PSP016",
@@ -4318,7 +4332,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18474.19,
      "contado_normal": 18474.19,
      "foto": "PSP017.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 16764.24,
+     "oportunidad_orden": 157
     },
     {
      "codigo": "PSP018",
@@ -4329,7 +4345,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 61020.73,
      "contado_normal": 61020.73,
      "foto": "PSP018.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 55372.71,
+     "oportunidad_orden": 142
     },
     {
      "codigo": "PSP019",
@@ -4340,7 +4358,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 13288.55,
      "contado_normal": 13288.55,
      "foto": "PSP019.webp",
-     "stock": 9
+     "stock": 9,
+     "oportunidad": 12058.58,
+     "oportunidad_orden": 145
     },
     {
      "codigo": "PSP020",
@@ -4362,7 +4382,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 61020.73,
      "contado_normal": 61020.73,
      "foto": "PSP021.webp",
-     "stock": 7
+     "stock": 7,
+     "oportunidad": 55372.71,
+     "oportunidad_orden": 71
     },
     {
      "codigo": "PSP022",
@@ -4373,7 +4395,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP022.webp",
-     "stock": 25
+     "stock": 25,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 81
     },
     {
      "codigo": "PSP023",
@@ -4384,7 +4408,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 20320.26,
      "contado_normal": 20320.26,
      "foto": "PSP023.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 18439.44,
+     "oportunidad_orden": 154
     },
     {
      "codigo": "PSP024",
@@ -4395,7 +4421,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71190.02,
      "contado_normal": 71190.02,
      "foto": "PSP024.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 111
     },
     {
      "codigo": "PSP025",
@@ -4406,7 +4434,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP025.webp",
-     "stock": 7
+     "stock": 7,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 156
     },
     {
      "codigo": "PSP006",
@@ -4417,7 +4447,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71190.02,
      "contado_normal": 71190.02,
      "foto": "PSP006.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 95
     },
     {
      "codigo": "PSP007",
@@ -4428,7 +4460,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP007.webp",
-     "stock": 35
+     "stock": 35,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 62
     },
     {
      "codigo": "PSP008",
@@ -4451,8 +4485,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 71190.02,
      "foto": "PSP009.webp",
      "stock": 27,
-     "oportunidad": 60511.52,
-     "oportunidad_orden": 8
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 12
     },
     {
      "codigo": "PSP010",
@@ -4463,7 +4497,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP010.webp",
-     "stock": 12
+     "stock": 12,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 128
     },
     {
      "codigo": "PSP011",
@@ -4474,7 +4510,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 20320.26,
      "contado_normal": 20320.26,
      "foto": "PSP011.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 18439.44,
+     "oportunidad_orden": 143
     },
     {
      "codigo": "PSP012",
@@ -4485,7 +4523,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71190.02,
      "contado_normal": 71190.02,
      "foto": "PSP012.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 110
     },
     {
      "codigo": "PSP013",
@@ -4496,7 +4536,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP013.webp",
-     "stock": 7
+     "stock": 7,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 155
     },
     {
      "codigo": "PSP014",
@@ -4507,7 +4549,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 20320.26,
      "contado_normal": 20320.26,
      "foto": "PSP014.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 18439.44,
+     "oportunidad_orden": 113
     },
     {
      "codigo": "PSP026",
@@ -4540,7 +4584,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 13288.55,
      "contado_normal": 13288.55,
      "foto": "PSP028.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 12058.58,
+     "oportunidad_orden": 168
     },
     {
      "codigo": "PSP029",
@@ -4573,7 +4619,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14236.99,
      "contado_normal": 14236.99,
      "foto": "PSP031.webp",
-     "stock": 8
+     "stock": 8,
+     "oportunidad": 12919.23,
+     "oportunidad_orden": 148
     },
     {
      "codigo": "PSP032",
@@ -4584,7 +4632,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 20320.26,
      "contado_normal": 20320.26,
      "foto": "PSP032.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 18439.44,
+     "oportunidad_orden": 160
     },
     {
      "codigo": "PSP033",
@@ -4595,7 +4645,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71190.02,
      "contado_normal": 71190.02,
      "foto": "PSP033.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 97
     },
     {
      "codigo": "PSP034",
@@ -4606,7 +4658,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 13288.55,
      "contado_normal": 13288.55,
      "foto": "PSP034.webp",
-     "stock": 12
+     "stock": 12,
+     "oportunidad": 12058.58,
+     "oportunidad_orden": 131
     },
     {
      "codigo": "PSP035",
@@ -4617,7 +4671,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18474.19,
      "contado_normal": 18474.19,
      "foto": "PSP035.webp",
-     "stock": 9
+     "stock": 9,
+     "oportunidad": 16764.24,
+     "oportunidad_orden": 129
     },
     {
      "codigo": "PSP036",
@@ -4760,7 +4816,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71190.02,
      "contado_normal": 71190.02,
      "foto": "PSP048.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 64600.74,
+     "oportunidad_orden": 48
     },
     {
      "codigo": "PSP049",
@@ -4771,7 +4829,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 13288.55,
      "contado_normal": 13288.55,
      "foto": "PSP049.webp",
-     "stock": 13
+     "stock": 13,
+     "oportunidad": 12058.58,
+     "oportunidad_orden": 125
     },
     {
      "codigo": "PSP050",
@@ -4805,7 +4865,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 39126.82,
      "foto": "PMP001.webp",
      "destacado": 4,
-     "stock": 49
+     "stock": 49,
+     "oportunidad": 35505.28,
+     "oportunidad_orden": 11
     },
     {
      "codigo": "PMP002",
@@ -4816,7 +4878,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 89611.65,
      "contado_normal": 89611.65,
      "foto": "PMP002.webp",
-     "stock": 41
+     "stock": 41,
+     "oportunidad": 81317.29,
+     "oportunidad_orden": 3
     },
     {
      "codigo": "PMP003",
@@ -4838,7 +4902,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 39126.82,
      "contado_normal": 39126.82,
      "foto": "PMP004.webp",
-     "stock": 68
+     "stock": 68,
+     "oportunidad": 35505.28,
+     "oportunidad_orden": 6
     },
     {
      "codigo": "PMP005",
@@ -4850,7 +4916,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 89611.66,
      "foto": "PMP005.webp",
      "stock": 53,
-     "oportunidad": 76169.91,
+     "oportunidad": 81317.29,
      "oportunidad_orden": 0
     },
     {
@@ -4862,7 +4928,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 168098.25,
      "contado_normal": 168098.25,
      "foto": "PMP006.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 152539.25,
+     "oportunidad_orden": 34
     },
     {
      "codigo": "PMP007",
@@ -4874,7 +4942,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 39782.18,
      "foto": "PMP007.webp",
      "destacado": 5,
-     "stock": 39
+     "stock": 39,
+     "oportunidad": 36099.98,
+     "oportunidad_orden": 15
     },
     {
      "codigo": "PMP008",
@@ -4896,7 +4966,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 179074.17,
      "contado_normal": 179074.17,
      "foto": "PMP009.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 162499.25,
+     "oportunidad_orden": 31
     },
     {
      "codigo": "PMP010",
@@ -4908,7 +4980,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 39782.18,
      "foto": "PMP010.webp",
      "stock": 119,
-     "oportunidad": 33814.85,
+     "oportunidad": 36099.98,
      "oportunidad_orden": 1
     },
     {
@@ -4920,7 +4992,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 93446.92,
      "contado_normal": 93446.92,
      "foto": "PMP011.webp",
-     "stock": 13
+     "stock": 13,
+     "oportunidad": 84797.57,
+     "oportunidad_orden": 28
     },
     {
      "codigo": "PMP012",
@@ -4931,7 +5005,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 179074.17,
      "contado_normal": 179074.17,
      "foto": "PMP012.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 162499.25,
+     "oportunidad_orden": 13
     },
     {
      "codigo": "PLP001",
@@ -4943,7 +5019,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 10650.07,
      "foto": "PLP001.webp",
      "destacado": 0,
-     "stock": 81
+     "stock": 81,
+     "oportunidad": 9664.31,
+     "oportunidad_orden": 37
     },
     {
      "codigo": "PLP002",
@@ -4955,8 +5033,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 35124.31,
      "foto": "PLP002.webp",
      "stock": 63,
-     "oportunidad": 29855.66,
-     "oportunidad_orden": 6
+     "oportunidad": 31873.25,
+     "oportunidad_orden": 9
     },
     {
      "codigo": "PLP003",
@@ -4967,7 +5045,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 79850.6,
      "contado_normal": 79850.6,
      "foto": "PLP003.webp",
-     "stock": 18
+     "stock": 18,
+     "oportunidad": 72459.71,
+     "oportunidad_orden": 21
     },
     {
      "codigo": "PLP004",
@@ -4990,7 +5070,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 12642.02,
      "foto": "LCP001.webp",
      "destacado": 1,
-     "stock": 8
+     "stock": 8,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 152
     },
     {
      "codigo": "LCP002",
@@ -5001,7 +5083,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP002.webp",
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 169
     },
     {
      "codigo": "LCP003",
@@ -5012,7 +5096,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP003.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 67
     },
     {
      "codigo": "LCP004",
@@ -5023,7 +5109,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP004.webp",
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 112
     },
     {
      "codigo": "LCP005",
@@ -5056,7 +5144,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP007.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 68
     },
     {
      "codigo": "LCP008",
@@ -5067,7 +5157,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP008.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 39
     },
     {
      "codigo": "LCP009",
@@ -5078,7 +5170,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP009.webp",
-     "stock": 12
+     "stock": 12,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 130
     },
     {
      "codigo": "LCP010",
@@ -5089,7 +5183,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP010.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 138
     },
     {
      "codigo": "LCP011",
@@ -5111,7 +5207,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP012.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 40
     },
     {
      "codigo": "LCP013",
@@ -5122,7 +5220,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP013.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 172
     },
     {
      "codigo": "LCP014",
@@ -5155,7 +5255,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP016.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 50
     },
     {
      "codigo": "LCP017",
@@ -5177,7 +5279,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP018.webp",
-     "stock": 7
+     "stock": 7,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 86
     },
     {
      "codigo": "LCP019",
@@ -5188,7 +5292,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP019.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 58
     },
     {
      "codigo": "LCP020",
@@ -5199,7 +5305,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP020.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 35
     },
     {
      "codigo": "LCP021",
@@ -5221,7 +5329,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP022.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 139
     },
     {
      "codigo": "LCP023",
@@ -5232,7 +5342,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP023.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 107
     },
     {
      "codigo": "LCP024",
@@ -5243,7 +5355,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP024.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 41
     },
     {
      "codigo": "LCP025",
@@ -5276,7 +5390,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP027.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 108
     },
     {
      "codigo": "LCP028",
@@ -5287,7 +5403,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP028.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 73
     },
     {
      "codigo": "LCP029",
@@ -5320,7 +5438,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP031.webp",
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 149
     },
     {
      "codigo": "LCP032",
@@ -5331,7 +5451,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP032.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 74
     },
     {
      "codigo": "LCP033",
@@ -5353,7 +5475,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP034.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 99
     },
     {
      "codigo": "LCP035",
@@ -5364,7 +5488,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP035.webp",
-     "stock": 7
+     "stock": 7,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 46
     },
     {
      "codigo": "LCP036",
@@ -5386,7 +5512,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP037.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 165
     },
     {
      "codigo": "LCP038",
@@ -5397,7 +5525,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP038.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 122
     },
     {
      "codigo": "LCP039",
@@ -5408,7 +5538,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP039.webp",
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 150
     },
     {
      "codigo": "LCP040",
@@ -5419,7 +5551,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP040.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 42
     },
     {
      "codigo": "LCP041",
@@ -5430,7 +5564,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP041.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 140
     },
     {
      "codigo": "LCP042",
@@ -5441,7 +5577,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP042.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 106
     },
     {
      "codigo": "LCP043",
@@ -5452,7 +5590,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP043.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 84
     },
     {
      "codigo": "LCP044",
@@ -5463,7 +5603,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP044.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 51
     },
     {
      "codigo": "LCP045",
@@ -5518,7 +5660,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP050.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 123
     },
     {
      "codigo": "LCP051",
@@ -5540,7 +5684,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP052.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 43
     },
     {
      "codigo": "PRP012",
@@ -5552,8 +5698,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 136346.53,
      "foto": "PRP012.webp",
      "stock": 12,
-     "oportunidad": 115894.55,
-     "oportunidad_orden": 14
+     "oportunidad": 123726.43,
+     "oportunidad_orden": 19
     },
     {
      "codigo": "LCP053",
@@ -5564,7 +5710,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP053.webp",
-     "stock": 9
+     "stock": 9,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 144
     },
     {
      "codigo": "LCP054",
@@ -5575,7 +5723,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP054.webp",
-     "stock": 7
+     "stock": 7,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 87
     },
     {
      "codigo": "LCP055",
@@ -5586,7 +5736,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP055.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 109
     },
     {
      "codigo": "LCP056",
@@ -5598,8 +5750,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 195558.0,
      "foto": "LCP056.webp",
      "stock": 7,
-     "oportunidad": 166224.3,
-     "oportunidad_orden": 20
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 23
     },
     {
      "codigo": "LCP057",
@@ -5610,7 +5762,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP057.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 161
     },
     {
      "codigo": "LCP058",
@@ -5654,7 +5808,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP061.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 11471.89,
+     "oportunidad_orden": 141
     },
     {
      "codigo": "LCP062",
@@ -5665,7 +5821,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP062.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 64
     },
     {
      "codigo": "LCP063",
@@ -5676,7 +5834,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP063.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 95672.65,
+     "oportunidad_orden": 69
     },
     {
      "codigo": "LCP064",
@@ -5687,7 +5847,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP064.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 44
     },
     {
      "codigo": "LCP065",
@@ -5709,7 +5871,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP066.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 39359.0,
+     "oportunidad_orden": 100
     },
     {
      "codigo": "LCP067",
@@ -5731,7 +5895,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP068.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 177457.35,
+     "oportunidad_orden": 45
     },
     {
      "codigo": "LCP072",
@@ -5767,7 +5933,7 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PFA001.webp",
      "destacado": 5,
      "stock": 55,
-     "oportunidad": 61295.17,
+     "oportunidad": 65437.35,
      "oportunidad_orden": 2
     },
     {
@@ -5779,7 +5945,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 140536.45,
      "contado_normal": 140536.45,
      "foto": "PFA002.webp",
-     "stock": 15
+     "stock": 15,
+     "oportunidad": 127528.54,
+     "oportunidad_orden": 10
     },
     {
      "codigo": "PLT001",
@@ -5959,7 +6127,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9023.17,
      "contado_normal": 9023.17,
      "foto": "PMT005.webp",
-     "stock": 49
+     "stock": 49,
+     "oportunidad": 8187.99,
+     "oportunidad_orden": 70
     },
     {
      "codigo": "PMT006",
@@ -5970,7 +6140,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 28456.21,
      "contado_normal": 28456.21,
      "foto": "PMT006.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 25822.33,
+     "oportunidad_orden": 124
     },
     {
      "codigo": "PMT007",
@@ -5981,7 +6153,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 70193.94,
      "contado_normal": 70193.94,
      "foto": "PMT007.webp",
-     "stock": 15
+     "stock": 15,
+     "oportunidad": 63696.86,
+     "oportunidad_orden": 32
     },
     {
      "codigo": "PMT008",
@@ -6016,8 +6190,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 33033.86,
      "foto": "PFT003.webp",
      "stock": 45,
-     "oportunidad": 28078.78,
-     "oportunidad_orden": 19
+     "oportunidad": 29976.28,
+     "oportunidad_orden": 22
     },
     {
      "codigo": "PFT004",
@@ -6028,7 +6202,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 61074.86,
      "contado_normal": 61074.86,
      "foto": "PFT004.webp",
-     "stock": 21
+     "stock": 21,
+     "oportunidad": 55421.83,
+     "oportunidad_orden": 30
     }
    ]
   },
@@ -6099,7 +6275,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 33013.86,
      "foto": "PEM002.webp",
      "destacado": 1,
-     "stock": 16
+     "stock": 16,
+     "oportunidad": 29958.13,
+     "oportunidad_orden": 57
     },
     {
      "codigo": "CMM007",
@@ -6203,9 +6381,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 424423.53,
      "contado_normal": 424423.53,
      "foto": "TNQ007.webp",
-     "stock": 4,
-     "oportunidad": 360760.0,
-     "oportunidad_orden": 7
+     "stock": 4
     },
     {
      "codigo": "CIT001",
@@ -6250,9 +6426,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 558603.87,
      "contado_normal": 558603.87,
      "foto": "CIT004.webp",
-     "stock": 2,
-     "oportunidad": 474813.29,
-     "oportunidad_orden": 24
+     "stock": 2
     },
     {
      "codigo": "CIT005",
@@ -6378,7 +6552,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 679759.23,
      "foto": "STC002.webp",
      "destacado": 8,
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 616841.41,
+     "oportunidad_orden": 47
     },
     {
      "codigo": "TNQ014",
@@ -6816,9 +6992,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 265285.99,
      "foto": "GPR039.webp",
      "destacado": 2,
-     "stock": 5,
-     "oportunidad": 225493.09,
-     "oportunidad_orden": 17
+     "stock": 5
     },
     {
      "codigo": "GPR040",
@@ -7226,9 +7400,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 466760.92,
      "foto": "APT003.webp",
      "destacado": 2,
-     "stock": 2,
-     "oportunidad": 396746.78,
-     "oportunidad_orden": 26
+     "stock": 2
     },
     {
      "codigo": "APT004",
@@ -7665,7 +7837,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 9448.7,
      "foto": "CCF020.webp",
      "destacado": 3,
-     "stock": 11
+     "stock": 11,
+     "oportunidad": 8574.14,
+     "oportunidad_orden": 146
     },
     {
      "codigo": "CCF021",
@@ -7711,7 +7885,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 35213.51,
      "contado_normal": 35213.51,
      "foto": "SIC001.webp",
-     "stock": 37
+     "stock": 37,
+     "oportunidad": 31954.19,
+     "oportunidad_orden": 25
     },
     {
      "codigo": "SIC002",
@@ -7723,7 +7899,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 35213.51,
      "foto": "SIC002.webp",
      "destacado": 9,
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 31954.19,
+     "oportunidad_orden": 120
     },
     {
      "codigo": "SIC003",
@@ -7734,7 +7912,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 28117.85,
      "contado_normal": 28117.85,
      "foto": "SIC003.webp",
-     "stock": 29
+     "stock": 29,
+     "oportunidad": 25515.29,
+     "oportunidad_orden": 38
     },
     {
      "codigo": "SIC004",
@@ -7746,7 +7926,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 36607.58,
      "foto": "SIC004.webp",
      "destacado": 8,
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 33219.22,
+     "oportunidad_orden": 118
     },
     {
      "codigo": "SIC005",
@@ -7758,7 +7940,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 35213.51,
      "foto": "SIC005.webp",
      "destacado": 10,
-     "stock": 8
+     "stock": 8,
+     "oportunidad": 31954.19,
+     "oportunidad_orden": 90
     },
     {
      "codigo": "SIC006",
@@ -7770,7 +7954,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 35213.51,
      "foto": "SIC006.webp",
      "destacado": 11,
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 31954.19,
+     "oportunidad_orden": 78
     },
     {
      "codigo": "SIC007",
@@ -7781,7 +7967,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 29244.41,
      "contado_normal": 29244.41,
      "foto": "SIC007.webp",
-     "stock": 9
+     "stock": 9,
+     "oportunidad": 26537.58,
+     "oportunidad_orden": 98
     },
     {
      "codigo": "SIC008",
@@ -7792,7 +7980,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 35213.51,
      "contado_normal": 35213.51,
      "foto": "SIC008.webp",
-     "stock": 12
+     "stock": 12,
+     "oportunidad": 31954.19,
+     "oportunidad_orden": 66
     },
     {
      "codigo": "SIC009",
@@ -7805,8 +7995,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SIC009.webp",
      "destacado": 5,
      "stock": 23,
-     "oportunidad": 95559.45,
-     "oportunidad_orden": 4
+     "oportunidad": 102017.13,
+     "oportunidad_orden": 5
     },
     {
      "codigo": "SIC010",
@@ -7818,7 +8008,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 90530.68,
      "foto": "SIC010.webp",
      "destacado": 7,
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 82151.25,
+     "oportunidad_orden": 33
     },
     {
      "codigo": "SIC011",
@@ -7830,7 +8022,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 115796.14,
      "foto": "SIC011.webp",
      "destacado": 4,
-     "stock": 19
+     "stock": 19,
+     "oportunidad": 105078.17,
+     "oportunidad_orden": 7
     },
     {
      "codigo": "SIC012",
@@ -7842,7 +8036,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 93245.74,
      "foto": "SIC012.webp",
      "destacado": 6,
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 84615.01,
+     "oportunidad_orden": 147
     },
     {
      "codigo": "PRS002",
@@ -7854,7 +8050,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 141862.27,
      "foto": "PRS002.webp",
      "destacado": 2,
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 128731.64,
+     "oportunidad_orden": 133
     },
     {
      "codigo": "PRS005",
@@ -7866,8 +8064,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 141862.27,
      "foto": "PRS005.webp",
      "stock": 9,
-     "oportunidad": 120582.93,
-     "oportunidad_orden": 22
+     "oportunidad": 128731.64,
+     "oportunidad_orden": 26
     },
     {
      "codigo": "PRS007",
@@ -7879,7 +8077,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 139326.53,
      "foto": "PRS007.webp",
      "destacado": 3,
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 126430.61,
+     "oportunidad_orden": 91
     },
     {
      "codigo": "PRS008",
@@ -7890,7 +8090,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 139326.53,
      "contado_normal": 139326.53,
      "foto": "PRS008.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 126430.61,
+     "oportunidad_orden": 53
     },
     {
      "codigo": "PRS009",
@@ -7901,7 +8103,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 139326.53,
      "contado_normal": 139326.53,
      "foto": "PRS009.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 126430.61,
+     "oportunidad_orden": 54
     },
     {
      "codigo": "PRS013",
@@ -7913,7 +8117,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 142559.19,
      "foto": "PRS013.webp",
      "destacado": 1,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 129364.06,
+     "oportunidad_orden": 65
     },
     {
      "codigo": "PRS014",
@@ -7925,8 +8131,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 142559.19,
      "foto": "PRS014.webp",
      "stock": 23,
-     "oportunidad": 121175.31,
-     "oportunidad_orden": 3
+     "oportunidad": 129364.06,
+     "oportunidad_orden": 4
     },
     {
      "codigo": "PTC001",
@@ -7937,7 +8143,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12829.14,
      "contado_normal": 12829.14,
      "foto": "PTC001.webp",
-     "stock": 6
+     "stock": 6,
+     "oportunidad": 11641.69,
+     "oportunidad_orden": 159
     },
     {
      "codigo": "PLC015",
@@ -7950,8 +8158,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PLC015.webp",
      "destacado": 0,
      "stock": 15,
-     "oportunidad": 129653.54,
-     "oportunidad_orden": 5
+     "oportunidad": 138415.23,
+     "oportunidad_orden": 8
     }
    ]
   },
@@ -8022,8 +8230,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "FER006.webp",
      "destacado": 4,
      "stock": 7,
-     "oportunidad": 133239.51,
-     "oportunidad_orden": 23
+     "oportunidad": 142243.52,
+     "oportunidad_orden": 27
     },
     {
      "codigo": "FER007",
@@ -8046,7 +8254,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 95711.5,
      "foto": "FER009.webp",
      "destacado": 11,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 86852.54,
+     "oportunidad_orden": 82
     },
     {
      "codigo": "FER025",
@@ -8058,7 +8268,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 114004.47,
      "foto": "FER025.webp",
      "destacado": 9,
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 103452.33,
+     "oportunidad_orden": 59
     },
     {
      "codigo": "FER011",
@@ -8070,7 +8282,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 155671.98,
      "foto": "FER011.webp",
      "destacado": 5,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 141263.14,
+     "oportunidad_orden": 55
     },
     {
      "codigo": "FER012",
@@ -8082,7 +8296,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 155671.98,
      "foto": "FER012.webp",
      "destacado": 6,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 141263.14,
+     "oportunidad_orden": 56
     },
     {
      "codigo": "FER013",
@@ -8093,7 +8309,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 70117.13,
      "contado_normal": 70117.13,
      "foto": "FER013.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 63627.16,
+     "oportunidad_orden": 126
     },
     {
      "codigo": "FER014",
@@ -8105,7 +8323,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 98157.1,
      "foto": "FER014.webp",
      "destacado": 10,
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 89071.78,
+     "oportunidad_orden": 104
     },
     {
      "codigo": "FER015",
@@ -8116,7 +8336,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 94749.05,
      "contado_normal": 94749.05,
      "foto": "FER015.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 85979.17,
+     "oportunidad_orden": 105
     },
     {
      "codigo": "FER016",
@@ -8129,8 +8351,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "FER016.webp",
      "destacado": 1,
      "stock": 7,
-     "oportunidad": 159555.75,
-     "oportunidad_orden": 15
+     "oportunidad": 170338.15,
+     "oportunidad_orden": 20
     },
     {
      "codigo": "FER017",
@@ -8165,7 +8387,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 46963.79,
      "contado_normal": 46963.79,
      "foto": "SAI017.webp",
-     "stock": 4
+     "stock": 4,
+     "oportunidad": 42616.87,
+     "oportunidad_orden": 115
     },
     {
      "codigo": "SAI018",
@@ -8176,7 +8400,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 90284.86,
      "contado_normal": 90284.86,
      "foto": "SAI018.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 81928.18,
+     "oportunidad_orden": 94
     }
    ]
   },
@@ -8199,7 +8425,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 148241.58,
      "foto": "CAP004.webp",
      "destacado": 1,
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 134520.49,
+     "oportunidad_orden": 80
     },
     {
      "codigo": "CAP005",
@@ -8212,8 +8440,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CAP005.webp",
      "destacado": 0,
      "stock": 9,
-     "oportunidad": 142086.54,
-     "oportunidad_orden": 10
+     "oportunidad": 151688.42,
+     "oportunidad_orden": 14
     },
     {
      "codigo": "CAP002",
@@ -8225,8 +8453,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 69610.67,
      "foto": "CAP002.webp",
      "stock": 15,
-     "oportunidad": 59169.07,
-     "oportunidad_orden": 25
+     "oportunidad": 63167.58,
+     "oportunidad_orden": 29
     },
     {
      "codigo": "CAP006",
@@ -8248,7 +8476,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 84389.39,
      "contado_normal": 84389.39,
      "foto": "CAP007.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 76578.4,
+     "oportunidad_orden": 89
     },
     {
      "codigo": "CAP008",
@@ -8259,7 +8489,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 95218.98,
      "contado_normal": 95218.98,
      "foto": "CAP008.webp",
-     "stock": 8
+     "stock": 8,
+     "oportunidad": 86405.61,
+     "oportunidad_orden": 36
     },
     {
      "codigo": "CAP001",
@@ -8271,8 +8503,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 161322.02,
      "foto": "CAP001.webp",
      "stock": 7,
-     "oportunidad": 137123.72,
-     "oportunidad_orden": 21
+     "oportunidad": 146390.22,
+     "oportunidad_orden": 24
     },
     {
      "codigo": "CAP003",
@@ -8306,7 +8538,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 263452.86,
      "foto": "BAM001.webp",
      "destacado": 0,
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 239067.93,
+     "oportunidad_orden": 49
     },
     {
      "codigo": "BAM004",
@@ -8318,7 +8552,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 114157.0,
      "foto": "BAM004.webp",
      "destacado": 4,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 103590.74,
+     "oportunidad_orden": 72
     },
     {
      "codigo": "BAM005",
@@ -8330,7 +8566,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 159010.16,
      "foto": "BAM005.webp",
      "destacado": 2,
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 144292.34,
+     "oportunidad_orden": 76
     },
     {
      "codigo": "BAM006",
@@ -8342,7 +8580,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 144418.0,
      "foto": "BAM006.webp",
      "destacado": 3,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 131050.82,
+     "oportunidad_orden": 61
     },
     {
      "codigo": "BAM007",
@@ -8366,7 +8606,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 44164.18,
      "foto": "BAM008.webp",
      "destacado": 10,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 40076.39,
+     "oportunidad_orden": 132
     },
     {
      "codigo": "BAM009",
@@ -8378,7 +8620,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 42960.09,
      "foto": "BAM009.webp",
      "destacado": 11,
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 38983.75,
+     "oportunidad_orden": 153
     },
     {
      "codigo": "BAM010",
@@ -8390,7 +8634,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 83826.37,
      "foto": "BAM010.webp",
      "destacado": 5,
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 76067.48,
+     "oportunidad_orden": 63
     },
     {
      "codigo": "BAM011",
@@ -8401,7 +8647,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 42080.75,
      "contado_normal": 42080.75,
      "foto": "BAM011.webp",
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 38185.8,
+     "oportunidad_orden": 134
     },
     {
      "codigo": "BAM013",
@@ -8413,7 +8661,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 49708.6,
      "foto": "BAM013.webp",
      "destacado": 9,
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 45107.62,
+     "oportunidad_orden": 92
     },
     {
      "codigo": "BAM014",
@@ -8425,7 +8675,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 56832.29,
      "foto": "BAM014.webp",
      "destacado": 8,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 51571.95,
+     "oportunidad_orden": 114
     },
     {
      "codigo": "BAM016",
@@ -8437,7 +8689,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 70062.41,
      "foto": "BAM016.webp",
      "destacado": 7,
-     "stock": 3
+     "stock": 3,
+     "oportunidad": 63577.51,
+     "oportunidad_orden": 103
     },
     {
      "codigo": "BAM022",
@@ -8449,7 +8703,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 225036.65,
      "foto": "BAM022.webp",
      "destacado": 1,
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 204207.49,
+     "oportunidad_orden": 101
     }
    ]
   },
@@ -8471,7 +8727,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 4191.7,
      "contado_normal": 4191.7,
      "foto": "ACC043.webp",
-     "stock": 1
+     "stock": 1,
+     "oportunidad": 3803.72,
+     "oportunidad_orden": 174
     },
     {
      "codigo": "CNX026",
@@ -8504,7 +8762,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14626.81,
      "contado_normal": 14626.81,
      "foto": "CNX028.webp",
-     "stock": 11
+     "stock": 11,
+     "oportunidad": 13272.97,
+     "oportunidad_orden": 127
     },
     {
      "codigo": "FLX021",
@@ -8537,7 +8797,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8208.45,
      "contado_normal": 8208.45,
      "foto": "SLB004.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 7448.68,
+     "oportunidad_orden": 170
     },
     {
      "codigo": "SLF003",
@@ -8570,7 +8832,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8227.2,
      "contado_normal": 8227.2,
      "foto": "CNX024.webp",
-     "stock": 33
+     "stock": 33,
+     "oportunidad": 7465.69,
+     "oportunidad_orden": 93
     },
     {
      "codigo": "CNX025",
@@ -8592,7 +8856,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8380.65,
      "contado_normal": 8380.65,
      "foto": "SVL010.webp",
-     "stock": 9
+     "stock": 9,
+     "oportunidad": 7604.95,
+     "oportunidad_orden": 162
     },
     {
      "codigo": "SVL011",
@@ -8603,7 +8869,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 4174.35,
      "contado_normal": 4174.35,
      "foto": "SVL011.webp",
-     "stock": 56
+     "stock": 56,
+     "oportunidad": 3787.98,
+     "oportunidad_orden": 102
     },
     {
      "codigo": "SVL012",
@@ -8614,7 +8882,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5832.41,
      "contado_normal": 5832.41,
      "foto": "SVL012.webp",
-     "stock": 51
+     "stock": 51,
+     "oportunidad": 5292.57,
+     "oportunidad_orden": 88
     }
    ]
   },
@@ -8636,7 +8906,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5342.02,
      "contado_normal": 5342.02,
      "foto": "DTP002.webp",
-     "stock": 33
+     "stock": 33,
+     "oportunidad": 4847.57,
+     "oportunidad_orden": 119
     }
    ]
   },
@@ -8669,7 +8941,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5770.61,
      "contado_normal": 5770.61,
      "foto": "IPS029.webp",
-     "stock": 17
+     "stock": 17,
+     "oportunidad": 5236.49,
+     "oportunidad_orden": 163
     },
     {
      "codigo": "IPS042",
@@ -8691,7 +8965,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 4571.19,
      "contado_normal": 4571.19,
      "foto": "IPS054.webp",
-     "stock": 81
+     "stock": 81,
+     "oportunidad": 4148.09,
+     "oportunidad_orden": 85
     },
     {
      "codigo": "IPS098",
@@ -8702,7 +8978,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5735.58,
      "contado_normal": 5735.58,
      "foto": "IPS098.webp",
-     "stock": 5
+     "stock": 5,
+     "oportunidad": 5204.7,
+     "oportunidad_orden": 173
     },
     {
      "codigo": "IPS102",
@@ -8713,7 +8991,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 6718.54,
      "contado_normal": 6718.54,
      "foto": "IPS102.webp",
-     "stock": 52
+     "stock": 52,
+     "oportunidad": 6096.68,
+     "oportunidad_orden": 79
     }
    ]
   },
@@ -8746,7 +9026,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 17320.52,
      "contado_normal": 17320.52,
      "foto": "RPS082.webp",
-     "stock": 2
+     "stock": 2,
+     "oportunidad": 15717.35,
+     "oportunidad_orden": 171
     }
    ]
   },
@@ -8779,7 +9061,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5590.73,
      "contado_normal": 5590.73,
      "foto": "SFW045.webp",
-     "stock": 14
+     "stock": 14,
+     "oportunidad": 5073.26,
+     "oportunidad_orden": 167
     },
     {
      "codigo": "SFW046",
@@ -8790,7 +9074,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5969.77,
      "contado_normal": 5969.77,
      "foto": "SFW046.webp",
-     "stock": 14
+     "stock": 14,
+     "oportunidad": 5417.21,
+     "oportunidad_orden": 166
     },
     {
      "codigo": "SFW104",
@@ -8801,7 +9087,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5259.09,
      "contado_normal": 5259.09,
      "foto": "SFW104.webp",
-     "stock": 107
+     "stock": 107,
+     "oportunidad": 4772.32,
+     "oportunidad_orden": 52
     },
     {
      "codigo": "SFW106",
@@ -8812,7 +9100,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9641.86,
      "contado_normal": 9641.86,
      "foto": "SFW106.webp",
-     "stock": 22
+     "stock": 22,
+     "oportunidad": 8749.42,
+     "oportunidad_orden": 117
     },
     {
      "codigo": "SFW109",
@@ -8834,7 +9124,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8492.87,
      "contado_normal": 8492.87,
      "foto": "SFW111.webp",
-     "stock": 25
+     "stock": 25,
+     "oportunidad": 7706.78,
+     "oportunidad_orden": 116
     },
     {
      "codigo": "SFW125",
@@ -8856,7 +9148,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 26532.39,
      "contado_normal": 26532.39,
      "foto": "SFW126.webp",
-     "stock": 15
+     "stock": 15,
+     "oportunidad": 24076.57,
+     "oportunidad_orden": 75
     },
     {
      "codigo": "SFW128",
@@ -8922,7 +9216,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8459.67,
      "contado_normal": 8459.67,
      "foto": "SRJ011.webp",
-     "stock": 10
+     "stock": 10,
+     "oportunidad": 7676.66,
+     "oportunidad_orden": 158
     }
    ]
   },
@@ -8966,7 +9262,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 41852.05,
      "contado_normal": 41852.05,
      "foto": "SDE001.webp",
-     "stock": 8
+     "stock": 8,
+     "oportunidad": 37978.27,
+     "oportunidad_orden": 77
     }
    ]
   },
