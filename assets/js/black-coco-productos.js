@@ -9426,6 +9426,622 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 3
     }
    ]
+  },
+  {
+   "id": "hamilton",
+   "nombre": "Hamilton",
+   "rubro": "Herramientas",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "HOH001",
+     "nombre": "Arco de sierra profesional",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 26095.37,
+     "contado": 21567.82,
+     "contado_normal": 21567.82,
+     "foto": "HOH001.webp",
+     "stock": 3
+    },
+    {
+     "codigo": "HBH003",
+     "nombre": "Bocallave largo hex. 1/2 12mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 4751.02,
+     "contado": 3926.72,
+     "contado_normal": 3926.72,
+     "foto": "HBH003.webp",
+     "stock": 4
+    },
+    {
+     "codigo": "HBH022",
+     "nombre": "Bocallave std. hex. 1/2-11 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 2509.28,
+     "contado": 2073.92,
+     "contado_normal": 2073.92,
+     "foto": "HBH022.webp",
+     "stock": 2
+    },
+    {
+     "codigo": "HCT001",
+     "nombre": "Cincel sds max plano 18 x 400 x 25mm",
+     "detalle": "",
+     "grupo": "cons",
+     "lista": 11850.2,
+     "contado": 9794.19,
+     "contado_normal": 9794.19,
+     "foto": "HCT001.webp",
+     "stock": 11
+    },
+    {
+     "codigo": "HCT002",
+     "nombre": "Cincel sds max punta 18 x 280 mm",
+     "detalle": "",
+     "grupo": "cons",
+     "lista": 12094.07,
+     "contado": 9995.75,
+     "contado_normal": 9995.75,
+     "foto": "HCT002.webp",
+     "stock": 6
+    },
+    {
+     "codigo": "HCT003",
+     "nombre": "Cincel sds max punta 18 x 400 mm",
+     "detalle": "",
+     "grupo": "cons",
+     "lista": 12652.24,
+     "contado": 10457.08,
+     "contado_normal": 10457.08,
+     "foto": "HCT003.webp",
+     "stock": 6
+    },
+    {
+     "codigo": "HTM005",
+     "nombre": "Cortaperno 8 profesional",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 11380.53,
+     "contado": 9406.01,
+     "contado_normal": 9406.01,
+     "foto": "HTM005.webp",
+     "stock": 6
+    },
+    {
+     "codigo": "HDH001",
+     "nombre": "Destornillador phillips corto 1x38",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 3612.87,
+     "contado": 2986.03,
+     "contado_normal": 2986.03,
+     "foto": "HDH001.webp",
+     "stock": 14
+    },
+    {
+     "codigo": "HDH010",
+     "nombre": "Destornillador phillips 3x150",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 7641.21,
+     "contado": 6315.46,
+     "contado_normal": 6315.46,
+     "foto": "HDH010.webp",
+     "stock": 34
+    },
+    {
+     "codigo": "HDH017",
+     "nombre": "Destornillador plano 8x150",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 7568.96,
+     "contado": 6255.74,
+     "contado_normal": 6255.74,
+     "foto": "HDH017.webp",
+     "stock": 27
+    },
+    {
+     "codigo": "HDH018",
+     "nombre": "Destornillador plano 8x200",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 6629.61,
+     "contado": 5479.37,
+     "contado_normal": 5479.37,
+     "foto": "HDH018.webp",
+     "stock": 18
+    },
+    {
+     "codigo": "DKH001",
+     "nombre": "Plato para masilla durlock",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 40933.78,
+     "contado": 33831.77,
+     "contado_normal": 33831.77,
+     "foto": "DKH001.webp",
+     "stock": 6
+    },
+    {
+     "codigo": "EMH002",
+     "nombre": "Escuadra magnetica 34kg",
+     "detalle": "",
+     "grupo": "sold",
+     "lista": 17883.69,
+     "contado": 14780.87,
+     "contado_normal": 14780.87,
+     "foto": "EMH002.webp",
+     "stock": 14
+    },
+    {
+     "codigo": "LCH008",
+     "nombre": "Llave combinada combinada con criquet 15 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 14233.83,
+     "contado": 11764.26,
+     "contado_normal": 11764.26,
+     "foto": "LCH008.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "LCH009",
+     "nombre": "Llave combinada combinada con criquet 16 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 14723.44,
+     "contado": 12168.92,
+     "contado_normal": 12168.92,
+     "foto": "LCH009.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "LCH012",
+     "nombre": "Llave combinada combinada con criquet 19 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 17311.41,
+     "contado": 14307.88,
+     "contado_normal": 14307.88,
+     "foto": "LCH012.webp",
+     "stock": 3
+    },
+    {
+     "codigo": "LCH002",
+     "nombre": "Llave combinada combinada con criquet 9 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9669.91,
+     "contado": 7992.18,
+     "contado_normal": 7992.18,
+     "foto": "LCH002.webp",
+     "stock": 4
+    },
+    {
+     "codigo": "LTH009",
+     "nombre": "Llave 14 mm tipo t",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9178.49,
+     "contado": 7586.02,
+     "contado_normal": 7586.02,
+     "foto": "LTH009.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "LTH010",
+     "nombre": "Llave 15 mm tipo t",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9178.49,
+     "contado": 7586.02,
+     "contado_normal": 7586.02,
+     "foto": "LTH010.webp",
+     "stock": 5
+    },
+    {
+     "codigo": "LTH011",
+     "nombre": "Llave 17 mm tipo t",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9178.49,
+     "contado": 7586.02,
+     "contado_normal": 7586.02,
+     "foto": "LTH011.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "LTH012",
+     "nombre": "Llave 19 mm tipo t",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9178.49,
+     "contado": 7586.02,
+     "contado_normal": 7586.02,
+     "foto": "LTH012.webp",
+     "stock": 4
+    },
+    {
+     "codigo": "LTH001",
+     "nombre": "Llave 6 mm tipo t",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9178.49,
+     "contado": 7586.02,
+     "contado_normal": 7586.02,
+     "foto": "LTH001.webp",
+     "stock": 5
+    },
+    {
+     "codigo": "LTH004",
+     "nombre": "Llave 9 mm tipo t",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 9178.49,
+     "contado": 7586.02,
+     "contado_normal": 7586.02,
+     "foto": "LTH004.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "MHA002",
+     "nombre": "Martillo bolita 450grs. - cabo fibra",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 13819.21,
+     "contado": 11421.58,
+     "contado_normal": 11421.58,
+     "foto": "MHA002.webp",
+     "stock": 3
+    },
+    {
+     "codigo": "PMH001",
+     "nombre": "Minipinza de punta curva",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 8918.0,
+     "contado": 7370.73,
+     "contado_normal": 7370.73,
+     "foto": "PMH001.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "PIH012",
+     "nombre": "Pinza seeguer externa",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 13960.12,
+     "contado": 11538.04,
+     "contado_normal": 11538.04,
+     "foto": "PIH012.webp",
+     "stock": 2
+    },
+    {
+     "codigo": "PIH013",
+     "nombre": "Pinza seeguer interna",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 13960.12,
+     "contado": 11538.04,
+     "contado_normal": 11538.04,
+     "foto": "PIH013.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "PIH007",
+     "nombre": "Pinza universal 8",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 16938.79,
+     "contado": 13999.91,
+     "contado_normal": 13999.91,
+     "foto": "PIH007.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "HAM194",
+     "nombre": "Pistola de inflar con manometro",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 29770.02,
+     "contado": 24604.92,
+     "contado_normal": 24604.92,
+     "foto": "HAM194.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "PHA004",
+     "nombre": "Prensa g 5p. hierro fundido",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 19760.57,
+     "contado": 16332.11,
+     "contado_normal": 16332.11,
+     "foto": "PHA004.webp",
+     "stock": 5
+    },
+    {
+     "codigo": "LCH040",
+     "nombre": "Llave combinada 20 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 12934.06,
+     "contado": 10690.0,
+     "contado_normal": 10690.0,
+     "foto": "LCH040.webp",
+     "stock": 6
+    },
+    {
+     "codigo": "LCH021",
+     "nombre": "Llave combinada 5/16",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 4317.38,
+     "contado": 3568.31,
+     "contado_normal": 3568.31,
+     "foto": "LCH021.webp",
+     "stock": 2
+    },
+    {
+     "codigo": "LCH026",
+     "nombre": "Llave combinada 6 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 4172.86,
+     "contado": 3448.87,
+     "contado_normal": 3448.87,
+     "foto": "LCH026.webp",
+     "stock": 2
+    },
+    {
+     "codigo": "LCH028",
+     "nombre": "Llave combinada 8 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 4335.44,
+     "contado": 3583.24,
+     "contado_normal": 3583.24,
+     "foto": "LCH028.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "HBH026",
+     "nombre": "Bocallave std. hex. 1/2-15 mm",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 2591.47,
+     "contado": 2141.85,
+     "contado_normal": 2141.85,
+     "foto": "HBH026.webp",
+     "stock": 11
+    },
+    {
+     "codigo": "HPH002",
+     "nombre": "Pistola de pintar por succion std",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 57422.03,
+     "contado": 47459.31,
+     "contado_normal": 47459.31,
+     "foto": "HPH002.webp",
+     "stock": 4
+    },
+    {
+     "codigo": "HDH003",
+     "nombre": "Destornillador phillips 0 x 75",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 3034.81,
+     "contado": 2508.27,
+     "contado_normal": 2508.27,
+     "foto": "HDH003.webp",
+     "stock": 3
+    },
+    {
+     "codigo": "SCH001",
+     "nombre": "Sierra caladora 400w",
+     "detalle": "",
+     "grupo": "elec",
+     "lista": 78648.79,
+     "contado": 65003.22,
+     "contado_normal": 65003.22,
+     "foto": "SCH001.webp",
+     "stock": 4
+    },
+    {
+     "codigo": "MTH001",
+     "nombre": "Minitorno 130w 10000/35000rpm",
+     "detalle": "",
+     "grupo": "elec",
+     "lista": 72598.79,
+     "contado": 60002.9,
+     "contado_normal": 60002.9,
+     "foto": "MTH001.webp",
+     "stock": 5
+    },
+    {
+     "codigo": "TAH001",
+     "nombre": "Taladro percutor 950w 13mm",
+     "detalle": "",
+     "grupo": "elec",
+     "lista": 135518.79,
+     "contado": 112006.28,
+     "contado_normal": 112006.28,
+     "foto": "TAH001.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "ICH001",
+     "nombre": "Cargador bateria 20v ultimate",
+     "detalle": "",
+     "grupo": "inal",
+     "lista": 43558.79,
+     "contado": 36001.34,
+     "contado_normal": 36001.34,
+     "foto": "ICH001.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "ARH001",
+     "nombre": "Atornillador impacto 20v (bat+carg)",
+     "detalle": "",
+     "grupo": "inal",
+     "lista": 284348.79,
+     "contado": 235014.27,
+     "contado_normal": 235014.27,
+     "foto": "ARH001.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "MSH001",
+     "nombre": "Mecha sds plus 5 x 110 mm",
+     "detalle": "",
+     "grupo": "cons",
+     "lista": 2243.59,
+     "contado": 1854.33,
+     "contado_normal": 1854.33,
+     "foto": "MSH001.webp",
+     "stock": 23
+    },
+    {
+     "codigo": "HVH001",
+     "nombre": "Llave ajustable fosfatizada 6",
+     "detalle": "",
+     "grupo": "man",
+     "lista": 12290.97,
+     "contado": 10158.49,
+     "contado_normal": 10158.49,
+     "foto": "HVH001.webp",
+     "stock": 2
+    }
+   ]
+  },
+  {
+   "id": "johnson",
+   "nombre": "Johnson",
+   "rubro": "Sanitarios",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "BAJ004",
+     "nombre": "Bacha a°i° cocina 52x32x18 cm simple zz52/18",
+     "detalle": "",
+     "grupo": "bach",
+     "lista": 72598.79,
+     "contado": 60002.9,
+     "contado_normal": 60002.9,
+     "foto": "BAJ004.webp",
+     "stock": 1
+    }
+   ]
+  },
+  {
+   "id": "lusqtoff-liq",
+   "nombre": "Lusqtoff",
+   "rubro": "Herramientas",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "HTQ001",
+     "nombre": "Taladro atornillador inalam 12 v c/maletin",
+     "detalle": "",
+     "grupo": "inal",
+     "lista": 91528.94,
+     "contado": 75648.67,
+     "contado_normal": 75648.67,
+     "foto": "HTQ001.webp",
+     "stock": 1
+    },
+    {
+     "codigo": "HKL002",
+     "nombre": "Caja de herramientas plegable 64 pcs",
+     "detalle": "",
+     "grupo": "caj",
+     "lista": 204461.57,
+     "contado": 168987.48,
+     "contado_normal": 168987.48,
+     "foto": "HKL002.webp",
+     "stock": 1
+    }
+   ]
+  },
+  {
+   "id": "sinteplast",
+   "nombre": "Sinteplast",
+   "rubro": "Pinturas",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "CHS001",
+     "nombre": "Hidrofugo x 1 kg",
+     "detalle": "",
+     "grupo": "pint",
+     "lista": 2248.45,
+     "contado": 1858.34,
+     "contado_normal": 1858.34,
+     "foto": "CHS001.webp",
+     "stock": 30
+    },
+    {
+     "codigo": "ADS005",
+     "nombre": "Ligante x 5 kg",
+     "detalle": "",
+     "grupo": "pint",
+     "lista": 29404.39,
+     "contado": 24302.72,
+     "contado_normal": 24302.72,
+     "foto": "ADS005.webp",
+     "stock": 18
+    }
+   ]
+  },
+  {
+   "id": "polacrin-liq",
+   "nombre": "Polacrin",
+   "rubro": "Pinturas",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "PMP014",
+     "nombre": "Membrana liquida aluminizada 4 kgs",
+     "detalle": "",
+     "grupo": "imp",
+     "lista": 51502.64,
+     "contado": 42566.93,
+     "contado_normal": 42566.93,
+     "foto": "PMP014.webp",
+     "stock": 2
+    },
+    {
+     "codigo": "PMP015",
+     "nombre": "Membrana liquida aluminizada 10 kgs",
+     "detalle": "",
+     "grupo": "imp",
+     "lista": 120977.88,
+     "contado": 99988.22,
+     "contado_normal": 99988.22,
+     "foto": "PMP015.webp",
+     "stock": 5
+    }
+   ]
   }
  ]
 };

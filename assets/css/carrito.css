@@ -89,3 +89,10 @@
 .producto .carrito-acciones{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:auto;padding-top:12px}
 .producto .carrito-acciones>.btn{margin-top:0;width:100%}
 .carrito__pie{flex:1 0 auto}
+/* Entrega y flete (19/12) */
+.carrito__campo{display:grid;gap:6px;margin-top:4px}
+.carrito__campo-lab{font:800 13px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em}
+.carrito__barrio{min-height:44px;padding:0 12px;border:2px solid var(--negro,#141414);border-radius:4px;font:500 16px/1.2 Montserrat,sans-serif;background:#fff;width:100%;box-sizing:border-box}
+.carrito__barrio:focus{outline:3px solid var(--amarillo,#FFE500);outline-offset:1px}
+.carrito__flete{margin:0;font-size:14px;line-height:1.4}
+.carrito__flete--zona{font-weight:700}
