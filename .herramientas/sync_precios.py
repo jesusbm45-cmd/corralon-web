@@ -8,8 +8,8 @@ Uso:  python3 .herramientas/sync_precios.py WA_CONF.json [--seco]
 Qué hace con assets/js/black-coco-productos.js:
   - lista = precio final de la LISTA CONSUMIDOR FINAL (lista 0) de PalJet.
   - contado y contado_normal: mantienen la misma proporción sobre la lista que tenían (0,8265, 0,77...).
-  - Sin stock (disponible < 1 sumando depósitos activos): sale de la web y se guarda en .herramientas/sin_stock.json;
-    cuando vuelve a tener stock, vuelve a su marca con el precio nuevo.
+  - stock = disponible sumando depósitos activos. Los sin stock quedan en la web con «Sin stock · consultá»;
+    los que habían salido antes (.herramientas/sin_stock.json) vuelven cuando tienen stock.
   - Sube la versión ?v= de black-coco-productos.js en todos los .html para que no quede en la caché.
 No toca nada en PalJet. Imprime un resumen; con --seco no escribe nada.
 """
@@ -67,9 +67,8 @@ for m in d['marcas']:
             for k in ('contado', 'contado_normal'):
                 if p.get(k): p[k] = round(nueva * p[k] / p['lista'], 2)
             cambios.append((p['codigo'], p['lista'], nueva)); p['lista'] = nueva
-        if a['disp'] < 1 and not p.get('pedido'):
-            guardados[p['codigo']] = {'marca': m['id'], 'p': p}; salen.append(p['codigo'])
-        else: quedan.append(p)
+        # Desde el 19/12 los sin stock NO salen: la web muestra «Sin stock · consultá» (campo stock)
+        quedan.append(p)
     m['productos'] = quedan
 
 for cod, g in list(guardados.items()):
