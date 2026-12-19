@@ -1,0 +1,62 @@
+/* Don Coco — carrito (etapa 1): botón «Agregar», botón flotante «Tu pedido» y panel del pedido.
+   Mismo lenguaje que v3.css: tipografía, bloques planos, cantos rectos, sin íconos. */
+.carrito-acciones{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.carrito-acciones>.btn{flex:1 1 auto}
+.carrito-agregar{background:var(--amarillo);color:var(--negro);border-color:var(--negro)}
+.carrito-agregar:hover{background:var(--negro);color:var(--amarillo)}
+.carrito-agregar::after{content:none}
+
+.carrito-flot{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;
+  display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 18px;border:2px solid var(--negro);border-radius:4px;
+  background:var(--amarillo);color:var(--negro);font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.06em;
+  text-transform:uppercase;cursor:pointer}
+.carrito-flot:hover{background:var(--negro);color:var(--amarillo)}
+.carrito-flot__n{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;background:var(--rojo);color:var(--blanco);font-size:16px}
+.carrito-flot[hidden]{display:none}
+
+.carrito-aviso{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;
+  max-width:min(92vw,480px);margin:0;padding:12px 16px;background:var(--negro);color:var(--blanco);font:600 15px/1.35 var(--texto)}
+.carrito-aviso[hidden]{display:none}
+
+.carrito{width:min(560px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:0 0 0 auto;padding:0;border:0;
+  background:var(--blanco);color:var(--negro);display:flex;flex-direction:column}
+.carrito:not([open]){display:none}
+.carrito::backdrop{background:rgba(20,20,20,.6)}
+.carrito__cab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px 20px;
+  background:var(--rojo);color:var(--blanco)}
+.carrito__titulo{margin:0;font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:.02em;text-transform:uppercase}
+.carrito__cerrar{min-height:44px;padding:8px 14px;border:2px solid var(--blanco);background:transparent;color:var(--blanco);
+  font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.carrito__cerrar:hover{background:var(--blanco);color:var(--rojo)}
+.carrito__lista{flex:1;overflow:auto;margin:0;padding:8px 20px;list-style:none}
+.carrito__vacio{padding:24px 0;font:500 16px/1.5 var(--texto)}
+.carrito__item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid #E0D8CB}
+.carrito__item img{width:64px;height:64px;object-fit:contain;background:var(--blanco)}
+.carrito__tx{min-width:0}
+.carrito__nombre{margin:0;font:700 15px/1.3 var(--texto)}
+.carrito__meta{margin:4px 0 0;font:500 13px/1.3 var(--texto);color:#45413C}
+.carrito__cant{display:flex;align-items:center;gap:6px;margin-top:8px}
+.carrito__mas-menos{width:44px;height:44px;border:2px solid var(--negro);background:var(--blanco);color:var(--negro);font:800 20px/1 var(--texto);cursor:pointer}
+.carrito__mas-menos:hover{background:var(--amarillo)}
+.carrito__num{min-width:32px;text-align:center;font:800 18px/1 var(--display)}
+.carrito__quitar{min-height:44px;margin-left:6px;padding:0 6px;border:0;background:none;color:#B8000F;font:700 14px/1 var(--texto);text-decoration:underline;cursor:pointer}
+.carrito__sub{margin:0;font:800 20px/1 var(--display);white-space:nowrap}
+.carrito__pie{padding:16px 20px calc(16px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--negro);background:var(--crema)}
+.carrito__total{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.carrito__total-lab{font:700 15px/1.3 var(--texto)}
+.carrito__total-n{font:800 34px/1 var(--display);background:var(--amarillo);padding:4px 8px}
+.carrito__cuotas,.carrito__nota{margin:10px 0 0;font:500 14px/1.4 var(--texto);color:#45413C}
+.carrito__enviar{width:100%;margin-top:14px}
+.carrito__vaciar{display:block;min-height:44px;margin:6px auto 0;border:0;background:none;color:#45413C;font:600 14px/1 var(--texto);text-decoration:underline;cursor:pointer}
+@media (max-width:420px){
+  .carrito__item{grid-template-columns:48px 1fr}
+  .carrito__item img{width:48px;height:48px}
+  .carrito__sub{grid-column:2}
+}
+/* En las filas de la lista: los dos botones uno arriba del otro; en el celular, a lo ancho debajo del precio */
+.articulo .carrito-acciones{flex-direction:column;flex-wrap:nowrap}
+.articulo .carrito-acciones>.btn{flex:0 0 auto;width:100%}
+@media (max-width:620px){
+  .articulo .carrito-acciones{grid-column:1/-1;flex-direction:row}
+  .articulo .carrito-acciones>.btn{flex:1 1 0}
+}

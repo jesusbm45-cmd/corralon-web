@@ -22,7 +22,7 @@
     { id: 'ferreteria', nombre: 'Ferretería', grupos: ['cons', 'cand', 'hog'] },
     { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
     { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
-    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb'] },
+    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach'] },
     { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'imp'] },
     { id: 'agua', nombre: 'Tanques, bombas y agua', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
     { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
@@ -139,7 +139,11 @@
     var a = crear('a', 'btn btn--chico ' + clase, 'Consultar');
     a.href = linkWhatsApp(p);
     a.setAttribute('aria-label', 'Consultar por WhatsApp: ' + p.nombre + (p.detalle ? ', ' + p.detalle : '') + ' ' + p._m.nombre);
-    return a;
+    var CAR = window.DONCOCO_CARRITO;
+    if (!CAR) return a;
+    return CAR.acciones(a, function () {
+      return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: p._m.nombre, precio: contado(p), lista: p.lista, foto: p.foto ? IMG + p.foto : '' };
+    });
   }
 
   function imagen(src, alt, lado) {

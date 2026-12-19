@@ -15,13 +15,13 @@
     pint: [
       ['latex-color', 'Látex de color', /latex premium .*(amarillo|azul|beige|bermellon|borgona|celeste|gris|marron|naranja|negro|ocre|rojo|rosa|verde|violeta)/],
       ['latex', 'Látex blanco', /latex/],
-      ['esmalte', 'Esmaltes sintéticos', /esmalte/],
-      ['revest', 'Revestimientos plásticos', /revestimiento/],
+      ['esmalte', 'Esmaltes sintéticos', /esmalte|sintetico/],
+      ['revest', 'Revestimientos plásticos', /revestimiento|casadeco/],
       ['prep', 'Enduidos y fijadores', /enduido|fijador|sellador/],
       ['masilla', 'Masillas para placas de yeso', /masilla/]
     ],
     imp: [
-      ['memb-liq', 'Membranas líquidas', /membrana liquida/],
+      ['memb-liq', 'Membranas líquidas', /membrana liquida|tapagoteras/],
       ['memb-asf', 'Membranas asfálticas', /membrana asfaltica/],
       ['asf', 'Emulsión y pintura asfáltica', /emulsion|pintura asfaltica/]
     ],
@@ -90,6 +90,8 @@
       ['acc-bano', 'Accesorios de baño', /./]
     ],
     san: [
+      ['asiento', 'Asientos para inodoro', /asiento/],
+      ['lav-loza', 'Lavatorios y columnas', /lavatorio|columna/],
       ['inodoro', 'Inodoros, bidets y depósitos', /inodoro|bidet|deposito/],
       ['valvula', 'Válvulas', /valvula/]
     ],
@@ -108,6 +110,10 @@
       ['cielo-perfil', 'Perfiles EcoPVC', /./]
     ],
     bio: [['biodigestor', 'Biodigestores', /./]],
+    bach: [
+      ['bacha-coc', 'Bachas de cocina', /cocina/],
+      ['bacha-bano', 'Bachas de baño', /./]
+    ],
     caj: [['caja', 'Cajas, bolsos y cartucheras', /./]],
     cand: [['candado', 'Candados', /./]],
     hog: [
@@ -169,6 +175,10 @@
     'acc-bano': ['lavatorio', 'duc-grif', 'rejilla'],
     'inodoro': ['valvula', 'bidet', 'lavatorio', 'acc-bano'],
     'valvula': ['inodoro', 'bidet'],
+    'asiento': ['inodoro', 'acc-bano'],
+    'lav-loza': ['lavatorio', 'inodoro', 'acc-bano'],
+    'bacha-coc': ['coc-mesada', 'coc-pared'],
+    'bacha-bano': ['lavatorio', 'acc-bano'],
     'tanque': ['bomba', 'cisterna', 'termo'],
     'cisterna': ['bomba', 'tanque', 'termo'],
     'tanque-agro': ['bomba', 'tanque'],

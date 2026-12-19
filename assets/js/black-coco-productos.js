@@ -2,7 +2,7 @@
    Don Coco — Black Coco (jueves 26 al sábado 28/11/2026): precios por marca
    ÚNICA fuente de los artículos de black-coco.html (la arma black-coco.js).
 
-   Precios: Lista consumidor final de PalJet, consultada el 15/12/2026 (Inventario › Lista de precios - Consulta).
+   Precios: Lista consumidor final de PalJet (Casablanca, Ferrum, Capea y Mi Pileta: web service, 19/12/2026), consultada el 15/12/2026 (Inventario › Lista de precios - Consulta).
    El 25/11 subieron Jadever y TOTAL (+2,19 %); Lusqtoff con 2 cambios sueltos; Mozart y FV sin cambios.
    Stock: Inventario › Stock › Existencias de artículos (Disponible sumando depósitos), 25/11/2026.
    "lista" = precio de lista (precio final con IVA) · "contado" = contado o transferencia.
@@ -122,6 +122,10 @@ window.DONCOCO_BLACKCOCO = {
   {
    "id": "bio",
    "nombre": "Biodigestores"
+  },
+  {
+   "id": "bach",
+   "nombre": "Bachas de acero inoxidable"
   }
  ],
  "marcas": [
@@ -6937,6 +6941,618 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 9448.7,
      "foto": "CCF022.webp",
      "pedido": true
+    }
+   ]
+  },
+  {
+   "id": "casablanca",
+   "nombre": "Casablanca",
+   "rubro": "Pinturas",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "SIC001",
+     "nombre": "Sintético al agua secado rápido Blanco brillante",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 42605.58,
+     "contado": 35213.51,
+     "contado_normal": 35213.51,
+     "foto": "SIC001.webp"
+    },
+    {
+     "codigo": "SIC002",
+     "nombre": "Sintético al agua secado rápido Azul brillante",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 42605.58,
+     "contado": 35213.51,
+     "contado_normal": 35213.51,
+     "foto": "SIC002.webp",
+     "destacado": 9
+    },
+    {
+     "codigo": "SIC003",
+     "nombre": "Sintético al agua secado rápido Negro brillante",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 34020.39,
+     "contado": 28117.85,
+     "contado_normal": 28117.85,
+     "foto": "SIC003.webp"
+    },
+    {
+     "codigo": "SIC004",
+     "nombre": "Sintético al agua secado rápido Rojo brillante",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 44292.29,
+     "contado": 36607.58,
+     "contado_normal": 36607.58,
+     "foto": "SIC004.webp",
+     "destacado": 8
+    },
+    {
+     "codigo": "SIC005",
+     "nombre": "Sintético al agua secado rápido Verde inglés brillante",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 42605.58,
+     "contado": 35213.51,
+     "contado_normal": 35213.51,
+     "foto": "SIC005.webp",
+     "destacado": 10
+    },
+    {
+     "codigo": "SIC006",
+     "nombre": "Sintético al agua secado rápido Gris níquel brillante",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 42605.58,
+     "contado": 35213.51,
+     "contado_normal": 35213.51,
+     "foto": "SIC006.webp",
+     "destacado": 11
+    },
+    {
+     "codigo": "SIC007",
+     "nombre": "Sintético al agua secado rápido Negro satinado",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 35383.44,
+     "contado": 29244.41,
+     "contado_normal": 29244.41,
+     "foto": "SIC007.webp"
+    },
+    {
+     "codigo": "SIC008",
+     "nombre": "Sintético al agua secado rápido Blanco satinado",
+     "detalle": "1 l",
+     "grupo": "pint",
+     "lista": 42605.58,
+     "contado": 35213.51,
+     "contado_normal": 35213.51,
+     "foto": "SIC008.webp"
+    },
+    {
+     "codigo": "SIC009",
+     "nombre": "Sintético al agua secado rápido Blanco brillante",
+     "detalle": "4 l",
+     "grupo": "pint",
+     "lista": 136022.84,
+     "contado": 112422.88,
+     "contado_normal": 112422.88,
+     "foto": "SIC009.webp",
+     "destacado": 5
+    },
+    {
+     "codigo": "SIC010",
+     "nombre": "Sintético al agua secado rápido Negro brillante",
+     "detalle": "4 l",
+     "grupo": "pint",
+     "lista": 109535.0,
+     "contado": 90530.68,
+     "contado_normal": 90530.68,
+     "foto": "SIC010.webp",
+     "destacado": 7
+    },
+    {
+     "codigo": "SIC011",
+     "nombre": "Sintético al agua secado rápido Blanco satinado",
+     "detalle": "4 l",
+     "grupo": "pint",
+     "lista": 140104.22,
+     "contado": 115796.14,
+     "contado_normal": 115796.14,
+     "foto": "SIC011.webp",
+     "destacado": 4
+    },
+    {
+     "codigo": "SIC012",
+     "nombre": "Sintético al agua secado rápido Negro satinado",
+     "detalle": "4 l",
+     "grupo": "pint",
+     "lista": 112820.01,
+     "contado": 93245.74,
+     "contado_normal": 93245.74,
+     "foto": "SIC012.webp",
+     "destacado": 6
+    },
+    {
+     "codigo": "PRS002",
+     "nombre": "Casadeco Rodillable revestimiento",
+     "detalle": "Savia de ancarado · 25 kg",
+     "grupo": "pint",
+     "lista": 171642.19,
+     "contado": 141862.27,
+     "contado_normal": 141862.27,
+     "foto": "PRS002.webp",
+     "destacado": 2
+    },
+    {
+     "codigo": "PRS005",
+     "nombre": "Casadeco Rodillable revestimiento",
+     "detalle": "Cartón postal · 25 kg",
+     "grupo": "pint",
+     "lista": 171642.19,
+     "contado": 141862.27,
+     "contado_normal": 141862.27,
+     "foto": "PRS005.webp"
+    },
+    {
+     "codigo": "PRS007",
+     "nombre": "Casadeco Románico revestimiento",
+     "detalle": "Oveja · 25 kg",
+     "grupo": "pint",
+     "lista": 168574.14,
+     "contado": 139326.53,
+     "contado_normal": 139326.53,
+     "foto": "PRS007.webp",
+     "destacado": 3
+    },
+    {
+     "codigo": "PRS008",
+     "nombre": "Casadeco Románico revestimiento",
+     "detalle": "Savia de ancarado · 25 kg",
+     "grupo": "pint",
+     "lista": 168574.14,
+     "contado": 139326.53,
+     "contado_normal": 139326.53,
+     "foto": "PRS008.webp"
+    },
+    {
+     "codigo": "PRS009",
+     "nombre": "Casadeco Románico revestimiento",
+     "detalle": "Rosa rubor · 25 kg",
+     "grupo": "pint",
+     "lista": 168574.14,
+     "contado": 139326.53,
+     "contado_normal": 139326.53,
+     "foto": "PRS009.webp"
+    },
+    {
+     "codigo": "PRS013",
+     "nombre": "Casadeco Pétreo revestimiento",
+     "detalle": "Piedra París · 25 kg",
+     "grupo": "pint",
+     "lista": 172485.41,
+     "contado": 142559.19,
+     "contado_normal": 142559.19,
+     "foto": "PRS013.webp",
+     "destacado": 1
+    },
+    {
+     "codigo": "PRS014",
+     "nombre": "Casadeco Pétreo revestimiento",
+     "detalle": "Arena · 25 kg",
+     "grupo": "pint",
+     "lista": 172485.41,
+     "contado": 142559.19,
+     "contado_normal": 142559.19,
+     "foto": "PRS014.webp"
+    },
+    {
+     "codigo": "PTC001",
+     "nombre": "Pro Tapagoteras",
+     "detalle": "1 l",
+     "grupo": "imp",
+     "lista": 15522.25,
+     "contado": 12829.14,
+     "contado_normal": 12829.14,
+     "foto": "PTC001.webp"
+    },
+    {
+     "codigo": "PLC015",
+     "nombre": "Pro Látex directo sobre placa de yeso",
+     "detalle": "20 kg",
+     "grupo": "pint",
+     "lista": 184553.64,
+     "contado": 152533.58,
+     "contado_normal": 152533.58,
+     "foto": "PLC015.webp",
+     "destacado": 0
+    }
+   ]
+  },
+  {
+   "id": "ferrum",
+   "nombre": "Ferrum",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "FER001",
+     "nombre": "Bidet 3 agujeros Andina",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 159407.08,
+     "contado": 131749.95,
+     "contado_normal": 131749.95,
+     "foto": "FER001.webp",
+     "destacado": 8
+    },
+    {
+     "codigo": "FER002",
+     "nombre": "Columna para lavatorio Andina",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 65992.94,
+     "contado": 54543.16,
+     "contado_normal": 54543.16,
+     "foto": "FER002.webp"
+    },
+    {
+     "codigo": "FER004",
+     "nombre": "Depósito de colgar Andina",
+     "detalle": "Simple descarga · 9 l",
+     "grupo": "san",
+     "lista": 193412.65,
+     "contado": 159855.56,
+     "contado_normal": 159855.56,
+     "foto": "FER004.webp",
+     "destacado": 3
+    },
+    {
+     "codigo": "FER005",
+     "nombre": "Inodoro corto Andina",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 159587.03,
+     "contado": 131898.68,
+     "contado_normal": 131898.68,
+     "foto": "FER005.webp",
+     "destacado": 7
+    },
+    {
+     "codigo": "FER006",
+     "nombre": "Inodoro largo Andina",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 189658.03,
+     "contado": 156752.36,
+     "contado_normal": 156752.36,
+     "foto": "FER006.webp",
+     "destacado": 4
+    },
+    {
+     "codigo": "FER007",
+     "nombre": "Lavatorio 3 agujeros Andina",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 89826.76,
+     "contado": 74241.82,
+     "contado_normal": 74241.82,
+     "foto": "FER007.webp"
+    },
+    {
+     "codigo": "FER009",
+     "nombre": "Lavatorio 1 agujero Andina",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 115803.39,
+     "contado": 95711.5,
+     "contado_normal": 95711.5,
+     "foto": "FER009.webp",
+     "destacado": 11
+    },
+    {
+     "codigo": "FER025",
+     "nombre": "Depósito de apoyar Andina",
+     "detalle": "Doble descarga · 4,5 l",
+     "grupo": "san",
+     "lista": 137936.44,
+     "contado": 114004.47,
+     "contado_normal": 114004.47,
+     "foto": "FER025.webp",
+     "destacado": 9
+    },
+    {
+     "codigo": "FER011",
+     "nombre": "Bidet 3 agujeros Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 188350.85,
+     "contado": 155671.98,
+     "contado_normal": 155671.98,
+     "foto": "FER011.webp",
+     "destacado": 5
+    },
+    {
+     "codigo": "FER012",
+     "nombre": "Bidet 1 agujero Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 188350.85,
+     "contado": 155671.98,
+     "contado_normal": 155671.98,
+     "foto": "FER012.webp",
+     "destacado": 6
+    },
+    {
+     "codigo": "FER013",
+     "nombre": "Columna para lavatorio Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 84836.21,
+     "contado": 70117.13,
+     "contado_normal": 70117.13,
+     "foto": "FER013.webp"
+    },
+    {
+     "codigo": "FER014",
+     "nombre": "Lavatorio 3 agujeros Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 118762.37,
+     "contado": 98157.1,
+     "contado_normal": 98157.1,
+     "foto": "FER014.webp",
+     "destacado": 10
+    },
+    {
+     "codigo": "FER015",
+     "nombre": "Lavatorio 1 agujero Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 114638.9,
+     "contado": 94749.05,
+     "contado_normal": 94749.05,
+     "foto": "FER015.webp"
+    },
+    {
+     "codigo": "FER016",
+     "nombre": "Inodoro corto Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 227117.54,
+     "contado": 187712.65,
+     "contado_normal": 187712.65,
+     "foto": "FER016.webp",
+     "destacado": 1
+    },
+    {
+     "codigo": "FER017",
+     "nombre": "Inodoro largo Bari",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 255969.68,
+     "contado": 211558.94,
+     "contado_normal": 211558.94,
+     "foto": "FER017.webp",
+     "destacado": 0
+    },
+    {
+     "codigo": "FER018",
+     "nombre": "Depósito de apoyar Bari",
+     "detalle": "Doble descarga · 6 l",
+     "grupo": "san",
+     "lista": 217423.34,
+     "contado": 179700.39,
+     "contado_normal": 179700.39,
+     "foto": "FER018.webp",
+     "destacado": 2
+    },
+    {
+     "codigo": "SAI017",
+     "nombre": "Asiento para inodoro Bari",
+     "detalle": "HDF laqueado · herraje plástico",
+     "grupo": "san",
+     "lista": 56822.49,
+     "contado": 46963.79,
+     "contado_normal": 46963.79,
+     "foto": "SAI017.webp"
+    }
+   ]
+  },
+  {
+   "id": "capea",
+   "nombre": "Capea",
+   "rubro": "Sanitarios",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "CAP004",
+     "nombre": "Depósito de apoyar Italiana",
+     "detalle": "6 l",
+     "grupo": "san",
+     "lista": 179360.65,
+     "contado": 148241.58,
+     "contado_normal": 148241.58,
+     "foto": "CAP004.webp",
+     "destacado": 1
+    },
+    {
+     "codigo": "CAP005",
+     "nombre": "Inodoro corto Italiana",
+     "detalle": "",
+     "grupo": "san",
+     "lista": 202251.22,
+     "contado": 167160.63,
+     "contado_normal": 167160.63,
+     "foto": "CAP005.webp",
+     "destacado": 0
+    }
+   ]
+  },
+  {
+   "id": "mipileta",
+   "nombre": "Mi Pileta",
+   "rubro": "Bachas",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
+   "productos": [
+    {
+     "codigo": "BAM001",
+     "nombre": "Bacha de cocina doble Designia 786E",
+     "detalle": "76 × 41 × 17 cm · encastrar",
+     "grupo": "bach",
+     "lista": 318757.24,
+     "contado": 263452.86,
+     "contado_normal": 263452.86,
+     "foto": "BAM001.webp",
+     "destacado": 0
+    },
+    {
+     "codigo": "BAM004",
+     "nombre": "Bacha de cocina redonda Vesta 460E",
+     "detalle": "Ø 37 × 19 cm · encastrar",
+     "grupo": "bach",
+     "lista": 138120.99,
+     "contado": 114157.0,
+     "contado_normal": 114157.0,
+     "foto": "BAM004.webp",
+     "destacado": 4
+    },
+    {
+     "codigo": "BAM005",
+     "nombre": "Bacha de cocina doble Vesta 306",
+     "detalle": "71 × 37 × 18 cm",
+     "grupo": "bach",
+     "lista": 192389.79,
+     "contado": 159010.16,
+     "contado_normal": 159010.16,
+     "foto": "BAM005.webp",
+     "destacado": 2
+    },
+    {
+     "codigo": "BAM006",
+     "nombre": "Bacha de cocina doble Vesta 305",
+     "detalle": "64 × 37 × 18 cm",
+     "grupo": "bach",
+     "lista": 174734.42,
+     "contado": 144418.0,
+     "contado_normal": 144418.0,
+     "foto": "BAM006.webp",
+     "destacado": 3
+    },
+    {
+     "codigo": "BAM007",
+     "nombre": "Bacha de cocina simple Vesta 301",
+     "detalle": "27 × 37 × 18 cm",
+     "grupo": "bach",
+     "lista": 91937.64,
+     "contado": 75986.46,
+     "contado_normal": 75986.46,
+     "foto": "BAM007.webp",
+     "destacado": 6
+    },
+    {
+     "codigo": "BAM008",
+     "nombre": "Bacha de cocina simple Económica 103EC",
+     "detalle": "52 × 32 × 15 cm",
+     "grupo": "bach",
+     "lista": 53435.18,
+     "contado": 44164.18,
+     "contado_normal": 44164.18,
+     "foto": "BAM008.webp",
+     "destacado": 10
+    },
+    {
+     "codigo": "BAM009",
+     "nombre": "Bacha de cocina simple Económica 143EC",
+     "detalle": "44 × 34 × 15 cm",
+     "grupo": "bach",
+     "lista": 51978.33,
+     "contado": 42960.09,
+     "contado_normal": 42960.09,
+     "foto": "BAM009.webp",
+     "destacado": 11
+    },
+    {
+     "codigo": "BAM010",
+     "nombre": "Bacha de cocina doble Económica 104EC",
+     "detalle": "57 × 37 × 15 cm",
+     "grupo": "bach",
+     "lista": 101423.31,
+     "contado": 83826.37,
+     "contado_normal": 83826.37,
+     "foto": "BAM010.webp",
+     "destacado": 5
+    },
+    {
+     "codigo": "BAM011",
+     "nombre": "Bacha de cocina simple Económica 102EC",
+     "detalle": "34 × 37 × 15 cm",
+     "grupo": "bach",
+     "lista": 50914.4,
+     "contado": 42080.75,
+     "contado_normal": 42080.75,
+     "foto": "BAM011.webp"
+    },
+    {
+     "codigo": "BAM013",
+     "nombre": "Bacha de baño redonda Nova 452E",
+     "detalle": "Ø 26 × 15 cm · encastrar",
+     "grupo": "bach",
+     "lista": 60143.5,
+     "contado": 49708.6,
+     "contado_normal": 49708.6,
+     "foto": "BAM013.webp",
+     "destacado": 9
+    },
+    {
+     "codigo": "BAM014",
+     "nombre": "Bacha de baño redonda Nova 453E",
+     "detalle": "Ø 30 × 15 cm · encastrar",
+     "grupo": "bach",
+     "lista": 68762.6,
+     "contado": 56832.29,
+     "contado_normal": 56832.29,
+     "foto": "BAM014.webp",
+     "destacado": 8
+    },
+    {
+     "codigo": "BAM016",
+     "nombre": "Bacha de baño oval Nova 451",
+     "detalle": "40 × 29 × 15 cm",
+     "grupo": "bach",
+     "lista": 84770.01,
+     "contado": 70062.41,
+     "contado_normal": 70062.41,
+     "foto": "BAM016.webp",
+     "destacado": 7
+    },
+    {
+     "codigo": "BAM022",
+     "nombre": "Bacha de cocina simple Vesta 410E",
+     "detalle": "67 × 39,5 × 20 cm · encastrar",
+     "grupo": "bach",
+     "lista": 272276.65,
+     "contado": 225036.65,
+     "contado_normal": 225036.65,
+     "foto": "BAM022.webp",
+     "destacado": 1
     }
    ]
   }

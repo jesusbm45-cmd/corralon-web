@@ -140,7 +140,11 @@
     var a = crear('a', 'btn btn--chico ' + clase, 'Consultar');
     a.href = linkWhatsApp(p, m);
     a.setAttribute('aria-label', 'Consultar por WhatsApp: ' + p.nombre + (p.detalle ? ', ' + p.detalle : '') + ' ' + m.nombre);
-    return a;
+    var CAR = window.DONCOCO_CARRITO;
+    if (!CAR) return a;
+    return CAR.acciones(a, function () {
+      return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: m.nombre, precio: contado(p), lista: p.lista, foto: p.foto ? IMG + p.foto : '' };
+    });
   }
 
   function imagen(src, alt, lado) {

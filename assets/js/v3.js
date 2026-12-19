@@ -149,8 +149,8 @@
     var RUBROS = [
       { id: 'herramientas', nombre: 'Herramientas', marcas: ['jadever', 'lusqtoff', 'total'] },
       { id: 'griferias', nombre: 'Griferías', marcas: ['mozart', 'peirano', 'fv'] },
-      { id: 'sanitarios', nombre: 'Sanitarios', marcas: ['roca'] },
-      { id: 'pinturas', nombre: 'Pinturas y membranas', marcas: ['polacrin', 'talento', 'megaflex'] },
+      { id: 'sanitarios', nombre: 'Sanitarios', marcas: ['roca', 'ferrum', 'mipileta', 'capea'] },
+      { id: 'pinturas', nombre: 'Pinturas y membranas', marcas: ['polacrin', 'casablanca', 'talento', 'megaflex'] },
       { id: 'agua', nombre: 'Tanques y biodigestores', marcas: ['tinacos', 'mym'] },
       { id: 'terminaciones', nombre: 'Puertas y cielorrasos', marcas: ['oblak', 'cielofacil'] }
     ];
