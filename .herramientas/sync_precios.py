@@ -64,7 +64,7 @@ for m in d['marcas']:
         p['stock'] = max(0, int(a['disp']))
         nueva = round(a['pf'], 2)
         if abs(nueva - p['lista']) >= 1:
-            for k in ('contado', 'contado_normal'):
+            for k in ('contado', 'contado_normal', 'oportunidad'):
                 if p.get(k): p[k] = round(nueva * p[k] / p['lista'], 2)
             cambios.append((p['codigo'], p['lista'], nueva)); p['lista'] = nueva
         # Desde el 19/12 los sin stock NO salen: la web muestra «Sin stock · consultá» (campo stock)
@@ -75,7 +75,7 @@ for cod, g in list(guardados.items()):
     a = arts.get(cod)
     if a and a['pf'] and a['disp'] >= 1 and cod not in salen:
         p = g['p']; nueva = round(a['pf'], 2)
-        for k in ('contado', 'contado_normal'):
+        for k in ('contado', 'contado_normal', 'oportunidad'):
             if p.get(k): p[k] = round(nueva * p[k] / p['lista'], 2)
         p['lista'] = nueva
         for m in d['marcas']:

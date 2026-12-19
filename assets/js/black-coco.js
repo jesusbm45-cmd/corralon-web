@@ -51,7 +51,9 @@
     });
   });
   // Precio grande de cada artículo y chip de cada marca según el modo
+  function opor(p) { return p.oportunidad && p.stock !== 0 ? p.oportunidad : null; }
   function contado(p) {
+    if (opor(p)) return opor(p);
     if (modo === 'navidad') return p._nav != null ? p._nav : (p.contado_normal || p.contado);
     return modo === 'contado' && p.contado_normal ? p.contado_normal : p.contado;
   }
@@ -128,9 +130,9 @@
 
   function precio(p, m, clase) {
     var caja = crear('div', clase);
-    caja.appendChild(crear('p', 'lab', deLista(m) ? 'Contado o transf.' : 'Liquidación'));
+    caja.appendChild(crear('p', 'lab', opor(p) ? 'Oportunidad · hasta agotar stock' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
     // En Black Coco, arriba y tachado el precio de contado de siempre
-    if (esPromo(m, p) && p.contado_normal && p.contado_normal > contado(p)) {
+    if ((opor(p) || esPromo(m, p)) && p.contado_normal && p.contado_normal > contado(p)) {
       var antes = crear('p', 'precio__antes');
       antes.appendChild(crear('span', 'precio__antes-lab', 'Antes '));
       var del_ = crear('del', null, pesos(p.contado_normal));

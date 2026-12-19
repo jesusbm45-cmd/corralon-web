@@ -147,6 +147,7 @@
     // En cada rubro, hasta 8 artículos de sus marcas, alternando marca por marca: primero los marcados con "vidriera",
     // después los "destacado", después el resto con foto; los "A pedido" van al final.
     var RUBROS = [
+      { id: 'oportunidades', nombre: 'Oportunidades', opor: true },
       { id: 'herramientas', nombre: 'Herramientas', marcas: ['jadever', 'lusqtoff', 'total'] },
       { id: 'griferias', nombre: 'Griferías', marcas: ['mozart', 'peirano', 'fv'] },
       { id: 'sanitarios', nombre: 'Sanitarios', marcas: ['roca', 'ferrum', 'mipileta', 'capea'] },
@@ -160,6 +161,13 @@
     var marcaBC = function (id) { for (var i = 0; i < BC.marcas.length; i++) if (BC.marcas[i].id === id) return BC.marcas[i]; return null; };
     var orden = function (p) { return (p.pedido ? 1000 : 0) + (p.vidriera != null ? p.vidriera : p.destacado != null ? 20 + p.destacado : 100); };
     var elegir = function (r) {
+      if (r.opor) {
+        // Oportunidades (19/12): artículos parados, contado −15 %, en el orden de oportunidad_orden; uno por artículo
+        var todosO = [], vistosO = {};
+        BC.marcas.forEach(function (m) { if (!vigente(m.desde || null, null)) return; m.productos.forEach(function (p) { if (p.oportunidad && p.stock !== 0 && p.foto) todosO.push({ p: p, m: m }); }); });
+        todosO.sort(function (a, b) { return a.p.oportunidad_orden - b.p.oportunidad_orden; });
+        return todosO.filter(function (e) { var k = e.m.id + '|' + e.p.nombre; if (vistosO[k]) return false; vistosO[k] = 1; return true; }).slice(0, 12);
+      }
       var colas = r.marcas.map(marcaBC).filter(function (m) { return m && vigente(m.desde || null, null); }).map(function (m) {
         return m.productos.filter(function (p) { return p.foto; }).slice().sort(function (x, y) { return orden(x) - orden(y); }).map(function (p) { return { p: p, m: m }; });
       });
@@ -188,17 +196,19 @@
       var p = e.p, m = e.m, promo = m.tipo === '23', liq = m.tipo === 'liq';
       var NV = window.DONCOCO_NAVIDAD, nav = NV && NV.activa() ? NV.precio(p, m.id) : null;
       var bc = promo && vigenteBC;
-      var precio = nav != null ? nav : bc ? p.contado : (p.contado_normal || p.contado);
-      var rotulo = nav != null ? 'Precio de Navidad · 14 al 26/12' : liq ? 'Liquidación' : bc ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
+      var op = p.oportunidad && p.stock !== 0 ? p.oportunidad : null;
+      if (op) nav = null;
+      var precio = op || (nav != null ? nav : bc ? p.contado : (p.contado_normal || p.contado));
+      var rotulo = op ? 'Oportunidad · hasta agotar stock' : nav != null ? 'Precio de Navidad · 14 al 26/12' : liq ? 'Liquidación' : bc ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
       return tarjetaProducto({
         img: 'assets/img/black-coco/' + p.foto, nombre: p.nombre, detalle: p.detalle, cat: grupoBC(p.grupo),
         marca: m.nombre, logo: LOGOS[m.id],
-        chip: nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
+        chip: op ? 'Oportunidad' : nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
         ver: 'precios.html?art=' + encodeURIComponent(p.codigo),
-        antes: nav != null ? p.contado_normal : bc ? p.contado_normal : null,
+        antes: op ? p.contado_normal : nav != null ? p.contado_normal : bc ? p.contado_normal : null,
         msj: 'Hola Don Coco, quiero consultar por ' + p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + ' ' + m.nombre + ' (cód. ' + p.codigo + '). ' +
-          (nav != null ? 'Precio de Navidad: ' : bc ? 'Precio Black Coco: ' : liq ? 'Precio de liquidación: ' : 'Precio: ') + pesos(precio) + ' de contado o transferencia.'
+          (op ? 'Precio de oportunidad: ' : nav != null ? 'Precio de Navidad: ' : bc ? 'Precio Black Coco: ' : liq ? 'Precio de liquidación: ' : 'Precio: ') + pesos(precio) + ' de contado o transferencia.'
       });
     };
     var tabs = document.querySelector('[data-vidriera-rubros]');
@@ -227,8 +237,8 @@
       }
       vid.innerHTML = '';
       x.items.forEach(function (e) { var t = tarjetaBC(e); t.classList.add('visto'); vid.appendChild(t); });
-      verA.textContent = 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
-      var primera = x.items[0].m.id;
+      verA.textContent = x.r.opor ? 'Ver todas las oportunidades' : 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
+      var primera = x.r.opor ? 'oportunidades' : x.items[0].m.id;
       verA.href = 'precios.html#' + primera;
       if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
         b.setAttribute('aria-selected', j === i ? 'true' : 'false');
