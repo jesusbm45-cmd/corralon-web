@@ -3093,17 +3093,6 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 4
     },
     {
-     "codigo": "SDZ003",
-     "nombre": "Brazo para lluvia 45° 15 cm acero inox.",
-     "detalle": "",
-     "grupo": "duc",
-     "lista": 7072.75,
-     "contado": 5446.02,
-     "contado_normal": 5845.63,
-     "foto": "SDZ003.webp",
-     "stock": 4
-    },
-    {
      "codigo": "SDZ004",
      "nombre": "Brazo para lluvia 45° 25 cm acero inox.",
      "detalle": "",
@@ -3201,17 +3190,6 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 19533.66,
      "foto": "SDZ013.webp",
      "stock": 5
-    },
-    {
-     "codigo": "SDZ014",
-     "nombre": "Ducha con brazo redonda 10 cm cromada plástico",
-     "detalle": "",
-     "grupo": "duc",
-     "lista": 18099.66,
-     "contado": 13936.73,
-     "contado_normal": 14959.37,
-     "foto": "SDZ014.webp",
-     "stock": 2
     },
     {
      "codigo": "SDZ016",
