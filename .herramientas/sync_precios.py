@@ -61,6 +61,7 @@ for m in d['marcas']:
         a = arts.get(p['codigo'])
         if not a or not a['pf']:
             nohay.append(p['codigo']); quedan.append(p); continue
+        p['stock'] = max(0, int(a['disp']))
         nueva = round(a['pf'], 2)
         if abs(nueva - p['lista']) >= 1:
             for k in ('contado', 'contado_normal'):

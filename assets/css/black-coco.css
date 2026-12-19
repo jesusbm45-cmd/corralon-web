@@ -286,3 +286,20 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 .instal__lista--pasos{list-style:decimal}
 .instal__lista:not(.instal__lista--pasos){list-style:square}
 .instal__lista li{display:list-item;padding-left:4px}
+
+/* 19/12: disponibilidad según el stock de PalJet (verde solo con la palabra «En stock») */
+.disp--stock{border-color:var(--verde-stock,#1F7A3A);color:var(--verde-stock,#1F7A3A)}
+.disp--pocas{border-color:#B8000F;color:#B8000F;background:#FFF4A3}
+/* Logo de Mercado Pago sobre las cuotas (en lugar del rótulo de texto) */
+.precio__cuotas-lab--mp{margin-top:4px}
+.precio__cuotas-lab--mp img{display:block;width:auto;height:22px}
+.articulo__precio .precio__cuotas-lab--mp{display:flex;justify-content:flex-end}
+@media (max-width:620px){.articulo__precio .precio__cuotas-lab--mp{justify-content:flex-start}}
+/* Pestañas de rubros de precios.html: se acomodan solas y el nombre no se pisa con la de al lado */
+.marcas.marcas--rubros{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));border:0;background:transparent;padding:1px}
+.marcas.marcas--rubros .marca{border:0!important;box-shadow:0 0 0 1px var(--negro),inset 0 0 0 1px var(--negro)}
+.marcas.marcas--rubros .marca__nombre{font-size:clamp(22px,1.8vw,30px);overflow-wrap:normal;hyphens:none}
+@media (max-width:620px){
+  .marcas.marcas--rubros{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .marcas.marcas--rubros .marca__nombre{font-size:22px}
+}

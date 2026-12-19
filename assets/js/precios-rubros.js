@@ -114,6 +114,16 @@
 
   // Cuotas con Mercado Pago sobre el precio de lista (mismos factores que black-coco.js)
   var CUOTAS = [[3, 0.9006], [6, 0.948]];
+  // Disponibilidad (stock del web service de PalJet, campo "stock"): «En stock» o, con 3 o menos, «Quedan pocas · consultá stock»
+  var POCAS = 3;
+  function disponibilidad(p) {
+    if (p.pedido) return crear('p', 'lab disp disp--pedido', 'A pedido');
+    if (p.stock == null) return null;
+    if (p.stock <= 0) return crear('p', 'lab disp disp--pocas', 'Sin stock · consultá');
+    if (p.stock <= POCAS) return crear('p', 'lab disp disp--pocas', 'Quedan pocas · consultá stock');
+    return crear('p', 'lab disp disp--stock', 'En stock');
+  }
+
   function cuota(p, c) { return Math.ceil(p.lista * c[1] / c[0]); }
 
   function precio(p, clase) {
@@ -128,7 +138,7 @@
     }
     caja.appendChild(crear('p', 'd precio', pesos(contado(p))));
     var cuotas = crear('p', 'precio__cuotas');
-    cuotas.appendChild(crear('span', 'precio__cuotas-lab', 'Con Mercado Pago'));
+    var mpLab = crear('span', 'precio__cuotas-lab precio__cuotas-lab--mp'); var mpImg = document.createElement('img'); mpImg.src = 'assets/img/pagos/mercado-pago.png'; mpImg.alt = 'Con Mercado Pago'; mpImg.width = 276; mpImg.height = 71; mpImg.loading = 'lazy'; mpLab.appendChild(mpImg); cuotas.appendChild(mpLab);
     CUOTAS.forEach(function (c) { cuotas.appendChild(crear('span', 'precio__cuota', c[0] + ' cuotas de ' + pesos(cuota(p, c)))); });
     caja.appendChild(cuotas);
     caja.appendChild(crear('p', 'precio__lista', 'Lista ' + pesos(p.lista)));
@@ -191,7 +201,7 @@
     cuerpo.appendChild(crear('p', 'lab producto__cat', m.nombre + ' · ' + (p._sub && p._sub.nombre && p._sub.nombre !== 'Otros' ? p._sub.nombre : nombreGrupo(p.grupo))));
     cuerpo.appendChild(crear('h4', 'producto__nombre', p.nombre));
     if (p.detalle) cuerpo.appendChild(crear('p', 'producto__detalle', p.detalle));
-    if (p.pedido) cuerpo.appendChild(crear('p', 'lab disp disp--pedido', 'A pedido'));
+    var dsp = disponibilidad(p); if (dsp) cuerpo.appendChild(dsp);
     var sp = listaClaves(p, 3, 'specs producto__specs');
     if (sp) cuerpo.appendChild(sp);
     cuerpo.appendChild(precio(p, 'producto__precio'));
@@ -225,7 +235,7 @@
     var pie = crear('figcaption', 'visor__pie');
     pie.appendChild(crear('p', 'lab visor__marca', m.nombre + ' · Cód. ' + p.codigo));
     pie.appendChild(crear('p', 'visor__nombre', p.nombre + (p.detalle ? ' · ' + p.detalle : '')));
-    if (p.pedido) pie.appendChild(crear('p', 'lab disp disp--pedido', 'A pedido'));
+    var dsp2 = disponibilidad(p); if (dsp2) pie.appendChild(dsp2);
     var abajo = crear('div', 'visor__abajo');
     abajo.appendChild(precio(p, 'visor__precio'));
     abajo.appendChild(boton(p, 'btn--rojo btn--sin-flecha'));
@@ -401,7 +411,7 @@
       } else if (q.detalle) texto.appendChild(crear('p', 'articulo__detalle', q.detalle));
       var sq = listaClaves(q, 2, 'specs articulo__specs');
       if (sq) texto.appendChild(sq);
-      if (q.pedido) texto.appendChild(crear('p', 'lab disp disp--pedido', 'A pedido'));
+      var dsp3 = disponibilidad(q); if (dsp3) texto.appendChild(dsp3);
       texto.appendChild(crear('p', 'lab articulo__codigo', 'Cód. ' + q.codigo));
       li.appendChild(texto);
       li.appendChild(precio(q, 'articulo__precio'));
@@ -597,6 +607,7 @@
 
   // Pestañas de rubros
   if (pestanas) {
+    pestanas.classList.add('marcas--rubros');
     RUBROS.forEach(function (r) {
       var b = crear('button', 'marca');
       b.type = 'button';
