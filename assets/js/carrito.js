@@ -174,19 +174,20 @@
   function cambiar(codigo, d) {
     var it = buscar(codigo);
     if (!it) return;
-    it.cant = Math.max(0, Math.min(999, it.cant + d));
+    it.cant = Math.max(0, Math.min(9999, it.cant + d));
     if (!it.cant) items = items.filter(function (x) { return x !== it; });
     guardar(); pintar();
   }
 
   /* ---------- API para las listas ---------- */
   // item: { codigo, nombre, detalle, marca, precio (contado), lista, foto }
-  function agregar(item) {
+  function agregar(item, cant) {
     armar();
+    cant = Math.max(1, Math.min(9999, Math.round(cant || 1)));
     var it = buscar(item.codigo);
-    if (it) { it.cant = Math.min(999, it.cant + 1); it.precio = item.precio; it.lista = item.lista; }
+    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; }
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
-      precio: item.precio, lista: item.lista || 0, foto: item.foto || '', cant: 1 });
+      precio: item.precio, lista: item.lista || 0, foto: item.foto || '', cant: cant });
     guardar(); pintar();
     avisar('Agregaste ' + item.nombre + '. Tenés ' + unidades() + (unidades() === 1 ? ' artículo' : ' artículos') + ' en tu carrito.');
   }

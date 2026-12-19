@@ -303,3 +303,12 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
   .marcas.marcas--rubros{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
   .marcas.marcas--rubros .marca__nombre{font-size:22px}
 }
+/* 19/12: muestrario de colores (un solo artículo con todos sus colores, como en Mercado Libre) */
+.muestrario{display:grid;gap:6px;margin:6px 0 4px}
+.muestrario__lab{font-size:12px;letter-spacing:.1em}
+.muestrario__tira{display:flex;flex-wrap:wrap;gap:6px}
+.muestra{width:34px;height:34px;padding:0;border:2px solid #8C877F;border-radius:50%;background:var(--muestra,#ccc);cursor:pointer;box-shadow:inset 0 0 0 2px #fff}
+.muestra:hover{border-color:var(--negro)}
+.muestra--activa{border-color:var(--negro);box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--amarillo)}
+.muestra:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
+@media (pointer:coarse){.muestra{width:40px;height:40px}}

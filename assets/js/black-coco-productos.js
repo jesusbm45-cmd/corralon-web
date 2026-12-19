@@ -150,6 +150,10 @@ window.DONCOCO_BLACKCOCO = {
   {
    "id": "term",
    "nombre": "Termotanques, calefones y duchas"
+  },
+  {
+   "id": "bloq",
+   "nombre": "Bloques de hormigón y adoquines"
   }
  ],
  "marcas": [
@@ -8909,6 +8913,121 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 41852.05,
      "foto": "SDE001.webp",
      "stock": 8
+    }
+   ]
+  },
+  {
+   "id": "blockpro",
+   "nombre": "Blockpro",
+   "rubro": "Obra gruesa",
+   "tipo": "contado",
+   "chip": "Contado",
+   "rotulo": "Contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service). Precio por unidad.",
+   "productos": [
+    {
+     "codigo": "BLO003",
+     "nombre": "Bloque de hormigón P13",
+     "detalle": "12 × 19 × 39 cm · 12,5 por m²",
+     "grupo": "bloq",
+     "lista": 1371.48,
+     "contado": 1133.53,
+     "contado_normal": 1133.53,
+     "foto": "BLO003.webp",
+     "pedido": true,
+     "destacado": 0,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "BLO004",
+     "nombre": "Bloque de hormigón P20",
+     "detalle": "19 × 19 × 39 cm · 12,5 por m²",
+     "grupo": "bloq",
+     "lista": 1828.29,
+     "contado": 1511.08,
+     "contado_normal": 1511.08,
+     "foto": "BLO004.webp",
+     "pedido": true,
+     "destacado": 1,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "BLO009",
+     "nombre": "Bloque de hormigón U para encadenado P20U",
+     "detalle": "19 × 19 × 39 cm · dintel y encadenado",
+     "grupo": "bloq",
+     "lista": 2773.48,
+     "contado": 2292.28,
+     "contado_normal": 2292.28,
+     "foto": "BLO009.webp",
+     "pedido": true,
+     "destacado": 2,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "CAK011",
+     "nombre": "Adoquín Holanda 6 cm",
+     "detalle": "6 × 10 × 20 cm · 50 por m²",
+     "grupo": "bloq",
+     "lista": 503.32,
+     "contado": 415.99,
+     "contado_normal": 415.99,
+     "foto": "CAK011.webp",
+     "pedido": true,
+     "destacado": 3,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "CAK012",
+     "nombre": "Adoquín Holanda 8 cm",
+     "detalle": "8 × 10 × 20 cm · 50 por m²",
+     "grupo": "bloq",
+     "lista": 600.39,
+     "contado": 496.22,
+     "contado_normal": 496.22,
+     "foto": "CAK012.webp",
+     "pedido": true,
+     "destacado": 4,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "CAK001",
+     "nombre": "Adoquín Unistone 6 cm",
+     "detalle": "6 × 11 × 22 cm · 41,3 por m²",
+     "grupo": "bloq",
+     "lista": 621.48,
+     "contado": 513.65,
+     "contado_normal": 513.65,
+     "foto": "CAK001.webp",
+     "pedido": true,
+     "destacado": 5,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "CAK002",
+     "nombre": "Adoquín Unistone 8 cm",
+     "detalle": "8 × 11 × 22 cm · 41,3 por m²",
+     "grupo": "bloq",
+     "lista": 726.34,
+     "contado": 600.32,
+     "contado_normal": 600.32,
+     "foto": "CAK002.webp",
+     "pedido": true,
+     "destacado": 6,
+     "unidad": "c/u"
+    },
+    {
+     "codigo": "CAK003",
+     "nombre": "Baldosa pasto césped",
+     "detalle": "10 × 40 × 60 cm · 4,17 por m²",
+     "grupo": "bloq",
+     "lista": 5876.24,
+     "contado": 4856.71,
+     "contado_normal": 4856.71,
+     "foto": "CAK003.webp",
+     "pedido": true,
+     "destacado": 7,
+     "unidad": "c/u"
     }
    ]
   }

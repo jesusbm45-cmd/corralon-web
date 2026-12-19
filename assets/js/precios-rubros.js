@@ -25,7 +25,8 @@
     { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach', 'can', 'fus', 'des', 'rep', 'pluv', 'term'] },
     { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'imp'] },
     { id: 'agua', nombre: 'Tanques, bombas y agua', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
-    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
+    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] },
+    { id: 'obra-gruesa', nombre: 'Bloques y adoquines', grupos: ['bloq'] }
   ];
 
   var vigente = window.DONCOCO_VIGENTE || function () { return true; };
@@ -46,6 +47,8 @@
       p._nav = modo === 'navidad' && NAV ? NAV.precio(p, m.id) : null;
       p._sub = CAT ? CAT.subDe(p) : { id: p.grupo, nombre: '' };
       p._base = CAT ? CAT.base(p) : p.codigo;
+      p._color = CAT && CAT.colorDe ? CAT.colorDe(p) : null;
+      p._fam = p._color ? m.id + '|' + p.grupo + '|' + (CAT.normal(CAT.sinColor(p, p._color)) + (p._color.enDetalle ? '' : '')).replace(/\s+/g, ' ') : null;
       todos.push(p);
     });
   });
@@ -328,8 +331,17 @@
   }
 
   // Presentaciones del mismo artículo (misma marca, mismo nombre sin la medida, mismo grupo)
+  function colorId(q) { return q._color ? q._color.id : ''; }
+  // Todos los colores de un mismo artículo (misma marca, grupo y nombre sin el color); null si hay uno solo
+  function familia(p) {
+    if (!p._fam) return null;
+    var f = p._m.productos.filter(function (q) { return q._fam === p._fam; });
+    var cols = {};
+    f.forEach(function (q) { cols[colorId(q)] = 1; });
+    return Object.keys(cols).length > 1 ? f : null;
+  }
   function variantes(p) {
-    var v = p._m.productos.filter(function (q) { return q._base === p._base && q.grupo === p.grupo; })
+    var v = p._m.productos.filter(function (q) { return q._base === p._base && q.grupo === p.grupo && colorId(q) === colorId(p); })
       .sort(function (a, b) { return a.lista - b.lista; });
     var vistos = {};
     var ok = v.every(function (q) { if (!q.detalle || vistos[q.detalle]) return false; vistos[q.detalle] = true; return true; });
@@ -368,14 +380,16 @@
   }
 
   // Una fila por artículo, con su marca; las presentaciones (1 l, 4 l, 20 l...) van como botones en la misma fila
-  function fila(p, vars) {
+  function fila(p, vars, fam) {
     var m = p._m;
     vars = vars && vars.length ? vars : [p];
+    var varsFijas = vars;
     var li = crear('li', 'articulo' + (p.foto ? '' : ' articulo--sin-foto') + (vars.length > 1 ? ' articulo--pres' : ''));
     li.setAttribute('data-marca', m.id);
     li.setAttribute('data-texto', normal(vars.map(function (q) { return q.nombre + ' ' + q.detalle + ' ' + q.codigo; }).join(' ') + ' ' + m.nombre + ' ' + (p._sub ? p._sub.nombre : '') + ' ' + nombreGrupo(p.grupo)));
     function pintar(q) {
       li.textContent = '';
+      vars = fam ? variantes(q) : varsFijas;
       if (q.foto) {
         var marco = crear('button', 'articulo__foto');
         marco.type = 'button';
@@ -386,17 +400,47 @@
       }
       var texto = crear('div', 'articulo__texto');
       texto.appendChild(crear('p', 'lab articulo__marca', m.nombre + (deLista(m) ? '' : ' · Liquidación')));
-      var nom = crear('button', 'articulo__nombre', q.nombre);
+      var nom = crear('button', 'articulo__nombre', fam ? CAT.sinColor(q, q._color) : q.nombre);
       nom.type = 'button';
       nom.setAttribute('aria-label', 'Ver detalle: ' + q.nombre + (q.detalle ? ', ' + q.detalle : '') + ' ' + m.nombre);
       nom.addEventListener('click', function () { abrirFoto(q); });
       texto.appendChild(nom);
+      if (fam) {
+        // Muestrario de colores: se elige el color y abajo la presentación
+        var colores = [], vistosC = {};
+        fam.forEach(function (x) { if (!vistosC[colorId(x)]) { vistosC[colorId(x)] = 1; colores.push(x); } });
+        var caja = crear('div', 'muestrario');
+        caja.appendChild(crear('p', 'lab muestrario__lab', 'Color: ' + q._color.nombre + ' · ' + colores.length + ' colores'));
+        var tira = crear('div', 'muestrario__tira');
+        tira.setAttribute('role', 'group');
+        tira.setAttribute('aria-label', 'Color');
+        colores.forEach(function (x) {
+          var b = crear('button', 'muestra' + (colorId(x) === colorId(q) ? ' muestra--activa' : ''));
+          b.type = 'button';
+          b.title = x._color.nombre;
+          b.setAttribute('aria-label', 'Color ' + x._color.nombre);
+          b.setAttribute('aria-pressed', colorId(x) === colorId(q) ? 'true' : 'false');
+          b.style.setProperty('--muestra', x._color.hex);
+          b.addEventListener('click', function () {
+            if (colorId(x) === colorId(q)) return;
+            // mismo tamaño si existe en ese color
+            var tam = q._color && q._color.enDetalle ? q._color.resto : q.detalle;
+            var mismo = fam.filter(function (y) { return colorId(y) === colorId(x) && ((y._color && y._color.enDetalle ? y._color.resto : y.detalle) === tam); })[0];
+            pintar(mismo || x);
+            var nuevo = li.querySelector('.muestra[aria-pressed="true"]');
+            if (nuevo) nuevo.focus();
+          });
+          tira.appendChild(b);
+        });
+        caja.appendChild(tira);
+        texto.appendChild(caja);
+      }
       if (vars.length > 1) {
         var pres = crear('div', 'articulo__pres');
         pres.setAttribute('role', 'group');
         pres.setAttribute('aria-label', 'Presentación');
         vars.forEach(function (v) {
-          var b = crear('button', 'pres pres--chica' + (v === q ? ' pres--activa' : ''), v.detalle || v.codigo);
+          var b = crear('button', 'pres pres--chica' + (v === q ? ' pres--activa' : ''), (v._color && v._color.enDetalle ? v._color.resto : v.detalle) || v.codigo);
           b.type = 'button';
           b.setAttribute('aria-pressed', v === q ? 'true' : 'false');
           b.addEventListener('click', function () {
@@ -408,7 +452,7 @@
           pres.appendChild(b);
         });
         texto.appendChild(pres);
-      } else if (q.detalle) texto.appendChild(crear('p', 'articulo__detalle', q.detalle));
+      } else if (q.detalle) texto.appendChild(crear('p', 'articulo__detalle', q._color && q._color.enDetalle && fam ? q._color.resto : q.detalle));
       var sq = listaClaves(q, 2, 'specs articulo__specs');
       if (sq) texto.appendChild(sq);
       var dsp3 = disponibilidad(q); if (dsp3) texto.appendChild(dsp3);
@@ -498,6 +542,17 @@
         var vistos = {};
         deSub.forEach(function (p) {
           if (vistos[p.codigo + '|' + p._m.id]) return;
+          var fam = familia(p);
+          if (fam) {
+            fam.forEach(function (q) { vistos[q.codigo + '|' + q._m.id] = true; });
+            // arranca por el color más vendido de la lista: el primero que aparece, en su presentación más chica
+            var v0 = variantes(p);
+            var li = fila(v0[0], v0, fam);
+            li.setAttribute('data-texto', normal(fam.map(function (q) { return q.nombre + ' ' + q.detalle + ' ' + q.codigo; }).join(' ') + ' ' + p._m.nombre + ' ' + (p._sub ? p._sub.nombre : '')));
+            ul.appendChild(li);
+            filas++;
+            return;
+          }
           var vars = variantes(p);
           vars.forEach(function (q) { vistos[q.codigo + '|' + q._m.id] = true; });
           ul.appendChild(fila(vars[0], vars));

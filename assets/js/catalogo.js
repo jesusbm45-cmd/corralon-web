@@ -119,6 +119,10 @@
       ['des-reja', 'Rejillas y tapas', /reja|tapa/],
       ['des-acc', 'Caños y accesorios de desagüe', /./]
     ],
+    bloq: [
+      ['bloque', 'Bloques de hormigón', /bloque/],
+      ['adoquin', 'Adoquines y baldosas', /./]
+    ],
     rep: [['rep-dep', 'Repuestos de depósito y flotantes', /./]],
     can: [['canilla', 'Canillas', /./]],
     pluv: [['canaleta', 'Canaletas', /./]],
@@ -226,5 +230,47 @@
 
   function base(p) { return normal(p.nombre).replace(MEDIDA, '').trim(); }
 
-  window.DONCOCO_CATALOGO = { SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal };
+  /* Colores (19/12, Jesús: «como en ML, un solo artículo con el muestrario de colores»).
+     Solo en pinturas y membranas. El color sale del nombre (o del detalle «Color · 25 kg» de Casadeco).
+     El tono de cada muestra es orientativo: lo que vale es el nombre del color. */
+  var GRUPOS_COLOR = { pint: 1, imp: 1 };
+  var COLORES = [
+    ['savia de ancarado', '#A39E7A'], ['carton postal', '#C9B79C'], ['rosa rubor', '#D9A7A0'], ['piedra paris', '#CFC6B5'],
+    ['marfil champagne', '#EFE3C8'], ['marron tinaja', '#8A4B2A'], ['verde ingles', '#1F4D2E'], ['verde manzana', '#8DC63F'],
+    ['verde foresta', '#2E5E3A'], ['azul traful', '#2C6E9B'], ['azul marino', '#1B2A4A'], ['gris espacial', '#5F6B75'],
+    ['gris cemento', '#9E9B94'], ['gris niquel', '#A7A9AC'], ['celeste oscuro', '#4F8FBF'], ['rojo teja', '#A8442E'],
+    ['terracota', '#C0613F'], ['bermellon', '#D7321F'], ['borgona', '#6D1A2B'], ['amarillo', '#F2C230'], ['naranja', '#E87722'],
+    ['violeta', '#6A3D9A'], ['marron', '#6B4226'], ['blanca', '#FFFFFF'], ['blanco', '#FFFFFF'], ['negro', '#1A1A1A'],
+    ['beige', '#D9C3A0'], ['arena', '#D6C29B'], ['terra', '#9C5B3E'], ['teja', '#B5523B'], ['gris', '#8A8D8F'],
+    ['azul', '#1F4FA0'], ['rojo', '#C8102E'], ['ocre', '#C68E17'], ['rosa', '#E8A0B4'], ['oveja', '#E9E4D8']
+  ];
+  function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  // Devuelve { id, nombre, hex, enDetalle, resto } o null
+  function colorDe(p) {
+    if (!GRUPOS_COLOR[p.grupo]) return null;
+    var det = p.detalle || '';
+    var partes = det.split(' · ');
+    if (partes.length > 1) {
+      var dn = normal(partes[0]);
+      for (var i = 0; i < COLORES.length; i++) if (dn === COLORES[i][0]) return { id: COLORES[i][0], nombre: partes[0], hex: COLORES[i][1], enDetalle: true, resto: partes.slice(1).join(' · ') };
+    }
+    var n = ' ' + normal(p.nombre) + ' ';
+    for (var j = 0; j < COLORES.length; j++) {
+      var k = n.indexOf(' ' + COLORES[j][0] + ' ');
+      if (k >= 0) {
+        // mismo largo en el original (normal() solo cambia acentos y mayúsculas)
+        var orig = p.nombre.substr(k, COLORES[j][0].length);
+        return { id: COLORES[j][0], nombre: capital(orig), hex: COLORES[j][1], enDetalle: false, pos: k, largo: COLORES[j][0].length };
+      }
+    }
+    return null;
+  }
+  // Nombre sin el color (para la fila que junta todos los colores)
+  function sinColor(p, c) {
+    c = c || colorDe(p);
+    if (!c || c.enDetalle) return p.nombre;
+    return (p.nombre.substr(0, c.pos) + p.nombre.substr(c.pos + c.largo)).replace(/\s+/g, ' ').trim();
+  }
+
+  window.DONCOCO_CATALOGO = { SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();
