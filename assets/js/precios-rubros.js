@@ -439,7 +439,11 @@
   selFamilia.addEventListener('change', filtrar);
   selMarca.addEventListener('change', filtrar);
   limpiar.addEventListener('click', function () { selFamilia.value = ''; selMarca.value = ''; filtrar(); });
-  lista.parentNode.insertBefore(filtros, lista);
+  // Filtros y lista van juntos en la columna de la derecha (.bc-lista es una grilla de 2 columnas)
+  var columna = crear('div', 'bc-lista__col');
+  lista.parentNode.insertBefore(columna, lista);
+  columna.appendChild(filtros);
+  columna.appendChild(lista);
 
   /* Arma todo el catálogo una sola vez: un bloque por rubro, dentro sus grupos y subrubros */
   lista.textContent = '';

@@ -84,3 +84,8 @@
 .filtros__limpiar{min-height:44px;padding:0 6px;border:0;background:none;color:#B8000F;font:700 14px/1 var(--texto);text-decoration:underline;cursor:pointer}
 .filtros__limpiar[hidden]{display:none}
 .articulo[hidden],.grupo[hidden],.sub[hidden],.cat-rubro[hidden]{display:none!important}
+.bc-lista__col{min-width:0}
+/* En las tarjetas: Consultar y Agregar juntos, al pie de la tarjeta */
+.producto .carrito-acciones{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:auto;padding-top:12px}
+.producto .carrito-acciones>.btn{margin-top:0;width:100%}
+.carrito__pie{flex:1 0 auto}
