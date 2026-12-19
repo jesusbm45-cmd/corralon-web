@@ -9382,6 +9382,50 @@ window.DONCOCO_BLACKCOCO = {
      "unidad": "c/u"
     }
    ]
+  },
+  {
+   "id": "ariel",
+   "nombre": "Ariel",
+   "rubro": "Sanitarios",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "BAA003",
+     "nombre": "Bacha de cocina doble acero inoxidable 4328",
+     "detalle": "71 × 38 × 15 cm · con sopapas",
+     "grupo": "bach",
+     "lista": 91958.79,
+     "contado": 76003.94,
+     "contado_normal": 76003.94,
+     "foto": "BAA003.webp",
+     "stock": 4
+    }
+   ]
+  },
+  {
+   "id": "liq-otras",
+   "nombre": "Otras marcas",
+   "rubro": "Herramientas",
+   "tipo": "liq",
+   "chip": "Liquidación",
+   "rotulo": "Liquidación · contado o transf.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "productos": [
+    {
+     "codigo": "HEE001",
+     "nombre": "Soldador eléctrico tipo lápiz",
+     "detalle": "40 W",
+     "grupo": "sold",
+     "lista": 10135.57,
+     "contado": 8377.05,
+     "contado_normal": 8377.05,
+     "foto": "HEE001.webp",
+     "stock": 3
+    }
+   ]
   }
  ]
 };
