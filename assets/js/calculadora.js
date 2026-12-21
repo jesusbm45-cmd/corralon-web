@@ -3,6 +3,8 @@
    Solo usa rendimientos publicados por el fabricante:
    - Bloques y adoquines Blockpro (blockpro.com.ar): unidades por m² de cada modelo.
    - Casablanca (casablanca.com.ar): rendimiento de cada producto («por mano» o «trabajo terminado»); se toma el valor más bajo del rango.
+   - Obra gruesa (21/12): Plasticor de Loma Negra, tabla N° 1 de su ficha técnica (kg por m³ de mezcla, arena fina).
+     Sin precio en la web: arma la cantidad y manda el pedido de precio por WhatsApp.
    Los precios y presentaciones salen de black-coco-productos.js (lista de PalJet). Se suma un 5 % de desperdicio en bloques y adoquines.
    ========================================================== */
 (function () {
@@ -36,8 +38,18 @@
         [['PRS002', 'PRS005'], 'Casadeco Rodillable (revestimiento)', 0.5, 'kg', false],
         [['PRS007', 'PRS008', 'PRS009'], 'Casadeco Románico (revestimiento)', 0.5, 'kg', false],
         [['PRS013', 'PRS014'], 'Casadeco Pétreo (revestimiento)', 0.4, 'kg', false]
+      ] },
+    { id: 'mezcla', nombre: 'Revoque, contrapiso y carpeta', desperdicio: 0.05,
+      fuente: 'Loma Negra: tabla de dosificación de Plasticor (kg por m³ de mezcla, arena fina)',
+      opciones: [
+        // [nombre, kg Plasticor, kg arena, kg cascote, espesor sugerido (cm), dosificación]
+        ['Revoque grueso interior o exterior', 247, 1685, 0, 2, '1 de Plasticor : 5 de arena'],
+        ['Contrapiso de cascote triturado', 140, 780, 880, 10, '1 de Plasticor : 4 de arena : 6 de cascote'],
+        ['Carpeta de nivelación', 324, 1242, 0, 3, '1 de Plasticor : 3 de arena']
       ] }
   ];
+  var WA_L = '5493874742440', WA_D = '5493874452416';
+  function numeroWA() { var n = null; try { n = sessionStorage.getItem('doncoco-wa'); } catch (e) {} return n === WA_D ? WA_D : WA_L; }
   // Casadeco: el fabricante da kg por m² (1-2, 1,6-2 y 2-2,5): rendimiento en m² por kg = 1 / el valor más alto.
 
   var estado = { tipo: TIPOS[0], op: 0, m2: 0 };
@@ -73,14 +85,28 @@
     return i;
   }
 
-  var inLargo, inAlto, inDesc, inManos, selOp, selColor;
+  var inLargo, inAlto, inDesc, inManos, selOp, selColor, inEsp;
   function armarForm() {
     form.textContent = '';
     var t = estado.tipo;
     selOp = document.createElement('select'); selOp.className = 'calc__input';
     t.opciones.forEach(function (o, i) { var op = document.createElement('option'); op.value = i; op.textContent = o[1]; selOp.appendChild(op); });
     selOp.addEventListener('change', function () { estado.op = +selOp.value; armarColor(); calcular(); });
-    form.appendChild(campo(t.id === 'pintura' ? 'Producto' : 'Modelo', selOp));
+    form.appendChild(campo(t.id === 'pintura' ? 'Producto' : t.id === 'mezcla' ? 'Trabajo' : 'Modelo', selOp));
+    inEsp = null;
+    if (t.id === 'mezcla') {
+      inLargo = numero('calc-largo', 4); inAlto = numero('calc-alto', 3);
+      form.appendChild(campo('Largo (m)', inLargo));
+      form.appendChild(campo('Ancho o alto (m)', inAlto));
+      inDesc = numero('calc-desc', 0);
+      form.appendChild(campo('Restá (m²)', inDesc, 'Aberturas o lo que no se hace'));
+      inEsp = numero('calc-esp', t.opciones[estado.op][4], '0.5');
+      form.appendChild(campo('Espesor (cm)', inEsp));
+      selOp.value = estado.op;
+      selOp.addEventListener('change', function () { inEsp.value = t.opciones[estado.op][4]; calcular(); });
+      inManos = null; selColor = null;
+      return;
+    }
     var esPiso = t.id === 'adoquines';
     inLargo = numero('calc-largo', esPiso ? 5 : 4);
     inAlto = numero('calc-alto', esPiso ? 4 : 2.6);
@@ -154,6 +180,7 @@
     res.appendChild(crear('p', 'calc__m2', 'Superficie: ' + num(m2, 2) + ' m²'));
     if (!m2) { res.appendChild(crear('p', 'calc__nota', 'Poné las medidas para ver cuánto necesitás.')); return; }
     var lineas = [];
+    if (t.id === 'mezcla') { mezcla(o, m2); return; }
     if (t.id !== 'pintura') {
       var u = Math.ceil(m2 * o[2] * (1 + t.desperdicio));
       res.appendChild(crear('p', 'calc__cant', u.toLocaleString('es-AR') + ' ' + t.unidad));
@@ -199,6 +226,30 @@
       res.appendChild(b);
     }
     res.appendChild(crear('p', 'calc__nota', 'Es una estimación. Antes de comprar, tu asesor revisa las medidas y el stock con vos.'));
+  }
+
+  // Obra gruesa: bolsas de Plasticor de 25 kg y arena; el precio lo pasa el asesor
+  function mezcla(o, m2) {
+    var esp = Math.max(0, parseFloat(inEsp.value) || 0) / 100;
+    var m3 = m2 * esp * (1 + estado.tipo.desperdicio);
+    if (!m3) { res.appendChild(crear('p', 'calc__nota', 'Poné el espesor para ver cuánto necesitás.')); return; }
+    var bolsas = Math.ceil(m3 * o[1] / 25);
+    var arenaKg = m3 * o[2], arenaM3 = Math.ceil(arenaKg / 1600 * 10) / 10;
+    var cascoteKg = m3 * o[3];
+    res.appendChild(crear('p', 'calc__cant', num(m3, 2) + ' m³ de mezcla'));
+    var ul = crear('ul', 'calc__lista');
+    var items = [[bolsas + ' bolsas de Plasticor de 25 kg', Math.round(m3 * o[1]) + ' kg']];
+    items.push(['Arena fina: ' + num(arenaM3) + ' m³', Math.round(arenaKg).toLocaleString('es-AR') + ' kg']);
+    if (cascoteKg) items.push(['Cascote triturado', Math.round(cascoteKg).toLocaleString('es-AR') + ' kg']);
+    items.forEach(function (x) { var li = crear('li', 'calc__item'); var tx = crear('div', 'calc__tx'); tx.appendChild(crear('p', 'calc__nom', x[0])); tx.appendChild(crear('p', 'calc__meta', x[1])); li.appendChild(tx); ul.appendChild(li); });
+    res.appendChild(ul);
+    res.appendChild(crear('p', 'calc__nota', 'Dosificación ' + o[5] + ', más 5 % de desperdicio. ' + estado.tipo.fuente + '. La arena en m³ es aproximada (arena suelta, unos 1.600 kg por m³).'));
+    var msj = 'Hola Don Coco, quiero precio para ' + o[0].toLowerCase() + ' de ' + num(m2, 2) + ' m² y ' + num(esp * 100) + ' cm: ' + bolsas + ' bolsas de Plasticor de 25 kg, ' + num(arenaM3) + ' m³ de arena fina' + (cascoteKg ? ' y ' + Math.round(cascoteKg).toLocaleString('es-AR') + ' kg de cascote' : '') + '. Lo calculé en la web.';
+    var a = crear('a', 'btn btn--rojo calc__agregar', 'Pedir precio por WhatsApp');
+    a.href = 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent(msj);
+    a.target = '_blank'; a.rel = 'noopener';
+    res.appendChild(a);
+    res.appendChild(crear('p', 'calc__nota', 'Es una estimación. Antes de comprar, tu asesor revisa las medidas con vos.'));
   }
 
   armarForm();

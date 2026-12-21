@@ -148,6 +148,7 @@
     // después los "destacado", después el resto con foto; los "A pedido" van al final.
     var RUBROS = [
       { id: 'oportunidades', nombre: 'Oportunidades', opor: true },
+      { id: 'mejor-precio', nombre: 'Mejor precio', mejor: true },
       { id: 'herramientas', nombre: 'Herramientas', marcas: ['jadever', 'lusqtoff', 'total'] },
       { id: 'griferias', nombre: 'Griferías', marcas: ['mozart', 'peirano', 'fv'] },
       { id: 'sanitarios', nombre: 'Sanitarios', marcas: ['roca', 'ferrum', 'mipileta', 'capea'] },
@@ -161,6 +162,13 @@
     var marcaBC = function (id) { for (var i = 0; i < BC.marcas.length; i++) if (BC.marcas[i].id === id) return BC.marcas[i]; return null; };
     var orden = function (p) { return (p.pedido ? 1000 : 0) + (p.vidriera != null ? p.vidriera : p.destacado != null ? 20 + p.destacado : 100); };
     var elegir = function (r) {
+      if (r.mejor) {
+        // Mejor precio (21/12): más baratos que las tiendas online grandes (comparación del 19/12); sin los que ya son oportunidad
+        var todosM = [], vistosM = {};
+        BC.marcas.forEach(function (m) { if (!vigente(m.desde || null, null)) return; m.productos.forEach(function (p) { if (p.mejor_precio != null && !p.oportunidad && p.stock !== 0 && p.foto) todosM.push({ p: p, m: m }); }); });
+        todosM.sort(function (a, b) { return a.p.mejor_precio - b.p.mejor_precio; });
+        return todosM.filter(function (e) { var k = e.m.id + '|' + e.p.nombre; if (vistosM[k]) return false; vistosM[k] = 1; return true; }).slice(0, 12);
+      }
       if (r.opor) {
         // Oportunidades (19/12): artículos parados, contado −15 %, en el orden de oportunidad_orden; uno por artículo
         var todosO = [], vistosO = {};
@@ -203,7 +211,7 @@
       return tarjetaProducto({
         img: 'assets/img/black-coco/' + p.foto, nombre: p.nombre, detalle: p.detalle, cat: grupoBC(p.grupo),
         marca: m.nombre, logo: LOGOS[m.id],
-        chip: op ? '25% menos' : nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
+        chip: op ? '25% menos' : nav != null ? '23% menos' : p.mejor_precio != null ? 'Mejor precio' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
         ver: 'precios.html?art=' + encodeURIComponent(p.codigo),
         antes: op ? p.contado_normal : nav != null ? p.contado_normal : bc ? p.contado_normal : null,
@@ -237,8 +245,8 @@
       }
       vid.innerHTML = '';
       x.items.forEach(function (e) { var t = tarjetaBC(e); t.classList.add('visto'); vid.appendChild(t); });
-      verA.textContent = x.r.opor ? 'Ver todas las oportunidades' : 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
-      var primera = x.r.opor ? 'oportunidades' : x.items[0].m.id;
+      verA.textContent = x.r.opor ? 'Ver todas las oportunidades' : x.r.mejor ? 'Ver todos los de mejor precio' : 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
+      var primera = x.r.opor ? 'oportunidades' : x.r.mejor ? 'mejor-precio' : x.items[0].m.id;
       verA.href = 'precios.html#' + primera;
       if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
         b.setAttribute('aria-selected', j === i ? 'true' : 'false');

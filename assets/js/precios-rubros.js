@@ -73,6 +73,13 @@
     opors.forEach(function (p) { if (rO.marcas.indexOf(p._m) < 0) rO.marcas.push(p._m); if (rO.grupos.indexOf(p.grupo) < 0) rO.grupos.push(p.grupo); });
     RUBROS.unshift(rO);
   }
+  // Pestaña «Mejor precio» (21/12, Jesús): los que en la comparación del 19/12 nos dieron más baratos que las tiendas online grandes
+  var mejores = todos.filter(function (p) { return p.mejor_precio != null && !p.oportunidad && p.stock !== 0; }).sort(function (a, b) { return a.mejor_precio - b.mejor_precio; });
+  if (mejores.length) {
+    var rM = { id: 'mejor-precio', nombre: 'Mejor precio', grupos: [], productos: mejores, marcas: [] };
+    mejores.forEach(function (p) { if (rM.marcas.indexOf(p._m) < 0) rM.marcas.push(p._m); if (rM.grupos.indexOf(p.grupo) < 0) rM.grupos.push(p.grupo); });
+    RUBROS.splice(opors.length ? 1 : 0, 0, rM);
+  }
   RUBROS = RUBROS.filter(function (r) { return r.productos.length; });
 
   // Oportunidades (19/12, Jesús): artículos parados con el contado de siempre −15 %, hasta agotar stock
@@ -143,6 +150,7 @@
     var m = p._m;
     var caja = crear('div', clase);
     caja.appendChild(crear('p', 'lab', opor(p) ? 'Oportunidad · hasta agotar stock' : p._nav != null ? 'Precio de Navidad · 14 al 26/12' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
+    if (p.mejor_precio != null && !opor(p)) caja.appendChild(crear('p', 'precio__mejor', 'Más barato que en tiendas online'));
     if (esPromo(p) && p.contado_normal && p.contado_normal > contado(p)) {
       var antes = crear('p', 'precio__antes');
       antes.appendChild(crear('span', 'precio__antes-lab', 'Antes '));
@@ -557,7 +565,7 @@
             fam.forEach(function (q) { vistos[q.codigo + '|' + q._m.id] = true; });
             // arranca por el color más vendido de la lista: el primero que aparece, en su presentación más chica
             var v0 = variantes(p);
-            var li = fila(r.id === 'oportunidades' ? p : v0[0], v0, fam);
+            var li = fila(r.id === 'oportunidades' || r.id === 'mejor-precio' ? p : v0[0], v0, fam);
             li.setAttribute('data-texto', normal(fam.map(function (q) { return q.nombre + ' ' + q.detalle + ' ' + q.codigo; }).join(' ') + ' ' + p._m.nombre + ' ' + (p._sub ? p._sub.nombre : '')));
             ul.appendChild(li);
             filas++;
@@ -565,7 +573,7 @@
           }
           var vars = variantes(p);
           vars.forEach(function (q) { vistos[q.codigo + '|' + q._m.id] = true; });
-          ul.appendChild(fila(r.id === 'oportunidades' ? p : vars[0], vars));
+          ul.appendChild(fila(r.id === 'oportunidades' || r.id === 'mejor-precio' ? p : vars[0], vars));
           filas++;
         });
         bloque.appendChild(ul);
@@ -643,7 +651,7 @@
       var enRubro = 0;
       if (!q && br.getAttribute('data-rubro') !== actual.id) { br.hidden = true; return; }
       // Con búsqueda, Oportunidades no se repite (esos artículos también están en su rubro)
-      if (q && br.getAttribute('data-rubro') === 'oportunidades') { br.hidden = true; return; }
+      if (q && (br.getAttribute('data-rubro') === 'oportunidades' || br.getAttribute('data-rubro') === 'mejor-precio')) { br.hidden = true; return; }
       Array.prototype.forEach.call(br.querySelectorAll('.grupo'), function (sec) {
         var vis = 0;
         Array.prototype.forEach.call(sec.querySelectorAll('.articulo'), function (li) {
@@ -682,7 +690,7 @@
       b.setAttribute('data-rubro', r.id);
       b.setAttribute('aria-controls', 'marca-panel');
       var conNav = modo === 'navidad' && r.productos.some(function (p) { return p._nav != null; });
-      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
+      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : r.id === 'mejor-precio' ? 'Más barato que tiendas online' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
       b.appendChild(crear('span', 'd marca__nombre', r.nombre));
       b.appendChild(crear('span', 'marca__cant', cantidad(r.productos.length)));
       b.addEventListener('click', function () {
