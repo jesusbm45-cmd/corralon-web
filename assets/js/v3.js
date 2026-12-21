@@ -92,7 +92,13 @@
   var tarjetaProducto = function (o) {
     var a = crear('article', 'producto aparece');
     var foto = crear('div', 'producto__foto');
-    if (o.chip) foto.appendChild(crear('span', 'lab producto__chip' + (o.chipLiq ? ' producto__chip--liq' : ''), o.chip));
+    if (o.mejor) { // etiqueta de precio colgante (21/12, Jesús: el chip negro «está horrible, sin alma»)
+      a.classList.add('producto--mejor');
+      var et = crear('span', 'etiq-mejor');
+      et.appendChild(crear('span', 'etiq-mejor__a', 'Acá está'));
+      et.appendChild(crear('span', 'etiq-mejor__b', 'más barato'));
+      foto.appendChild(et);
+    } else if (o.chip) foto.appendChild(crear('span', 'lab producto__chip' + (o.chipLiq ? ' producto__chip--liq' : ''), o.chip));
     if (!o.logo && o.marca) foto.appendChild(crear('span', 'producto__marca producto__marca--texto', o.marca));
     if (o.logo) {
       var placa = crear('span', 'producto__marca');
@@ -165,7 +171,7 @@
       if (r.mejor) {
         // Mejor precio (21/12): más baratos que las tiendas online grandes (comparación del 19/12); sin los que ya son oportunidad
         var todosM = [], vistosM = {};
-        BC.marcas.forEach(function (m) { if (!vigente(m.desde || null, null)) return; m.productos.forEach(function (p) { if (p.mejor_precio != null && !p.oportunidad && p.stock !== 0 && p.foto) todosM.push({ p: p, m: m }); }); });
+        BC.marcas.forEach(function (m) { if (!vigente(m.desde || null, null)) return; m.productos.forEach(function (p) { if (p.mejor_precio != null && !p.oportunidad && p.stock !== 0 && p.foto) todosM.push({ p: p, m: m, mejor: true }); }); });
         todosM.sort(function (a, b) { return a.p.mejor_precio - b.p.mejor_precio; });
         return todosM.filter(function (e) { var k = e.m.id + '|' + e.p.nombre; if (vistosM[k]) return false; vistosM[k] = 1; return true; }).slice(0, 12);
       }
@@ -209,9 +215,10 @@
       var precio = op || (nav != null ? nav : bc ? p.contado : (p.contado_normal || p.contado));
       var rotulo = op ? 'Oportunidad · hasta agotar stock' : nav != null ? 'Precio de Navidad · 14 al 26/12' : liq ? 'Liquidación' : bc ? 'Black Coco · 26 al 28/11' : 'Contado o transf.';
       return tarjetaProducto({
+        mejor: !!e.mejor && !op,
         img: 'assets/img/black-coco/' + p.foto, nombre: p.nombre, detalle: p.detalle, cat: grupoBC(p.grupo),
         marca: m.nombre, logo: LOGOS[m.id],
-        chip: op ? '25% menos' : nav != null ? '23% menos' : p.mejor_precio != null ? 'Mejor precio' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
+        chip: op ? '25% menos' : nav != null ? '23% menos' : bc ? '23% OFF' : liq ? 'Liquidación' : p.pedido ? 'A pedido' : '', chipLiq: nav == null && liq,
         rotulo: rotulo, precio: precio, lista: p.lista, cuotas: true,
         ver: 'precios.html?art=' + encodeURIComponent(p.codigo),
         antes: op ? p.contado_normal : nav != null ? p.contado_normal : bc ? p.contado_normal : null,
@@ -224,6 +231,7 @@
     var ver = crear('p', 'vidriera__ver');
     var verA = crear('a', 'btn btn--linea btn--chico', '');
     ver.appendChild(verA);
+    var notaMejor = crear('p', 'vidriera__nota', 'Comparamos el mismo artículo con el precio publicado en tiendas online grandes el 19/12/2026. Los precios pueden cambiar.'); notaMejor.hidden = true; ver.appendChild(notaMejor);
     vid.id = 'vidriera-panel';
     vid.setAttribute('role', 'tabpanel');
     vid.parentNode.insertBefore(ver, vid.nextSibling);
@@ -235,6 +243,7 @@
       var x = rubros[i];
       if (dest) dest.hidden = !x.dest;
       vid.hidden = !!x.dest;
+      notaMejor.hidden = true;
       if (x.dest) {
         verA.textContent = 'Ver todos los precios'; verA.href = 'precios.html';
         if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
@@ -248,6 +257,7 @@
       verA.textContent = x.r.opor ? 'Ver todas las oportunidades' : x.r.mejor ? 'Ver todos los de mejor precio' : 'Ver todos los precios de ' + x.r.nombre.toLowerCase();
       var primera = x.r.opor ? 'oportunidades' : x.r.mejor ? 'mejor-precio' : x.items[0].m.id;
       verA.href = 'precios.html#' + primera;
+      notaMejor.hidden = !x.r.mejor;
       if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
         b.setAttribute('aria-selected', j === i ? 'true' : 'false');
         b.tabIndex = j === i ? 0 : -1;

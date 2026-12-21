@@ -150,7 +150,7 @@
     var m = p._m;
     var caja = crear('div', clase);
     caja.appendChild(crear('p', 'lab', opor(p) ? 'Oportunidad · hasta agotar stock' : p._nav != null ? 'Precio de Navidad · 14 al 26/12' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
-    if (p.mejor_precio != null && !opor(p)) caja.appendChild(crear('p', 'precio__mejor', 'Más barato que en tiendas online'));
+    if (p.mejor_precio != null && !opor(p)) caja.appendChild(crear('p', 'precio__mejor', 'Acá está más barato'));
     if (esPromo(p) && p.contado_normal && p.contado_normal > contado(p)) {
       var antes = crear('p', 'precio__antes');
       antes.appendChild(crear('span', 'precio__antes-lab', 'Antes '));
@@ -690,7 +690,7 @@
       b.setAttribute('data-rubro', r.id);
       b.setAttribute('aria-controls', 'marca-panel');
       var conNav = modo === 'navidad' && r.productos.some(function (p) { return p._nav != null; });
-      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : r.id === 'mejor-precio' ? 'Más barato que tiendas online' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
+      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : r.id === 'mejor-precio' ? 'Contra tiendas online' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
       b.appendChild(crear('span', 'd marca__nombre', r.nombre));
       b.appendChild(crear('span', 'marca__cant', cantidad(r.productos.length)));
       b.addEventListener('click', function () {

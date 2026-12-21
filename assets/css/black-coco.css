@@ -314,4 +314,5 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 @media (pointer:coarse){.muestra{width:40px;height:40px}}
 
 /* Mejor precio (21/12): sello en los artículos más baratos que en tiendas online */
-.precio__mejor{display:inline-block;margin:2px 0 4px;padding:2px 8px;background:var(--negro);color:var(--amarillo);font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:12px;border-radius:2px}
+.precio__mejor{display:inline-block;margin:4px 0 6px;padding:5px 12px 5px 24px;background:var(--amarillo);color:var(--negro);clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%);position:relative;font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:15px;line-height:1.1}
+.precio__mejor::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--negro)}
