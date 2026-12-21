@@ -5,7 +5,7 @@
   'use strict';
   var API = '';
   var raiz = document.querySelector('[data-cuenta] .cta__caja'); if (!raiz) return;
-  var EJ = /[?&]ejemplo/.test(location.search) || !API, K = 'doncoco-cuenta', mail = '', modo = 'entrar', PW = 1400, PH = 792, CW = 542, CH = 600;
+  var EJ = /[?&]ejemplo/.test(location.search) || !API, K = 'doncoco-cuenta', mail = '', modo = 'entrar', PW = 1400, PH = 813, CW = 542, CH = 600;
   function token(v) { try { if (v === undefined) return localStorage.getItem(K); if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} return null; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function mil(n) { return Math.round(n).toLocaleString('es-AR'); }

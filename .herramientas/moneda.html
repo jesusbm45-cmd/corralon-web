@@ -41,9 +41,9 @@ const modo=Q.get('m')||'una';
 if(modo==='una'){const m=moneda();m.rotation.set(Math.PI/2-.12,0,0);const g=new T.Group();g.add(m);g.rotation.y=-.5+(+Q.get('a')||0);g.rotation.z=.06;s.add(g);cam.position.set(0,.1,5.1);cam.lookAt(0,0,0)}
 else{const pis=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.42}));pis.rotation.x=-Math.PI/2;pis.receiveShadow=true;s.add(pis);
  const P=(x,z,y,ry,rx=0,rz=0)=>{const m=moneda();m.position.set(x,y,z);m.rotation.set(rx,ry,rz);s.add(m)};let k=.095;const pila=(x,z,n)=>{for(let i=0;i<n;i++)P(x+Math.sin(i*2.3+x)*.045,z+Math.cos(i*1.7+z)*.045,k+i*.2,i*1.3+x)};
- pila(-1.75,-.6,5);pila(1.72,-.75,8);pila(.1,-1.75,3);P(-1.45,1.5,k,.3);P(1.95,1.35,k,-.5);
+ pila(-1.75,-.6,5);pila(1.72,-.75,8);pila(.1,-1.75,3);P(-1.45,1.5,k,.3);P(1.72,1.4,k,-.5);
  {const g=new T.Group(),m=moneda();m.rotation.x=Math.PI/2;g.add(m);g.rotation.order='YXZ';g.rotation.y=-.16;g.rotation.x=-.2;g.scale.setScalar(1.28);g.position.set(.12,1.27,.55);s.add(g)}
- cam.position.set(-.3,3.1,9.6);cam.lookAt(.1,.98,0)}
+ cam.position.set(-.3,3.1,10);cam.lookAt(.12,.98,0)}
 r.render(s,cam);document.title='listo';
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=block">
