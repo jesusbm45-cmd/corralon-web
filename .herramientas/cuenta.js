@@ -1,10 +1,11 @@
-/* Mi cuenta Don Coco (21/12/2026): módulo del servidor de WhatsApp. SOLO LEE PalJet (GET).
+/* CORREO EN PAUSA (Jesús, 21/12): con correo = false se entra con N.º de cliente + documento + factura, sin mail ni novedades.
+   Mi cuenta Don Coco (21/12/2026): módulo del servidor de WhatsApp. SOLO LEE PalJet (GET).
    Alta: N.º de cliente + DNI/CUIT + número de una factura suya de los últimos 12 meses + código al correo.
    (El CUIT y el DNI son públicos: solos no alcanzan para mostrar compras de nadie.)
    Después se entra con el correo y un código. Nada de contraseñas.
    Se muestran solo los últimos 12 meses y las NC desde 2024: los acopios viejos los maneja gerencia. */
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
-module.exports = function ({ DATA, pjJ, mail, origen = ['https://cdoncoco.com'], ahora = () => Date.now() }) {
+module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, origen = ['https://cdoncoco.com'], ahora = () => Date.now() }) {
   const ARCH = path.join(DATA, 'cuentas.json');
   let S = { cuentas: {}, novedades: {}, ses: {} };
   try { S = Object.assign(S, JSON.parse(fs.readFileSync(ARCH, 'utf8'))); } catch {}
@@ -72,9 +73,22 @@ module.exports = function ({ DATA, pjJ, mail, origen = ['https://cdoncoco.com'],
     // el proxy agrega la dirección real al final de la lista: lo de adelante lo puede escribir cualquiera
     const ip = String(req.headers['x-forwarded-for'] || '').split(',').pop().trim() || req.socket.remoteAddress;
     try {
+      if (u.pathname === '/c/foto' && foto) {
+        if (req.method === 'GET') return sale(200, foto.ver(u.searchParams.get('id') || ''));
+        if (req.method === 'POST') return sale(200, await foto.pedir(JSON.parse((await leer(req)).toString('utf8') || '{}'), () => freno('foto:' + ip, 8, 36e5)));
+      }
       const b = req.method === 'POST' ? JSON.parse((await leer(req)).toString('utf8') || '{}') : {};
       const m = String(b.mail || '').trim().toLowerCase();
-      if (req.method === 'POST' && ['/c/alta', '/c/entrar', '/c/novedades'].includes(u.pathname)) { freno('ip:' + ip, 12, 36e5); if (!esMail(m)) throw error(400, 'Revisá el correo.'); }
+      if (correo && req.method === 'POST' && ['/c/alta', '/c/entrar', '/c/novedades'].includes(u.pathname)) { freno('ip:' + ip, 12, 36e5); if (!esMail(m)) throw error(400, 'Revisá el correo.'); }
+      if (!correo && u.pathname === '/c/entrar' && req.method === 'POST') {
+        freno('ip:' + ip, 12, 36e5); freno('cod:' + dig(b.cod).replace(/^0+/, ''), 10, 864e5);
+        const c = await validar(b.cod, b.doc, b.fac), k = 'c' + c.cliId, f = new Date(ahora()).toISOString();
+        S.cuentas[k] = { ...c, mail: '', f: (S.cuentas[k] || {}).f || f, u: f };
+        const t = crypto.randomBytes(32).toString('hex'); S.ses[H(t)] = { mail: k, v: ahora() + 30 * 864e5 };
+        for (const x in S.ses) if (S.ses[x].v < ahora()) delete S.ses[x];
+        guardar(); return sale(200, { ok: true, t });
+      }
+      if (!correo && !['/c/yo', '/c/salir'].includes(u.pathname)) return sale(404, { ok: false });
       if (u.pathname === '/c/alta' && req.method === 'POST') {
         freno('cod:' + dig(b.cod).replace(/^0+/, ''), 6, 864e5);
         const c = await validar(b.cod, b.doc, b.fac);
@@ -102,7 +116,7 @@ module.exports = function ({ DATA, pjJ, mail, origen = ['https://cdoncoco.com'],
       if (!cta) return sale(401, { ok: false, err: 'Entrá de nuevo.' });
       if (u.pathname === '/c/salir' && req.method === 'POST') { delete S.ses[tk]; guardar(); return sale(200, { ok: true }); }
       if (u.pathname === '/c/nov' && req.method === 'POST') { const f = new Date(ahora()).toISOString(); if (b.nov === true) S.novedades[cta.mail] = { nom: cta.nom, f, baja: H(cta.mail + f + Math.random()).slice(0, 24) }; else delete S.novedades[cta.mail]; guardar(); return sale(200, { ok: true, nov: b.nov === true }); }
-      if (u.pathname === '/c/yo') return sale(200, { ok: true, nov: !!S.novedades[cta.mail], d: await datos(cta) });
+      if (u.pathname === '/c/yo') return sale(200, { ok: true, ...(correo ? { nov: !!S.novedades[cta.mail] } : {}), d: await datos(cta) });
       return sale(404, { ok: false });
     } catch (e) { return sale(e.c || 502, { ok: false, err: e.c ? e.message : 'No pudimos consultar el sistema en este momento. Probá en unos minutos.' }); }
   };

@@ -1,0 +1,48 @@
+/* lista.html (21/12/2026): foto de la lista -> pedido */
+.lis{background:var(--crema,#F2EEE7);min-height:60vh}
+.lis h1,.lis h2,.lis p{margin:0}
+.lis [hidden]{display:none!important}
+.lis h1,.lis h2{font-weight:900;letter-spacing:-.035em;text-transform:uppercase;line-height:.98;text-wrap:balance}
+.lis__arriba{background:var(--amarillo);color:var(--negro)}
+.lis__fila{display:grid;gap:24px;grid-template-columns:minmax(0,1fr);padding-top:36px;padding-bottom:40px}
+.lis h1{font-size:clamp(42px,6.4vw,92px)}
+.lis__txt p{margin-top:18px;font-size:clamp(17px,1.5vw,20px);font-weight:600;line-height:1.45;max-width:28em}
+@media (min-width:960px){.lis__fila{grid-template-columns:minmax(0,1fr) 460px;gap:64px;padding-top:64px;padding-bottom:72px;align-items:start}}
+/* hoja de cuaderno: renglones y margen rojo */
+.lis__form{background:var(--blanco);padding:22px 22px 22px 46px;display:grid;gap:14px;position:relative}
+.lis__form::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--rojo)}
+.lis__archivo{position:absolute;opacity:0;width:1px;height:1px}
+.lis__soltar{display:grid;justify-items:start;gap:10px;cursor:pointer}
+.lis__soltar img{width:100%;max-height:260px;object-fit:cover;object-position:top}
+.lis__archivo:focus-visible+.lis__soltar .btn{outline:3px solid var(--negro);outline-offset:3px}
+.lis__ayuda{font-size:14px;font-weight:600}
+.lis__o{font-weight:800;font-size:15px;margin-top:6px}
+.lis__form textarea{width:100%;box-sizing:border-box;border:0;padding:0;font:600 17px/32px Montserrat,sans-serif;color:var(--negro);resize:vertical;min-height:128px;background:repeating-linear-gradient(transparent 0 30px,#B9C6D4 30px 32px) local}
+.lis__form textarea:focus{outline:3px solid var(--negro);outline-offset:4px}
+.lis__form textarea::placeholder{color:#6B6660}
+.btn--negro{background:var(--negro);color:var(--blanco)}
+.btn--negro:hover{background:var(--rojo)}
+.lis__form .btn[disabled]{opacity:.6}
+.lis__err{background:#FBE3E4;color:var(--rojo-profundo);padding:10px 12px;font-weight:600;font-size:14px}
+.lis__nota{font-size:13px;line-height:1.45;color:#45413C}
+/* resultado */
+.lis__res{scroll-margin-top:90px;padding-top:40px;padding-bottom:72px;display:grid;gap:18px}
+.lis__res h2{font-size:clamp(26px,3.2vw,40px)}
+.lis__res>p{font-weight:600;line-height:1.45;max-width:44em}
+.lis__items{list-style:none;margin:0;padding:0;background:var(--blanco)}
+.lit{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 20px;border-bottom:2px solid var(--crema,#F2EEE7)}
+.lit__leido{font-size:14px;font-weight:600;color:#45413C}
+.lit__sel,.lit__nom{font:700 16px/1.3 Montserrat,sans-serif;color:var(--negro)}
+.lit__sel{width:100%;min-height:48px;padding:0 10px;border:2px solid #8C877F;border-radius:4px;background:var(--blanco);text-overflow:ellipsis}
+.lit__rev{justify-self:start;font:800 14px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;background:var(--amarillo);padding:5px 8px}
+.lit__abajo{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.lit__cant{width:88px;min-height:48px;box-sizing:border-box;border:2px solid #8C877F;border-radius:4px;text-align:center;font:800 24px/1 'Barlow Condensed',sans-serif;color:var(--negro);background:var(--blanco)}
+.lit__precio{min-width:104px;font:800 26px/1 'Barlow Condensed',sans-serif}
+.lit__precio--sin{font:600 14px/1.3 Montserrat,sans-serif}
+.lit__quitar{margin-left:auto;background:none;border:0;min-height:44px;padding:0 4px;font:700 14px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;color:var(--negro)}
+@media (min-width:860px){.lit{grid-template-columns:minmax(0,3fr) minmax(0,5fr) 330px;gap:6px 24px;align-items:center}.lit__leido{grid-row:1/span 2}.lit__abajo{grid-column:3;grid-row:1/span 2}.lit__rev{grid-column:2}}
+.lis__fin{display:flex;flex-wrap:wrap;gap:12px}
+.lis__esp{display:grid;gap:12px;justify-items:start}
+.lis__regla{width:min(420px,100%);height:18px;background:var(--blanco);overflow:hidden}
+.lis__regla::before{content:"";display:block;height:100%;background:var(--rojo);width:8%;animation:leer 34s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes leer{to{width:94%}}
