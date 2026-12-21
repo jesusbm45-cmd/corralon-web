@@ -164,7 +164,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "FCJ002",
@@ -1194,7 +1194,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 6517.68,
      "contado_normal": 6995.92,
      "foto": "HPT003.webp",
-     "stock": 31
+     "stock": 30
     },
     {
      "codigo": "HLV001",
@@ -1513,7 +1513,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 23823.31,
      "contado_normal": 25571.38,
      "foto": "HTW003.webp",
-     "stock": 1
+     "stock": 0
     },
     {
      "codigo": "MTJ003",
@@ -1766,7 +1766,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CCE001",
@@ -2408,7 +2408,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "GMZ001",
@@ -3553,18 +3553,18 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "IHT002",
      "nombre": "Hidrolavadora inalámbrica 20 V",
      "detalle": "24,8 bar · Con batería y cargador",
      "grupo": "inal",
-     "lista": 182450.75,
-     "contado": 150795.54,
+     "lista": 194128.81,
+     "contado": 160447.46,
      "destacado": 8,
      "foto": "IHT002.webp",
-     "contado_normal": 150795.54,
+     "contado_normal": 160447.46,
      "stock": 2
     },
     {
@@ -3572,11 +3572,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Lijadora orbital de palma 240 W",
      "detalle": "Industrial",
      "grupo": "elec",
-     "lista": 107173.64,
-     "contado": 88579.01,
+     "lista": 113702.66,
+     "contado": 93975.25,
      "destacado": 9,
      "foto": "ERT002.webp",
-     "contado_normal": 88579.01,
+     "contado_normal": 93975.25,
      "stock": 2
     },
     {
@@ -3584,11 +3584,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pulidora 1400 W",
      "detalle": "Industrial",
      "grupo": "elec",
-     "lista": 264112.94,
-     "contado": 218289.34,
+     "lista": 280644.66,
+     "contado": 231952.81,
      "destacado": 7,
      "foto": "ELT001.webp",
-     "contado_normal": 218289.34,
+     "contado_normal": 231952.81,
      "stock": 2
     },
     {
@@ -3596,9 +3596,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Minitorno 130 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 84209.64,
-     "contado": 69599.27,
-     "contado_normal": 69599.27,
+     "lista": 89636.87,
+     "contado": 74084.87,
+     "contado_normal": 74084.87,
      "foto": "HNT001.webp",
      "stock": 1
     },
@@ -3607,9 +3607,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit minitorno 8 V + 67 accesorios",
      "detalle": "",
      "grupo": "elec",
-     "lista": 85489.35,
-     "contado": 70656.95,
-     "contado_normal": 70656.95,
+     "lista": 91135.48,
+     "contado": 75323.47,
+     "contado_normal": 75323.47,
      "foto": "HNT002.webp",
      "stock": 2
     },
@@ -3618,11 +3618,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Router 1600 W",
      "detalle": "Industrial",
      "grupo": "elec",
-     "lista": 253899.86,
-     "contado": 209848.23,
+     "lista": 271459.93,
+     "contado": 224361.63,
      "destacado": 6,
      "foto": "HUT002.webp",
-     "contado_normal": 209848.23,
+     "contado_normal": 224361.63,
      "stock": 2
     },
     {
@@ -3630,9 +3630,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra sensitiva 2200 W",
      "detalle": "",
      "grupo": "elec",
-     "lista": 251693.13,
-     "contado": 208024.37,
-     "contado_normal": 208024.37,
+     "lista": 266319.92,
+     "contado": 220113.41,
+     "contado_normal": 220113.41,
      "foto": "ETO001.webp",
      "stock": 2
     },
@@ -3641,11 +3641,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro percutor 1010 W",
      "detalle": "13 mm · Industrial",
      "grupo": "elec",
-     "lista": 127595.0,
-     "contado": 105457.27,
+     "lista": 138138.89,
+     "contado": 114171.79,
      "destacado": 4,
      "foto": "ETT001.webp",
-     "contado_normal": 105457.27,
+     "contado_normal": 114171.79,
      "vidriera": 3,
      "stock": 4
     },
@@ -3654,11 +3654,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Amoladora inalámbrica brushless 20 V",
      "detalle": "115 mm · Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 135246.9,
-     "contado": 111781.57,
+     "lista": 143521.83,
+     "contado": 118620.79,
      "destacado": 1,
      "foto": "HAT001.webp",
-     "contado_normal": 111781.57,
+     "contado_normal": 118620.79,
      "stock": 3
     },
     {
@@ -3666,11 +3666,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Batería 20 V 4 Ah",
      "detalle": "Industrial",
      "grupo": "bat",
-     "lista": 100794.76,
-     "contado": 83306.87,
+     "lista": 107192.83,
+     "contado": 88594.87,
      "destacado": 10,
      "foto": "IBT002.webp",
-     "contado_normal": 83306.87,
+     "contado_normal": 88594.87,
      "stock": 1
     },
     {
@@ -3678,9 +3678,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Batería 20 V 2,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 58690.97,
-     "contado": 48508.09,
-     "contado_normal": 48508.09,
+     "lista": 63300.0,
+     "contado": 52317.45,
+     "contado_normal": 52317.45,
      "foto": "IBT003.webp",
      "stock": 6
     },
@@ -3689,9 +3689,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "2 baterías y cargador 4,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 261559.29,
-     "contado": 216178.76,
-     "contado_normal": 216178.76,
+     "lista": 276828.09,
+     "contado": 228798.42,
+     "contado_normal": 228798.42,
      "foto": "IBT005.webp",
      "stock": 1
     },
@@ -3700,9 +3700,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bordeadora 20 V",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 123127.41,
-     "contado": 101764.8,
-     "contado_normal": 101764.8,
+     "lista": 130325.88,
+     "contado": 107714.34,
+     "contado_normal": 107714.34,
      "foto": "IRT001.webp",
      "stock": 0
     },
@@ -3711,11 +3711,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cargador de batería 20 V 4 Ah",
      "detalle": "Industrial",
      "grupo": "bat",
-     "lista": 70174.69,
-     "contado": 57999.38,
+     "lista": 74277.35,
+     "contado": 61390.23,
      "destacado": 11,
      "foto": "ICT001.webp",
-     "contado_normal": 57999.38,
+     "contado_normal": 61390.23,
      "stock": 3
     },
     {
@@ -3723,9 +3723,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cargador de batería 20 V 2,0 Ah",
      "detalle": "",
      "grupo": "bat",
-     "lista": 38276.81,
-     "contado": 31635.77,
-     "contado_normal": 31635.77,
+     "lista": 40615.37,
+     "contado": 33568.6,
+     "contado_normal": 33568.6,
      "foto": "ICT002.webp",
      "stock": 2
     },
@@ -3734,9 +3734,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pulidora 20 V brushless 254 mm",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 267944.16,
-     "contado": 221455.85,
-     "contado_normal": 221455.85,
+     "lista": 286619.19,
+     "contado": 236890.76,
+     "contado_normal": 236890.76,
      "foto": "HAT002.webp",
      "stock": 2
     },
@@ -3745,9 +3745,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Rotomartillo SDS Plus 20 V 16 mm",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 128169.92,
-     "contado": 105932.44,
-     "contado_normal": 105932.44,
+     "lista": 134594.71,
+     "contado": 111242.53,
+     "contado_normal": 111242.53,
      "foto": "ILT001.webp",
      "stock": 2
     },
@@ -3756,9 +3756,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra caladora 20 V brushless",
      "detalle": "Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 200314.43,
-     "contado": 165559.87,
-     "contado_normal": 165559.87,
+     "lista": 212306.43,
+     "contado": 175471.26,
+     "contado_normal": 175471.26,
      "foto": "IST001.webp",
      "stock": 2
     },
@@ -3767,11 +3767,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra circular inalámbrica brushless 20 V",
      "detalle": "165 mm · Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 227118.58,
-     "contado": 187713.51,
+     "lista": 241515.15,
+     "contado": 199612.27,
      "destacado": 2,
      "foto": "IST002.webp",
-     "contado_normal": 187713.51,
+     "contado_normal": 199612.27,
      "stock": 1
     },
     {
@@ -3779,11 +3779,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra podadora inalámbrica 20 V",
      "detalle": "5\" · Con batería · Cargador aparte",
      "grupo": "inal",
-     "lista": 102073.32,
-     "contado": 84363.6,
+     "lista": 109114.62,
+     "contado": 90183.23,
      "destacado": 3,
      "foto": "IIT001.webp",
-     "contado_normal": 84363.6,
+     "contado_normal": 90183.23,
      "stock": 1
     },
     {
@@ -3791,9 +3791,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bolso de tela para herramientas 16\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 23730.8,
-     "contado": 19613.51,
-     "contado_normal": 19613.51,
+     "lista": 25159.8,
+     "contado": 20794.57,
+     "contado_normal": 20794.57,
      "foto": "MOT005.webp",
      "stock": 4
     },
@@ -3802,9 +3802,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bolso de tela para herramientas 13\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 14671.61,
-     "contado": 12126.09,
-     "contado_normal": 12126.09,
+     "lista": 15649.71,
+     "contado": 12934.49,
+     "contado_normal": 12934.49,
      "foto": "MOT006.webp",
      "stock": 14
     },
@@ -3813,9 +3813,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja plástica para herramientas 14\"",
      "detalle": "",
      "grupo": "caj",
-     "lista": 20568.79,
-     "contado": 17000.1,
-     "contado_normal": 17000.1,
+     "lista": 22821.05,
+     "contado": 18861.6,
+     "contado_normal": 18861.6,
      "foto": "CPT000.webp",
      "stock": 3
     },
@@ -3824,9 +3824,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Estuche de herramientas de 9 piezas",
      "detalle": "",
      "grupo": "caj",
-     "lista": 67621.6,
-     "contado": 55889.25,
-     "contado_normal": 55889.25,
+     "lista": 71439.13,
+     "contado": 59044.44,
+     "contado_normal": 59044.44,
      "foto": "HKT001.webp",
      "stock": 3
     },
@@ -3835,9 +3835,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de herramientas de 24 piezas",
      "detalle": "",
      "grupo": "caj",
-     "lista": 160768.84,
-     "contado": 132875.44,
-     "contado_normal": 132875.44,
+     "lista": 170365.2,
+     "contado": 140806.84,
+     "contado_normal": 140806.84,
      "foto": "HKT006.webp",
      "stock": 1
     },
@@ -3846,9 +3846,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave de impacto brushless 20 V",
      "detalle": "500 Nm · Con cargador y 2 baterías de 4 Ah",
      "grupo": "inal",
-     "lista": 419795.52,
-     "contado": 346961.0,
-     "contado_normal": 346961.0,
+     "lista": 444890.1,
+     "contado": 367701.67,
+     "contado_normal": 367701.67,
      "foto": "HVT002.webp",
      "stock": 2
     }
@@ -3861,18 +3861,18 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "GFV002",
      "nombre": "Grifería de bidet California",
      "detalle": "Cromo",
      "grupo": "lav",
-     "lista": 254098.79,
-     "contado": 210012.65,
+     "lista": 287795.3,
+     "contado": 237862.82,
      "destacado": 9,
      "foto": "GFV002.webp",
-     "contado_normal": 210012.65,
+     "contado_normal": 237862.82,
      "stock": 2
     },
     {
@@ -3880,11 +3880,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería de lavatorio California",
      "detalle": "Cromo",
      "grupo": "lav",
-     "lista": 229898.79,
-     "contado": 190011.35,
+     "lista": 263832.55,
+     "contado": 218057.6,
      "destacado": 8,
      "foto": "GFV005.webp",
-     "contado_normal": 190011.35,
+     "contado_normal": 218057.6,
      "stock": 1
     },
     {
@@ -3892,9 +3892,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería lavatorio Newport",
      "detalle": "",
      "grupo": "lav",
-     "lista": 148828.79,
-     "contado": 123006.99,
-     "contado_normal": 123006.99,
+     "lista": 173811.09,
+     "contado": 143654.87,
+     "contado_normal": 143654.87,
      "foto": "GFV006.webp",
      "stock": 1
     },
@@ -3903,11 +3903,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Kit de grifería Newport",
      "detalle": "Ducha + lavatorio + bidet",
      "grupo": "lav",
-     "lista": 458588.79,
-     "contado": 379023.63,
+     "lista": 544733.45,
+     "contado": 450222.2,
      "destacado": 11,
      "foto": "GFV008.webp",
-     "contado_normal": 379023.63,
+     "contado_normal": 450222.2,
      "stock": 3
     },
     {
@@ -3915,11 +3915,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Ducha con transferencia California",
      "detalle": "Cromo",
      "grupo": "duc",
-     "lista": 258938.79,
-     "contado": 214012.91,
+     "lista": 301316.54,
+     "contado": 249038.12,
      "destacado": 10,
      "foto": "GFV012.webp",
-     "contado_normal": 214012.91,
+     "contado_normal": 249038.12,
      "stock": 3
     },
     {
@@ -3927,11 +3927,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería de cocina Arizona",
      "detalle": "De mesada",
      "grupo": "coc",
-     "lista": 96798.79,
-     "contado": 80004.2,
+     "lista": 112867.03,
+     "contado": 93284.6,
      "destacado": 3,
      "foto": "GFV014.webp",
-     "contado_normal": 80004.2,
+     "contado_normal": 93284.6,
      "stock": 2
     },
     {
@@ -3939,11 +3939,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Monocomando de lavatorio Arizona",
      "detalle": "Cromo",
      "grupo": "lav",
-     "lista": 108898.79,
-     "contado": 90004.85,
+     "lista": 128599.15,
+     "contado": 106287.2,
      "destacado": 4,
      "foto": "GFV015.webp",
-     "contado_normal": 90004.85,
+     "contado_normal": 106287.2,
      "stock": 1
     },
     {
@@ -3951,11 +3951,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Monocomando de bidet Arizona",
      "detalle": "Cromo",
      "grupo": "lav",
-     "lista": 176658.79,
-     "contado": 146008.49,
+     "lista": 205735.53,
+     "contado": 170040.42,
      "destacado": 5,
      "foto": "GFV016.webp",
-     "contado_normal": 146008.49,
+     "contado_normal": 170040.42,
      "stock": 2
     },
     {
@@ -3963,9 +3963,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería ducha exterior monocomando Arizona",
      "detalle": "",
      "grupo": "duc",
-     "lista": 176658.79,
-     "contado": 146008.49,
-     "contado_normal": 146008.49,
+     "lista": 205735.53,
+     "contado": 170040.42,
+     "contado_normal": 170040.42,
      "foto": "GFV017.webp",
      "stock": 2
     },
@@ -3974,11 +3974,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Ducha con transferencia Arizona",
      "detalle": "Monocomando · Cromo",
      "grupo": "duc",
-     "lista": 241998.79,
-     "contado": 200012,
+     "lista": 281751.61,
+     "contado": 232867.71,
      "destacado": 6,
      "foto": "GFV018.webp",
-     "contado_normal": 200012,
+     "contado_normal": 232867.71,
      "stock": 4
     },
     {
@@ -3986,9 +3986,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería cocina mesada Newport",
      "detalle": "",
      "grupo": "coc",
-     "lista": 163348.79,
-     "contado": 135007.77,
-     "contado_normal": 135007.77,
+     "lista": 192572.29,
+     "contado": 159161.0,
+     "contado_normal": 159161.0,
      "foto": "GFV019.webp",
      "stock": 2
     },
@@ -3997,9 +3997,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería cocina mesada monocomando Arizona Duo CR",
      "detalle": "",
      "grupo": "coc",
-     "lista": 181498.79,
-     "contado": 150008.75,
-     "contado_normal": 150008.75,
+     "lista": 211702.56,
+     "contado": 174972.17,
+     "contado_normal": 174972.17,
      "foto": "GFV020.webp",
      "stock": 1
     },
@@ -4008,9 +4008,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Grifería cocina mesada monocomando Alabama Duo CR",
      "detalle": "",
      "grupo": "coc",
-     "lista": 81068.79,
-     "contado": 67003.35,
-     "contado_normal": 67003.35,
+     "lista": 94992.94,
+     "contado": 78511.66,
+     "contado_normal": 78511.66,
      "foto": "GFV021.webp",
      "stock": 2
     },
@@ -4019,11 +4019,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Monocomando de cocina Kansas",
      "detalle": "De mesada · Cromo",
      "grupo": "coc",
-     "lista": 94378.79,
-     "contado": 78004.07,
+     "lista": 110004.82,
+     "contado": 90918.98,
      "destacado": 1,
      "foto": "GFV022.webp",
-     "contado_normal": 78004.07,
+     "contado_normal": 90918.98,
      "stock": 2
     },
     {
@@ -4031,11 +4031,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Monocomando de cocina Swing",
      "detalle": "De mesada · Cromo",
      "grupo": "coc",
-     "lista": 176658.79,
-     "contado": 146008.49,
+     "lista": 206873.7,
+     "contado": 170981.11,
      "destacado": 0,
      "foto": "GFV023.webp",
-     "contado_normal": 146008.49,
+     "contado_normal": 170981.11,
      "vidriera": 6,
      "stock": 3
     },
@@ -4044,11 +4044,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Monocomando de cocina Newport alto",
      "detalle": "De mesada",
      "grupo": "coc",
-     "lista": 168188.79,
-     "contado": 139008.03,
+     "lista": 196623.7,
+     "contado": 162509.49,
      "destacado": 2,
      "foto": "GFV024.webp",
-     "contado_normal": 139008.03,
+     "contado_normal": 162509.49,
      "stock": 2
     },
     {
@@ -4056,9 +4056,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Set accesorios 4 piezas cromo y acrílico Arizona",
      "detalle": "",
      "grupo": "acb",
-     "lista": 96798.79,
-     "contado": 80004.2,
-     "contado_normal": 80004.2,
+     "lista": 113050.53,
+     "contado": 93436.26,
+     "contado_normal": 93436.26,
      "foto": "SCP001.webp",
      "stock": 9
     },
@@ -4067,11 +4067,11 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Set de accesorios Arizona",
      "detalle": "5 piezas · Cromo y acrílico",
      "grupo": "acb",
-     "lista": 117368.79,
-     "contado": 97005.3,
+     "lista": 137130.37,
+     "contado": 113338.25,
      "destacado": 7,
      "foto": "SCP002.webp",
-     "contado_normal": 97005.3,
+     "contado_normal": 113338.25,
      "stock": 3
     }
    ]
@@ -4083,7 +4083,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -4248,7 +4248,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 20320.26,
      "contado_normal": 20320.26,
      "foto": "PSP002.webp",
-     "stock": 12
+     "stock": 10
     },
     {
      "codigo": "PSP003",
@@ -5906,7 +5906,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -5957,7 +5957,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 23859.54,
      "contado_normal": 23859.54,
      "foto": "PLT002.webp",
-     "stock": 12
+     "stock": 11
     },
     {
      "codigo": "PLT003",
@@ -5991,7 +5991,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 5318.21,
      "foto": "PET001.webp",
      "destacado": 0,
-     "stock": 39
+     "stock": 38
     },
     {
      "codigo": "PET002",
@@ -6176,7 +6176,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 33033.86,
      "contado_normal": 33033.86,
      "foto": "PFT003.webp",
-     "stock": 45,
+     "stock": 44,
      "oportunidad": 29976.28,
      "oportunidad_orden": 22
     },
@@ -6202,7 +6202,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6298,7 +6298,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6588,7 +6588,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 09/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BIM001",
@@ -6640,7 +6640,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -7258,7 +7258,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -7351,7 +7351,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 15/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -7701,7 +7701,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 09/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CCF010",
@@ -9264,7 +9264,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service). Precio por unidad.",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BLO003",
@@ -9277,7 +9277,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "BLO003.webp",
      "pedido": true,
      "destacado": 0,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "BLO004",
@@ -9290,7 +9291,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "BLO004.webp",
      "pedido": true,
      "destacado": 1,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "BLO009",
@@ -9303,7 +9305,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "BLO009.webp",
      "pedido": true,
      "destacado": 2,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "CAK011",
@@ -9316,7 +9319,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CAK011.webp",
      "pedido": true,
      "destacado": 3,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "CAK012",
@@ -9329,7 +9333,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CAK012.webp",
      "pedido": true,
      "destacado": 4,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "CAK001",
@@ -9342,7 +9347,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CAK001.webp",
      "pedido": true,
      "destacado": 5,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "CAK002",
@@ -9355,7 +9361,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CAK002.webp",
      "pedido": true,
      "destacado": 6,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     },
     {
      "codigo": "CAK003",
@@ -9368,7 +9375,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CAK003.webp",
      "pedido": true,
      "destacado": 7,
-     "unidad": "c/u"
+     "unidad": "c/u",
+     "stock": 0
     }
    ]
   },
@@ -9379,16 +9387,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BAA003",
      "nombre": "Bacha de cocina doble acero inoxidable 4328",
      "detalle": "71 × 38 × 15 cm · con sopapas",
      "grupo": "bach",
-     "lista": 91958.79,
-     "contado": 76003.94,
-     "contado_normal": 76003.94,
+     "lista": 100267.51,
+     "contado": 82871.1,
+     "contado_normal": 82871.1,
      "foto": "BAA003.webp",
      "stock": 4
     }
@@ -9401,16 +9409,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "HEE001",
      "nombre": "Soldador eléctrico tipo lápiz",
      "detalle": "40 W",
      "grupo": "sold",
-     "lista": 10135.57,
-     "contado": 8377.05,
-     "contado_normal": 8377.05,
+     "lista": 11794.12,
+     "contado": 9747.84,
+     "contado_normal": 9747.84,
      "foto": "HEE001.webp",
      "stock": 3
     }
@@ -9423,16 +9431,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "HOH001",
      "nombre": "Arco de sierra profesional",
      "detalle": "",
      "grupo": "man",
-     "lista": 26095.37,
-     "contado": 21567.82,
-     "contado_normal": 21567.82,
+     "lista": 26721.66,
+     "contado": 22085.45,
+     "contado_normal": 22085.45,
      "foto": "HOH001.webp",
      "stock": 3,
      "mejor_precio": 14
@@ -9442,9 +9450,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bocallave largo hex. 1/2 12mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 4751.02,
-     "contado": 3926.72,
-     "contado_normal": 3926.72,
+     "lista": 5025.87,
+     "contado": 4153.88,
+     "contado_normal": 4153.88,
      "foto": "HBH003.webp",
      "stock": 4
     },
@@ -9453,9 +9461,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bocallave std. hex. 1/2-11 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 2509.28,
-     "contado": 2073.92,
-     "contado_normal": 2073.92,
+     "lista": 2654.45,
+     "contado": 2193.9,
+     "contado_normal": 2193.9,
      "foto": "HBH022.webp",
      "stock": 2
     },
@@ -9464,9 +9472,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cincel sds max plano 18 x 400 x 25mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 11850.2,
-     "contado": 9794.19,
-     "contado_normal": 9794.19,
+     "lista": 12134.61,
+     "contado": 10029.26,
+     "contado_normal": 10029.26,
      "foto": "HCT001.webp",
      "stock": 11,
      "mejor_precio": 31
@@ -9476,9 +9484,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cincel sds max punta 18 x 280 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 12094.07,
-     "contado": 9995.75,
-     "contado_normal": 9995.75,
+     "lista": 12384.33,
+     "contado": 10235.65,
+     "contado_normal": 10235.65,
      "foto": "HCT002.webp",
      "stock": 6,
      "mejor_precio": 30
@@ -9488,9 +9496,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cincel sds max punta 18 x 400 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 12652.24,
-     "contado": 10457.08,
-     "contado_normal": 10457.08,
+     "lista": 12955.89,
+     "contado": 10708.04,
+     "contado_normal": 10708.04,
      "foto": "HCT003.webp",
      "stock": 6,
      "mejor_precio": 38
@@ -9500,9 +9508,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cortaperno 8 profesional",
      "detalle": "",
      "grupo": "man",
-     "lista": 11380.53,
-     "contado": 9406.01,
-     "contado_normal": 9406.01,
+     "lista": 11653.66,
+     "contado": 9631.75,
+     "contado_normal": 9631.75,
      "foto": "HTM005.webp",
      "stock": 6,
      "mejor_precio": 32
@@ -9512,9 +9520,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Destornillador phillips corto 1x38",
      "detalle": "",
      "grupo": "man",
-     "lista": 3612.87,
-     "contado": 2986.03,
-     "contado_normal": 2986.03,
+     "lista": 3699.58,
+     "contado": 3057.7,
+     "contado_normal": 3057.7,
      "foto": "HDH001.webp",
      "stock": 14
     },
@@ -9523,9 +9531,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Destornillador phillips 3x150",
      "detalle": "",
      "grupo": "man",
-     "lista": 7641.21,
-     "contado": 6315.46,
-     "contado_normal": 6315.46,
+     "lista": 7824.6,
+     "contado": 6467.03,
+     "contado_normal": 6467.03,
      "foto": "HDH010.webp",
      "stock": 34,
      "mejor_precio": 22
@@ -9535,9 +9543,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Destornillador plano 8x150",
      "detalle": "",
      "grupo": "man",
-     "lista": 7568.96,
-     "contado": 6255.74,
-     "contado_normal": 6255.74,
+     "lista": 7750.61,
+     "contado": 6405.88,
+     "contado_normal": 6405.88,
      "foto": "HDH017.webp",
      "stock": 27,
      "mejor_precio": 23
@@ -9547,9 +9555,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Destornillador plano 8x200",
      "detalle": "",
      "grupo": "man",
-     "lista": 6629.61,
-     "contado": 5479.37,
-     "contado_normal": 5479.37,
+     "lista": 6788.72,
+     "contado": 5610.88,
+     "contado_normal": 5610.88,
      "foto": "HDH018.webp",
      "stock": 18,
      "mejor_precio": 21
@@ -9559,9 +9567,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Plato para masilla durlock",
      "detalle": "",
      "grupo": "man",
-     "lista": 40933.78,
-     "contado": 33831.77,
-     "contado_normal": 33831.77,
+     "lista": 41916.19,
+     "contado": 34643.73,
+     "contado_normal": 34643.73,
      "foto": "DKH001.webp",
      "stock": 6,
      "mejor_precio": 33
@@ -9571,9 +9579,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Escuadra magnetica 34kg",
      "detalle": "",
      "grupo": "sold",
-     "lista": 17883.69,
-     "contado": 14780.87,
-     "contado_normal": 14780.87,
+     "lista": 18312.9,
+     "contado": 15135.61,
+     "contado_normal": 15135.61,
      "foto": "EMH002.webp",
      "stock": 14,
      "mejor_precio": 25
@@ -9583,9 +9591,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada articulada con criquet 15 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 14233.83,
-     "contado": 11764.26,
-     "contado_normal": 11764.26,
+     "lista": 15057.27,
+     "contado": 12444.83,
+     "contado_normal": 12444.83,
      "foto": "LCH008.webp",
      "stock": 1,
      "mejor_precio": 19
@@ -9595,9 +9603,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada articulada con criquet 16 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 14723.44,
-     "contado": 12168.92,
-     "contado_normal": 12168.92,
+     "lista": 15575.21,
+     "contado": 12872.91,
+     "contado_normal": 12872.91,
      "foto": "LCH009.webp",
      "stock": 1,
      "mejor_precio": 13
@@ -9607,9 +9615,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada articulada con criquet 19 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 17311.41,
-     "contado": 14307.88,
-     "contado_normal": 14307.88,
+     "lista": 18312.9,
+     "contado": 15135.61,
+     "contado_normal": 15135.61,
      "foto": "LCH012.webp",
      "stock": 3,
      "mejor_precio": 16
@@ -9619,9 +9627,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada articulada con criquet 9 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 9669.91,
-     "contado": 7992.18,
-     "contado_normal": 7992.18,
+     "lista": 10229.33,
+     "contado": 8454.54,
+     "contado_normal": 8454.54,
      "foto": "LCH002.webp",
      "stock": 4,
      "mejor_precio": 20
@@ -9631,9 +9639,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave 14 mm tipo t",
      "detalle": "",
      "grupo": "man",
-     "lista": 9178.49,
-     "contado": 7586.02,
-     "contado_normal": 7586.02,
+     "lista": 9398.77,
+     "contado": 7768.08,
+     "contado_normal": 7768.08,
      "foto": "LTH009.webp",
      "stock": 1,
      "mejor_precio": 26
@@ -9643,9 +9651,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave 15 mm tipo t",
      "detalle": "",
      "grupo": "man",
-     "lista": 9178.49,
-     "contado": 7586.02,
-     "contado_normal": 7586.02,
+     "lista": 9398.77,
+     "contado": 7768.08,
+     "contado_normal": 7768.08,
      "foto": "LTH010.webp",
      "stock": 5
     },
@@ -9654,9 +9662,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave 17 mm tipo t",
      "detalle": "",
      "grupo": "man",
-     "lista": 9178.49,
-     "contado": 7586.02,
-     "contado_normal": 7586.02,
+     "lista": 9398.77,
+     "contado": 7768.08,
+     "contado_normal": 7768.08,
      "foto": "LTH011.webp",
      "stock": 1
     },
@@ -9665,9 +9673,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave 19 mm tipo t",
      "detalle": "",
      "grupo": "man",
-     "lista": 9178.49,
-     "contado": 7586.02,
-     "contado_normal": 7586.02,
+     "lista": 9398.77,
+     "contado": 7768.08,
+     "contado_normal": 7768.08,
      "foto": "LTH012.webp",
      "stock": 4,
      "mejor_precio": 27
@@ -9677,9 +9685,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave 6 mm tipo t",
      "detalle": "",
      "grupo": "man",
-     "lista": 9178.49,
-     "contado": 7586.02,
-     "contado_normal": 7586.02,
+     "lista": 9398.77,
+     "contado": 7768.08,
+     "contado_normal": 7768.08,
      "foto": "LTH001.webp",
      "stock": 5,
      "mejor_precio": 28
@@ -9689,9 +9697,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave 9 mm tipo t",
      "detalle": "",
      "grupo": "man",
-     "lista": 9178.49,
-     "contado": 7586.02,
-     "contado_normal": 7586.02,
+     "lista": 9398.77,
+     "contado": 7768.08,
+     "contado_normal": 7768.08,
      "foto": "LTH004.webp",
      "stock": 1,
      "mejor_precio": 29
@@ -9701,9 +9709,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Martillo bolita 450grs. - cabo fibra",
      "detalle": "",
      "grupo": "man",
-     "lista": 13819.21,
-     "contado": 11421.58,
-     "contado_normal": 11421.58,
+     "lista": 14150.88,
+     "contado": 11695.7,
+     "contado_normal": 11695.7,
      "foto": "MHA002.webp",
      "stock": 3,
      "mejor_precio": 40
@@ -9713,9 +9721,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Minipinza de punta curva",
      "detalle": "",
      "grupo": "man",
-     "lista": 8918.0,
-     "contado": 7370.73,
-     "contado_normal": 7370.73,
+     "lista": 9433.92,
+     "contado": 7797.13,
+     "contado_normal": 7797.13,
      "foto": "PMH001.webp",
      "stock": 1,
      "mejor_precio": 24
@@ -9725,9 +9733,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pinza seeguer externa",
      "detalle": "",
      "grupo": "man",
-     "lista": 13960.12,
-     "contado": 11538.04,
-     "contado_normal": 11538.04,
+     "lista": 15538.22,
+     "contado": 12842.34,
+     "contado_normal": 12842.34,
      "foto": "PIH012.webp",
      "stock": 2
     },
@@ -9736,9 +9744,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pinza seeguer interna",
      "detalle": "",
      "grupo": "man",
-     "lista": 13960.12,
-     "contado": 11538.04,
-     "contado_normal": 11538.04,
+     "lista": 15538.22,
+     "contado": 12842.34,
+     "contado_normal": 12842.34,
      "foto": "PIH013.webp",
      "stock": 1
     },
@@ -9747,9 +9755,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pinza universal 8",
      "detalle": "",
      "grupo": "man",
-     "lista": 16938.79,
-     "contado": 13999.91,
-     "contado_normal": 13999.91,
+     "lista": 17461.99,
+     "contado": 14432.33,
+     "contado_normal": 14432.33,
      "foto": "PIH007.webp",
      "stock": 1,
      "mejor_precio": 15
@@ -9759,9 +9767,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola de inflar con manometro",
      "detalle": "",
      "grupo": "man",
-     "lista": 29770.02,
-     "contado": 24604.92,
-     "contado_normal": 24604.92,
+     "lista": 30484.5,
+     "contado": 25195.44,
+     "contado_normal": 25195.44,
      "foto": "HAM194.webp",
      "stock": 1,
      "mejor_precio": 41
@@ -9771,9 +9779,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Prensa g 5p. hierro fundido",
      "detalle": "",
      "grupo": "man",
-     "lista": 19760.57,
-     "contado": 16332.11,
-     "contado_normal": 16332.11,
+     "lista": 20234.83,
+     "contado": 16724.09,
+     "contado_normal": 16724.09,
      "foto": "PHA004.webp",
      "stock": 5
     },
@@ -9782,9 +9790,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada 20 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 12934.06,
-     "contado": 10690.0,
-     "contado_normal": 10690.0,
+     "lista": 13244.48,
+     "contado": 10946.56,
+     "contado_normal": 10946.56,
      "foto": "LCH040.webp",
      "stock": 6,
      "mejor_precio": 39
@@ -9794,9 +9802,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada 5/16",
      "detalle": "",
      "grupo": "man",
-     "lista": 4317.38,
-     "contado": 3568.31,
-     "contado_normal": 3568.31,
+     "lista": 4420.99,
+     "contado": 3653.95,
+     "contado_normal": 3653.95,
      "foto": "LCH021.webp",
      "stock": 2,
      "mejor_precio": 36
@@ -9806,9 +9814,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada 6 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 4172.86,
-     "contado": 3448.87,
-     "contado_normal": 3448.87,
+     "lista": 4273.01,
+     "contado": 3531.64,
+     "contado_normal": 3531.64,
      "foto": "LCH026.webp",
      "stock": 2,
      "mejor_precio": 34
@@ -9818,9 +9826,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave combinada 8 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 4335.44,
-     "contado": 3583.24,
-     "contado_normal": 3583.24,
+     "lista": 4439.49,
+     "contado": 3669.24,
+     "contado_normal": 3669.24,
      "foto": "LCH028.webp",
      "stock": 1,
      "mejor_precio": 35
@@ -9830,9 +9838,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Bocallave std. hex. 1/2-15 mm",
      "detalle": "",
      "grupo": "man",
-     "lista": 2591.47,
-     "contado": 2141.85,
-     "contado_normal": 2141.85,
+     "lista": 2741.39,
+     "contado": 2265.76,
+     "contado_normal": 2265.76,
      "foto": "HBH026.webp",
      "stock": 11
     },
@@ -9841,9 +9849,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Pistola de pintar por succion std",
      "detalle": "",
      "grupo": "man",
-     "lista": 57422.03,
-     "contado": 47459.31,
-     "contado_normal": 47459.31,
+     "lista": 57874.17,
+     "contado": 47833.0,
+     "contado_normal": 47833.0,
      "foto": "HPH002.webp",
      "stock": 4,
      "mejor_precio": 37
@@ -9853,9 +9861,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Destornillador phillips 0 x 75",
      "detalle": "",
      "grupo": "man",
-     "lista": 3034.81,
-     "contado": 2508.27,
-     "contado_normal": 2508.27,
+     "lista": 3107.64,
+     "contado": 2568.46,
+     "contado_normal": 2568.46,
      "foto": "HDH003.webp",
      "stock": 3,
      "mejor_precio": 18
@@ -9865,9 +9873,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Sierra caladora 400w",
      "detalle": "",
      "grupo": "elec",
-     "lista": 78648.79,
-     "contado": 65003.22,
-     "contado_normal": 65003.22,
+     "lista": 82171.97,
+     "contado": 67915.13,
+     "contado_normal": 67915.13,
      "foto": "SCH001.webp",
      "stock": 4,
      "mejor_precio": 43
@@ -9877,9 +9885,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Minitorno 130w 10000/35000rpm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 72598.79,
-     "contado": 60002.9,
-     "contado_normal": 60002.9,
+     "lista": 76483.59,
+     "contado": 63213.69,
+     "contado_normal": 63213.69,
      "foto": "MTH001.webp",
      "stock": 5,
      "mejor_precio": 42
@@ -9889,9 +9897,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Taladro percutor 950w 13mm",
      "detalle": "",
      "grupo": "elec",
-     "lista": 135518.79,
-     "contado": 112006.28,
-     "contado_normal": 112006.28,
+     "lista": 139381.5,
+     "contado": 115198.81,
+     "contado_normal": 115198.81,
      "foto": "TAH001.webp",
      "stock": 1
     },
@@ -9900,9 +9908,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Cargador bateria 20v ultimate",
      "detalle": "",
      "grupo": "inal",
-     "lista": 43558.79,
-     "contado": 36001.34,
-     "contado_normal": 36001.34,
+     "lista": 45689.75,
+     "contado": 37762.58,
+     "contado_normal": 37762.58,
      "foto": "ICH001.webp",
      "stock": 1
     },
@@ -9911,9 +9919,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Atornillador impacto 20v (bat+carg)",
      "detalle": "",
      "grupo": "inal",
-     "lista": 284348.79,
-     "contado": 235014.27,
-     "contado_normal": 235014.27,
+     "lista": 301413.64,
+     "contado": 249118.37,
+     "contado_normal": 249118.37,
      "foto": "ARH001.webp",
      "stock": 1
     },
@@ -9922,9 +9930,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Mecha sds plus 5 x 110 mm",
      "detalle": "",
      "grupo": "cons",
-     "lista": 2243.59,
-     "contado": 1854.33,
-     "contado_normal": 1854.33,
+     "lista": 2127.26,
+     "contado": 1758.18,
+     "contado_normal": 1758.18,
      "foto": "MSH001.webp",
      "stock": 23,
      "mejor_precio": 17
@@ -9934,9 +9942,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Llave ajustable fosfatizada 6",
      "detalle": "",
      "grupo": "man",
-     "lista": 12290.97,
-     "contado": 10158.49,
-     "contado_normal": 10158.49,
+     "lista": 14983.28,
+     "contado": 12383.68,
+     "contado_normal": 12383.68,
      "foto": "HVH001.webp",
      "stock": 2
     }
@@ -9949,16 +9957,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BAJ004",
      "nombre": "Bacha a°i° cocina 52x32x18 cm simple zz52/18",
      "detalle": "",
      "grupo": "bach",
-     "lista": 72598.79,
-     "contado": 60002.9,
-     "contado_normal": 60002.9,
+     "lista": 81154.11,
+     "contado": 67073.87,
+     "contado_normal": 67073.87,
      "foto": "BAJ004.webp",
      "stock": 1
     }
@@ -9971,16 +9979,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "HTQ001",
      "nombre": "Taladro atornillador inalam 12 v c/maletin",
      "detalle": "",
      "grupo": "inal",
-     "lista": 91528.94,
-     "contado": 75648.67,
-     "contado_normal": 75648.67,
+     "lista": 90120.8,
+     "contado": 74484.84,
+     "contado_normal": 74484.84,
      "foto": "HTQ001.webp",
      "stock": 1
     },
@@ -9989,9 +9997,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Caja de herramientas plegable 64 pcs",
      "detalle": "",
      "grupo": "caj",
-     "lista": 204461.57,
-     "contado": 168987.48,
-     "contado_normal": 168987.48,
+     "lista": 216289.92,
+     "contado": 178763.62,
+     "contado_normal": 178763.62,
      "foto": "HKL002.webp",
      "stock": 1,
      "mejor_precio": 11
@@ -10005,16 +10013,16 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CHS001",
      "nombre": "Hidrofugo x 1 kg",
      "detalle": "",
      "grupo": "pint",
-     "lista": 2248.45,
-     "contado": 1858.34,
-     "contado_normal": 1858.34,
+     "lista": 1698.95,
+     "contado": 1404.18,
+     "contado_normal": 1404.18,
      "foto": "CHS001.webp",
      "stock": 30,
      "mejor_precio": 12
@@ -10024,9 +10032,9 @@ window.DONCOCO_BLACKCOCO = {
      "nombre": "Ligante x 5 kg",
      "detalle": "",
      "grupo": "pint",
-     "lista": 29404.39,
-     "contado": 24302.72,
-     "contado_normal": 24302.72,
+     "lista": 23927.28,
+     "contado": 19775.9,
+     "contado_normal": 19775.9,
      "foto": "ADS005.webp",
      "stock": 18
     }
@@ -10039,7 +10047,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 19/12/2026",
+   "pres": "Lista consumidor final de PalJet al 19/12/2026 (web service)",
    "productos": [
     {
      "codigo": "PMP014",
