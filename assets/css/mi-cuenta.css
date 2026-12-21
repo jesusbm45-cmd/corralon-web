@@ -1,0 +1,53 @@
+/* mi-cuenta.html (21/12/2026) */
+.cta{background:var(--crema,#F2EEE7);padding:40px 0 72px;min-height:62vh}
+.cta__caja{display:grid;gap:28px}
+.cta h1,.cta h2{margin:0;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;line-height:1;text-wrap:balance}
+.cta h1{font-size:clamp(34px,5vw,56px)}
+.cta h2{font-size:clamp(22px,2.6vw,30px)}
+.cta p{margin:0}
+.cta [hidden]{display:none!important}
+.cta__ej{background:var(--negro);color:var(--blanco);padding:10px 14px;font-weight:600;font-size:14px}
+/* entrar */
+.ent{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.ent{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:start;gap:64px}}
+.ent__txt{display:grid;gap:18px;max-width:34em}
+.ent__lista{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-weight:600}
+.ent__lista li{padding-left:28px;position:relative}
+.ent__lista li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border:solid var(--rojo);border-width:4px 0 0 4px;transform:rotate(45deg)}
+.ent__form{background:var(--blanco);padding:24px;display:grid;gap:16px;border-top:8px solid var(--rojo)}
+.ent__modos{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--negro);border-radius:4px;overflow:hidden}
+.ent__modo{min-height:46px;border:0;background:var(--blanco);color:var(--negro);font:800 16px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer}
+.ent__modo[aria-pressed="true"]{background:var(--negro);color:var(--amarillo)}
+.ent__campo{display:grid;gap:6px;font-weight:700;font-size:15px}
+.ent__campo input{min-height:48px;padding:0 12px;border:2px solid #8C877F;border-radius:4px;font:500 16px/1.2 Montserrat,sans-serif;width:100%;box-sizing:border-box;background:var(--blanco);color:var(--negro)}
+.ent__campo input:focus{outline:3px solid var(--amarillo);outline-offset:1px;border-color:var(--negro)}
+.ent__campo small{font-weight:500;font-size:13px;color:#45413C}
+.ent__cod input{font:800 34px/1 'Barlow Condensed',sans-serif;letter-spacing:.3em;text-align:center;min-height:64px}
+.ent__acepto{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:14px;line-height:1.4;cursor:pointer}
+.ent__acepto input{width:22px;height:22px;margin:0;accent-color:var(--rojo)}
+.ent__err{background:#FBE3E4;color:var(--rojo-profundo);padding:10px 12px;font-weight:600;font-size:14px}
+.ent__nota{font-size:13px;color:#45413C;line-height:1.45}
+.ent__link{background:none;border:0;padding:10px 0;min-height:44px;justify-self:start;font:700 14px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;color:var(--negro)}
+/* panel */
+.pan__cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.pan__cab p{font-weight:600}
+.bil{display:grid;grid-template-columns:minmax(0,1fr);background:var(--rojo);color:var(--blanco)}
+@media (min-width:800px){.bil{grid-template-columns:minmax(0,1fr) 300px}}
+.bil__izq{padding:28px;display:grid;gap:10px;align-content:center}
+.bil__n{font:800 clamp(64px,11vw,128px)/.85 'Barlow Condensed',sans-serif;color:var(--amarillo);letter-spacing:-.02em}
+.bil__u{font-weight:900;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.03em}
+.bil__p{font-weight:500;max-width:36em;line-height:1.45}
+.bil__moneda{display:grid;place-items:center;padding:20px;background:var(--rojo-profundo);overflow:hidden}
+.bil__moneda svg{width:min(230px,56vw);height:auto;display:block}
+@media (max-width:799px){.bil__moneda{order:-1;padding:18px 0 8px}.bil__moneda svg{width:150px}}
+.pan__dos{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.pan__dos{grid-template-columns:1fr 1fr;align-items:start}}
+.blo{background:var(--blanco);padding:22px;display:grid;gap:14px;min-width:0}
+.blo ul{list-style:none;margin:0;padding:0}
+.blo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 0;border-top:1px solid #CFC9BF;align-items:baseline}
+.blo li b{font-weight:700;font-size:15px}
+.blo li small{grid-column:1;font-size:13px;color:#45413C}
+.blo__m{font:800 22px/1 'Barlow Condensed',sans-serif;white-space:nowrap}
+.blo__debe{color:var(--rojo-profundo);font-weight:700}
+.blo__vacio{color:#45413C;line-height:1.45}
+.pan__pie{display:grid;gap:8px;justify-items:start}
