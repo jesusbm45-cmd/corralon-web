@@ -47,8 +47,7 @@ Reglas: usá únicamente códigos de los candidatos de ese renglón. Tipo de art
   const JOB = new Map(); let dia = '', hoy = 0, act = 0;
   return { catalogo, buscar, resolver, indexar, async pedir(b, freno) {
     const txt = String(b.txt || '').trim().slice(0, 4000); let img = null;
-    if (b.img) { const m = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.img)); if (!m || m[2].length > 4.2e6) throw Object.assign(new Error('No pudimos abrir esa foto. Probá con otra.'), { c: 400 }); img = { t: m[1], d: m[2] }; }
-    if (!img && txt.length < 4) throw Object.assign(new Error('Subí una foto o escribí tu lista.'), { c: 400 });
+    if (!img && txt.length < 4) throw Object.assign(new Error('Escribí tu lista.'), { c: 400 });
     freno(); const d = new Date(ahora()).toISOString().slice(0, 10); if (d !== dia) { dia = d; hoy = 0; }
     if (hoy >= tope || act >= 4) throw Object.assign(new Error('Hay muchas listas en este momento. Mandala por WhatsApp a tu asesor.'), { c: 429 });
     hoy++; act++; const id = crypto.randomBytes(16).toString('hex'); for (const [k, v] of JOB) if (ahora() - v.t > 36e5) JOB.delete(k);

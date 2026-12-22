@@ -1,4 +1,4 @@
-/* lista.html (21/12/2026): foto de la lista -> pedido */
+/* lista.html (21/12/2026): lista escrita -> pedido */
 .lis{background:var(--crema,#F2EEE7);min-height:60vh}
 .lis h1,.lis h2,.lis p{margin:0}
 .lis [hidden]{display:none!important}
@@ -11,13 +11,8 @@
 /* hoja de cuaderno: renglones y margen rojo */
 .lis__form{background:var(--blanco);padding:22px 22px 22px 46px;display:grid;gap:14px;position:relative}
 .lis__form::before{content:"";position:absolute;left:28px;top:0;bottom:0;width:2px;background:var(--rojo)}
-.lis__archivo{position:absolute;opacity:0;width:1px;height:1px}
-.lis__soltar{display:grid;justify-items:start;gap:10px;cursor:pointer}
-.lis__soltar img{width:100%;max-height:260px;object-fit:cover;object-position:top}
-.lis__archivo:focus-visible+.lis__soltar .btn{outline:3px solid var(--negro);outline-offset:3px}
-.lis__ayuda{font-size:14px;font-weight:600}
 .lis__o{font-weight:800;font-size:15px;margin-top:6px}
-.lis__form textarea{width:100%;box-sizing:border-box;border:0;padding:0;font:600 17px/32px Montserrat,sans-serif;color:var(--negro);resize:vertical;min-height:128px;background:repeating-linear-gradient(transparent 0 30px,#B9C6D4 30px 32px) local}
+.lis__form textarea{width:100%;box-sizing:border-box;border:0;padding:0;font:600 17px/32px Montserrat,sans-serif;color:var(--negro);resize:vertical;min-height:256px;background:repeating-linear-gradient(transparent 0 30px,#B9C6D4 30px 32px) local}
 .lis__form textarea:focus{outline:3px solid var(--negro);outline-offset:4px}
 .lis__form textarea::placeholder{color:#6B6660}
 .btn--negro{background:var(--negro);color:var(--blanco)}

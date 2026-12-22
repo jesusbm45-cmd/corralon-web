@@ -241,8 +241,8 @@ Cuatro razones que le importan al cliente: atención/servicio, gestión de su st
 - `mi-cuenta.js` (`API = ''` = solo ejemplo con datos inventados), `mi-cuenta.css`, módulo del servidor en `.herramientas/cuenta.js` y su prueba en `cuenta-prueba.js`.
 - **Moneda**: render 3D propio (three.js, fuente `.herramientas/moneda.html`): oro, isotipo oficial en rojo esmaltado, ladrillos estampados, «CORRALÓN Y FERRETERÍA» y «1 COCO». Imágenes en `assets/img/cuenta/` (`cocos.webp` pilas, `coco.webp` sola, `coco-chico.webp` ícono). Jesús rechazó la versión plana: no volver a dibujarla en SVG.
 
-## Foto de la lista → pedido (`lista.html`, borrador en la rama `mi-cuenta`, 21/12/2026)
+## Lista escrita → pedido (`lista.html`, borrador en la rama `mi-cuenta`, 21/12/2026)
 
-- El cliente sube la foto de su lista (o la escribe); el servidor de WhatsApp la lee con Claude y busca cada cosa en todo el catálogo de PalJet (rutas `/c/foto`, copia en `.herramientas/foto.js`). El cliente revisa y pasa al carrito. `?ejemplo` usa datos de muestra.
+- **Sin foto** (Jesús, 21/12: «saquemos esa opción de que carguen foto»): no volver a ofrecerla. El cliente escribe o pega su lista; el servidor de WhatsApp la lee con Claude y busca cada cosa en todo el catálogo de PalJet (rutas `/c/foto`, copia en `.herramientas/foto.js`). El cliente revisa y pasa al carrito. `?ejemplo` usa datos de muestra.
 - **Precio solo de lo publicado en la web**; lo demás va «Precio a confirmar» y lo pasa el asesor. El carrito acepta artículos con `precio: 0`. No se devuelve stock ni precio de PalJet y no se guarda la foto. Topes: 8 fotos por hora por conexión y 120 por día.
 - **Mi cuenta**: el correo está en pausa (Jesús, 21/12). Se entra con N.º de cliente + DNI o CUIT + número de una factura de los últimos 12 meses.
