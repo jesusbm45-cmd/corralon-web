@@ -1,11 +1,11 @@
-/* CORREO EN PAUSA (Jesús, 21/12): con correo = false se entra con N.º de cliente + documento + factura, sin mail ni novedades.
+/* correo() dice si ya está cargada la clave de la casilla: si no, se entra con N.º de cliente + documento + factura (22/12).
    Mi cuenta Don Coco (21/12/2026): módulo del servidor de WhatsApp. SOLO LEE PalJet (GET).
    Alta: N.º de cliente + DNI/CUIT + número de una factura suya de los últimos 12 meses + código al correo.
    (El CUIT y el DNI son públicos: solos no alcanzan para mostrar compras de nadie.)
    Después se entra con el correo y un código. Nada de contraseñas.
    Se muestran solo los últimos 12 meses y las NC desde 2024: los acopios viejos los maneja gerencia. */
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
-module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, origen = ['https://cdoncoco.com'], ahora = () => Date.now() }) {
+module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null, origen = ['https://cdoncoco.com'], ahora = () => Date.now() }) {
   const ARCH = path.join(DATA, 'cuentas.json');
   let S = { cuentas: {}, novedades: {}, ses: {} };
   try { S = Object.assign(S, JSON.parse(fs.readFileSync(ARCH, 'utf8'))); } catch {}
@@ -41,7 +41,7 @@ module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, orige
     freno('m:' + m, 5, 36e5);
     const cod = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
     PEN.set(m, { h: H(m + cod), v: ahora() + 9e5, n: 0, tipo, datos });
-    await mail(m, 'Tu código de Don Coco: ' + cod, 'Hola. Tu código para entrar a Mi cuenta Don Coco es ' + cod + '.\nVence en 15 minutos. Si no lo pediste vos, no hagas nada: nadie puede entrar sin este código.\n\nDon Coco, corralón y ferretería · cdoncoco.com');
+    try { await mail(m, 'Tu código de Don Coco: ' + cod, 'Hola. Tu código para entrar a Mi cuenta Don Coco es ' + cod + '.\nVence en 15 minutos. Si no lo pediste vos, no hagas nada: nadie puede entrar sin este código.\n\nDon Coco, corralón y ferretería. cdoncoco.com'); } catch (e) { PEN.delete(m); console.error('correo:', String(e.message).slice(0, 120)); throw error(502, 'No pudimos mandar el correo. Probá de nuevo en unos minutos.'); }
   }
   const CACHE = new Map();
   async function datos(cta) {
@@ -77,10 +77,11 @@ module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, orige
         if (req.method === 'GET') return sale(200, foto.ver(u.searchParams.get('id') || ''));
         if (req.method === 'POST') return sale(200, await foto.pedir(JSON.parse((await leer(req)).toString('utf8') || '{}'), () => freno('foto:' + ip, 8, 36e5)));
       }
+      if (u.pathname === '/c/modo') return sale(200, { ok: true, correo: correo() });
       const b = req.method === 'POST' ? JSON.parse((await leer(req)).toString('utf8') || '{}') : {};
       const m = String(b.mail || '').trim().toLowerCase();
-      if (correo && req.method === 'POST' && ['/c/alta', '/c/entrar', '/c/novedades'].includes(u.pathname)) { freno('ip:' + ip, 12, 36e5); if (!esMail(m)) throw error(400, 'Revisá el correo.'); }
-      if (!correo && u.pathname === '/c/entrar' && req.method === 'POST') {
+      if (correo() && req.method === 'POST' && ['/c/alta', '/c/entrar', '/c/novedades'].includes(u.pathname)) { freno('ip:' + ip, 12, 36e5); if (!esMail(m)) throw error(400, 'Revisá el correo.'); }
+      if (!correo() && u.pathname === '/c/entrar' && req.method === 'POST') {
         freno('ip:' + ip, 12, 36e5); freno('cod:' + dig(b.cod).replace(/^0+/, ''), 10, 864e5);
         const c = await validar(b.cod, b.doc, b.fac), k = 'c' + c.cliId, f = new Date(ahora()).toISOString();
         S.cuentas[k] = { ...c, mail: '', f: (S.cuentas[k] || {}).f || f, u: f };
@@ -88,12 +89,12 @@ module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, orige
         for (const x in S.ses) if (S.ses[x].v < ahora()) delete S.ses[x];
         guardar(); return sale(200, { ok: true, t });
       }
-      if (!correo && !['/c/yo', '/c/salir'].includes(u.pathname)) return sale(404, { ok: false });
+      if (!correo() && !['/c/yo', '/c/salir'].includes(u.pathname)) return sale(404, { ok: false });
       if (u.pathname === '/c/alta' && req.method === 'POST') {
         freno('cod:' + dig(b.cod).replace(/^0+/, ''), 6, 864e5);
         const c = await validar(b.cod, b.doc, b.fac);
         const ya = Object.values(S.cuentas).find(x => x.cliId === c.cliId);
-        if (ya && ya.mail !== m) throw error(409, 'Ese cliente ya tiene una cuenta con otro correo. Para cambiarlo, hablá con tu vendedor.');
+        if (ya && ya.mail && ya.mail !== m) throw error(409, 'Ese cliente ya tiene una cuenta con otro correo. Para cambiarlo, hablá con tu vendedor.');
         await mandarCodigo(m, 'alta', { ...c, nov: b.nov === true }); return sale(200, { ok: true });
       }
       if (u.pathname === '/c/entrar' && req.method === 'POST') { if (S.cuentas[m]) await mandarCodigo(m, 'entrar'); return sale(200, { ok: true }); } // igual respuesta exista o no
@@ -106,7 +107,7 @@ module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, orige
         PEN.delete(m);
         const f = new Date(ahora()).toISOString();
         if (p.tipo === 'nov') { S.novedades[m] = { nom: p.datos.nom, f, baja: H(m + f + Math.random()).slice(0, 24) }; guardar(); return sale(200, { ok: true, nov: true }); }
-        if (p.tipo === 'alta') { const { nov, ...c } = p.datos; if (Object.values(S.cuentas).some(x => x.cliId === c.cliId && x.mail !== m)) throw error(409, 'Ese cliente ya tiene una cuenta.'); S.cuentas[m] = { ...c, mail: m, f }; if (nov) S.novedades[m] = { nom: c.nom, f, baja: H(m + f + Math.random()).slice(0, 24) }; }
+        if (p.tipo === 'alta') { const { nov, ...c } = p.datos; if (Object.values(S.cuentas).some(x => x.cliId === c.cliId && x.mail && x.mail !== m)) throw error(409, 'Ese cliente ya tiene una cuenta.'); delete S.cuentas['c' + c.cliId]; S.cuentas[m] = { ...c, mail: m, f }; if (nov) S.novedades[m] = { nom: c.nom, f, baja: H(m + f + Math.random()).slice(0, 24) }; }
         const t = crypto.randomBytes(32).toString('hex'); S.ses[H(t)] = { mail: m, v: ahora() + 30 * 864e5 };
         for (const k in S.ses) if (S.ses[k].v < ahora()) delete S.ses[k];
         guardar(); return sale(200, { ok: true, t });
@@ -115,8 +116,8 @@ module.exports = function ({ DATA, pjJ, mail, correo = false, foto = null, orige
       const tk = H(String(req.headers.authorization || '').replace(/^Bearer /, '')), s = S.ses[tk], cta = s && s.v > ahora() && S.cuentas[s.mail];
       if (!cta) return sale(401, { ok: false, err: 'Entrá de nuevo.' });
       if (u.pathname === '/c/salir' && req.method === 'POST') { delete S.ses[tk]; guardar(); return sale(200, { ok: true }); }
-      if (u.pathname === '/c/nov' && req.method === 'POST') { const f = new Date(ahora()).toISOString(); if (b.nov === true) S.novedades[cta.mail] = { nom: cta.nom, f, baja: H(cta.mail + f + Math.random()).slice(0, 24) }; else delete S.novedades[cta.mail]; guardar(); return sale(200, { ok: true, nov: b.nov === true }); }
-      if (u.pathname === '/c/yo') return sale(200, { ok: true, ...(correo ? { nov: !!S.novedades[cta.mail] } : {}), d: await datos(cta) });
+      if (u.pathname === '/c/nov' && req.method === 'POST') { if (!cta.mail) throw error(400, 'Registrate con tu correo para recibir novedades.'); const f = new Date(ahora()).toISOString(); if (b.nov === true) S.novedades[cta.mail] = { nom: cta.nom, f, baja: H(cta.mail + f + Math.random()).slice(0, 24) }; else delete S.novedades[cta.mail]; guardar(); return sale(200, { ok: true, nov: b.nov === true }); }
+      if (u.pathname === '/c/yo') return sale(200, { ok: true, ...(correo() && cta.mail ? { nov: !!S.novedades[cta.mail] } : {}), d: await datos(cta) });
       return sale(404, { ok: false });
     } catch (e) { return sale(e.c || 502, { ok: false, err: e.c ? e.message : 'No pudimos consultar el sistema en este momento. Probá en unos minutos.' }); }
   };

@@ -21,7 +21,7 @@
     ev.preventDefault(); err.hidden = true; var t = txt.value.trim();
     if (!EJ && t.length < 4) return falla('Escribí tu lista.');
     bot.disabled = true; res.hidden = false; res.textContent = '';
-    var e = el('div', 'lis__esp'); e.appendChild(el('h2', null, 'Leyendo tu lista')); e.appendChild(el('p', null, 'Tarda alrededor de medio minuto. No cierres la página.')); e.appendChild(el('div', 'lis__regla')); res.appendChild(e); res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var e = el('div', 'lis__esp'); e.appendChild(el('h2', null, 'Leyendo tu lista')); e.appendChild(el('p', null, 'Tarda unos segundos. No cierres la página.')); e.appendChild(el('div', 'lis__regla')); res.appendChild(e); res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     (EJ ? Promise.resolve(MUESTRA) : pedir('/c/foto', { txt: t }).then(function (j) { return esperar(j.id, 0); }))
       .then(function (l) { if (!l.length) throw new Error('No encontramos materiales en esa lista. Escribí un material por renglón, con cantidad y medida.'); items = l.map(function (x) { return { x: x, cod: x.art ? x.art.cod : '', cant: Math.max(1, Math.ceil((x.art && x.art.k) || x.cant || 1)) }; }); pintar(); })
       .catch(function (z) { res.hidden = true; falla(z.message); err.scrollIntoView({ behavior: 'smooth', block: 'center' }); })
@@ -37,7 +37,7 @@
     var ul = el('ul', 'lis__items');
     items.forEach(function (it, k) {
       var x = it.x, li = el('li', 'lit'), ops = (x.art ? [x.art] : []).concat(x.otros || []);
-      li.appendChild(el('p', 'lit__leido', 'Leímos: «' + x.leido + '»'));
+      li.appendChild(el('p', 'lit__leido', 'Pediste: ' + x.leido));
       if (ops.length > 1) { var s = el('select', 'lit__sel'); s.setAttribute('aria-label', 'Artículo para ' + x.leido); ops.forEach(function (o) { var op = el('option', null, lindo(o.n, o.m)); op.value = o.cod; op.selected = o.cod === it.cod; s.appendChild(op); }); s.addEventListener('change', function () { it.cod = s.value; var o = ops.filter(function (z) { return z.cod === it.cod; })[0]; if (o && o.k) it.cant = o.k; pintar(); }); li.appendChild(s); }
       else li.appendChild(el('p', 'lit__nom', ops.length ? lindo(ops[0].n, ops[0].m) : 'No lo encontramos: lo busca tu asesor'));
       if (x.dudoso && ops.length) li.appendChild(el('span', 'lit__rev', ops.length > 1 ? 'Revisá cuál es' : 'Revisalo'));
