@@ -57,7 +57,7 @@
   function datosCliente(f) {
     f.appendChild(campo('N.º de cliente', 'cod', 'Si no lo sabés, pedíselo a tu vendedor.', NUM));
     f.appendChild(campo('DNI o CUIT', 'doc', '', NUM));
-    f.appendChild(campo('Número de una factura tuya', 'fac', 'De los últimos 12 meses. Así nadie más puede ver tus compras.', NUM));
+    f.appendChild(campo('Número de una factura tuya', 'fac', 'De los últimos 24 meses. Así nadie más puede ver tus compras.', NUM));
   }
   function adentro(r) { if (!EJ) token(r.t); return panel(); }
   function recordado(f, n) { var i = f.querySelector('[name=' + n + ']'), v = EJ ? '' : cliente()[n]; if (i && v) i.value = v; }

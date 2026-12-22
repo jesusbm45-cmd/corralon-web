@@ -20,8 +20,8 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
   // frenos: por dirección, por cliente y por correo
   const F = new Map();
   const freno = (k, max, ms) => { const t = ahora(); if (F.size > 20000) F.clear(); const l = (F.get(k) || []).filter(x => t - x < ms); if (l.length >= max) throw error(429, 'Hiciste muchos intentos. Probá de nuevo más tarde.'); l.push(t); F.set(k, l); };
-  const NO = 'No pudimos validar esos datos. Revisá el N.º de cliente, el documento y el número de factura, o pedile ayuda a tu vendedor.';
-  const rango = () => { const h = new Date(ahora()), d = new Date(h); d.setFullYear(d.getFullYear() - 1); return { d, h, q: 'fecha_desde=' + ddmm(d) + '&fecha_hasta=' + ddmm(h) }; };
+  const NO = 'Esos datos no coinciden. Revisá el N.º de cliente y el documento. La factura tiene que estar a tu nombre y ser de los últimos 24 meses. Si no la encontrás, pedile el número a tu vendedor.';
+  const rango = (anios = 1) => { const h = new Date(ahora()), d = new Date(h); d.setFullYear(d.getFullYear() - anios); return { d, h, q: 'fecha_desde=' + ddmm(d) + '&fecha_hasta=' + ddmm(h) }; };
   async function paginas(ruta, k, tope = 6) { let o = []; for (let p = 0; p < tope; p++) { const d = await pjJ(ruta + '&page=' + p + '&size=80'); o = o.concat(L(d, k)); if (p + 1 >= ((d.page || {}).totalPages || 1)) break; } return o; }
 
   async function validar(cod, doc, fac) {
@@ -31,7 +31,7 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
     if (!c || c.es_generico || !c.es_activo) throw error(400, NO);
     const cu = dig(c.cuit), dn = dig(c.doc_nro);
     if (!((cu.length === 11 && (doc === cu || doc === cu.slice(2, 10).replace(/^0/, ''))) || (dn.length >= 7 && doc === dn))) throw error(400, NO);
-    const fa = await paginas('/cprclientes?tipo_cpr=FA&cli_id=' + c.cliId + '&' + rango().q, 'cprClienteResources');
+    const fa = await paginas('/cprclientes?tipo_cpr=FA&cli_id=' + c.cliId + '&' + rango(2).q, 'cprClienteResources', 12); // para entrar sirve una factura de hasta 24 meses (Jesús, 22/12); se muestran 12
     if (!fa.some(x => String(x.nroCpr) === fac)) throw error(400, NO);
     return { cliId: c.cliId, cod: c.codigo, nom: String(c.nombreFantasia || c.razonSocial || '').trim() };
   }
