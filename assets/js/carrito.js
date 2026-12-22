@@ -53,7 +53,9 @@
     if (!z) return { z: null, monto: 0 };
     return { z: z, monto: base >= z.gratis ? 0 : z.flete, falta: Math.max(0, z.gratis - base) };
   }
-  function total(campo) { return items.reduce(function (s, it) { return s + it[campo] * it.cant; }, 0); }
+  function total(campo) { return items.reduce(function (s, it) { return s + (it[campo] || 0) * it.cant; }, 0); }
+  // Artículos que llegan de la foto del pedido y no tienen precio publicado: el precio lo pasa el asesor
+  function sinPrecio() { return items.filter(function (it) { return !it.precio; }).length; }
 
   /* ---------- Botón flotante y panel ---------- */
   var flot, panel, lista, pie, aviso;
@@ -112,7 +114,7 @@
       return;
     }
     items.forEach(function (it) {
-      var li = crear('li', 'carrito__item');
+      var li = crear('li', 'carrito__item' + (it.foto ? '' : ' carrito__item--sinfoto'));
       if (it.foto) {
         var img = document.createElement('img');
         img.src = it.foto; img.alt = ''; img.width = 64; img.height = 64; img.loading = 'lazy';
@@ -120,7 +122,7 @@
       }
       var tx = crear('div', 'carrito__tx');
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
-      tx.appendChild(crear('p', 'carrito__meta', it.marca + ' · Cód. ' + it.codigo + ' · ' + pesos(it.precio) + ' c/u de contado'));
+      tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + 'Cód. ' + it.codigo + ' · ' + (it.precio ? pesos(it.precio) + ' c/u de contado' : 'precio a confirmar')));
       var cant = crear('div', 'carrito__cant');
       var menos = crear('button', 'carrito__mas-menos', '−'); menos.type = 'button';
       menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
@@ -135,7 +137,7 @@
       cant.appendChild(menos); cant.appendChild(num); cant.appendChild(mas); cant.appendChild(quitar);
       tx.appendChild(cant);
       li.appendChild(tx);
-      li.appendChild(crear('p', 'carrito__sub', pesos(it.precio * it.cant)));
+      li.appendChild(crear('p', 'carrito__sub', it.precio ? pesos(it.precio * it.cant) : 'A confirmar'));
       lista.appendChild(li);
     });
 
@@ -199,14 +201,16 @@
       lab.appendChild(tx);
       grupo.appendChild(lab);
     });
-    pie.appendChild(grupo);
+    var faltan = sinPrecio(), todoSin = faltan === items.length;
+    if (!todoSin) pie.appendChild(grupo);
     var elegida = opciones.filter(function (o) { return o.id === pago; })[0];
     var fl = flete(elegida.total);
     var conFlete = fl && fl.monto ? fl.monto : 0;
     var tot = crear('div', 'carrito__total');
     tot.appendChild(crear('span', 'carrito__total-lab', elegida.cuotas > 1 ? elegida.cuotas + ' cuotas de' : (conFlete ? 'Total con flete, de contado o transferencia' : 'Total de contado o transferencia')));
     tot.appendChild(crear('span', 'carrito__total-n', pesos(elegida.cuotas > 1 ? elegida.total / elegida.cuotas : elegida.total + conFlete)));
-    pie.appendChild(tot);
+    if (!todoSin) pie.appendChild(tot);
+    if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', (todoSin ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.')));
     if (conFlete && elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Más el flete: ' + pesos(conFlete) + '.'));
     if (elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Total con Mercado Pago: ' + pesos(elegida.total) + ', calculado sobre el precio de lista (' + pesos(lis) + '). Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
     pie.appendChild(crear('p', 'carrito__nota', 'Tu asesor te confirma stock, precio final y envío por WhatsApp antes de cobrarte. Entrega a 72 h hábiles, de 8 a 18 h, a pie de camión. Los montos del flete son finales, con IVA.'));
@@ -220,17 +224,18 @@
   }
 
   function mensaje() {
-    var l = ['Hola Don Coco, quiero hacer este pedido desde la web:'];
+    var cl = {}; try { cl = JSON.parse(localStorage.getItem('doncoco-cliente') || 'null') || {}; } catch (e) {}   // lo guarda Mi cuenta
+    var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
-      l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + ' ' + it.marca +
-        ', cód. ' + it.codigo + (pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
+      l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca ? ' ' + it.marca : '') +
+        ', cód. ' + it.codigo + (!it.precio ? ': precio a confirmar' : pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
     });
     var lis = total('lista'), c = null;
     CUOTAS.forEach(function (x) { if ('mp' + x[0] === pago) c = x; });
     if (c && lis) {
       var t = Math.ceil(lis * c[1] / c[0]) * c[0];
       l.push('Forma de pago: ' + c[0] + ' cuotas con Mercado Pago de ' + pesos(t / c[0]) + ' (total ' + pesos(t) + ').');
-    } else l.push('Forma de pago: contado o transferencia. Total: ' + pesos(total('precio')) + '.');
+    } else if (total('precio')) l.push('Forma de pago: contado o transferencia. Total' + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(total('precio')) + '.');
     var base = c && lis ? Math.ceil(lis * c[1] / c[0]) * c[0] : total('precio');
     if (envio.modo === 'envio') {
       var f = flete(base);
@@ -238,7 +243,7 @@
       else l.push('Envío a ' + (envio.lugar || '[mi barrio]') + ': me pasan el flete.');
       if (f && f.monto && !c) l.push('Total con flete: ' + pesos(total('precio') + f.monto) + '.');
     } else l.push('Retiro en el corralón.');
-    l.push('Me confirman stock y envío, gracias.');
+    l.push(sinPrecio() ? 'Me pasan el precio que falta, y me confirman stock y envío. Gracias.' : 'Me confirman stock y envío, gracias.');
     return l.join('\n');
   }
 
@@ -258,7 +263,7 @@
     var it = buscar(item.codigo);
     if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; }
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
-      precio: item.precio, lista: item.lista || 0, foto: item.foto || '', cant: cant });
+      precio: item.precio || 0, lista: item.lista || 0, foto: item.foto || '', cant: cant });
     guardar(); pintar();
     avisar('Agregaste ' + item.nombre + '. Tenés ' + unidades() + (unidades() === 1 ? ' artículo' : ' artículos') + ' en tu carrito.');
   }
@@ -283,7 +288,7 @@
     return f;
   }
 
-  window.DONCOCO_CARRITO = { agregar: agregar, boton: boton, acciones: acciones };
+  window.DONCOCO_CARRITO = { abrir: function () { armar(); abrir(); }, agregar: agregar, boton: boton, acciones: acciones };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (items.length) armar(); });
   else if (items.length) armar();
 })();

@@ -1,0 +1,133 @@
+/* Mi cuenta Don Coco (21/12/2026). Habla con el módulo cuenta.js del servidor (solo lee PalJet).
+   1 coco = $1 de nota de crédito. Con ?ejemplo muestra datos inventados y lo avisa arriba.
+   API vacía = solo ejemplo. */
+(function () {
+  'use strict';
+  var API = 'https://lively-daisy-196886.hostingersite.com';
+  var raiz = document.querySelector('[data-cuenta] .cta__caja'); if (!raiz) return;
+  var EJ = /[?&]ejemplo/.test(location.search) || !API, K = 'doncoco-cuenta';
+  function token(v) { try { if (v === undefined) return localStorage.getItem(K); if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} return null; }
+  // Cliente recordado en este dispositivo: completa la entrada y va en el pedido del carrito. «Cerrar sesión» lo borra.
+  function cliente(v) { var C = 'doncoco-cliente'; try { if (v === undefined) return JSON.parse(localStorage.getItem(C) || 'null') || {}; if (v) localStorage.setItem(C, JSON.stringify(v)); else localStorage.removeItem(C); } catch (e) {} return {}; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function mil(n) { return Math.round(n).toLocaleString('es-AR'); }
+  function fecha(s) { var p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function pedir(ruta, cuerpo) {
+    if (EJ) return ejemplo(ruta);
+    return fetch(API + ruta, { method: cuerpo ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (token() || '') }, body: cuerpo ? JSON.stringify(cuerpo) : undefined })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.err || 'No pudimos conectarnos.'); e.c = r.status; throw e; } return j; }); }, function () { throw new Error('No pudimos conectarnos. Revisá tu conexión y probá de nuevo.'); });
+  }
+  function ejemplo(ruta) {
+    var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
+      compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
+      pend: [{ n: 'Ladrillo hueco 12 × 18 × 33', cant: 200, u: 'un', fac: 'B 0005-00000014', f: '2026-12-18' }, { n: 'Cemento x 50 kg', cant: 6, u: 'bolsas', fac: 'B 0005-00000012', f: '2026-10-27' }] };
+    return Promise.resolve(ruta === '/c/yo' ? { ok: true, nov: false, d: d } : { ok: true, t: 'ejemplo' });
+  }
+  function limpiar() { raiz.textContent = ''; if (EJ) { var a = el('div', 'cta__ej'), b = el('p', 'contenedor', 'Vista de ejemplo: los datos son inventados.'); a.appendChild(b); raiz.appendChild(a); } }
+
+  function campo(lab, nombre, ayuda, op) {
+    var l = el('label', 'ent__campo'), i = el('input'); l.appendChild(el('span', null, lab)); i.name = nombre; i.required = !EJ;
+    Object.keys(op || {}).forEach(function (k) { i.setAttribute(k, op[k]); });
+    l.appendChild(i); if (ayuda) l.appendChild(el('small', null, ayuda)); return l;
+  }
+  function enviar(f, boton, hacer) {
+    var err = el('p', 'ent__err'); err.hidden = true; err.setAttribute('role', 'alert'); f.insertBefore(err, boton);
+    f.noValidate = EJ;
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); err.hidden = true; boton.disabled = true; var t = boton.textContent; boton.textContent = 'Un momento…';
+      hacer(new FormData(f)).catch(function (e) { err.textContent = e.message; err.hidden = false; boton.disabled = false; boton.textContent = t; });
+    });
+  }
+  function boton(t) { var b = el('button', 'btn btn--rojo', t); b.type = 'submit'; return b; }
+  function acepto(txt) { var l = el('label', 'ent__acepto'), i = el('input'); i.type = 'checkbox'; i.name = 'nov'; l.appendChild(i); l.appendChild(el('span', null, txt)); return l; }
+
+  // Entrada. Con correo: registro una sola vez (cliente + documento + factura + correo) y después correo + código.
+  // Si el correo todavía no está cargado en el servidor (/c/modo), se entra con cliente + documento + factura.
+  var NUM = { inputmode: 'numeric', autocomplete: 'off' };
+  function marco(hacerForm) {
+    limpiar();
+    var s = el('div', 'ent'), t = el('div', 'ent__lado'), x = el('div', 'ent__txt');
+    x.appendChild(el('h1', null, 'Tu cuenta en el corralón'));
+    x.appendChild(el('p', null, 'Mirá tus compras, lo que te falta retirar y los cocos que tenés a favor.'));
+    t.appendChild(moneda('ent__moneda')); t.appendChild(x); s.appendChild(t);
+    var d = el('div', 'ent__der'), f = el('form', 'ent__form'); hacerForm(f); d.appendChild(f); s.appendChild(d); raiz.appendChild(s);
+  }
+  function cambio(txt, bot, hacer) { var p = el('p', 'ent__cambio', txt + ' '), b = el('button', 'ent__link', bot); b.type = 'button'; b.addEventListener('click', hacer); p.appendChild(b); return p; }
+  function datosCliente(f) {
+    f.appendChild(campo('N.º de cliente', 'cod', 'Si no lo sabés, pedíselo a tu vendedor.', NUM));
+    f.appendChild(campo('DNI o CUIT', 'doc', '', NUM));
+    f.appendChild(campo('Número de una factura tuya', 'fac', 'De los últimos 12 meses. Así nadie más puede ver tus compras.', NUM));
+  }
+  function adentro(r) { if (!EJ) token(r.t); return panel(); }
+  function recordado(f, n) { var i = f.querySelector('[name=' + n + ']'), v = EJ ? '' : cliente()[n]; if (i && v) i.value = v; }
+  function entrar() { if (EJ) return ingreso(); return pedir('/c/modo').then(function (r) { if (r.correo) ingreso(); else directo(); }, directo); }
+  function directo() {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); datosCliente(f); recordado(f, 'cod');
+      var b = boton('Ver mi cuenta'); f.appendChild(b);
+      enviar(f, b, function (d) { return pedir('/c/entrar', { cod: d.get('cod'), doc: d.get('doc'), fac: d.get('fac') }).then(adentro); });
+    });
+  }
+  function ingreso() {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Te mandamos un código al correo. No hace falta contraseña.'));
+      f.appendChild(campo('Correo', 'mail', '', { type: 'email', autocomplete: 'email' }));
+      recordado(f, 'mail');
+      var b = boton('Mandame el código'); f.appendChild(b); f.appendChild(cambio('¿Es tu primera vez?', 'Registrate', registro));
+      enviar(f, b, function (d) { var m = d.get('mail'); return pedir('/c/entrar', { mail: m }).then(function () { codigo(m, false); }); });
+    });
+  }
+  function registro() {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Registrate')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con tu correo.'));
+      datosCliente(f); f.appendChild(campo('Correo', 'mail', '', { type: 'email', autocomplete: 'email' }));
+      f.appendChild(acepto('Quiero recibir novedades y promociones por correo. Es opcional y me puedo dar de baja cuando quiera.'));
+      var b = boton('Crear mi cuenta'); f.appendChild(b); f.appendChild(cambio('¿Ya tenés cuenta?', 'Entrá', ingreso));
+      enviar(f, b, function (d) { var m = d.get('mail'); return pedir('/c/alta', { cod: d.get('cod'), doc: d.get('doc'), fac: d.get('fac'), mail: m, nov: !!d.get('nov') }).then(function () { codigo(m, true); }); });
+    });
+  }
+  function codigo(m, nuevo) {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Revisá tu correo'));
+      f.appendChild(el('p', 'ent__baj', nuevo ? 'Mandamos un código de 6 números a ' + (m || 'tu correo') + '. Vence en 15 minutos.' : 'Si ' + (m || 'ese correo') + ' tiene una cuenta, ya le mandamos un código de 6 números. Vence en 15 minutos.'));
+      var c = campo('Código', 'codigo', 'Si no llega, mirá en correo no deseado.', { inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6 }); c.classList.add('ent__campo--cod'); f.appendChild(c);
+      var b = boton('Entrar'); f.appendChild(b); f.appendChild(cambio('¿No te llegó?', 'Pedí otro', nuevo ? registro : ingreso));
+      enviar(f, b, function (d) { return pedir('/c/codigo', { mail: m, codigo: d.get('codigo') }).then(function (r) { if (!EJ) { var c = cliente(); c.mail = m; cliente(c); } return adentro(r); }); });
+      setTimeout(function () { c.querySelector('input').focus({ preventScroll: true }); }, 60);
+    });
+  }
+
+  // Moneda: render 3D propio con el isotipo oficial (fuente: .herramientas/moneda-noche.html)
+  function moneda(clase) { var i = el('img', clase); i.src = 'assets/img/cuenta/coco-noche.webp'; i.width = 1050; i.height = 1200; i.alt = 'Moneda de 1 coco, con el techo de Don Coco'; return i; }
+  function caja(c) { return el('div', 'contenedor' + (c ? ' ' + c : '')); }
+  function seccion(tit, ayuda) { var s = el('section', 'res'); s.appendChild(el('h2', null, tit)); if (ayuda) s.appendChild(el('p', 'res__ayuda', ayuda)); return s; }
+  function lista(s, filas, vacio) {
+    if (!filas.length) { s.appendChild(el('p', 'res__vacio', vacio)); return s; }
+    var ul = el('ul', 'res__filas'); filas.forEach(function (x) { var li = el('li'), t = el('div'); t.appendChild(el('b', null, x[0])); t.appendChild(el('small', null, x[2])); if (x[3]) t.appendChild(el('small', 'res__debe', x[3])); li.appendChild(t); li.appendChild(el('span', 'res__m', x[1])); ul.appendChild(li); });
+    s.appendChild(ul); return s;
+  }
+  function panel() {
+    return pedir('/c/yo').then(function (r) {
+      var d = r.d; limpiar(); if (!EJ) { var c0 = cliente(); cliente({ mail: c0.mail || '', cod: d.cod, nom: d.nom }); }
+      var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tus cocos');
+      i.appendChild(el('h1', null, d.nom)); i.appendChild(el('p', 'sal__cli', 'Cliente N.º ' + d.cod));
+      var n = el('p', 'sal__n', mil(d.cocos)); n.appendChild(el('span', null, d.cocos === 1 ? 'coco' : 'cocos')); i.appendChild(n);
+      i.appendChild(el('p', 'sal__p', d.cocos ? 'Tenés $' + mil(d.cocos) + ' a favor. Pedí usarlos en tu próxima compra.' : 'Cada coco vale $1 en tus compras. Abajo te contamos cómo se suman.'));
+      c.appendChild(i); c.appendChild(moneda('sal__moneda')); s.appendChild(c); raiz.appendChild(s);
+
+      var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
+      izq.appendChild(lista(seccion('Te falta retirar'), d.pend === null ? [] : d.pend.map(function (x) { return [x.n, x.cant == null ? 'Consultá' : mil(x.cant) + ' ' + String(x.u).toLowerCase(), 'Factura ' + x.fac + ', del ' + fecha(x.f)]; }),
+        d.pend === null ? 'No pudimos consultarlo ahora. Probá en unos minutos o preguntale a tu vendedor.' : 'No tenés nada pendiente de los últimos 12 meses.'));
+      izq.appendChild(lista(seccion('Tus compras'), d.compras.map(function (x) { return [fecha(x.f), '$' + mil(x.m), 'Factura ' + x.n, x.debe ? 'Falta pagar $' + mil(x.debe) : '']; }), 'No encontramos compras en los últimos 12 meses.'));
+      der.appendChild(lista(seccion('De dónde salen tus cocos'), d.nc.map(function (x) { return [fecha(x.f), mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
+      var su = seccion('Cómo sumar más');
+      [['50.000 cocos', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1%', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
+
+      var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor.'));
+      if (r.nov !== undefined) { var l = acepto('Recibir novedades y promociones por correo'), ck = l.querySelector('input'); ck.checked = r.nov; ck.addEventListener('change', function () { pedir('/c/nov', { nov: ck.checked }).catch(function () { ck.checked = !ck.checked; }); }); pie.appendChild(l); }
+      var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { token(''); if (!EJ) cliente(null); entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
+      window.scrollTo(0, 0);
+    }).catch(function (e) { if (e.c === 401) { token(''); entrar(); return; } if (token() && !raiz.querySelector('form')) { limpiar(); var k = caja('pan'); k.appendChild(el('p', 'ent__err', e.message)); var z = el('button', 'btn btn--rojo', 'Probar de nuevo'); z.type = 'button'; z.addEventListener('click', panel); k.appendChild(z); raiz.appendChild(k); return; } throw e; });
+  }
+  if (token() && !EJ) { limpiar(); raiz.appendChild(el('p', 'contenedor pan', 'Buscando tu cuenta…')); panel(); } else entrar();
+})();

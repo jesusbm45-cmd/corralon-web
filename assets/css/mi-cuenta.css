@@ -1,0 +1,72 @@
+/* mi-cuenta.html (22/12/2026). Una moneda iluminada sobre negro; lo demás, sobrio como un resumen de cuenta.
+   Color fuerte solo en: el saldo (amarillo), el botón principal (rojo) y lo que falta pagar (rojo). */
+.cta{background:var(--blanco)}
+.cta h1,.cta h2,.cta p,.cta ul{margin:0}
+.cta [hidden]{display:none!important}
+.cta__ej{background:var(--amarillo);color:var(--negro);padding:8px 0;font-weight:600;font-size:14px}
+.cta .cta__ej p{margin:0 auto}
+.wa{display:none} /* acá taparía los campos y los montos; WhatsApp sigue en el menú y en el pie */
+
+/* ---------- entrar ---------- */
+.ent{display:grid}
+.ent__lado{background:var(--negro);color:var(--blanco);position:relative;overflow:hidden;min-height:300px;display:grid;align-items:end}
+.ent__moneda{position:absolute;width:230px;height:auto;right:-46px;top:-70px}
+.ent__txt{position:relative;padding:208px 20px 28px;max-width:560px}
+.ent__txt h1{font-weight:900;font-size:clamp(32px,3.6vw,54px);line-height:1.02;letter-spacing:-.025em;text-transform:uppercase;max-width:9em;text-wrap:balance}
+.ent__txt p{margin-top:14px;font-weight:500;font-size:17px;line-height:1.5;max-width:25em;color:#E4DFD6}
+.ent__der{padding:36px 20px 48px}
+.ent__form{display:grid;gap:20px;max-width:400px;margin:0 auto}
+.ent__form h2{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.15}
+.ent__baj{margin-top:-12px!important;font-size:16px;line-height:1.5;color:#45413C}
+@media (min-width:900px){
+  .ent{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:720px}
+  .ent__moneda{width:min(36vw,520px);right:-7%;top:-110px}
+  .ent__txt{padding:0 40px 56px max(24px,calc((100vw - 1184px)/2))}
+  .ent__der{display:grid;align-items:center;padding:56px 40px}
+  .ent__form{width:100%}
+}
+.ent__campo{display:grid;gap:7px;font-weight:700;font-size:15px}
+.ent__campo input{min-height:52px;padding:0 14px;border:1px solid #8C877F;border-radius:4px;font:500 17px/1.2 Montserrat,sans-serif;width:100%;box-sizing:border-box;background:var(--blanco);color:var(--negro)}
+.ent__campo input:hover{border-color:var(--negro)}
+.ent__campo input:focus{outline:2px solid var(--negro);outline-offset:0;border-color:var(--negro)}
+.ent__campo small{font-weight:500;font-size:14px;line-height:1.4;color:#45413C}
+.ent__campo--cod input{font-weight:700;font-size:30px;letter-spacing:.32em;min-height:68px;font-variant-numeric:tabular-nums}
+.ent__form .btn{min-height:54px;justify-content:center}
+.ent__acepto{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14px;line-height:1.45;cursor:pointer}
+.ent__acepto input{width:20px;height:20px;margin:0;accent-color:var(--negro)}
+.ent__err{border-left:3px solid var(--rojo);padding:4px 0 4px 14px;color:#B8000F;font-weight:600;font-size:15px;line-height:1.45}
+.ent__cambio{font-size:15px;color:#45413C}
+.ent__link{background:none;border:0;padding:10px 0;min-height:44px;font:700 15px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--negro)}
+.ent__link:hover{color:#B8000F}
+
+/* ---------- saldo ---------- */
+.sal{background:var(--negro);color:var(--blanco);overflow:hidden}
+.sal__caja{position:relative;padding-top:36px;padding-bottom:40px;min-height:300px}
+.sal h1{font-weight:800;font-size:clamp(20px,2vw,26px);letter-spacing:-.01em;line-height:1.2;max-width:70%}
+.sal__cli{margin-top:4px!important;font-size:15px;color:#C9C3B8}
+.sal__n{margin-top:clamp(40px,6vw,76px)!important;font:800 clamp(76px,10vw,136px)/.86 'Barlow Condensed',sans-serif;letter-spacing:-.015em;color:var(--amarillo)}
+.sal__n span{font:700 clamp(20px,2vw,28px)/1 Montserrat,sans-serif;letter-spacing:-.01em;color:var(--blanco);margin-left:.5em}
+.sal__p{margin-top:16px!important;font-size:17px;font-weight:500;line-height:1.5;max-width:25em;color:#E4DFD6}
+.sal__txt{position:relative;z-index:1}
+.sal__moneda{position:absolute;width:210px;height:auto;right:-70px;top:-24px}
+@media (min-width:900px){.sal__caja{padding-top:52px;padding-bottom:56px}.sal__moneda{width:500px;right:-20px;top:-34px}}
+
+/* ---------- resumen ---------- */
+.pan{display:grid;gap:48px;padding-top:44px;padding-bottom:72px}
+.pan__izq,.pan__der{display:grid;gap:52px;align-content:start;min-width:0}
+@media (min-width:900px){.pan{grid-template-columns:minmax(0,1fr) 340px;column-gap:88px;padding-top:64px;padding-bottom:96px}.pan__pie{grid-column:1/-1}}
+.res h2{font-weight:800;font-size:22px;letter-spacing:-.015em;line-height:1.2;padding-bottom:14px;border-bottom:2px solid var(--negro)}
+.res__filas{list-style:none;padding:0}
+.res__filas li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid #DDD6CA}
+.res__filas b{display:block;font-weight:600;font-size:16px;line-height:1.35}
+.res__filas small{display:block;margin-top:3px;font-size:14px;line-height:1.4;color:#45413C}
+.res__filas .res__debe{color:#B8000F;font-weight:700}
+.res__m{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.res__vacio{padding-top:16px;line-height:1.5;color:#45413C}
+.sumar{padding-top:16px;font-size:15px;line-height:1.5;color:#45413C}
+.sumar b{display:block;color:var(--negro);font-weight:700;font-size:16px}
+.pan__pie{display:grid;gap:10px;justify-items:start;font-size:14px;line-height:1.5;color:#45413C}
+@media (prefers-reduced-motion:no-preference){
+  .ent__moneda,.sal__moneda{animation:moneda 1.1s cubic-bezier(.16,.8,.24,1) both}
+  @keyframes moneda{from{transform:translateX(70px) rotate(14deg);opacity:0}}
+}
