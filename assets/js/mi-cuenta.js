@@ -20,7 +20,8 @@
   function ejemplo(ruta) {
     var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
       compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
-      pend: [{ n: 'Ladrillo hueco 12 × 18 × 33', cant: 200, u: 'un', fac: 'B 0005-00000014', f: '2026-12-18' }, { n: 'Cemento x 50 kg', cant: 6, u: 'bolsas', fac: 'B 0005-00000012', f: '2026-10-27' }] };
+      pend: [{ n: 'LADRILLO HUECO 12 X 18 X 33', cant: 200, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000012', f: '2026-10-27', c: 600, s: 600 }, { q: 'Retiro o entrega', d: 'R 0001-00000031', f: '2026-11-04', c: -250, s: 350 }, { q: 'Retiro o entrega', d: 'R 0001-00000044', f: '2026-12-02', c: -150, s: 200 }] },
+        { n: 'CEMENTO BOLSA X 50 KG', cant: 6, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000014', f: '2026-12-18', c: 10, s: 10 }, { q: 'Retiro o entrega', d: 'R 0001-00000052', f: '2026-12-19', c: -4, s: 6 }] }] };
     return Promise.resolve(ruta === '/c/yo' ? { ok: true, nov: false, d: d } : { ok: true, t: 'ejemplo' });
   }
   function limpiar() { raiz.textContent = ''; if (EJ) { var a = el('div', 'cta__ej'), b = el('p', 'contenedor', 'Vista de ejemplo: los datos son inventados.'); a.appendChild(b); raiz.appendChild(a); } }
@@ -106,6 +107,24 @@
     var ul = el('ul', 'res__filas'); filas.forEach(function (x) { var li = el('li'), t = el('div'); t.appendChild(el('b', null, x[0])); t.appendChild(el('small', null, x[2])); if (x[3]) t.appendChild(el('small', 'res__debe', x[3])); li.appendChild(t); li.appendChild(el('span', 'res__m', x[1])); ul.appendChild(li); });
     s.appendChild(ul); return s;
   }
+  // PalJet escribe todo en mayúsculas
+  function lindo(n) { n = String(n).trim(); if (n !== n.toUpperCase()) return n; n = n.toLowerCase().replace(/\b(adn|pvc|ppr|led|mdf|osb|epdm|upn|ipn)\b/g, function (x) { return x.toUpperCase(); }); return n.charAt(0).toUpperCase() + n.slice(1); }
+  function unidad(u, n) { u = String(u || '').toLowerCase(); if (u === 'unidad' || u === 'unid') return n === 1 ? 'unidad' : 'unidades'; return u; }
+  function cant(n) { return Number(n).toLocaleString('es-AR', { maximumFractionDigits: 3 }); }
+  // Cada artículo con sus movimientos: compra, retiros con fecha y cómo va quedando el saldo
+  function pendientes(l) {
+    var s = seccion('Te falta retirar');
+    if (!l || !l.length) return lista(s, [], l === null ? 'No pudimos consultarlo ahora. Probá en unos minutos o preguntale a tu vendedor.' : 'No tenés nada pendiente de los últimos 12 meses.');
+    l.forEach(function (x) {
+      var d = el('details', 'mov'), t = el('summary'); d.open = l.length <= 4; t.appendChild(el('b', null, lindo(x.n)));
+      t.appendChild(el('span', 'res__m', x.cant == null ? 'Consultá' : cant(x.cant) + ' ' + unidad(x.u, x.cant))); d.appendChild(t);
+      if (x.mov) { var tb = el('table'), h = el('thead'), r0 = el('tr'), b = el('tbody'); [['Fecha'], ['Movimiento'], ['Cantidad', 1], ['Saldo', 1]].forEach(function (c) { var th = el('th', c[1] ? 'mov__n' : '', c[0]); th.scope = 'col'; r0.appendChild(th); }); h.appendChild(r0); tb.appendChild(h);
+        x.mov.forEach(function (m) { var r = el('tr'); r.appendChild(el('td', null, fecha(m.f))); var q = el('td', null, m.q); q.appendChild(el('small', null, m.d)); r.appendChild(q); r.appendChild(el('td', 'mov__n', (m.c < 0 ? '−' : '+') + cant(Math.abs(m.c)))); r.appendChild(el('td', 'mov__n', cant(m.s))); b.appendChild(r); });
+        tb.appendChild(b); var f = el('tfoot'), rf = el('tr'), l1 = el('th', null, 'Te falta retirar'); l1.colSpan = 3; l1.scope = 'row'; rf.appendChild(l1); rf.appendChild(el('td', 'mov__n', cant(x.cant))); f.appendChild(rf); tb.appendChild(f); d.appendChild(tb); }
+      s.appendChild(d);
+    });
+    return s;
+  }
   function panel() {
     return pedir('/c/yo').then(function (r) {
       var d = r.d; limpiar(); if (!EJ) { var c0 = cliente(); cliente({ mail: c0.mail || '', cod: d.cod, nom: d.nom }); }
@@ -116,8 +135,7 @@
       c.appendChild(i); c.appendChild(moneda('sal__moneda')); s.appendChild(c); raiz.appendChild(s);
 
       var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
-      izq.appendChild(lista(seccion('Te falta retirar'), d.pend === null ? [] : d.pend.map(function (x) { return [x.n, x.cant == null ? 'Consultá' : mil(x.cant) + ' ' + String(x.u).toLowerCase(), 'Factura ' + x.fac + ', del ' + fecha(x.f)]; }),
-        d.pend === null ? 'No pudimos consultarlo ahora. Probá en unos minutos o preguntale a tu vendedor.' : 'No tenés nada pendiente de los últimos 12 meses.'));
+      izq.appendChild(pendientes(d.pend));
       izq.appendChild(lista(seccion('Tus compras'), d.compras.map(function (x) { return [fecha(x.f), '$' + mil(x.m), 'Factura ' + x.n, x.debe ? 'Falta pagar $' + mil(x.debe) : '']; }), 'No encontramos compras en los últimos 12 meses.'));
       der.appendChild(lista(seccion('De dónde salen tus cocos'), d.nc.map(function (x) { return [fecha(x.f), mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
       var su = seccion('Cómo sumar más');

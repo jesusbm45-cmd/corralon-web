@@ -54,10 +54,17 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
     const num = x => (x.letra || '') + ' ' + String(x.nro || 0).padStart(4, '0') + '-' + String(x.nroCpr).padStart(8, '0');
     const suya = x => !x.cliente || x.cliente.cliId == null || x.cliente.cliId === cta.cliId; // si PalJet ignorara el filtro, no se filtra nada de otro
     const viva = x => !/ANULAD/i.test(x.estado || '');
+    // Movimientos de cada artículo pendiente (22/12): la factura suma y cada remito resta. Cada factura se sigue con lo que cuelga de ella (id_parent);
+    // solo entran las de los últimos 12 meses que todavía tienen saldo. Lo anterior lo ve el vendedor (acopios viejos).
+    const QUE = (t, c) => /factura/i.test(t) ? 'Compra' : /remito/i.test(t) ? (c < 0 ? 'Retiro o entrega' : 'Devolución') : /canje/i.test(t) ? 'Cambio' : t;
     const pend = co === null ? null : (co || []).filter(x => (x.articulo || {}).grupo_id !== 'SE' && !/^SER/.test((x.articulo || {}).codigo || '')).map(x => {
-      const de = (x.detalle || []).filter(y => y.cpr && String(y.cpr.fecha_emision || '').slice(0, 10) >= des); if (!de.length) return null;
-      const todo = de.length === (x.detalle || []).length;
-      const f = de[0].cpr; return { n: String((x.articulo || {}).descripcion || '').trim(), cant: todo ? x.cantidad : null, u: x.escala || '', fac: num(f), f: String(f.fecha_emision).slice(0, 10) }; }).filter(Boolean);
+      const D = (x.detalle || []).filter(y => y.cpr && y.cantidad), por = new Map(D.map(y => [y.id, y]));
+      const raizDe = y => { for (let i = 0; i < 50 && por.has(y.id_parent) && y.id_parent !== y.id; i++) y = por.get(y.id_parent); return y; }, G = new Map();
+      for (const y of D) { const r = raizDe(y); if (!G.has(r)) G.set(r, []); G.get(r).push(y); }
+      const dia = y => String(y.cpr.fecha_emision || '').slice(0, 10), red = n => Math.round(n * 1000) / 1000;
+      const L = [...G].filter(([r, l]) => dia(r) >= des && red(l.reduce((s, y) => s + y.cantidad, 0)) > 0).flatMap(([, l]) => l).sort((p, q) => dia(p) < dia(q) ? -1 : dia(p) > dia(q) ? 1 : p.id - q.id); if (!L.length) return null;
+      let s = 0; const mov = L.map(y => { s = red(s + y.cantidad); return { q: QUE(y.cpr.tipo || '', y.cantidad), d: num(y.cpr), f: dia(y), c: red(y.cantidad), s }; });
+      return { n: String((x.articulo || {}).descripcion || '').trim(), cant: s, u: x.escala || '', fac: mov[0].d, f: mov[0].f, mov }; }).filter(Boolean);
     const ncs = nc.filter(x => suya(x) && viva(x) && x.saldo >= 1 && x.fecha_emision >= '2024-01-01').map(x => ({ n: num(x), f: x.fecha_emision, s: Math.floor(x.saldo) }));
     const d = { nom: cta.nom, cod: cta.cod, desde: des, al: new Date(ahora()).toISOString(), cocos: ncs.reduce((a, x) => a + x.s, 0), nc: ncs,
       compras: fa.filter(x => suya(x) && viva(x)).sort((a, b) => a.fecha_emision < b.fecha_emision ? 1 : -1).slice(0, 60).map(x => ({ n: num(x), f: x.fecha_emision, m: Math.round(x.monto), debe: x.saldo >= 1 ? Math.round(x.saldo) : 0 })), pend };
