@@ -20,10 +20,17 @@
 .ent__baj{margin-top:-12px!important;font-size:16px;line-height:1.5;color:#45413C}
 @media (min-width:900px){
   .ent{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:720px}
-  .ent__moneda{width:min(36vw,520px);right:-7%;top:-110px}
-  .ent__txt{padding:0 40px 56px max(24px,calc((100vw - 1184px)/2))}
+  .ent__moneda{width:min(32vw,430px);right:-4%;top:-90px}
+  /* el texto arranca donde arranca el logo del encabezado, en cualquier ancho de pantalla */
+  .ent__txt{max-width:none;padding:0 40px 56px max(min(4vw,48px),calc((100vw - 1184px)/2))}
   .ent__der{display:grid;align-items:center;padding:56px 40px}
   .ent__form{width:100%}
+}
+@media (min-width:1700px){
+  .ent{min-height:800px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  .ent__moneda{width:520px;right:-40px;top:-120px}
+  .ent__der{justify-items:start;padding-left:120px}
+  .ent__form{margin:0}
 }
 .ent__campo{display:grid;gap:7px;font-weight:700;font-size:15px}
 .ent__campo input{min-height:52px;padding:0 14px;border:1px solid #8C877F;border-radius:4px;font:500 17px/1.2 Montserrat,sans-serif;width:100%;box-sizing:border-box;background:var(--blanco);color:var(--negro)}
