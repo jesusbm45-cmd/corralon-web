@@ -409,8 +409,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 182305.0,
      "contado_normal": 195681.92,
      "foto": "HCJ001.webp",
-     "stock": 3,
-     "mejor_precio": 0
+     "stock": 3
     },
     {
      "codigo": "HPJ001",
@@ -689,8 +688,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 309094.53,
      "contado_normal": 331774.84,
      "foto": "ICJ001.webp",
-     "stock": 6,
-     "mejor_precio": 7
+     "stock": 6
     },
     {
      "codigo": "IXJ001",
@@ -712,8 +710,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 287967.11,
      "contado_normal": 309097.16,
      "foto": "IKJ001.webp",
-     "stock": 4,
-     "mejor_precio": 6
+     "stock": 4
     },
     {
      "codigo": "ILJ001",
@@ -768,8 +765,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 74133.73,
      "contado_normal": 79573.41,
      "foto": "IMJ001.webp",
-     "stock": 3,
-     "mejor_precio": 3
+     "stock": 3
     },
     {
      "codigo": "NCJ001",
@@ -837,8 +833,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 49539.89,
      "contado_normal": 53174.95,
      "foto": "SAH001.webp",
-     "stock": 4,
-     "mejor_precio": 8
+     "stock": 4
     },
     {
      "codigo": "NTJ001",
@@ -917,8 +912,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37247.68,
      "contado_normal": 39980.79,
      "foto": "MOT008.webp",
-     "stock": 2,
-     "mejor_precio": 1
+     "stock": 2
     },
     {
      "codigo": "HCH004",
@@ -1888,8 +1882,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37141.53,
      "contado_normal": 39866.85,
      "foto": "HPQ001.webp",
-     "stock": 4,
-     "mejor_precio": 5
+     "stock": 4
     },
     {
      "codigo": "HPQ003",
@@ -2146,8 +2139,7 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 3,
      "foto": "HCQ001.webp",
      "contado_normal": 112691.58,
-     "stock": 1,
-     "mejor_precio": 2
+     "stock": 1
     },
     {
      "codigo": "HCQ002",
@@ -2363,8 +2355,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 35943.41,
      "contado_normal": 38580.82,
      "foto": "HPQ002.webp",
-     "stock": 1,
-     "mejor_precio": 10
+     "stock": 1
     },
     {
      "codigo": "HEL002",
@@ -8363,8 +8354,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 179700.39,
      "foto": "FER018.webp",
      "destacado": 2,
-     "stock": 1,
-     "mejor_precio": 4
+     "stock": 1
     },
     {
      "codigo": "SAI017",
@@ -8833,8 +8823,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7190.66,
      "contado_normal": 7190.66,
      "foto": "CNX025.webp",
-     "stock": 5,
-     "mejor_precio": 9
+     "stock": 5
     },
     {
      "codigo": "SVL010",
@@ -9442,8 +9431,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 22085.45,
      "contado_normal": 22085.45,
      "foto": "HOH001.webp",
-     "stock": 3,
-     "mejor_precio": 14
+     "stock": 3
     },
     {
      "codigo": "HBH003",
@@ -9476,8 +9464,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 10029.26,
      "contado_normal": 10029.26,
      "foto": "HCT001.webp",
-     "stock": 11,
-     "mejor_precio": 31
+     "stock": 11
     },
     {
      "codigo": "HCT002",
@@ -9488,8 +9475,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 10235.65,
      "contado_normal": 10235.65,
      "foto": "HCT002.webp",
-     "stock": 6,
-     "mejor_precio": 30
+     "stock": 6
     },
     {
      "codigo": "HCT003",
@@ -9500,8 +9486,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 10708.04,
      "contado_normal": 10708.04,
      "foto": "HCT003.webp",
-     "stock": 6,
-     "mejor_precio": 38
+     "stock": 6
     },
     {
      "codigo": "HTM005",
@@ -9512,8 +9497,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9631.75,
      "contado_normal": 9631.75,
      "foto": "HTM005.webp",
-     "stock": 6,
-     "mejor_precio": 32
+     "stock": 6
     },
     {
      "codigo": "HDH001",
@@ -9535,8 +9519,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 6467.03,
      "contado_normal": 6467.03,
      "foto": "HDH010.webp",
-     "stock": 34,
-     "mejor_precio": 22
+     "stock": 34
     },
     {
      "codigo": "HDH017",
@@ -9547,8 +9530,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 6405.88,
      "contado_normal": 6405.88,
      "foto": "HDH017.webp",
-     "stock": 27,
-     "mejor_precio": 23
+     "stock": 27
     },
     {
      "codigo": "HDH018",
@@ -9559,8 +9541,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5610.88,
      "contado_normal": 5610.88,
      "foto": "HDH018.webp",
-     "stock": 18,
-     "mejor_precio": 21
+     "stock": 18
     },
     {
      "codigo": "DKH001",
@@ -9571,8 +9552,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 34643.73,
      "contado_normal": 34643.73,
      "foto": "DKH001.webp",
-     "stock": 6,
-     "mejor_precio": 33
+     "stock": 6
     },
     {
      "codigo": "EMH002",
@@ -9583,8 +9563,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15135.61,
      "contado_normal": 15135.61,
      "foto": "EMH002.webp",
-     "stock": 14,
-     "mejor_precio": 25
+     "stock": 14
     },
     {
      "codigo": "LCH008",
@@ -9595,8 +9574,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12444.83,
      "contado_normal": 12444.83,
      "foto": "LCH008.webp",
-     "stock": 1,
-     "mejor_precio": 19
+     "stock": 1
     },
     {
      "codigo": "LCH009",
@@ -9607,8 +9585,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12872.91,
      "contado_normal": 12872.91,
      "foto": "LCH009.webp",
-     "stock": 1,
-     "mejor_precio": 13
+     "stock": 1
     },
     {
      "codigo": "LCH012",
@@ -9619,8 +9596,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15135.61,
      "contado_normal": 15135.61,
      "foto": "LCH012.webp",
-     "stock": 3,
-     "mejor_precio": 16
+     "stock": 3
     },
     {
      "codigo": "LCH002",
@@ -9631,8 +9607,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8454.54,
      "contado_normal": 8454.54,
      "foto": "LCH002.webp",
-     "stock": 4,
-     "mejor_precio": 20
+     "stock": 4
     },
     {
      "codigo": "LTH009",
@@ -9643,8 +9618,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7768.08,
      "contado_normal": 7768.08,
      "foto": "LTH009.webp",
-     "stock": 1,
-     "mejor_precio": 26
+     "stock": 1
     },
     {
      "codigo": "LTH010",
@@ -9677,8 +9651,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7768.08,
      "contado_normal": 7768.08,
      "foto": "LTH012.webp",
-     "stock": 4,
-     "mejor_precio": 27
+     "stock": 4
     },
     {
      "codigo": "LTH001",
@@ -9689,8 +9662,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7768.08,
      "contado_normal": 7768.08,
      "foto": "LTH001.webp",
-     "stock": 5,
-     "mejor_precio": 28
+     "stock": 5
     },
     {
      "codigo": "LTH004",
@@ -9701,8 +9673,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7768.08,
      "contado_normal": 7768.08,
      "foto": "LTH004.webp",
-     "stock": 1,
-     "mejor_precio": 29
+     "stock": 1
     },
     {
      "codigo": "MHA002",
@@ -9713,8 +9684,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 11695.7,
      "contado_normal": 11695.7,
      "foto": "MHA002.webp",
-     "stock": 3,
-     "mejor_precio": 40
+     "stock": 3
     },
     {
      "codigo": "PMH001",
@@ -9725,8 +9695,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7797.13,
      "contado_normal": 7797.13,
      "foto": "PMH001.webp",
-     "stock": 1,
-     "mejor_precio": 24
+     "stock": 1
     },
     {
      "codigo": "PIH012",
@@ -9759,8 +9728,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14432.33,
      "contado_normal": 14432.33,
      "foto": "PIH007.webp",
-     "stock": 1,
-     "mejor_precio": 15
+     "stock": 1
     },
     {
      "codigo": "HAM194",
@@ -9771,8 +9739,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 25195.44,
      "contado_normal": 25195.44,
      "foto": "HAM194.webp",
-     "stock": 1,
-     "mejor_precio": 41
+     "stock": 1
     },
     {
      "codigo": "PHA004",
@@ -9794,8 +9761,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 10946.56,
      "contado_normal": 10946.56,
      "foto": "LCH040.webp",
-     "stock": 6,
-     "mejor_precio": 39
+     "stock": 6
     },
     {
      "codigo": "LCH021",
@@ -9806,8 +9772,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 3653.95,
      "contado_normal": 3653.95,
      "foto": "LCH021.webp",
-     "stock": 2,
-     "mejor_precio": 36
+     "stock": 2
     },
     {
      "codigo": "LCH026",
@@ -9818,8 +9783,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 3531.64,
      "contado_normal": 3531.64,
      "foto": "LCH026.webp",
-     "stock": 2,
-     "mejor_precio": 34
+     "stock": 2
     },
     {
      "codigo": "LCH028",
@@ -9830,8 +9794,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 3669.24,
      "contado_normal": 3669.24,
      "foto": "LCH028.webp",
-     "stock": 1,
-     "mejor_precio": 35
+     "stock": 1
     },
     {
      "codigo": "HBH026",
@@ -9853,8 +9816,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 47833.0,
      "contado_normal": 47833.0,
      "foto": "HPH002.webp",
-     "stock": 4,
-     "mejor_precio": 37
+     "stock": 4
     },
     {
      "codigo": "HDH003",
@@ -9865,8 +9827,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 2568.46,
      "contado_normal": 2568.46,
      "foto": "HDH003.webp",
-     "stock": 3,
-     "mejor_precio": 18
+     "stock": 3
     },
     {
      "codigo": "SCH001",
@@ -9877,8 +9838,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 67915.13,
      "contado_normal": 67915.13,
      "foto": "SCH001.webp",
-     "stock": 4,
-     "mejor_precio": 43
+     "stock": 4
     },
     {
      "codigo": "MTH001",
@@ -9889,8 +9849,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 63213.69,
      "contado_normal": 63213.69,
      "foto": "MTH001.webp",
-     "stock": 5,
-     "mejor_precio": 42
+     "stock": 5
     },
     {
      "codigo": "TAH001",
@@ -9934,8 +9893,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 1758.18,
      "contado_normal": 1758.18,
      "foto": "MSH001.webp",
-     "stock": 23,
-     "mejor_precio": 17
+     "stock": 23
     },
     {
      "codigo": "HVH001",
@@ -10001,8 +9959,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 178763.62,
      "contado_normal": 178763.62,
      "foto": "HKL002.webp",
-     "stock": 1,
-     "mejor_precio": 11
+     "stock": 1
     }
    ]
   },
@@ -10024,8 +9981,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 1404.18,
      "contado_normal": 1404.18,
      "foto": "CHS001.webp",
-     "stock": 30,
-     "mejor_precio": 12
+     "stock": 30
     },
     {
      "codigo": "ADS005",

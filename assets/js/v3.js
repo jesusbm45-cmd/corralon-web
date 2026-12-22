@@ -154,7 +154,6 @@
     // después los "destacado", después el resto con foto; los "A pedido" van al final.
     var RUBROS = [
       { id: 'oportunidades', nombre: 'Oportunidades', opor: true },
-      { id: 'mejor-precio', nombre: 'Mejor precio', mejor: true },
       { id: 'herramientas', nombre: 'Herramientas', marcas: ['jadever', 'lusqtoff', 'total'] },
       { id: 'griferias', nombre: 'Griferías', marcas: ['mozart', 'peirano', 'fv'] },
       { id: 'sanitarios', nombre: 'Sanitarios', marcas: ['roca', 'ferrum', 'mipileta', 'capea'] },
