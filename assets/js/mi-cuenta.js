@@ -7,6 +7,8 @@
   var raiz = document.querySelector('[data-cuenta] .cta__caja'); if (!raiz) return;
   var EJ = /[?&]ejemplo/.test(location.search) || !API, K = 'doncoco-cuenta';
   function token(v) { try { if (v === undefined) return localStorage.getItem(K); if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} return null; }
+  // Cliente recordado en este dispositivo: completa la entrada y va en el pedido del carrito. «Cerrar sesión» lo borra.
+  function cliente(v) { var C = 'doncoco-cliente'; try { if (v === undefined) return JSON.parse(localStorage.getItem(C) || 'null') || {}; if (v) localStorage.setItem(C, JSON.stringify(v)); else localStorage.removeItem(C); } catch (e) {} return {}; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function mil(n) { return Math.round(n).toLocaleString('es-AR'); }
   function fecha(s) { var p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -57,10 +59,11 @@
     f.appendChild(campo('Número de una factura tuya', 'fac', 'De los últimos 12 meses. Así nadie más puede ver tus compras.', NUM));
   }
   function adentro(r) { if (!EJ) token(r.t); return panel(); }
+  function recordado(f, n) { var i = f.querySelector('[name=' + n + ']'), v = EJ ? '' : cliente()[n]; if (i && v) i.value = v; }
   function entrar() { if (EJ) return ingreso(); return pedir('/c/modo').then(function (r) { if (r.correo) ingreso(); else directo(); }, directo); }
   function directo() {
     marco(function (f) {
-      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); datosCliente(f);
+      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); datosCliente(f); recordado(f, 'cod');
       var b = boton('Ver mi cuenta'); f.appendChild(b);
       enviar(f, b, function (d) { return pedir('/c/entrar', { cod: d.get('cod'), doc: d.get('doc'), fac: d.get('fac') }).then(adentro); });
     });
@@ -69,6 +72,7 @@
     marco(function (f) {
       f.appendChild(el('h2', null, 'Entrá a tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Te mandamos un código al correo. No hace falta contraseña.'));
       f.appendChild(campo('Correo', 'mail', '', { type: 'email', autocomplete: 'email' }));
+      recordado(f, 'mail');
       var b = boton('Mandame el código'); f.appendChild(b); f.appendChild(cambio('¿Es tu primera vez?', 'Registrate', registro));
       enviar(f, b, function (d) { var m = d.get('mail'); return pedir('/c/entrar', { mail: m }).then(function () { codigo(m, false); }); });
     });
@@ -88,7 +92,7 @@
       f.appendChild(el('p', 'ent__baj', nuevo ? 'Mandamos un código de 6 números a ' + (m || 'tu correo') + '. Vence en 15 minutos.' : 'Si ' + (m || 'ese correo') + ' tiene una cuenta, ya le mandamos un código de 6 números. Vence en 15 minutos.'));
       var c = campo('Código', 'codigo', 'Si no llega, mirá en correo no deseado.', { inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 6 }); c.classList.add('ent__campo--cod'); f.appendChild(c);
       var b = boton('Entrar'); f.appendChild(b); f.appendChild(cambio('¿No te llegó?', 'Pedí otro', nuevo ? registro : ingreso));
-      enviar(f, b, function (d) { return pedir('/c/codigo', { mail: m, codigo: d.get('codigo') }).then(adentro); });
+      enviar(f, b, function (d) { return pedir('/c/codigo', { mail: m, codigo: d.get('codigo') }).then(function (r) { if (!EJ) { var c = cliente(); c.mail = m; cliente(c); } return adentro(r); }); });
       setTimeout(function () { c.querySelector('input').focus({ preventScroll: true }); }, 60);
     });
   }
@@ -104,7 +108,7 @@
   }
   function panel() {
     return pedir('/c/yo').then(function (r) {
-      var d = r.d; limpiar();
+      var d = r.d; limpiar(); if (!EJ) { var c0 = cliente(); cliente({ mail: c0.mail || '', cod: d.cod, nom: d.nom }); }
       var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tus cocos');
       i.appendChild(el('h1', null, d.nom)); i.appendChild(el('p', 'sal__cli', 'Cliente N.º ' + d.cod));
       var n = el('p', 'sal__n', mil(d.cocos)); n.appendChild(el('span', null, d.cocos === 1 ? 'coco' : 'cocos')); i.appendChild(n);
@@ -121,7 +125,7 @@
 
       var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor.'));
       if (r.nov !== undefined) { var l = acepto('Recibir novedades y promociones por correo'), ck = l.querySelector('input'); ck.checked = r.nov; ck.addEventListener('change', function () { pedir('/c/nov', { nov: ck.checked }).catch(function () { ck.checked = !ck.checked; }); }); pie.appendChild(l); }
-      var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { token(''); entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
+      var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { token(''); if (!EJ) cliente(null); entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
       window.scrollTo(0, 0);
     }).catch(function (e) { if (e.c === 401) { token(''); entrar(); return; } if (token() && !raiz.querySelector('form')) { limpiar(); var k = caja('pan'); k.appendChild(el('p', 'ent__err', e.message)); var z = el('button', 'btn btn--rojo', 'Probar de nuevo'); z.type = 'button'; z.addEventListener('click', panel); k.appendChild(z); raiz.appendChild(k); return; } throw e; });
   }

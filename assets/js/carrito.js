@@ -224,7 +224,8 @@
   }
 
   function mensaje() {
-    var l = ['Hola Don Coco, quiero hacer este pedido desde la web:'];
+    var cl = {}; try { cl = JSON.parse(localStorage.getItem('doncoco-cliente') || 'null') || {}; } catch (e) {}   // lo guarda Mi cuenta
+    var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca ? ' ' + it.marca : '') +
         ', cód. ' + it.codigo + (!it.precio ? ': precio a confirmar' : pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));

@@ -117,6 +117,7 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
       if (!cta) return sale(401, { ok: false, err: 'Entrá de nuevo.' });
       if (u.pathname === '/c/salir' && req.method === 'POST') { delete S.ses[tk]; guardar(); return sale(200, { ok: true }); }
       if (u.pathname === '/c/nov' && req.method === 'POST') { if (!cta.mail) throw error(400, 'Registrate con tu correo para recibir novedades.'); const f = new Date(ahora()).toISOString(); if (b.nov === true) S.novedades[cta.mail] = { nom: cta.nom, f, baja: H(cta.mail + f + Math.random()).slice(0, 24) }; else delete S.novedades[cta.mail]; guardar(); return sale(200, { ok: true, nov: b.nov === true }); }
+      if (u.pathname === '/c/yo' && s.v < ahora() + 29 * 864e5) { s.v = ahora() + 30 * 864e5; guardar(); } // cada visita renueva los 30 días
       if (u.pathname === '/c/yo') return sale(200, { ok: true, ...(correo() && cta.mail ? { nov: !!S.novedades[cta.mail] } : {}), d: await datos(cta) });
       return sale(404, { ok: false });
     } catch (e) { return sale(e.c || 502, { ok: false, err: e.c ? e.message : 'No pudimos consultar el sistema en este momento. Probá en unos minutos.' }); }
