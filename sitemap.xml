@@ -56,4 +56,6 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://cdoncoco.com/calculadora.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://cdoncoco.com/lista.html</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://cdoncoco.com/mi-cuenta.html</loc><changefreq>monthly</changefreq></url>
 </urlset>

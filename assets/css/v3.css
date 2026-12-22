@@ -768,3 +768,10 @@ ul,ol{padding:0;list-style:none}
 /* la etiqueta va arriba a la izquierda: el logo baja al pie de la foto y el producto se corre para no quedar tapado */
 .producto--mejor .producto__marca{top:auto;bottom:0;z-index:1}
 .producto--mejor .producto__foto-link>img,.producto--mejor .producto__foto>img{transform:translate(7%,9%) scale(.82)}
+
+/* 22/12: con «Mi cuenta» el menú tiene 8 enlaces; en notebooks chicas se junta un poco para que entre en un renglón */
+@media (min-width:1181px) and (max-width:1279px){
+  .header .nav{gap:22px}
+  .header .nav a{letter-spacing:.08em;white-space:nowrap}
+  .header .nav .btn{padding-left:12px;padding-right:12px}
+}
