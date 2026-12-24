@@ -99,4 +99,10 @@
 .carrito__flete{margin:0;font-size:14px;line-height:1.4}
 .carrito__flete--zona{font-weight:700}
 
-.carrito__club{margin:10px 0 0;padding:10px 14px;background:var(--amarillo,#FFE500);color:#141414;font-weight:600;font-size:14px;line-height:1.45}
+
+/* Renglones del total: lista, contado, Lista Club, envío (24/12). Los usan el carrito y la calculadora */
+.cuenta{margin:18px 0 10px;border-top:2px solid #141414}
+.cuenta div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px solid #DDD7CB;font-size:15px;line-height:1.35}
+.cuenta dd{margin:0;font-weight:700;white-space:nowrap}
+.cuenta .cuenta__total{align-items:center;border-bottom:0;font-weight:700}
+.cuenta__total dd{font:900 clamp(30px,3vw,40px)/1 'Barlow Condensed',sans-serif}

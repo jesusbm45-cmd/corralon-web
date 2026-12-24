@@ -35,11 +35,5 @@
 .calc__acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 @media (max-width:620px){.calc__acciones .btn{flex:1 1 100%}.calc__res{padding:18px 14px}}
 
-/* Cuenta: materiales, Lista Club, envío por zona y total (24/12) */
+/* Cuenta: los renglones (.cuenta) están en carrito.css */
 .calc__cuenta{margin-top:22px}
-.calc__filas{margin:18px 0 10px;border-top:2px solid var(--negro)}
-.calc__filas div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #DDD7CB}
-.calc__filas dd{margin:0;font-weight:700;white-space:nowrap}
-.calc__filas-total{align-items:center;border-bottom:0!important}
-.calc__filas-total dt{font-weight:700}
-.calc__filas-total dd{font:900 clamp(30px,3vw,40px)/1 'Barlow Condensed',sans-serif}

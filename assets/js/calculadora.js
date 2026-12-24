@@ -403,12 +403,7 @@
     var caja = crear('div', 'calc__cuenta'), c = CAR.cuenta(lineas), f;
     caja.appendChild(CAR.entrega(c.total, 'calc', function () { var n = cuenta(lineas, faltan); caja.parentNode.replaceChild(n, caja); var b = n.querySelector('.carrito__barrio'); if (b) b.focus(); }));
     f = CAR.flete(c.total);
-    var dl = crear('dl', 'calc__filas');
-    function fila(a, b, cl) { var d = crear('div', cl || ''); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, b)); dl.appendChild(d); }
-    fila('Materiales, de contado', pesos(c.contado));
-    if (c.club) fila('Precio Lista Club', '−' + pesos(c.ahorro));
-    if (f && f.z) fila('Envío · ' + f.z.n, f.monto ? pesos(f.monto) : 'Bonificado');
-    fila('Total' + (faltan ? ' de lo que tiene precio' : ''), pesos(c.total + (f && f.monto ? f.monto : 0)), 'calc__filas-total');
+    var dl = CAR.resumen(c, null, f, faltan);
     caja.appendChild(dl);
     var n = CAR.notaClub(c); if (n) caja.appendChild(n);
     if (faltan) caja.appendChild(crear('p', 'calc__nota', 'Lo que no muestra precio te lo pasa tu asesor.'));
@@ -435,11 +430,11 @@
       l.nom = l.texto || (l.p ? l.p.nombre + (l.p.detalle ? ' · ' + l.p.detalle : '') : l.nombre);
       var tx = crear('div', 'calc__tx');
       tx.appendChild(crear('p', 'calc__nom', (l.texto ? '' : l.cant.toLocaleString('es-AR') + ' × ') + l.nom));
-      var meta = l.p ? l.p._m.nombre + ' · Cód. ' + l.p.codigo + ' · ' + pesos(precio) + ' c/u de contado' + (l.p.pedido ? ' · a pedido' : '') : l.meta || '';
+      var meta = l.p ? l.p._m.nombre + ' · Cód. ' + l.p.codigo + ' · ' + pesos(l.p.lista) + ' c/u de lista' + (l.p.pedido ? ' · a pedido' : '') : l.meta || '';
       if (meta) tx.appendChild(crear('p', 'calc__meta', meta));
       li.appendChild(tx);
-      if (precio) li.appendChild(crear('p', 'calc__sub', pesos(precio * l.cant)));
-      l.precio = precio; l.club = l.p && l.p.club;
+      l.precio = precio; l.lista = l.p && l.p.lista; var uni = precio ? Math.max(l.lista || 0, precio) : 0; l.club = l.p && l.p.club;
+      if (uni) li.appendChild(crear('p', 'calc__sub', pesos(uni * l.cant)));
       total += precio * l.cant; if (!precio) faltan++;
       tabla.appendChild(li);
     });

@@ -66,10 +66,27 @@
   // { contado, total (con Club si corresponde), club: true/false, ahorro, falta }
   function cuentaDe(l) {
     var c = Math.round(sumaContado(l)), k = Math.round(sumaClub(l)), si = c >= CLUB_DESDE && k < c;
-    return { contado: c, total: si ? k : c, club: si, ahorro: si ? c - k : 0, falta: k < c ? Math.max(0, CLUB_DESDE - c) : 0 };
+    return { lista: Math.round(l.reduce(function (s, it) { return s + deLista(it) * it.cant; }, 0)), contado: c, total: si ? k : c, club: si, ahorro: si ? c - k : 0, falta: k < c ? Math.max(0, CLUB_DESDE - c) : 0 };
+  }
+  // Los artículos se muestran a precio de lista y lo que se resta va abajo (Jesús, 24/12)
+  function deLista(it) { return it.precio ? Math.max(it.lista || 0, it.precio) : 0; }
+  // Renglones del total. cuotas: { n, total } si paga con Mercado Pago; f: lo que devuelve flete()
+  function resumen(c, cuotas, f, faltan) {
+    var dl = crear('dl', 'cuenta');
+    function fila(a, b, cl) { var d = crear('div', cl || ''); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, b)); dl.appendChild(d); }
+    var env = f && f.monto ? f.monto : 0, tot = cuotas ? cuotas.total : c.total;
+    fila('Materiales a precio de lista', pesos(c.lista));
+    if (cuotas) { if (c.lista > cuotas.total) fila('Pagando en ' + cuotas.n + ' cuotas con Mercado Pago', '−' + pesos(c.lista - cuotas.total)); }
+    else {
+      if (c.lista > c.contado) fila('Pagando de contado o transferencia', '−' + pesos(c.lista - c.contado));
+      if (c.club) fila('Lista Club, por comprar desde ' + pesos(CLUB_DESDE), '−' + pesos(c.ahorro));
+    }
+    if (f && f.z) fila('Envío · ' + f.z.n, f.monto ? pesos(f.monto) : 'Bonificado');
+    fila('Total' + (faltan ? ' de lo que tiene precio' : ''), pesos(tot + env), 'cuenta__total');
+    return dl;
   }
   function notaClub(c) {
-    if (c.club) return crear('p', 'carrito__club', 'Precio Lista Club aplicado: ahorrás ' + pesos(c.ahorro) + ' por comprar desde ' + pesos(CLUB_DESDE) + '.');
+    if (c.club) return null;   // ya va como renglón en resumen()
     if (c.falta && c.contado) return crear('p', 'carrito__flete', 'Desde ' + pesos(CLUB_DESDE) + ' de contado pagás precio Lista Club. Te faltan ' + pesos(c.falta) + '.');
     return null;
   }
@@ -188,7 +205,7 @@
       }
       var tx = crear('div', 'carrito__tx');
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
-      tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(it.precio) + ' c/u de contado' : 'precio a confirmar')));
+      tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(deLista(it)) + ' c/u de lista' : 'precio a confirmar')));
       var cant = crear('div', 'carrito__cant');
       var menos = crear('button', 'carrito__mas-menos', '−'); menos.type = 'button';
       menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
@@ -203,7 +220,7 @@
       cant.appendChild(menos); cant.appendChild(num); cant.appendChild(mas); cant.appendChild(quitar);
       tx.appendChild(cant);
       li.appendChild(tx);
-      li.appendChild(crear('p', 'carrito__sub', it.precio ? pesos(it.precio * it.cant) : 'A confirmar'));
+      li.appendChild(crear('p', 'carrito__sub', it.precio ? pesos(deLista(it) * it.cant) : 'A confirmar'));
       lista.appendChild(li);
     });
 
@@ -235,14 +252,11 @@
     var elegida = opciones.filter(function (o) { return o.id === pago; })[0];
     var fl = flete(elegida.total);
     var conFlete = fl && fl.monto ? fl.monto : 0;
-    var tot = crear('div', 'carrito__total');
-    tot.appendChild(crear('span', 'carrito__total-lab', elegida.cuotas > 1 ? elegida.cuotas + ' cuotas de' : (conFlete ? 'Total con flete, de contado o transferencia' : 'Total de contado o transferencia')));
-    tot.appendChild(crear('span', 'carrito__total-n', pesos(elegida.cuotas > 1 ? elegida.total / elegida.cuotas : elegida.total + conFlete)));
+    var tot = resumen(cta, elegida.cuotas > 1 ? { n: elegida.cuotas, total: elegida.total } : null, fl, faltan);
     if (!todoSin) pie.appendChild(tot);
     var nc = elegida.cuotas > 1 ? null : notaClub(cta); if (nc) pie.appendChild(nc);
     if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', (todoSin ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.')));
-    if (conFlete && elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Más el flete: ' + pesos(conFlete) + '.'));
-    if (elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Total con Mercado Pago: ' + pesos(elegida.total) + ', calculado sobre el precio de lista (' + pesos(lis) + '). Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
+    if (elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', elegida.cuotas + ' cuotas de ' + pesos(elegida.total / elegida.cuotas) + (conFlete ? ', más el flete' : '') + '. Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
     pie.appendChild(crear('p', 'carrito__nota', 'Tu asesor te confirma stock, precio final y envío por WhatsApp antes de cobrarte. Entrega a 72 h hábiles, de 8 a 18 h, a pie de camión. Los montos del flete son finales, con IVA.'));
     var env = crear('a', 'btn btn--rojo carrito__enviar', 'Enviar pedido por WhatsApp');
     env.href = 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent(mensaje());
@@ -258,7 +272,7 @@
     var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca ? ' ' + it.marca : '') +
-        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
+        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : ': ' + pesos(deLista(it) * it.cant) + ' de lista'));
     });
     var lis = total('lista'), c = null, ct = cuentaDe(items);
     CUOTAS.forEach(function (x) { if ('mp' + x[0] === pago) c = x; });
@@ -266,7 +280,7 @@
       var t = Math.ceil(lis * c[1] / c[0]) * c[0];
       l.push('Forma de pago: ' + c[0] + ' cuotas con Mercado Pago de ' + pesos(t / c[0]) + ' (total ' + pesos(t) + ').');
     } else if (ct.contado) {
-      l.push('Forma de pago: contado o transferencia. Total' + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(ct.contado) + '.');
+      l.push('Forma de pago: contado o transferencia. Total' + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(ct.contado) + ' (de lista, ' + pesos(ct.lista) + ').');
       if (ct.club) l.push('Con precio Lista Club (compra desde ' + pesos(CLUB_DESDE) + '): ' + pesos(ct.total) + '.');
     }
     var base = c && lis ? Math.ceil(lis * c[1] / c[0]) * c[0] : ct.total;
@@ -321,7 +335,7 @@
     return f;
   }
 
-  window.DONCOCO_CARRITO = { cuenta: cuentaDe, entrega: entrega, flete: flete, notaClub: notaClub, abrir: function () { armar(); abrir(); }, agregar: agregar, boton: boton, acciones: acciones };
+  window.DONCOCO_CARRITO = { cuenta: cuentaDe, resumen: resumen, deLista: deLista, entrega: entrega, flete: flete, notaClub: notaClub, abrir: function () { armar(); abrir(); }, agregar: agregar, boton: boton, acciones: acciones };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (items.length) armar(); });
   else if (items.length) armar();
 })();
