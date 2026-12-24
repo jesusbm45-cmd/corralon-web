@@ -17,7 +17,8 @@ import json, sys, os, re, time, datetime, urllib.request, urllib.parse
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATOS = os.path.join(RAIZ, 'assets/js/black-coco-productos.js')
-MOSTRADOR = os.path.join(RAIZ, 'assets/js/mostrador-productos.js')   # artículos de mostrador (24/12): mismo tratamiento
+MOSTRADOR = [os.path.join(RAIZ, 'assets/js/' + x) for x in ('mostrador-productos.js', 'completo-productos.js')]   # artículos sin foto (24/12)
+VIGENTE = (datetime.date.today() - datetime.timedelta(days=145)).isoformat()   # un `conf` toma precio cuando en PalJet se actualiza
 GUARDA = os.path.join(RAIZ, '.herramientas/sin_stock.json')
 
 conf = json.load(open(sys.argv[1]))
@@ -48,7 +49,7 @@ for p in range((total + 59) // 60):
         l = [x for x in (a.get('listas') or []) if x['lista']['id'] == 0]
         k = [x for x in (a.get('listas') or []) if x['lista']['id'] == 2]   # Lista Club: la usa el carrito desde $600.000
         disp = sum(s['disponible'] for s in (a.get('stock') or []) if s['deposito']['activo'] == 'S')
-        arts[a['codigo']] = {'pf': l[0]['pr_final'] if l else None, 'disp': disp, 'club': round(k[0]['pr_final'], 2) if k and k[0]['pr_final'] else None}
+        arts[a['codigo']] = {'pf': l[0]['pr_final'] if l else None, 'f': (l[0].get('fh_pr_vta_modif') or '')[:10] if l else '', 'disp': disp, 'club': round(k[0]['pr_final'], 2) if k and k[0]['pr_final'] else None}
 if len(arts) < total * 0.95: raise SystemExit('Lectura incompleta (%d de %d): no se cambia nada' % (len(arts), total))
 
 s = open(DATOS).read()
@@ -57,17 +58,24 @@ d = json.loads(s[i:j + 1])
 guardados = json.load(open(GUARDA)) if os.path.exists(GUARDA) else {}
 cambios, salen, vuelven, nohay = [], [], [], []
 
-sm = open(MOSTRADOR).read()
-im = sm.index('{', sm.index('window.DONCOCO_MOSTRADOR = '))
-dm, largo = json.JSONDecoder().raw_decode(sm[im:])
+extras = []
+for ruta in MOSTRADOR:
+    t = open(ruta).read(); a0 = t.index('{', t.index('window.DONCOCO_MOSTRADOR = '))
+    dato, largo = json.JSONDecoder().raw_decode(t[a0:]); extras.append((ruta, t, a0, largo, dato))
+otras = [m for x in extras for m in x[4]['marcas']]
 
-for m in d['marcas'] + dm['marcas']:
+for m in d['marcas'] + otras:
     quedan = []
     for p in m['productos']:
         a = arts.get(p['codigo'])
         if not a or not a['pf']:
             nohay.append(p['codigo']); quedan.append(p); continue
         if m['id'][:4] != 'mos-' or 'stock' in p: p['stock'] = max(0, int(a['disp']))   # obra gruesa va sin stock (acopios)
+        if p.get('conf'):
+            if a['f'] < VIGENTE: continue_conf = True
+            else:
+                p.pop('conf'); p['lista'] = round(a['pf'], 2); p['contado'] = p['contado_normal'] = round(a['pf'] * 0.8265, 2); continue_conf = False
+            if continue_conf: quedan.append(p); continue
         if a['club']: p['club'] = a['club']
         else: p.pop('club', None)
         nueva = round(a['pf'], 2)
@@ -90,7 +98,7 @@ for cod, g in list(guardados.items()):
             if m['id'] == g['marca']: m['productos'].append(p); vuelven.append(cod); del guardados[cod]; break
 
 hoy = datetime.date.today().strftime('%d/%m/%Y')
-for m in d['marcas'] + dm['marcas']:
+for m in d['marcas'] + otras:
     if m.get('pres', '').startswith('Lista consumidor final de PalJet'):
         m['pres'] = 'Lista consumidor final de PalJet al %s (web service)' % hoy
 
@@ -104,11 +112,12 @@ if SECO: sys.exit(0)
 
 s = s[:i] + json.dumps(d, ensure_ascii=False, indent=1) + s[j + 1:]
 open(DATOS, 'w').write(s)
-open(MOSTRADOR, 'w').write(sm[:im] + json.dumps(dm, ensure_ascii=False, separators=(',', ':')).replace('{"codigo"', '\n{"codigo"') + sm[im + largo:])
+for ruta, t, a0, largo, dato in extras:
+    open(ruta, 'w').write(t[:a0] + json.dumps(dato, ensure_ascii=False, separators=(',', ':')).replace('{"codigo"', '\n{"codigo"') + t[a0 + largo:])
 json.dump(guardados, open(GUARDA, 'w'), ensure_ascii=False, indent=1)
 v = datetime.datetime.now().strftime('%Y%m%d%H')
 for f in os.listdir(RAIZ):
     if f.endswith('.html'):
         h = open(os.path.join(RAIZ, f)).read()
-        h2 = re.sub(r'(black-coco|mostrador)-productos\.js\?v=[0-9a-z]+', r'\1-productos.js?v=' + v, h)
+        h2 = re.sub(r'(black-coco|mostrador|completo)-productos\.js\?v=[0-9a-z]+', r'\1-productos.js?v=' + v, h)
         if h2 != h: open(os.path.join(RAIZ, f), 'w').write(h2)

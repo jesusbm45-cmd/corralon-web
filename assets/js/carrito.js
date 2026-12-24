@@ -321,7 +321,7 @@
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       var it = dameItem();
-      if (it && it.precio) agregar(it);
+      if (it) agregar(it);
     });
     return b;
   }

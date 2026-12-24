@@ -21,7 +21,7 @@
   var IMG = 'assets/img/black-coco/';
 
   var porCodigo = {};
-  BC.marcas.forEach(function (m) { m.productos.forEach(function (p) { p._m = m; porCodigo[p.codigo] = p; }); });
+  BC.marcas.forEach(function (m) { m.productos.forEach(function (p) { p._m = m; if (!p.conf) porCodigo[p.codigo] = p; }); });
 
   function pesos(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
   function num(n, d) { return n.toLocaleString('es-AR', { maximumFractionDigits: d == null ? 1 : d }); }
@@ -71,18 +71,15 @@
       opciones: [
         // [nombre, código, espesor, alto, largo] en cm
         ['Cerámica del Norte 12 × 18 × 30', 'LDN001', 12, 18, 30], ['Cerámica del Norte 18 × 18 × 30', 'LDN002', 18, 18, 30], ['Cerámica del Norte 8 × 18 × 30', 'LDN003', 8, 18, 30],
-        ['Marcos Paz 12 × 18 × 33', 'LDN013', 12, 18, 33], ['Marcos Paz 18 × 18 × 33', 'LDN012', 18, 18, 33], ['Marcos Paz 8 × 18 × 33', 'LDN014', 8, 18, 33],
-        ['Marcos Paz termoeficiente 20 × 18 × 33', 'LDN016', 20, 18, 33], ['Marcos Paz termoeficiente 27 × 18 × 33', 'LDN017', 27, 18, 33],
         ['Cerámica del Norte portante 12 × 18 × 30', 'LDN019', 12, 18, 30], ['Cerámica del Norte portante 18 × 18 × 30', 'LDN020', 18, 18, 30],
-        ['Marcos Paz portante 12 × 19 × 33', 'LDN010', 12, 19, 33], ['Marcos Paz portante 18 × 19 × 33', 'LDN011', 18, 19, 33],
         ['Ladrillo común (pared de 12 cm)', 'LDL002', 12, 5, 25]
       ],
       calc: function (v, o) {
-        var m2 = sup(v, 'largo', 'alto'), geo = 1 / ((o[3] + 1.5) * (o[4] + 1.5) / 10000), norte = o[4] === 30, mpaz = o[4] === 33 && o[3] === 18, pm = norte ? 17 : mpaz ? 15 : geo;
+        var m2 = sup(v, 'largo', 'alto'), geo = 1 / ((o[3] + 1.5) * (o[4] + 1.5) / 10000), norte = o[4] === 30, pm = norte ? 17 : geo;
         var u = techoN(m2 * pm * 1.05), vol = m2 * (1 - geo * o[3] * o[4] / 10000) * o[2] / 100 * 1.1;
         return { sup: m2, cant: u.toLocaleString('es-AR') + (o[1] === 'LDL002' ? ' ladrillos' : ' ladrillones'),
-          nota: num(pm, 1) + ' por m²' + (norte || mpaz ? '' : ' con junta de 1,5 cm') + ', más 5 % por roturas y cortes.' + (o[1] === 'LDL002' ? ' Tomamos un ladrillo de 5 × 12 × 25 cm: la medida cambia según la horneada.' : ''),
-          lineas: m2 ? [art(o[1], u, o[1] === 'LDL002' ? 'Ladrillo común' : 'Ladrillón ' + o[0])].concat(asiento(vol)) : [], fuente: (norte ? 'Cerámica del Norte, rendimiento por m²; ' : mpaz ? 'Marcos Paz, rendimiento por m²; ' : '') + 'mezcla de asiento, tabla de Plasticor (Loma Negra)' };
+          nota: num(pm, 1) + ' por m²' + (norte ? '' : ' con junta de 1,5 cm') + ', más 5 % por roturas y cortes.' + (o[1] === 'LDL002' ? ' Tomamos un ladrillo de 5 × 12 × 25 cm: la medida cambia según la horneada.' : ''),
+          lineas: m2 ? [art(o[1], u, o[1] === 'LDL002' ? 'Ladrillo común' : 'Ladrillón ' + o[0])].concat(asiento(vol)) : [], fuente: (norte ? 'Cerámica del Norte, rendimiento por m²; ' : '') + 'mezcla de asiento, tabla de Plasticor (Loma Negra)' };
       } },
     { id: 'losa', nombre: 'Losa de viguetas y bovedillas', corto: 'Viguetas y bovedillas', frase: 'Una losa de {luz} m entre apoyos por {ancho} m de largo', img: 'calc/losa', rotulo: 'Bovedilla',
       campos: [{ id: 'luz', lab: 'Entre apoyos (m)', def: 3, ayuda: 'La luz que salva la vigueta, sin contar las paredes' }, { id: 'ancho', lab: 'El otro lado (m)', def: 4, ayuda: 'El largo del ambiente' },
@@ -91,8 +88,7 @@
         // [nombre, código, por m², {capa: [m³ hormigón, kg cemento, m³ arena, m³ ripio] por m²}]
         ['Telgopor de 12 cm', 'BOV002', 2, { 4: [0.045, 15, 0.023, 0.034], 5: [0.055, 19, 0.028, 0.042] }],
         ['Telgopor de 16 cm', 'BOV003', 2, { 4: [0.052, 18, 0.027, 0.040], 5: [0.062, 22, 0.032, 0.048] }],
-        ['SCAC Cerámica del Norte 12,5 × 40 × 25', 'LDN006', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }],
-        ['SCAC Marcos Paz 12 × 42 × 25', 'LDN015', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }]
+        ['SCAC Cerámica del Norte 12,5 × 40 × 25', 'LDN006', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }]
       ],
       calc: function (v, o) {
         var m2 = v.luz * v.ancho, t = o[3][v.capa], larg = Math.max(100, techoN((v.luz + 0.2) * 5) * 20);
@@ -255,8 +251,31 @@
     });
     return function (t) { botones.forEach(function (b, i) { b.setAttribute('aria-pressed', TIPOS[i] === t ? 'true' : 'false'); }); };
   }
-  function foto(im, t) { im.src = 'assets/img/' + t.img + '.webp'; im.parentNode.classList.toggle('es-escena', ESCENAS.indexOf(t.id) >= 0); }
-  var ESCENAS = ['losa', 'techo', 'ceramicos'];   // fotos de obra a sangre; el resto son productos sobre blanco
+  // La foto grande sigue SIEMPRE a lo elegido (modelo, color, trabajo). Jesús, 24/12: «la foto principal no cambia».
+  // Orden: FOTO_OP (por código) → la foto del artículo → la del tipo. Una opción nueva necesita su foto acá o en su artículo.
+  var FOTO_OP = { LDL002: 'ladrillo-comun',
+    LDN006: 'cn-scac', LDN019: 'cn-port12', LDN020: 'cn-port18', BOV002: 'bovedilla-telgopor', BOV003: 'bovedilla-telgopor', MEA017: 'membrana-clipperflex', MEA018: 'membrana-clipperflex', MEA005: 'membrana-geotextil',
+    PEG002: 'weber-porcellanato', PEG003: 'weber-impermeable', PEG006: 'weber-estandar', pared: 'seco-pared', cielo: 'seco-cielo', omega: 'seco-omega' };
+  var A_SANGRE = /chapa-(acan$|(acanalada|trapezoidal)-(azul|roja|verde|blanca)$|acanalada-gris$|trapezoidal-negra$)/;
+  function fotoChapa(n) {
+    var perfil = /trapezoidal/i.test(n) ? 'trapezoidal' : 'acanalada', col = /\b(azul|blanca|gris|negra|roja|verde)\b/i.exec(n);
+    if (/trasl/i.test(n)) return 'chapa-traslucida-' + perfil;
+    if (col) return 'chapa-' + perfil + '-' + col[1].toLowerCase();
+    return perfil === 'trapezoidal' ? 'chapa-trap' : /galvanizada/i.test(n) ? 'chapa-galv' : 'chapa-acan';
+  }
+  function fotoDe(t, o, color) {
+    var cod = t.id === 'ceramicos' ? o[3] : o[1], p;
+    if (t.id === 'techo') return 'obra/' + fotoChapa(o[0]);
+    if (t.id === 'pintura') { cod.forEach(function (c) { var x = porCodigo[c]; if (x && x.foto && (!color || colorDe(x) === color)) p = p || x; }); }
+    else { if (FOTO_OP[cod]) return 'obra/' + FOTO_OP[cod]; p = porCodigo[cod]; }
+    return p && p.foto ? 'black-coco/' + p.foto.replace(/\.webp$/, '') : t.img;
+  }
+  function foto(im, t, o, color) {
+    var f = fotoDe(t, o, color), src = 'assets/img/' + f + '.webp';
+    if (im.getAttribute('src') === src) return;
+    im.onerror = function () { im.onerror = null; im.src = 'assets/img/' + t.img + '.webp'; };
+    im.src = src; im.parentNode.classList.toggle('es-escena', A_SANGRE.test(f));
+  }
 
   if (mini) inicio(mini);
   if (!raiz) return;
@@ -268,7 +287,7 @@
     sel.addEventListener('change', ver);
     var marcar = selector(caja.querySelector('[data-calcu-elige]'), poner);
     function poner(nuevo) {
-      t = nuevo; ent = {}; marcar(t); foto(im, t); fr.textContent = '';
+      t = nuevo; ent = {}; marcar(t); fr.textContent = '';
       rot.textContent = t.rotulo; sel.textContent = '';
       t.opciones.forEach(function (o, i) { var x = document.createElement('option'); x.value = i; x.textContent = o[0]; sel.appendChild(x); });
       var campos = typeof t.campos === 'function' ? t.campos(t.opciones[0]) : t.campos;
@@ -285,6 +304,7 @@
       var o = t.opciones[+sel.value || 0], v = {}, q = ['op=' + (+sel.value || 0)];
       (typeof t.campos === 'function' ? t.campos(o) : t.campos).forEach(function (f) { v[f.id] = f.ops ? f.ops[0][0] : ent[f.id] ? Math.max(0, parseFloat(ent[f.id].value) || 0) : f.deOpcion ? o[f.deOpcion] : f.def; });
       if (t.id === 'pintura') v.color = colorDe(porCodigo[o[1][0]] || {});
+      foto(im, t, o, v.color);
       for (var k in ent) { q.push(k + '=' + encodeURIComponent(ent[k].value)); ent[k].style.width = Math.max(2, String(ent[k].value).length + .6) + 'ch'; }
       var r = t.calc(v, o), l = r.lineas || [];
       num1.textContent = l.length ? r.cant : r.aviso ? 'Consultanos' : 'Poné las medidas';
@@ -316,7 +336,7 @@
   function elegirTipo(t, usuario) {
     estado.tipo = t; estado.op = !usuario && t.opciones[+traidas.op] ? +traidas.op : 0;
     if (usuario) traidas = {};
-    marcar(t); if (fotoG) foto(fotoG, t);
+    marcar(t);
     if (tit) tit.textContent = t.nombre;
     armarForm(); calcular();
     if (usuario) {
@@ -414,6 +434,7 @@
     var t = estado.tipo, o = t.opciones[estado.op], v = {};
     if (!o) return;
     for (var k in entradas) if (k !== '_t') v[k] = entradas[k].tagName === 'SELECT' ? entradas[k].value : Math.max(0, parseFloat(entradas[k].value) || 0);
+    if (fotoG) foto(fotoG, t, o, v.color);
     var r = t.calc(v, o);
     res.textContent = '';
     if (r.sup) res.appendChild(crear('p', 'calc__m2', 'Superficie: ' + num(r.sup, 2) + ' m²'));

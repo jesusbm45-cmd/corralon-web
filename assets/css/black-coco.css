@@ -318,3 +318,4 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 .precio__mejor::before{content:"";position:absolute;left:10px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--negro)}
 
 .visor--sin-foto .visor__fig{display:block}
+.precio__conf{font:800 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}

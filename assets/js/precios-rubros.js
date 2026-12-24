@@ -23,10 +23,12 @@
     { id: 'herramientas-electricas', nombre: 'Herramientas eléctricas', grupos: ['inal', 'elec', 'bat', 'sold'] },
     { id: 'herramientas-manuales', nombre: 'Herramientas manuales', grupos: ['man', 'caj'] },
     { id: 'ferreteria', nombre: 'Ferretería', grupos: ['fer', 'cons', 'cand', 'hog'] },
-    { id: 'electricidad', nombre: 'Electricidad y gas', grupos: ['luz', 'gas'] },
+    { id: 'electricidad', nombre: 'Electricidad e iluminación', grupos: ['luz'] },
     { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
     { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
-    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach', 'can', 'fus', 'des', 'rep', 'pluv', 'term'] },
+    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach', 'term'] },
+    { id: 'plomeria', nombre: 'Plomería y canaletas', grupos: ['fus', 'des', 'can', 'rep', 'pluv'] },
+    { id: 'gas', nombre: 'Gas', grupos: ['gas'] },
     { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
     { id: 'agua', nombre: 'Tanques, bombas y agua', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
     { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
@@ -132,6 +134,7 @@
     var m = p._m;
     var msj = 'Hola Don Coco, quiero consultar por ' + p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + ' ' + m.nombre +
       ', cód. ' + p.codigo + '. ' + (esPromo(p) ? 'Precio de Navidad' : deLista(m) ? 'Precio' : 'Precio de liquidación') + ': ' + pesos(contado(p)) + ' de contado o transferencia.';
+    if (!contado(p)) msj = 'Hola Don Coco, quiero precio y stock de ' + p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + ' ' + m.nombre + ', cód. ' + p.codigo + '.';
     return 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent(msj);
   }
 
@@ -152,6 +155,7 @@
   function precio(p, clase) {
     var m = p._m;
     var caja = crear('div', clase);
+    if (!contado(p)) { caja.appendChild(crear('p', 'precio__conf', 'Precio a confirmar')); return caja; }   // precio viejo en PalJet
     caja.appendChild(crear('p', 'lab', opor(p) ? 'Oportunidad · hasta agotar stock' : p._nav != null ? 'Precio de Navidad · 14 al 26/12' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
     if (p.mejor_precio != null && !opor(p)) caja.appendChild(crear('p', 'precio__mejor', 'Acá está más barato'));
     if (esPromo(p) && p.contado_normal && p.contado_normal > contado(p)) {
@@ -529,7 +533,9 @@
     cem: ['Cemento, cal y mezclas', 'Pegamentos y pastinas', 'Hidrófugos y aditivos'],
     lad: ['Ladrillos y ladrillones', 'Viguetas y bovedillas'],
     seco: ['Placas de yeso', 'Perfiles', 'Masillas y cintas'],
-    luz: ['Cables', 'Llaves, tomas y módulos', 'Térmicas, disyuntores y jabalinas', 'Iluminación', 'Cajas y tapas', 'Cablecanal y caños']
+    fus: ['Fusión H3', 'Tubofusión', 'Roscado IPS'], des: ['Desagüe tipo Awaduct', 'Desagüe PVC blanco', 'Desagüe Duratop', 'Sifones y sopapas'],
+    gas: ['Epoxi', 'Fusiogas', 'Vantec', 'Flexibles, llaves y reguladores'],
+    luz: ['Cables', 'Llaves, tomas y módulos', 'Térmicas, disyuntores y jabalinas', 'Lámparas y tubos LED', 'Plafones y apliques', 'Tortugas y proyectores', 'Cajas y tapas', 'Cablecanal y caños']
   };
 
   /* Arma todo el catálogo una sola vez: un bloque por rubro, dentro sus grupos y subrubros */
@@ -654,6 +660,15 @@
     filtrar();
   }
 
+  // Cómo lo pide la gente -> cómo está cargado (24/12). Se busca la palabra o cualquiera de sus equivalentes.
+  var IGUALES = { foco: ['lampara'], focos: ['lampara'], bombita: ['lampara'], lamparita: ['lampara'], enchufe: ['toma', 'ficha'], enchufes: ['toma', 'ficha'], interruptor: ['llave', 'modulo'], alargue: ['prolongacion', 'zapatilla'], alargador: ['prolongacion'],
+    durlock: ['placa de yeso', 'placa yeso'], portland: ['cemento'], canilla: ['griferia', 'canilla'], inodoro: ['inodoro'], bidet: ['bidet', 'bide'], pileta: ['pileta', 'bacha'], termofusion: ['fusion'], tarugo: ['taco'], klaukol: ['pegamento'], ladrillo: ['ladrill'], ladrillos: ['ladrill'], cano: ['cano', 'tubo'], canos: ['cano', 'tubo'], disyuntor: ['disyuntor', 'diferencial'], cinta: ['cinta'] };
+  function equivale(t, w) {
+    if (t.indexOf(w) !== -1) return true;
+    var a = IGUALES[w]; if (a && a.some(function (x) { return t.indexOf(x) !== -1; })) return true;
+    // plural: «cables» encuentra «cable»
+    return w.length > 4 && /s$/.test(w) && t.indexOf(w.replace(/(?:es|s)$/, '')) !== -1;
+  }
   function filtrar() {
     var q = buscador ? normal(buscador.value.trim()) : '';
     var palabras = q ? q.split(/\s+/) : [];
@@ -671,7 +686,7 @@
         var vis = 0;
         Array.prototype.forEach.call(sec.querySelectorAll('.articulo'), function (li) {
           var t = li.getAttribute('data-texto');
-          var ok = palabras.every(function (w) { return t.indexOf(w) !== -1; });
+          var ok = palabras.every(function (w) { return equivale(t, w); });
           if (ok && marcaF && li.getAttribute('data-marca') !== marcaF) ok = false;
           if (ok && familiaF && !li.closest('[id="' + familiaF + '"]')) ok = false;
           li.hidden = !ok;
@@ -704,7 +719,9 @@
       b.setAttribute('role', 'tab');
       b.setAttribute('data-rubro', r.id);
       b.setAttribute('aria-controls', 'marca-panel');
-      var conNav = modo === 'navidad' && r.productos.some(function (p) { return p._nav != null; });
+      // el rótulo va solo si el Precio de Navidad alcanza a buena parte del rubro (con uno solo confunde)
+      var nNav = modo === 'navidad' ? r.productos.filter(function (p) { return p._nav != null; }).length : 0, conNav = nNav >= r.productos.length * 0.25;
+      if (!nNav) conNav = false;
       b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : r.id === 'mejor-precio' ? 'Contra tiendas online' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
       b.appendChild(crear('span', 'd marca__nombre', r.nombre));
       b.appendChild(crear('span', 'marca__cant', cantidad(r.productos.length)));
