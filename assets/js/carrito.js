@@ -1,8 +1,12 @@
 /* ==========================================================
    Don Coco — carrito (etapa 1, 19/12/2026): arma el pedido y lo manda por WhatsApp al asesor.
    No cobra ni graba nada en PalJet: el asesor confirma precio, stock y envío.
-   Lo usan precios-rubros.js y black-coco.js (botón «Agregar» al lado de «Consultar»). Va ANTES que ellos.
-   El pedido queda guardado en este navegador (localStorage); si no se puede guardar, vive mientras la página está abierta.
+   Desde el 24/12 va en tres pasos (Jesús: «la idea es que sea el paso previo a sumar el carrito de pago»):
+     1 Tu carrito · 2 Entrega y datos (dirección, ubicación, CUIT, teléfono, factura) · 3 Pago
+   El mensaje sale listo para la nota de pedido y para reenviar al grupo de logística (ubicación y coordenadas).
+   Cuando se sume el cobro con Mercado Pago, va en el paso 3, en lugar de «Enviar pedido por WhatsApp».
+   Usa capas.js, pedido-datos.js, ubicacion.js y fletes-zonas.js. Lo usan todas las listas y la calculadora.
+   Los artículos quedan guardados en este navegador (localStorage); la dirección y los datos, solo si el cliente lo pide.
    ========================================================== */
 (function () {
   'use strict';
@@ -10,6 +14,7 @@
   var CLAVE = 'doncoco-carrito';
   var WA_LUISA = '5493874742440';
   var WA_DANTE = '5493874452416';
+  var DAT = window.DONCOCO_DATOS, UBI = window.DONCOCO_UBICACION;
   var CUOTAS = [[3, 0.9006], [6, 0.948]];   // Mercado Pago sobre el precio de lista (igual que la lista de precios)
   var items = [];
   var pago = 'contado';
@@ -29,7 +34,7 @@
     BC.marcas.forEach(function (m) { m.productos.forEach(function (p) {
       var it = por[p.codigo]; if (!it) return;
       var x = CAT.precioDe(p, m), club = p.club || 0;
-      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club) { it.precio = x.n; it.lista = x.lista; it.club = club; cambio = true; }
+      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club || it.iva !== p.iva) { it.precio = x.n; it.lista = x.lista; it.club = club; it.iva = p.iva; cambio = true; }
     }); });
     if (cambio) guardar();
   }
@@ -45,14 +50,20 @@
     if (texto != null) el.textContent = texto;
     return el;
   }
+  function boton2(clase, texto, alTocar) { var b = crear('button', clase, texto); b.type = 'button'; b.addEventListener('click', alTocar); return b; }
   function buscar(codigo) { for (var i = 0; i < items.length; i++) if (items[i].codigo === codigo) return items[i]; return null; }
   // artículos distintos, no unidades: con 312 tornillos el botón decía 442 (Jesús, 24/12)
   function unidades() { return items.length; }
   // Envío (19/12): retiro o envío a un barrio; el flete sale de fletes-zonas.js (zonas del tablero)
   var FLT = window.DONCOCO_FLETES || null;
-  var envio = { modo: 'retiro', lugar: '' };
-  try { var ev = JSON.parse(localStorage.getItem(CLAVE + '-envio') || 'null'); if (ev && ev.modo) envio = ev; } catch (e) {}
-  function guardarEnvio() { try { localStorage.setItem(CLAVE + '-envio', JSON.stringify(envio)); } catch (e) {} }
+  // Modo y barrio quedan en el navegador; dirección, referencia y punto son datos del cliente (pedido-datos.js › guardar)
+  var envio = { modo: 'retiro', lugar: '', dir: '', ref: '', punto: null };
+  try { var ev = JSON.parse(localStorage.getItem(CLAVE + '-envio') || 'null'); if (ev && ev.modo) { envio.modo = ev.modo; envio.lugar = ev.lugar || ''; } } catch (e) {}
+  if (DAT) { var eo = DAT.traer(CLAVE + '-obra'); if (eo) { envio.dir = eo.dir || ''; envio.ref = eo.ref || ''; envio.punto = eo.punto || null; } }
+  function guardarEnvio() {
+    try { localStorage.setItem(CLAVE + '-envio', JSON.stringify({ modo: envio.modo, lugar: envio.lugar })); } catch (e) {}
+    if (DAT) DAT.guardar(CLAVE + '-obra', { dir: envio.dir, ref: envio.ref, punto: envio.punto });
+  }
   function normal(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   function zonaDe(lugar) {
     if (!FLT || !lugar) return null;
@@ -114,41 +125,135 @@
   function granel(it) { return it.codigo.indexOf('sc-') === 0; }
   function sinPrecio() { return items.filter(function (it) { return !it.precio; }).length; }
 
-  /* ---------- Botón flotante y panel ---------- */
-  var panel, lista, pie, aviso;
+  /* ---------- Entrega: retiro o envío, con el barrio y el flete de la zona ---------- */
+  function barrios() {
+    if (!FLT || document.getElementById('carrito-barrios')) return;
+    var dl = document.createElement('datalist'); dl.id = 'carrito-barrios';
+    FLT.lugares.forEach(function (l) { var op = document.createElement('option'); op.value = l[0]; dl.appendChild(op); });
+    document.body.appendChild(dl);
+  }
+  var cBarrio, cDir, cUbi;
+  // base: total de la compra (número o función). completa: con dirección y ubicación (carrito); sin eso, solo el flete (calculadora)
+  function entrega(base, donde, alCambiar, completa) {
+    var fe = crear('fieldset', 'carrito__pago carrito__envio'), labs = [], sub = crear('div', 'entrega');
+    fe.appendChild(crear('legend', 'carrito__pago-tit', 'Entrega'));
+    var OPS = [['retiro', 'Retiro en el corralón', completa ? 'Sin cargo · Barrio 31 de Octubre, Mza.\u00a01B Lote\u00a01' : 'Sin cargo'], ['envio', 'Envío a tu obra o a tu casa', 'El costo depende del barrio y del total']];
+    OPS.forEach(function (o) {
+      var lab = crear('label', 'carrito__op'), r = document.createElement('input'), tx = crear('span', 'carrito__op-tx');
+      r.type = 'radio'; r.name = donde + '-envio'; r.value = o[0]; r.checked = envio.modo === o[0];
+      r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); marcar(); alCambiar(); });
+      tx.appendChild(crear('span', 'carrito__op-nom', o[1])); tx.appendChild(crear('span', 'carrito__op-det', o[2]));
+      lab.appendChild(r); lab.appendChild(tx); labs.push(lab); fe.appendChild(lab);
+    });
+    function marcar() { OPS.forEach(function (o, i) { labs[i].classList.toggle('carrito__op--activa', envio.modo === o[0]); }); sub.hidden = envio.modo !== 'envio' || !FLT; }
+    var nota = crear('div', 'entrega__nota'); nota.setAttribute('aria-live', 'polite');
+    // firme: ya salió del campo; mientras escribe solo se muestra el flete si el barrio está en la lista
+    function zona(firme) {
+      var f = envio.lugar.trim() ? flete(typeof base === 'function' ? base() : base) : null;
+      nota.textContent = '';
+      if (f && f.z) {
+        nota.appendChild(crear('p', 'carrito__flete carrito__flete--zona', 'Zona ' + f.z.num + ' · ' + f.z.n + ': ' + (f.monto ? 'flete ' + pesos(f.monto) : 'flete bonificado')));
+        nota.appendChild(crear('p', 'carrito__flete', f.monto
+          ? 'Te faltan ' + pesos(f.falta) + ' para el flete bonificado (compras desde ' + pesos(f.z.gratis) + ' en esta zona).'
+          : 'Tu compra pasa los ' + pesos(f.z.gratis) + ' de esta zona: no pagás flete.'));
+      } else if (f && firme) nota.appendChild(crear('p', 'carrito__flete carrito__flete--aviso', completa
+        ? 'Tu barrio no está en nuestra lista, pero llegamos igual: poné la dirección, marcá la ubicación y tu asesor te confirma el flete.'
+        : 'Ese barrio no está en la lista. Seguí igual: en el carrito ponés la dirección y la ubicación, y tu asesor te confirma el flete.'));
+    }
+    cBarrio = DAT.campo({ id: donde + '-barrio', lab: 'Barrio, loteo o localidad', val: envio.lugar, ph: 'Ej.: Santa Ana, Limache, Cerrillos', al: function (v) { envio.lugar = v; guardarEnvio(); zona(false); alCambiar(); } });
+    cBarrio.inp.classList.add('carrito__barrio'); cBarrio.inp.setAttribute('list', 'carrito-barrios'); barrios();
+    cBarrio.inp.addEventListener('change', function () { envio.lugar = cBarrio.inp.value.trim(); guardarEnvio(); zona(true); alCambiar(); });
+    sub.appendChild(cBarrio.el); sub.appendChild(nota);
+    if (completa) {
+      cDir = DAT.campo({ id: 'dir', lab: 'Dirección', val: envio.dir, ph: 'Calle y número, o manzana y lote', auto: 'street-address', al: function (v) { envio.dir = v; guardarEnvio(); } });
+      var cRef = DAT.campo({ id: 'ref', lab: 'Referencia y quién recibe', opcional: true, val: envio.ref, ph: 'Ej.: portón verde. Recibe Juan', al: function (v) { envio.ref = v; guardarEnvio(); } });
+      cUbi = crear('div', 'ubi'); pintarUbi();
+      sub.appendChild(cDir.el); sub.appendChild(cRef.el); sub.appendChild(cUbi);
+    }
+    fe.appendChild(sub); marcar(); zona(true);
+    return fe;
+  }
+  // Ubicación de la obra: GPS, mapa o link. El chofer llega con el pin, aunque el loteo no tenga calles
+  function pintarUbi(aviso) {
+    var p = envio.punto, b1, b2;
+    function poner(q) { envio.punto = q; guardarEnvio(); pintarUbi(q.prec > 100 ? 'El GPS la tomó con ' + q.prec + ' m de margen. Fijate que el pin esté en tu obra o ajustala en el mapa.' : ''); if (cDir) cDir.error(''); }
+    function mapa() { UBI.mapa({ punto: envio.punto, barrio: envio.lugar.trim() }, poner); }
+    cUbi.textContent = '';
+    cUbi.appendChild(crear('p', 'campo__lab', 'Ubicación de la obra'));
+    if (p) {
+      if (p.lat != null) cUbi.appendChild(UBI.mini(p));
+      var f = crear('div', 'ubi__lista'), ver = crear('a', 'enlace', 'Ver en Google Maps');
+      f.appendChild(crear('p', 'ubi__ok', p.link ? 'Va el link que pegaste' : 'Ubicación marcada'));
+      ver.href = UBI.enlace(p); ver.target = '_blank'; ver.rel = 'noopener'; f.appendChild(ver);
+      f.appendChild(boton2('enlace', 'Ajustar', mapa));
+      f.appendChild(boton2('enlace', 'Quitar', function () { envio.punto = null; guardarEnvio(); pintarUbi(); }));
+      cUbi.appendChild(f);
+    } else {
+      var ac = crear('div', 'ubi__acc');
+      b1 = boton2('btn btn--linea btn--chico btn--sin-flecha', 'Usar mi ubicación', function () {
+        b1.disabled = true; b1.textContent = 'Buscando…';
+        UBI.gps(function (q) { if (UBI.enSalta(q)) poner(q); else { pintarUbi('Tu ubicación queda lejos de Salta. Marcá en el mapa dónde es la obra.'); } }, function (t) { pintarUbi(t); });
+      });
+      b2 = boton2('btn btn--linea btn--chico btn--sin-flecha', 'Marcar en el mapa', mapa);
+      ac.appendChild(b1); ac.appendChild(b2); cUbi.appendChild(ac);
+      cUbi.appendChild(crear('p', 'campo__ayuda', 'Si estás en la obra, usá tu ubicación. Si no, marcala en el mapa o pegá ahí el link de Google Maps.'));
+    }
+    if (aviso) { var av = crear('p', 'carrito__flete carrito__flete--aviso', aviso); av.setAttribute('role', 'status'); cUbi.appendChild(av); }
+  }
+  // Lo que falta de la entrega: [[qué, campo], …]
+  function faltaEntrega(mostrar) {
+    var l = [];
+    if (envio.modo !== 'envio') return l;
+    var b = envio.lugar.trim() ? '' : 'Poné el barrio, el loteo o la localidad.', d = envio.dir.trim().length > 2 || envio.punto ? '' : 'Poné la dirección, o marcá la ubicación acá abajo.';
+    if (b) l.push(['barrio', cBarrio]); if (d) l.push(['dirección o ubicación', cDir]);
+    if (mostrar) { if (cBarrio) cBarrio.error(b); if (cDir) cDir.error(d); }
+    return l;
+  }
+
+  /* ---------- Panel en tres pasos ---------- */
+  var PASOS = ['Carrito', 'Entrega y datos', 'Pago'], TITULOS = ['Tu carrito', 'Entrega y datos', 'Cómo pagás'];
+  var panel, titulo, indice, cuerpo, barra, aviso, paso = 0, salteo = false, enviado = false;
   function armar() {
     if (panel) return;
     panel = crear('dialog', 'carrito');
     panel.setAttribute('aria-labelledby', 'carrito-titulo');
     var cab = crear('div', 'carrito__cab');
-    var h = crear('h2', 'carrito__titulo', 'Tu carrito');
-    h.id = 'carrito-titulo';
-    var cerrar = crear('button', 'carrito__cerrar', 'Cerrar');
-    cerrar.type = 'button';
-    cerrar.addEventListener('click', function () { panel.close(); });
-    cab.appendChild(h); cab.appendChild(cerrar);
-    lista = crear('ul', 'carrito__lista');
-    pie = crear('div', 'carrito__pie');
-    panel.appendChild(cab); panel.appendChild(lista); panel.appendChild(pie);
+    titulo = crear('h2', 'carrito__titulo', TITULOS[0]); titulo.id = 'carrito-titulo'; titulo.tabIndex = -1;
+    cab.appendChild(titulo); cab.appendChild(boton2('carrito__cerrar', 'Cerrar', function () { panel.close(); }));
+    indice = crear('ol', 'carrito__pasos');
+    cuerpo = crear('div', 'carrito__cuerpo');
+    barra = crear('div', 'carrito__barra');
+    panel.appendChild(cab); panel.appendChild(indice); panel.appendChild(cuerpo); panel.appendChild(barra);
     panel.addEventListener('click', function (e) { if (e.target === panel) panel.close(); });
+    panel.addEventListener('close', function () { paso = 0; enviado = false; });
     document.body.appendChild(panel);
 
     aviso = crear('p', 'carrito-aviso');
     aviso.setAttribute('role', 'status');
     aviso.hidden = true;
     document.body.appendChild(aviso);
-    pintar();
   }
   function abrir() {
-    armar(); pintar();
+    armar(); paso = 0; enviado = false; salteo = false; pintar();
     if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(panel);
     else if (panel.showModal) { if (!panel.open) panel.showModal(); } else panel.setAttribute('open', '');
-    panel.scrollTop = 0;
+    cuerpo.scrollTop = 0;
   }
+  // El botón «Atrás» del celular vuelve al paso anterior (capas.js)
+  function irA(n) {
+    var C = window.DONCOCO_CAPA, antes = paso;
+    if (n === antes) return;
+    if (n < antes) { if (C) C.volver(antes - n); mostrar(n); return; }
+    for (var k = antes; k < n; k++) if (C) C.paso(atras);
+    mostrar(n);
+  }
+  function atras() { mostrar(Math.max(0, paso - 1)); }
+  function mostrar(n) { paso = n; enviado = false; pintar(); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
+
   var tAviso;
   function avisar(t) {
     aviso.textContent = ''; aviso.appendChild(crear('span', null, t));
-    var v = crear('button', null, 'Ver carrito'); v.type = 'button'; v.addEventListener('click', function () { aviso.hidden = true; abrir(); }); aviso.appendChild(v);
+    aviso.appendChild(boton2(null, 'Ver carrito', function () { aviso.hidden = true; abrir(); }));
     // con el detalle abierto (capa superior), el aviso va adentro: si no, queda tapado
     var capa = document.querySelector('dialog[open]'); (capa && capa !== panel ? capa : document.body).appendChild(aviso);
     aviso.hidden = false;
@@ -156,59 +261,69 @@
     tAviso = setTimeout(function () { aviso.hidden = true; }, 4000);
   }
 
-  function barrios() {
-    if (!FLT || document.getElementById('carrito-barrios')) return;
-    var dl = document.createElement('datalist'); dl.id = 'carrito-barrios';
-    FLT.lugares.forEach(function (l) { var op = document.createElement('option'); op.value = l[0]; dl.appendChild(op); });
-    document.body.appendChild(dl);
+  // Formas de pago con su total. «efectivo»: con Lista Club, el cliente puede pedirle un precio mejor a su asesor (Jesús, 24/12)
+  function formas() {
+    var lis = total('lista'), cta = cuentaDe(items);
+    var l = [{ id: 'contado', txt: cta.club ? 'Contado o transferencia · Lista Club' : 'Contado o transferencia', total: cta.total, cuotas: 1 }];
+    if (lis) CUOTAS.forEach(function (c) { l.push({ id: 'mp' + c[0], txt: c[0] + ' cuotas con Mercado Pago', total: Math.ceil(lis * c[1] / c[0]) * c[0], cuotas: c[0], factor: c[1] }); });
+    if (cta.club) l.push({ id: 'efectivo', txt: 'Quiero un precio mejor pagando en efectivo', det: 'Lo arreglás con tu asesor por WhatsApp', total: cta.total, cuotas: 1 });
+    if (!l.some(function (o) { return o.id === pago; })) pago = 'contado';
+    return l;
   }
-  // Retiro o envío, con el barrio y el flete de la zona. Lo usan el carrito y la calculadora.
-  function entrega(baseEnvio, donde, alCambiar) {
-    var fe = crear('fieldset', 'carrito__pago carrito__envio');
-    fe.appendChild(crear('legend', 'carrito__pago-tit', 'Entrega'));
-    [['retiro', 'Retiro en el corralón', 'Sin cargo'], ['envio', 'Envío a domicilio', 'Elegí tu barrio y te mostramos el flete']].forEach(function (o) {
-      var lab = crear('label', 'carrito__op' + (envio.modo === o[0] ? ' carrito__op--activa' : ''));
-      var r = document.createElement('input');
-      r.type = 'radio'; r.name = donde + '-envio'; r.value = o[0]; r.checked = envio.modo === o[0];
-      r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); alCambiar(); });
-      lab.appendChild(r);
-      var tx = crear('span', 'carrito__op-tx');
-      tx.appendChild(crear('span', 'carrito__op-nom', o[1]));
-      tx.appendChild(crear('span', 'carrito__op-det', o[2]));
-      lab.appendChild(tx);
-      fe.appendChild(lab);
+  function elegida() { var l = formas(); return l.filter(function (o) { return o.id === pago; })[0] || l[0]; }
+
+  // IVA discriminado: sale solo cuando todos los artículos traen su alícuota (campo iva, lo pone sync_precios.py desde PalJet)
+  function ivaDe(forma, fl) {
+    var con = items.filter(function (it) { return it.precio; }), club = forma.cuotas === 1 && cuentaDe(items).club, por = {}, suma = 0, neto = 0, r = [];
+    if (!con.length || con.some(function (it) { return typeof it.iva !== 'number'; })) return null;
+    con.forEach(function (it) {
+      var u = forma.cuotas > 1 ? (it.lista || it.precio) * forma.factor : club && it.club && it.club < it.precio ? it.club : it.precio;
+      por[it.iva] = (por[it.iva] || 0) + u * it.cant; suma += u * it.cant;
     });
-    if (envio.modo === 'envio' && FLT) {
-      var campo = crear('label', 'carrito__campo');
-      campo.appendChild(crear('span', 'carrito__campo-lab', 'Barrio, loteo o localidad'));
-      var inp = document.createElement('input');
-      inp.className = 'carrito__barrio'; inp.type = 'text'; inp.autocomplete = 'off'; inp.value = envio.lugar;
-      inp.placeholder = 'Ej.: Santa Ana, Limache, Cerrillos';
-      inp.setAttribute('list', 'carrito-barrios');
-      barrios();
-      inp.addEventListener('change', function () { envio.lugar = inp.value; guardarEnvio(); alCambiar(); });
-      campo.appendChild(inp);
-      fe.appendChild(campo);
-      var f0 = flete(baseEnvio);
-      if (envio.lugar && f0 && !f0.z) fe.appendChild(crear('p', 'carrito__flete', 'No encontramos ese barrio en la lista. Elegilo de las opciones o mandá el pedido igual: tu asesor te pasa el flete.'));
-      else if (f0 && f0.z) {
-        fe.appendChild(crear('p', 'carrito__flete carrito__flete--zona', 'Zona ' + f0.z.num + ' · ' + f0.z.n + ': ' + (f0.monto ? 'flete ' + pesos(f0.monto) : 'flete bonificado')));
-        fe.appendChild(crear('p', 'carrito__flete', f0.monto
-          ? 'Te faltan ' + pesos(f0.falta) + ' para el flete bonificado (compras desde ' + pesos(f0.z.gratis) + ' en esta zona).'
-          : 'Tu compra pasa los ' + pesos(f0.z.gratis) + ' de esta zona: no pagás flete.'));
-      }
-    }
-    return fe;
+    for (var a in por) por[a] *= forma.total / suma;   // las cuotas y los totales van redondeados: las partes tienen que cerrar
+    if (fl) por[21] = (por[21] || 0) + fl;              // el flete lleva 21 %
+    Object.keys(por).map(Number).sort(function (x, y) { return y - x; }).forEach(function (x) { var n = por[x] / (1 + x / 100); neto += n; if (x) r.push([x, por[x] - n]); });
+    return { neto: neto, partes: r };
   }
 
   function pintar() {
     if (!panel) return;
-    lista.textContent = '';
-    pie.textContent = '';
+    if (!items.length) paso = 0;
+    titulo.textContent = TITULOS[paso];
+    indice.textContent = ''; cuerpo.textContent = ''; barra.textContent = '';
+    indice.hidden = barra.hidden = !items.length;
+    cuerpo.className = 'carrito__cuerpo carrito__cuerpo--' + (paso + 1);
     if (!items.length) {
-      lista.appendChild(crear('li', 'carrito__vacio', 'Todavía no agregaste artículos. Tocá «Agregar» en los que quieras pedir.'));
+      cuerpo.appendChild(crear('p', 'carrito__vacio', 'Todavía no agregaste artículos. Tocá «Agregar» en los que quieras pedir.'));
       return;
     }
+    PASOS.forEach(function (t, i) {
+      var li = crear('li', 'carrito__paso' + (i < paso ? ' carrito__paso--hecho' : '')), b;
+      b = boton2(null, null, function () { if (i < paso || i === paso + 1) seguir(i); });
+      b.appendChild(crear('span', 'carrito__paso-n', String(i + 1))); b.appendChild(document.createTextNode(t));
+      if (i === paso) b.setAttribute('aria-current', 'step');
+      b.disabled = i > paso + 1;
+      li.appendChild(b); indice.appendChild(li);
+    });
+    if (paso === 0) pasoLista(); else if (paso === 1) pasoDatos(); else pasoPago();
+    pintarBarra();
+  }
+  // Pasa de paso; de «Entrega y datos» a «Pago» revisa que esté completo
+  function seguir(n) {
+    if (n > paso && paso === 1 && !salteo) {
+      var f = faltaEntrega(true).concat(DAT.faltan(true));
+      if (f.length) {
+        cuerpo.querySelector('[data-falta]').hidden = false;
+        var c = f[0][1]; if (c) { c.inp.focus({ preventScroll: true }); c.el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+        return;
+      }
+    }
+    irA(n);
+  }
+
+  /* 1 · artículos */
+  function pasoLista() {
+    var lista = crear('ul', 'carrito__lista');
     items.forEach(function (it) {
       var li = crear('li', 'carrito__item' + (it.foto ? '' : ' carrito__item--sinfoto'));
       if (it.foto) {
@@ -220,90 +335,142 @@
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
       tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(deLista(it)) + ' c/u de lista' : 'precio a confirmar')));
       var cant = crear('div', 'carrito__cant');
-      var menos = crear('button', 'carrito__mas-menos', '−'); menos.type = 'button';
-      menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
+      var menos = boton2('carrito__mas-menos', '−', function () { cambiar(it.codigo, -1); }); menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
       var num = crear('span', 'carrito__num', String(it.cant));
-      var mas = crear('button', 'carrito__mas-menos', '+'); mas.type = 'button';
-      mas.setAttribute('aria-label', 'Uno más de ' + it.nombre);
-      var quitar = crear('button', 'carrito__quitar', 'Quitar'); quitar.type = 'button';
-      quitar.setAttribute('aria-label', 'Quitar ' + it.nombre);
-      menos.addEventListener('click', function () { cambiar(it.codigo, -1); });
-      mas.addEventListener('click', function () { cambiar(it.codigo, 1); });
-      quitar.addEventListener('click', function () { cambiar(it.codigo, -it.cant); });
+      var mas = boton2('carrito__mas-menos', '+', function () { cambiar(it.codigo, 1); }); mas.setAttribute('aria-label', 'Uno más de ' + it.nombre);
+      var quitar = boton2('carrito__quitar', 'Quitar', function () { cambiar(it.codigo, -it.cant); }); quitar.setAttribute('aria-label', 'Quitar ' + it.nombre);
       cant.appendChild(menos); cant.appendChild(num); cant.appendChild(mas); cant.appendChild(quitar);
       tx.appendChild(cant);
       li.appendChild(tx);
       li.appendChild(crear('p', 'carrito__sub', it.precio ? pesos(deLista(it) * it.cant) : 'A confirmar'));
       lista.appendChild(li);
     });
-
-    // Forma de pago: el cliente ve cómo le queda el total en cuotas (Mercado Pago, sobre el precio de lista)
-    var lis = total('lista');
-    var cta = cuentaDe(items);
-    var opciones = [{ id: 'contado', txt: cta.club ? 'Contado o transferencia · Lista Club' : 'Contado o transferencia', total: cta.total, cuotas: 1 }];
-    if (lis) CUOTAS.forEach(function (c) { opciones.push({ id: 'mp' + c[0], txt: c[0] + ' cuotas con Mercado Pago', total: Math.ceil(lis * c[1] / c[0]) * c[0], cuotas: c[0] }); });
-    if (!opciones.some(function (o) { return o.id === pago; })) pago = 'contado';
-    var baseEnvio = (opciones.filter(function (o) { return o.id === pago; })[0] || opciones[0]).total;
-    var fe = entrega(baseEnvio, 'carrito', function () { pintar(); var bb = panel.querySelector('.carrito__barrio'); if (bb && envio.modo === 'envio') bb.focus(); });
-    pie.appendChild(fe);
-    var grupo = crear('fieldset', 'carrito__pago');
-    grupo.appendChild(crear('legend', 'carrito__pago-tit', 'Cómo pagás'));
-    opciones.forEach(function (o) {
-      var lab = crear('label', 'carrito__op' + (o.id === pago ? ' carrito__op--activa' : ''));
-      var r = document.createElement('input');
-      r.type = 'radio'; r.name = 'carrito-pago'; r.value = o.id; r.checked = o.id === pago;
-      r.addEventListener('change', function () { pago = o.id; try { localStorage.setItem(CLAVE + '-pago', pago); } catch (e) {} pintar(); });
-      lab.appendChild(r);
-      var tx = crear('span', 'carrito__op-tx');
-      tx.appendChild(crear('span', 'carrito__op-nom', o.txt));
-      tx.appendChild(crear('span', 'carrito__op-det', o.cuotas > 1 ? o.cuotas + ' × ' + pesos(o.total / o.cuotas) + ' · total ' + pesos(o.total) : 'Total ' + pesos(o.total)));
-      lab.appendChild(tx);
-      grupo.appendChild(lab);
+    cuerpo.appendChild(lista);
+    var pie = crear('div', 'carrito__pie'), cta = cuentaDe(items), faltan = sinPrecio();
+    if (faltan < items.length) pie.appendChild(resumen(cta, null, null, faltan));
+    var nc = notaClub(cta); if (nc) pie.appendChild(nc);
+    if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', faltan === items.length ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.'));
+    pie.appendChild(boton2('carrito__vaciar', 'Vaciar el carrito', function () { items = []; guardar(); pintar(); panel.close(); }));
+    cuerpo.appendChild(pie);
+  }
+  /* 2 · entrega y datos */
+  function pasoDatos() {
+    var pie = crear('div', 'carrito__pie');
+    pie.appendChild(entrega(function () { return elegida().total; }, 'carrito', pintarBarra, true));
+    var f = DAT.form(); f.addEventListener('recordar', guardarEnvio); pie.appendChild(f);
+    var fa = crear('div', 'carrito__falta'); fa.setAttribute('data-falta', ''); fa.hidden = true;
+    fa.appendChild(crear('p', null, 'Completá lo que está marcado en rojo, así tu asesor ya pasa la nota de pedido.'));
+    fa.appendChild(boton2('enlace', 'Seguir igual y pasar los datos por WhatsApp', function () { salteo = true; irA(2); }));
+    // cuando completó todo, el aviso se va solo
+    pie.addEventListener('input', function () { if (!fa.hidden) fa.hidden = !faltaEntrega().concat(DAT.faltan()).length; });
+    pie.appendChild(fa); cuerpo.appendChild(pie);
+  }
+  /* 3 · forma de pago y envío del pedido */
+  function pasoPago() {
+    var pie = crear('div', 'carrito__pie'), forma = elegida(), cta = cuentaDe(items), faltan = sinPrecio(), todoSin = faltan === items.length;
+    if (!todoSin) {
+      var grupo = crear('fieldset', 'carrito__pago');
+      grupo.appendChild(crear('legend', 'carrito__pago-tit carrito__pago-tit--oculto', 'Cómo pagás'));
+      formas().forEach(function (o) {
+        var lab = crear('label', 'carrito__op' + (o.id === pago ? ' carrito__op--activa' : '')), r = document.createElement('input'), tx = crear('span', 'carrito__op-tx');
+        r.type = 'radio'; r.name = 'carrito-pago'; r.value = o.id; r.checked = o.id === pago;
+        r.addEventListener('change', function () { pago = o.id; try { localStorage.setItem(CLAVE + '-pago', pago); } catch (e) {} enviado = false; pintar(); var x = cuerpo.querySelector('input[name="carrito-pago"]:checked'); if (x) x.focus(); });
+        tx.appendChild(crear('span', 'carrito__op-nom', o.txt));
+        tx.appendChild(crear('span', 'carrito__op-det', o.det || (o.cuotas > 1 ? o.cuotas + ' × ' + pesos(o.total / o.cuotas) + ' · total ' + pesos(o.total) : 'Total ' + pesos(o.total))));
+        lab.appendChild(r); lab.appendChild(tx); grupo.appendChild(lab);
+      });
+      pie.appendChild(grupo);
+      var fl = flete(forma.total);
+      pie.appendChild(resumen(cta, forma.cuotas > 1 ? { n: forma.cuotas, total: forma.total } : null, fl, faltan));
+      var iv = faltan ? null : ivaDe(forma, fl && fl.monto), A = !DAT.cuenta().cod && DAT.factura().letra === 'A';
+      if (iv) {
+        var di = crear('dl', 'cuenta cuenta--iva'), fila = function (a, b) { var d = crear('div'); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, pesos(b))); di.appendChild(d); };
+        fila(A ? 'Neto gravado' : 'Precio sin impuestos nacionales', iv.neto); iv.partes.forEach(function (x) { fila('IVA ' + String(x[0]).replace('.', ',') + '%', x[1]); }); pie.appendChild(di);
+      } else pie.appendChild(crear('p', 'carrito__cuotas', A ? 'Los precios incluyen IVA. En tu Factura A va discriminado.' : 'Los precios incluyen IVA.'));
+      if (forma.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', forma.cuotas + ' cuotas de ' + pesos(forma.total / forma.cuotas) + (fl && fl.monto ? ', más el flete' : '') + '. Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
+    }
+    if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', todoSin ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.'));
+    // lo que va en el pedido, con «Cambiar»
+    var rev = crear('div', 'carrito__rev');
+    [['Entrega', entregaTexto()], ['Tus datos', DAT.resumen().concat(faltaEntrega().concat(DAT.faltan()).length ? ['Falta: ' + faltaEntrega().concat(DAT.faltan()).map(function (x) { return x[0]; }).join(', ')] : [])]].forEach(function (x) {
+      var b = crear('div', 'carrito__rev-b'); b.appendChild(crear('p', 'carrito__pago-tit', x[0]));
+      x[1].forEach(function (t) { b.appendChild(crear('p', /^Falta:/.test(t) ? 'carrito__rev-falta' : null, t)); }); rev.appendChild(b);
     });
-    var faltan = sinPrecio(), todoSin = faltan === items.length;
-    if (!todoSin) pie.appendChild(grupo);
-    var elegida = opciones.filter(function (o) { return o.id === pago; })[0];
-    var fl = flete(elegida.total);
-    var conFlete = fl && fl.monto ? fl.monto : 0;
-    var tot = resumen(cta, elegida.cuotas > 1 ? { n: elegida.cuotas, total: elegida.total } : null, fl, faltan);
-    if (!todoSin) pie.appendChild(tot);
-    var nc = elegida.cuotas > 1 ? null : notaClub(cta); if (nc) pie.appendChild(nc);
-    if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', (todoSin ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.')));
-    if (elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', elegida.cuotas + ' cuotas de ' + pesos(elegida.total / elegida.cuotas) + (conFlete ? ', más el flete' : '') + '. Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
-    pie.appendChild(crear('p', 'carrito__nota', 'Tu asesor te confirma stock, precio final y envío por WhatsApp antes de cobrarte. Entrega a 72 h hábiles, de 8 a 18 h, a pie de camión. Los montos del flete son finales, con IVA.'));
-    var env = crear('a', 'btn btn--rojo carrito__enviar', 'Enviar pedido por WhatsApp');
-    env.href = 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent(mensaje());
-    env.target = '_blank'; env.rel = 'noopener';
-    pie.appendChild(env);
-    var vaciar = crear('button', 'carrito__vaciar', 'Vaciar el carrito'); vaciar.type = 'button';
-    vaciar.addEventListener('click', function () { items = []; guardar(); pintar(); panel.close(); });
-    pie.appendChild(vaciar);
+    rev.appendChild(boton2('enlace', 'Cambiar', function () { irA(1); })); pie.appendChild(rev);
+    pie.appendChild(crear('p', 'carrito__nota', 'Tu compra va con factura. Tu asesor te confirma stock, precio final y envío por WhatsApp antes de cobrarte. Entrega a 72 h hábiles, de 8 a 18 h, a pie de camión. Los montos del flete son finales, con IVA.'));
+    cuerpo.appendChild(pie);
+  }
+  function entregaTexto() {
+    if (envio.modo !== 'envio') return ['Retiro en el corralón'];
+    var l = ['Envío a ' + (envio.lugar.trim() || 'mi obra')];
+    if (envio.dir.trim()) l.push(envio.dir.trim());
+    if (envio.ref.trim()) l.push(envio.ref.trim());
+    if (envio.punto) l.push('Con la ubicación en el mapa');
+    return l;
   }
 
-  function mensaje() {
-    var cl = {}; try { cl = JSON.parse(localStorage.getItem('doncoco-cliente') || 'null') || {}; } catch (e) {}   // lo guarda Mi cuenta
+  // Abajo, siempre a la vista: el total y el botón del paso
+  function pintarBarra() {
+    if (!items.length) return;
+    barra.textContent = '';
+    if (enviado) {
+      var ok = crear('div', 'carrito__ok'); ok.setAttribute('role', 'status');
+      ok.appendChild(crear('p', 'carrito__ok-tit', 'Abrimos WhatsApp con tu pedido'));
+      ok.appendChild(crear('p', null, 'Tocá enviar para que le llegue a tu asesor. ¿No se abrió?'));
+      var ac = crear('div', 'carrito__ok-acc'); ac.appendChild(boton2('btn btn--negro btn--chico btn--sin-flecha', 'Abrir de nuevo', enviar));
+      ac.appendChild(boton2('enlace', 'Ya lo mandé, vaciar el carrito', function () { items = []; guardar(); pintar(); panel.close(); })); ok.appendChild(ac);
+      barra.appendChild(ok); return;
+    }
+    var forma = elegida(), fl = paso ? flete(forma.total) : null, faltan = sinPrecio(), t = crear('div', 'carrito__barra-tot');
+    if (faltan < items.length) {
+      t.appendChild(crear('span', 'carrito__barra-lab', (forma.cuotas > 1 ? 'Total en ' + forma.cuotas + ' cuotas' : 'Total contado') + (fl && fl.monto ? ' + flete' : '')));
+      t.appendChild(crear('strong', 'd', pesos(forma.total + (fl && fl.monto ? fl.monto : 0))));
+    } else { t.appendChild(crear('span', 'carrito__barra-lab', items.length + (items.length === 1 ? ' artículo' : ' artículos'))); t.appendChild(crear('strong', 'carrito__barra-conf', 'Precio a confirmar')); }
+    barra.appendChild(t);
+    barra.appendChild(paso < 2 ? boton2('btn btn--rojo carrito__sigue', 'Continuar', function () { seguir(paso + 1); })
+      : boton2('btn btn--rojo carrito__enviar', forma.id === 'efectivo' ? 'Pedir precio a mi asesor' : 'Enviar por WhatsApp', enviar));
+  }
+
+  function enviar() {
+    var a = document.createElement('a'), t = encodeURIComponent(mensaje());
+    if (t.length > 7000) t = encodeURIComponent(mensaje(true));   // los pedidos muy largos van sin marca ni precio por renglón: el link de WhatsApp tiene un tope
+    a.href = 'https://wa.me/' + numeroWA() + '?text=' + t;
+    a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-wa-fijo', ''); a.textContent = 'Enviar pedido'; a.hidden = true;
+    panel.appendChild(a); a.click(); a.remove();
+    try { if (window.gtag) window.gtag('event', 'pedido_web', { value: elegida().total, currency: 'ARS', articulos: items.length, entrega: envio.modo, pago: pago }); } catch (e) {}
+    enviado = true; pintarBarra();
+  }
+
+  function mensaje(corto) {
+    var cl = DAT.cuenta(), forma = elegida(), c = cuentaDe(items), hay = sinPrecio() < items.length;
     var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
-      l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca ? ' ' + it.marca : '') +
-        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : ': ' + pesos(deLista(it) * it.cant) + ' de lista'));
+      l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca && !corto ? ' ' + it.marca : '') +
+        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : corto ? '' : ': ' + pesos(deLista(it) * it.cant) + ' de lista'));
     });
-    var lis = total('lista'), c = null, ct = cuentaDe(items);
-    CUOTAS.forEach(function (x) { if ('mp' + x[0] === pago) c = x; });
-    if (c && lis) {
-      var t = Math.ceil(lis * c[1] / c[0]) * c[0];
-      l.push('Forma de pago: ' + c[0] + ' cuotas con Mercado Pago de ' + pesos(t / c[0]) + ' (total ' + pesos(t) + ').');
-    } else if (ct.contado) {
-      l.push('Forma de pago: contado o transferencia. Total' + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(ct.contado) + ' (de lista, ' + pesos(ct.lista) + ').');
-      if (ct.club) l.push('Con precio Lista Club (compra desde ' + pesos(CLUB_DESDE) + '): ' + pesos(ct.total) + '.');
+    l.push('', '*Pago*');
+    if (!hay) l.push('Me pasan el precio.');
+    else if (forma.cuotas > 1) l.push(forma.cuotas + ' cuotas con Mercado Pago de ' + pesos(forma.total / forma.cuotas) + ' (total ' + pesos(forma.total) + ').');
+    else {
+      l.push((forma.id === 'efectivo' ? 'En efectivo. Total' : 'Contado o transferencia. Total') + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(c.contado) + ' (de lista, ' + pesos(c.lista) + ').');
+      if (c.club) l.push('Con precio Lista Club (compra desde ' + pesos(CLUB_DESDE) + '): ' + pesos(c.total) + '.');
+      if (forma.id === 'efectivo') l.push('Quiero consultar un precio mejor pagando en efectivo.');
     }
-    var base = c && lis ? Math.ceil(lis * c[1] / c[0]) * c[0] : ct.total;
-    if (envio.modo === 'envio') {
-      var f = flete(base);
-      if (f && f.z) l.push('Envío a ' + envio.lugar + ' (zona ' + f.z.num + ', ' + f.z.n + '): ' + (f.monto ? 'flete ' + pesos(f.monto) : 'flete bonificado') + '.');
-      else l.push('Envío a ' + (envio.lugar || '[mi barrio]') + ': me pasan el flete.');
-      if (f && f.monto && !c) l.push('Total con flete: ' + pesos(ct.total + f.monto) + '.');
-    } else l.push('Retiro en el corralón.');
-    l.push(sinPrecio() ? 'Me pasan el precio que falta, y me confirman stock y envío. Gracias.' : 'Me confirman stock y envío, gracias.');
+    var f = flete(forma.total);
+    if (hay && f && f.monto && forma.cuotas === 1) l.push('Total con flete: ' + pesos(forma.total + f.monto) + '.');
+    var dl = DAT.lineas(), fd = DAT.faltan().map(function (x) { return x[0]; });
+    l.push('', '*Datos del cliente*'); l = l.concat(dl);
+    if (fd.length) l.push('Falta que pase: ' + fd.join(', ') + '.');
+    l.push('', '*Entrega*');
+    if (envio.modo !== 'envio') l.push('Retiro en el corralón.');
+    else {
+      l.push('Envío a: ' + (envio.lugar.trim() || '[barrio a confirmar]'));
+      if (envio.dir.trim()) l.push('Dirección: ' + envio.dir.trim());
+      if (envio.ref.trim()) l.push('Referencia: ' + envio.ref.trim());
+      if (envio.punto) { l.push('Ubicación: ' + UBI.enlace(envio.punto)); if (UBI.coordenadas(envio.punto)) l.push('Lat y long: ' + UBI.coordenadas(envio.punto)); }
+      l.push(f && f.z ? 'Flete: ' + (f.monto ? pesos(f.monto) : 'bonificado') + ' (zona ' + f.z.num + ', ' + f.z.n + ')' : 'Flete: el barrio no está en la lista, me lo confirman.');
+    }
+    l.push('', sinPrecio() ? 'Me pasan el precio que falta, y me confirman stock y entrega. Gracias.' : 'Me confirman stock y entrega, gracias.');
     return l.join('\n');
   }
 
@@ -321,10 +488,10 @@
     armar();
     cant = Math.max(1, Math.min(9999, Math.round(cant || 1)));
     var it = buscar(item.codigo);
-    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; it.club = item.club || 0; }
+    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; it.club = item.club || 0; it.iva = item.iva; }
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
-      precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, foto: item.foto || '', cant: cant });
-    guardar(); pintar();
+      precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, iva: item.iva, foto: item.foto || '', cant: cant });
+    guardar(); if (panel.open) pintar();
     avisar('Agregaste ' + item.nombre + '.');
   }
   // Botón «Agregar» para poner al lado de «Consultar»; dameItem() se llama al tocar (toma el precio y la presentación del momento)

@@ -28,7 +28,7 @@
 .carrito__cerrar{min-height:44px;padding:8px 14px;border:2px solid var(--blanco);background:transparent;color:var(--blanco);
   font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 .carrito__cerrar:hover{background:var(--blanco);color:var(--rojo)}
-.carrito__lista{flex:1;overflow:auto;margin:0;padding:8px 20px;list-style:none}
+.carrito__lista{margin:0;padding:8px 20px;list-style:none;background:var(--blanco)}
 .carrito__vacio{padding:24px 0;font:500 16px/1.5 var(--texto)}
 .carrito__item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid #E0D8CB}
 .carrito__item--sinfoto{grid-template-columns:1fr auto}
@@ -71,10 +71,6 @@
 .carrito__op-nom{font:700 15px/1.2 var(--texto)}
 .carrito__op-det{font:500 13px/1.2 var(--texto);color:#45413C}
 .carrito__op:focus-within{outline:3px solid var(--rojo);outline-offset:2px}
-/* Todo el panel scrollea junto, así en el celular se ven los artículos y las formas de pago */
-.carrito{overflow:auto}
-.carrito__lista{flex:none;overflow:visible}
-.carrito__cab{position:sticky;top:0;z-index:1}
 /* Filtros de la lista (precios.html): familia y marca, para armar el carrito más rápido */
 .filtros{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 16px;margin:0 0 20px;padding:14px 16px;background:var(--blanco);border:1px solid #8C877F}
 .filtros[hidden]{display:none}
@@ -90,14 +86,10 @@
 /* En las tarjetas: Consultar y Agregar juntos, al pie de la tarjeta */
 .producto .carrito-acciones{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:auto;padding-top:12px}
 .producto .carrito-acciones>.btn{margin-top:0;width:100%}
-.carrito__pie{flex:1 0 auto}
 /* Entrega y flete (19/12) */
-.carrito__campo{display:grid;gap:6px;margin-top:4px}
-.carrito__campo-lab{font:800 13px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.08em}
-.carrito__barrio{min-height:44px;padding:0 12px;border:2px solid var(--negro,#141414);border-radius:4px;font:500 16px/1.2 Montserrat,sans-serif;background:#fff;width:100%;box-sizing:border-box}
-.carrito__barrio:focus{outline:3px solid var(--amarillo,#FFE500);outline-offset:1px}
 .carrito__flete{margin:0;font-size:14px;line-height:1.4}
 .carrito__flete--zona{font-weight:700}
+.carrito__flete--aviso{padding:10px 12px;background:var(--blanco);border:1.5px solid var(--negro);border-radius:4px;font-weight:600}
 
 
 /* Renglones del total: lista, contado, Lista Club, envío (24/12). Los usan el carrito y la calculadora */
@@ -106,3 +98,120 @@
 .cuenta dd{margin:0;font-weight:700;white-space:nowrap}
 .cuenta .cuenta__total{align-items:center;border-bottom:0;font-weight:700}
 .cuenta__total dd{font:900 clamp(30px,3vw,40px)/1 'Barlow Condensed',sans-serif}
+
+/* ==========================================================
+   Panel en tres pasos (24/12): Carrito › Entrega y datos › Pago.
+   La cabecera, los pasos y el total con el botón quedan fijos; en el medio se desliza el contenido.
+   ========================================================== */
+.carrito{overflow:hidden}
+.carrito__cab,.carrito__pasos,.carrito__barra{flex:none}
+.carrito__titulo:focus{outline:none}
+.carrito__pasos{display:flex;margin:0;padding:0 8px;list-style:none;background:var(--carbon,#232220);color:var(--blanco)}
+.carrito__pasos[hidden],.carrito__barra[hidden]{display:none}
+.carrito__paso{flex:0 1 auto;min-width:0}
+.carrito__paso button{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 12px;border:0;border-bottom:3px solid transparent;background:none;color:var(--blanco);font:700 16px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.carrito__paso button:disabled{color:#A8A196;cursor:default}
+.carrito__paso button[aria-current]{border-bottom-color:var(--amarillo)}
+.carrito__paso button:focus-visible{outline:3px solid var(--amarillo);outline-offset:-3px}
+.carrito__paso-n{display:grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font-size:14px}
+.carrito__paso button[aria-current] .carrito__paso-n{background:var(--amarillo);border-color:var(--amarillo);color:var(--negro)}
+.carrito__paso--hecho .carrito__paso-n{background:var(--blanco);border-color:var(--blanco);color:var(--negro)}
+.carrito__cuerpo{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--crema)}
+.carrito__cuerpo .carrito__pie{border-top:0;background:none;padding:18px 20px 24px}
+.carrito__cuerpo--1 .carrito__pie{border-top:2px solid var(--negro)}
+.carrito__cuerpo--1 .cuenta{margin-top:0;border-top:0}
+.carrito__vacio{padding:28px 20px}
+.carrito__barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) 20px;background:var(--blanco);border-top:2px solid var(--negro)}
+.carrito__barra-tot{display:grid;gap:3px;min-width:0}
+.carrito__barra-lab{font:600 13px/1.25 var(--texto);color:#45413C}
+.carrito__barra-tot strong{font-size:30px;line-height:1}
+.carrito__barra-tot .carrito__barra-conf{font:800 18px/1.1 var(--display);text-transform:uppercase}
+.carrito__barra .btn{flex:none;width:auto;margin:0;padding-inline:22px}
+.carrito__pago+.carrito__pago,.carrito__pago+.pdatos{margin-top:26px}
+.carrito__pago-tit--oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* campos */
+.entrega{display:grid;gap:14px;margin-top:8px}
+.entrega[hidden]{display:none}
+.entrega__nota{display:grid;gap:4px}
+.entrega__nota:empty{display:none}
+.campo{display:grid;gap:6px;min-width:0}
+.campo__lab{display:flex;align-items:baseline;gap:8px;margin:0;font:700 14px/1.25 var(--texto)}
+.campo__opc{font-weight:500;color:#45413C}
+.campo__in{width:100%;min-width:0;min-height:48px;padding:0 12px;border:1.5px solid #8C877F;border-radius:4px;background:var(--blanco);color:var(--negro);font:500 16px/1.2 var(--texto)}
+.campo__in::placeholder{color:#6B665E;opacity:1}
+.campo__in:hover{border-color:var(--negro)}
+.campo__in:focus{outline:3px solid var(--negro);outline-offset:0;border-color:var(--negro)}
+.campo__in[aria-invalid]{border-color:var(--rojo);box-shadow:inset 0 0 0 1px var(--rojo)}
+.campo__err{margin:0;font:600 13.5px/1.35 var(--texto);color:#B8000F}
+.campo__err[hidden]{display:none}
+.campo__ayuda{margin:0;font:500 13.5px/1.4 var(--texto);color:#45413C}
+.enlace{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--negro);font:700 14.5px/1.2 var(--texto);text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.enlace:hover{color:#B8000F}
+.pdatos__bloque{gap:12px}
+.pdatos{margin-top:26px}
+.pdatos__fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:-6px}
+.pdatos__fac .carrito__op{align-items:flex-start}
+.pdatos__fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.pdatos__fila>:only-child{grid-column:1/-1}
+.pdatos__recordar{display:flex;align-items:center;gap:10px;min-height:44px;font:600 14.5px/1.3 var(--texto);cursor:pointer}
+.pdatos__recordar input{width:20px;height:20px;accent-color:var(--negro);flex:none}
+
+/* ubicación */
+.ubi{display:grid;gap:8px}
+.ubi__acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ubi__acc .btn{padding-inline:8px;background:var(--blanco);border-width:1.5px;white-space:nowrap}
+.ubi__acc .btn:hover{background:var(--negro)}
+.ubi__lista{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px}
+.ubi__ok{margin:0;font:800 15px/1.2 var(--texto);color:var(--stock,#1F7A3A)}
+.mini-mapa{position:relative;height:150px;overflow:hidden;border:1.5px solid var(--negro);border-radius:4px;background:#DDD6C9}
+.mini-mapa>img{position:absolute;width:256px;height:256px;max-width:none}
+.pin{position:absolute;left:50%;top:50%;z-index:2;width:40px;height:52px;transform:translate(-50%,-100%);pointer-events:none;filter:drop-shadow(0 3px 3px rgba(20,20,20,.35))}
+.pin svg{display:block}
+.mapa__osm{position:absolute;right:0;bottom:0;z-index:2;padding:3px 6px;background:rgba(255,255,255,.85);color:#45413C;font:500 11px/1.2 var(--texto);text-decoration:none}
+.mapa{width:min(860px,100vw)}
+.mapa__buscar{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 20px;background:var(--carbon,#232220)}
+.mapa__buscar .btn{min-height:48px;border-color:var(--blanco)}
+.mapa__zona{position:relative;flex:1;min-height:220px;isolation:isolate;background:#DDD6C9}
+.mapa__vista{position:absolute;inset:0}
+.mapa__vista:focus-visible{outline:4px solid var(--negro);outline-offset:-4px}
+.pin--centro{z-index:500;transition:transform .16s ease}
+.mapa--mueve .pin--centro{transform:translate(-50%,-116%)}
+.mapa__gps{position:absolute;left:12px;bottom:12px;z-index:600;background:var(--blanco);border-color:var(--negro);color:var(--negro)}
+.mapa__gps:hover{background:var(--negro);color:var(--blanco)}
+.mapa__vista .leaflet-control-zoom a{width:44px;height:44px;line-height:42px;font-size:24px;color:var(--negro)}
+.mapa__pie{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--negro);background:var(--blanco)}
+.mapa__cartel{margin:0;font:600 15px/1.35 var(--texto)}
+.mapa__cartel--mal{color:#B8000F}
+.mapa__pie .btn{flex:none}
+@media (prefers-reduced-motion:reduce){.pin--centro{transition:none}}
+
+/* último paso */
+.carrito__falta{display:grid;gap:2px;margin-top:18px;padding:12px 14px 6px;background:var(--blanco);border:1.5px solid var(--rojo);border-radius:4px;font:600 14.5px/1.4 var(--texto)}
+.carrito__falta[hidden]{display:none}
+.carrito__falta p{margin:0}
+.carrito__rev{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px;padding:14px 16px 4px;background:var(--blanco);border-radius:4px}
+.carrito__rev-b{min-width:0;font:500 14.5px/1.45 var(--texto);overflow-wrap:anywhere}
+.carrito__rev-b p{margin:0}
+.carrito__rev-b .carrito__pago-tit{margin-bottom:6px}
+.carrito__rev .enlace{grid-column:1/-1;justify-self:start}
+.carrito__rev-falta{color:#B8000F;font-weight:700}
+.cuenta--iva{margin:0 0 8px;border-top:0;font-weight:500}
+.cuenta--iva div{padding:5px 0;border-bottom:0;font-size:14px;color:#45413C}
+.cuenta--iva dd{font-weight:600}
+.carrito__ok{display:grid;gap:4px;width:100%;font:500 14.5px/1.4 var(--texto)}
+.carrito__ok p{margin:0}
+.carrito__ok .carrito__ok-tit{font:800 22px/1 var(--display);text-transform:uppercase}
+.carrito__ok-acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:6px}
+@media (max-width:480px){
+  .carrito__pasos{padding:0 4px;justify-content:space-between}
+  .carrito__paso button{gap:6px;padding:0 8px;font-size:15px;letter-spacing:.01em}
+  .carrito__lista,.carrito__cuerpo .carrito__pie{padding-inline:16px}
+  .carrito__barra{padding-inline:16px;gap:10px}
+  .carrito__barra-tot strong{font-size:26px}
+  .carrito__barra .btn{padding-inline:16px}
+  .pdatos__fila{grid-template-columns:minmax(0,1fr)}
+  .mapa__buscar{padding:10px 12px}
+  .mapa__pie{flex-direction:column;align-items:stretch;padding-inline:16px}
+  .carrito__rev{grid-template-columns:minmax(0,1fr)}
+}

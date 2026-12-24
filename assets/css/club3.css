@@ -56,6 +56,7 @@
 /* Sorteo */
 .club3-sorteo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
 .club3-sorteo__foto img{width:100%;height:auto;border:2px solid var(--negro);box-shadow:10px 10px 0 var(--amarillo)}
+.club3-sorteo__pie{margin-top:22px;font-size:14.5px;font-weight:600;color:var(--grafito)}
 .club3-sorteo__texto{display:grid;gap:20px;min-width:0}
 .club3-datos{display:grid;grid-template-columns:auto 1fr;gap:12px 24px;border-top:2px solid var(--negro);padding-top:18px;margin:0}
 .club3-datos dt{color:var(--rojo);padding-top:3px}

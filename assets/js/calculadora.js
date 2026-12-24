@@ -420,12 +420,12 @@
 
   // Materiales + Lista Club + flete según la zona (mismas cuentas que el carrito)
   function cuenta(lineas, faltan) {
-    var caja = crear('div', 'calc__cuenta'), c = CAR.cuenta(lineas), f;
-    caja.appendChild(CAR.entrega(c.total, 'calc', function () { var n = cuenta(lineas, faltan); caja.parentNode.replaceChild(n, caja); var b = n.querySelector('.carrito__barrio'); if (b) b.focus(); }));
-    f = CAR.flete(c.total);
-    var dl = CAR.resumen(c, null, f, faltan);
-    caja.appendChild(dl);
-    var n = CAR.notaClub(c); if (n) caja.appendChild(n);
+    var caja = crear('div', 'calc__cuenta'), c = CAR.cuenta(lineas), tot = crear('div');
+    function totales() {
+      tot.textContent = ''; tot.appendChild(CAR.resumen(c, null, CAR.flete(c.total), faltan));
+      var n = CAR.notaClub(c); if (n) tot.appendChild(n);
+    }
+    caja.appendChild(CAR.entrega(c.total, 'calc', totales)); totales(); caja.appendChild(tot);
     if (faltan) caja.appendChild(crear('p', 'calc__nota', 'Lo que no muestra precio te lo pasa tu asesor.'));
     return caja;
   }
@@ -477,7 +477,7 @@
       b.type = 'button';
       b.addEventListener('click', function () {
         lineas.forEach(function (l) {
-          if (l.p) CAR.agregar({ codigo: l.p.codigo, nombre: l.p.nombre, detalle: l.p.detalle, marca: l.p._m.nombre, precio: contado(l.p), lista: l.p.lista, club: l.p.club, foto: l.p.foto ? IMG + l.p.foto : '' }, l.cant);
+          if (l.p) CAR.agregar({ codigo: l.p.codigo, nombre: l.p.nombre, detalle: l.p.detalle, marca: l.p._m.nombre, precio: contado(l.p), lista: l.p.lista, club: l.p.club, iva: l.p.iva, foto: l.p.foto ? IMG + l.p.foto : '' }, l.cant);
           else CAR.agregar({ codigo: l.texto ? l.codigo + '-' + l.texto : l.codigo, nombre: l.nom, precio: 0 }, l.cant);
         });
       });

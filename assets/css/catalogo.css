@@ -164,7 +164,7 @@
 .instal__lista li::marker{color:var(--rojo-prof);font-weight:700}
 .tira__op:focus-visible,.filtro__op:focus-visible,.filtro__color:focus-visible,.fam__ver:focus-visible,.puesto:focus-visible,.cat__orden select:focus-visible,.det__mini:focus-visible,.cant__b:focus-visible,.mini:focus-visible{outline:3px solid var(--rojo);outline-offset:2px}
 
-@media (min-width:1181px) and (max-width:1699px){.tira:has(>:nth-child(17)) .tira__op{grid-template-columns:32px minmax(0,1fr);gap:5px;padding-right:4px}.tira:has(>:nth-child(17)) .tira__op img{width:32px}.tira:has(>:nth-child(17)) .tira__op strong{font-size:17px}.tira:has(>:nth-child(17)) .tira__op span{font-size:13.5px}}
+@media (min-width:1181px) and (max-width:1699px){.tira:has(>:nth-child(17)) .tira__op{grid-template-columns:32px minmax(0,1fr);gap:5px;padding-right:4px}.tira:has(>:nth-child(17)) .tira__op img{width:32px}.tira:has(>:nth-child(17)) .tira__op strong{font-size:17px}.tira:has(>:nth-child(17)) .tira__op span{font-size:13.5px}.tira:has(>:nth-child(17)) .tira__op--menos{padding-right:0}.tira:has(>:nth-child(17)) .tira__op--menos span{font-size:12.5px}}
 @media (max-width:1180px){.tira,.tira:has(>:nth-child(17)){grid-template-columns:repeat(6,minmax(0,1fr))}.cat .tarjs,.cat__lista .tarjs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){
   .tira{display:none}

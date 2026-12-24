@@ -14,6 +14,8 @@
   var IMG = 'assets/img/black-coco/', MARCAS = 'assets/img/marcas/', MP = 'assets/img/pagos/mercado-pago.png';
   var WA_LUISA = '5493874742440', WA_DANTE = '5493874452416', POCAS = 3;
 
+  // el número y su unidad no se separan al cortar el renglón: «20 l», «0,80 m», «12 mm»
+  function junto(t) { return String(t || '').replace(/(\d) (?=(?:l|ml|m|m²|m³|mm|mm²|cm|kg|g|W|V|A|Ah|HP|Nm|J|bar|lts?|piezas|unidades|colores|medidas)(?![\wáéíóú²³]))/g, '$1\u00a0').replace(/ × /g, '\u00a0×\u00a0'); }
   function crear(tag, clase, texto) {
     var el = document.createElement(tag);
     if (clase) el.className = clase;
@@ -106,7 +108,7 @@
   /* ---------- carrito y WhatsApp ---------- */
   function item(p, m) {
     var x = CAT.precioDe(p, m);
-    return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: CAT.marcaVisible(m), precio: x.n, lista: x.lista, club: p.club, foto: p.foto ? IMG + (p.corte || p.foto) : '' };
+    return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: CAT.marcaVisible(m), precio: x.n, lista: x.lista, club: p.club, iva: p.iva, foto: p.foto ? IMG + (p.corte || p.foto) : '' };
   }
   function whatsapp(p, m) {
     var x = CAT.precioDe(p, m), n = null, que = p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + (CAT.marcaVisible(m) ? ' ' + m.nombre : '') + ', cód. ' + p.codigo;
@@ -206,7 +208,7 @@
       var st = stock(p); if (st) sup.appendChild(st);
       c.appendChild(sup);
       var col = CAT.colorDe(p), juntos = a.colores.length > 1 && !a.hermanos;
-      var h = crear('h3', 'tarj__nombre'), nl = enlace(''); nl.textContent = juntos ? CAT.sinColor(p, col) : p.nombre; h.appendChild(nl); c.appendChild(h);
+      var h = crear('h3', 'tarj__nombre'), nl = enlace(''); nl.textContent = junto(juntos ? CAT.sinColor(p, col) : p.nombre); h.appendChild(nl); c.appendChild(h);
 
       var vs = delColor(a, p), ejes = CAT.ejesDe(vs); variosEjes = ejes.length > 1;
       var ofrece = [], elegirQue = [];
@@ -220,8 +222,8 @@
       // lo que no se elige va siempre dicho; en el inicio, también qué color y medida es la que se ve
       var fijo = CAT.partes(p).filter(function (t) { return o.simple || !ejes.some(function (e) { return e.valores.indexOf(t) >= 0; }); });
       if (o.simple && juntos && col) fijo.unshift(col.nombre);
-      if (fijo.length) { var tf = fijo.join(' · '); c.appendChild(crear('p', 'tarj__detalle', tf.charAt(0).toUpperCase() + tf.slice(1))); }
-      if (elige) c.appendChild(crear('p', 'tarj__ofrece', 'Viene en ' + ofrece.join(' · ')));
+      if (fijo.length) { var tf = junto(fijo.join(' · ')); c.appendChild(crear('p', 'tarj__detalle', tf.charAt(0).toUpperCase() + tf.slice(1))); }
+      if (elige) c.appendChild(crear('p', 'tarj__ofrece', junto('Viene en ' + ofrece.join(' · '))));
       var cambiar = function (q, que) { a.p = q; pintar(que); };
       if (juntos && !o.simple) { var mu = muestrario(a.vars, p, cambiar, 7); if (mu) c.appendChild(mu); }
       if (ejes.length === 1 && !o.simple) c.appendChild(eje(ejes[0], vs, p, cambiar, false, 4));
@@ -243,7 +245,7 @@
     function pintar(foco) {
       var p = a.p, x = CAT.precioDe(p, m);
       el.textContent = '';
-      var t = crear('div', 'reng__txt'), n = crear('a', 'reng__nombre', p.nombre); n.href = o.ver(p);
+      var t = crear('div', 'reng__txt'), n = crear('a', 'reng__nombre', junto(p.nombre)); n.href = o.ver(p);
       if (o.abrir) n.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); o.abrir(a); });
       t.appendChild(n);
       var vs = delColor(a, p), ejes = CAT.ejesDe(vs), sub = crear('p', 'reng__sub'), marca = CAT.marcaVisible(m);

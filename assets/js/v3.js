@@ -266,7 +266,7 @@
       P.promos.filter(function (p) { return vigente(p.desde, p.hasta); }).slice(0, 4).forEach(function (p) {
         var li = crear('li'), lo = crear('span', 'pagos__logos'), tx = crear('div');
         (p.logos || []).forEach(function (n) { var l = P.logos[n]; if (!l) return; var i = document.createElement('img'); i.src = l.src; i.alt = l.alt; i.width = l.ancho; i.height = l.alto; lo.appendChild(i); });
-        var pl = crear('p', 'pagos__plan', p.plan + ' '); pl.appendChild(crear('b', null, p.extra)); tx.appendChild(pl);
+        var pl = crear('p', 'pagos__plan', p.plan + ' '); if (!/^con /i.test(p.extra)) pl.appendChild(crear('b', null, p.extra)); tx.appendChild(pl);   // «Con Mercado Pago» ya lo dice el logo
         tx.appendChild(crear('p', 'pagos__dias', p.dias));
         li.appendChild(lo); li.appendChild(tx); ulP.appendChild(li);
       });
