@@ -53,7 +53,7 @@
     caja.textContent = '';
     P.promos.filter(function (p) { return vigente(p.desde, p.hasta); }).forEach(function (p) {
       var a = crear('article', 'promo promo--' + ['rojo', 'negro', 'amarillo'][caja.children.length % 3] + ' aparece');
-      var logos = crear('div', 'promo__logos');
+      var logos = crear('div', 'promo__logos promo__logos--' + ((p.logos || [])[0] || 'otra'));
       (p.logos || []).forEach(function (n) {
         var l = P.logos[n]; if (!l) return;
         var img = document.createElement('img');
@@ -283,39 +283,48 @@
       });
       if (ulP.children.length) lamP.hidden = false; else lamP.parentNode.removeChild(lamP);
     } else if (lamP) lamP.parentNode.removeChild(lamP);
-    var slides = car.querySelectorAll('.lam');
-    var cont = document.querySelector('[data-contador]');
-    var puntos = document.querySelector('[data-puntos]');
-    var actual = 0, dos = function (n) { return (n < 10 ? '0' : '') + n; };
-    var ir = function (i) { actual = (i + slides.length) % slides.length; car.scrollTo({ left: actual * car.clientWidth, behavior: 'smooth' }); marcar(); };
-    var marcar = function () {
-      if (cont) cont.textContent = dos(actual + 1) + ' / ' + dos(slides.length);
-      if (puntos) Array.prototype.forEach.call(puntos.children, function (b, k) { b.setAttribute('aria-current', String(k === actual)); });
+    // Pasarela (Jesús, 24/12: «que vaya cambiando a medida que pasa el tiempo»): cambia sola cada 6 s; abajo, una pestaña
+    // por placa que se va llenando. Se detiene mientras tiene el mouse o el foco encima y después sigue.
+    var slides = car.querySelectorAll('.lam'), pasos = document.querySelector('[data-pasos]'), marco = car.parentNode;
+    var actual = -1, DURA = 6000, timer = null, resta = DURA, desde = 0, encima = false;
+    var quieto = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), pausa = quieto;
+    var tabs = Array.prototype.map.call(slides, function (s, k) {
+      var b = crear('button', 'paso-carrusel'); b.type = 'button'; b.setAttribute('aria-label', 'Ver: ' + (s.getAttribute('data-rotulo') || k + 1));
+      b.appendChild(crear('span', 'paso-carrusel__barra')); b.appendChild(crear('span', 'paso-carrusel__txt', s.getAttribute('data-rotulo') || ''));
+      b.addEventListener('click', function () { ir(k); }); if (pasos) pasos.appendChild(b); return b;
+    });
+    var correr = function () {
+      clearTimeout(timer); timer = null; var si = !pausa && !encima && !document.hidden && slides.length > 1;
+      marco.classList.toggle('carrusel--anda', si);
+      if (si) { desde = Date.now(); timer = setTimeout(function () { ir(actual + 1); }, resta); }
     };
-    if (puntos) Array.prototype.forEach.call(slides, function (s, k) {
-      var b = crear('button', 'carrusel__punto'); b.type = 'button'; b.setAttribute('aria-label', 'Ir a la promoción ' + (k + 1));
-      b.addEventListener('click', function () { ir(k); parar(); });
-      puntos.appendChild(b);
-    });
-    car.addEventListener('scroll', function () {
-      var i = Math.round(car.scrollLeft / car.clientWidth);
-      if (i !== actual) { actual = i; marcar(); }
-    }, { passive: true });
-    var prev = document.querySelector('[data-prev]'), next = document.querySelector('[data-next]');
-    if (prev) prev.addEventListener('click', function () { ir(actual - 1); parar(); });
-    if (next) next.addEventListener('click', function () { ir(actual + 1); parar(); });
-    car.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1); parar(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); parar(); }
-    });
-    var timer = null, parar = function () { clearInterval(timer); timer = null; };
-    var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!quieto && slides.length > 1) {
-      timer = setInterval(function () { ir(actual + 1); }, 6000);
-      ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { car.addEventListener(ev, parar, { passive: true }); });
+    var frenar = function () { if (timer) resta = Math.max(400, resta - (Date.now() - desde)); correr(); };
+    var ir = function (i) {
+      actual = (i + slides.length) % slides.length; resta = DURA;
+      Array.prototype.forEach.call(slides, function (s, k) { s.classList.toggle('lam--ve', k === actual); s.inert = k !== actual; });
+      tabs.forEach(function (b, k) { b.classList.remove('paso-carrusel--va'); if (k === actual) { void b.offsetWidth; b.classList.add('paso-carrusel--va'); } b.setAttribute('aria-current', String(k === actual)); });
+      correr();
+    };
+    if (pasos && slides.length > 1) {
+      var bp = crear('button', 'pausa-carrusel', pausa ? 'Seguir' : 'Pausa'); bp.type = 'button';
+      bp.addEventListener('click', function () { pausa = !pausa; bp.textContent = pausa ? 'Seguir' : 'Pausa'; frenar(); }); pasos.appendChild(bp);
     }
-    window.addEventListener('resize', function () { car.scrollTo({ left: actual * car.clientWidth }); });
-    marcar();
+    car.addEventListener('mouseenter', function () { encima = true; frenar(); });
+    car.addEventListener('mouseleave', function () { encima = false; correr(); });
+    car.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { encima = true; frenar(); } });
+    car.addEventListener('focusout', function () { encima = false; correr(); });
+    document.addEventListener('visibilitychange', frenar);
+    car.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(actual + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(actual - 1); }
+    });
+    var x0 = null, y0 = 0;   // en el celular se pasa con el dedo
+    car.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    car.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) ir(actual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    ir(0);
   }
 
 

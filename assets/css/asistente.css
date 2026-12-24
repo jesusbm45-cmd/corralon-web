@@ -1,0 +1,56 @@
+/* Don Coco — botones flotantes y asistente (24/12/2026). Va después de tienda.css. */
+.flotan{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:44;display:grid;gap:10px;justify-items:end}
+.flota{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:2px solid var(--blanco);border-radius:4px;background:var(--negro);color:var(--blanco);font:800 18px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 6px 20px rgba(20,20,20,.32)}
+.flota:hover{background:var(--carbon)}
+.flota:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+.flota--wa{background:var(--amarillo);color:var(--negro);border-color:var(--negro)}
+.flota--wa:hover{background:var(--blanco)}
+.con-capa .flotan,body:has(.busca--abierta) .flotan{display:none}
+.asis{position:fixed;inset:auto 20px 20px auto;margin:0;padding:0;border:0;border-radius:4px;width:min(420px,calc(100vw - 40px));height:min(660px,calc(100dvh - 40px));max-width:none;max-height:none;background:var(--crema);color:var(--negro);box-shadow:0 20px 60px rgba(20,20,20,.45);overflow:hidden}
+.asis[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.asis::backdrop{background:rgba(20,20,20,.35)}
+.asis p{margin:0}
+.asis__cab{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:14px 8px 14px 18px;background:var(--negro);color:var(--blanco)}
+.asis__t{margin:0;font-size:26px;line-height:1}
+.asis__sub{margin-top:5px!important;font-size:13px;line-height:1.35;color:#D8D2C8}
+.asis__x{flex:none;min-height:44px;padding:0 10px;border:0;background:none;color:var(--blanco);font:600 14px/1 var(--texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.asis__zona{overflow-y:auto;overscroll-behavior:contain;padding:16px}
+.asis__log{display:grid;gap:12px;justify-items:start}
+.asis__m{display:grid;gap:10px;justify-items:start;max-width:92%;padding:12px 14px;background:var(--blanco);border-radius:4px;font-size:15px;line-height:1.45}
+.asis__m .btn{min-height:44px}
+.asis__yo{justify-self:end;max-width:85%;padding:10px 14px;background:var(--carbon);color:var(--blanco);border-radius:4px;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.asis__ops{display:flex;flex-wrap:wrap;gap:8px}
+.asis__op{min-height:44px;padding:8px 14px;border:1.5px solid var(--negro);border-radius:4px;background:var(--blanco);color:var(--negro);font:600 14px/1.2 var(--texto);cursor:pointer}
+.asis__op:hover,.asis__op--1{background:var(--negro);color:var(--blanco)}
+.asis__op--1:hover{background:var(--carbon)}
+.asis__art{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;width:100%;color:inherit;text-decoration:none}
+.asis__art--sin{grid-template-columns:minmax(0,1fr)}
+.asis__art+.asis__art{border-top:1px solid #DDD6CA;padding-top:10px}
+.asis__foto{width:56px;height:56px;background:var(--blanco)}
+.asis__foto img{width:56px;height:56px;object-fit:contain}
+.asis__txt{display:grid;gap:2px}
+.asis__nom{font-weight:600;font-size:14px;line-height:1.3}
+.asis__art:hover .asis__nom{text-decoration:underline}
+.asis__det{font-size:13px;color:#45413C}
+.asis__pr{font:800 21px/1.1 var(--display)}
+.asis__todo{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+.asis__caja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--blanco);border-top:1px solid #DDD6CA}
+.asis__caja input{min-width:0;min-height:46px;padding:0 12px;border:1.5px solid #8C877F;border-radius:4px;background:var(--blanco);color:var(--negro);font:500 16px/1 var(--texto)}
+.asis__caja input:focus{outline:2px solid var(--negro);outline-offset:0}
+/* la lista de materiales adentro del panel angosto */
+.asis__lista{width:100%;border-radius:4px}
+.asis__lista .lis__form{padding:16px;gap:14px}
+.asis__lista .lis__o{font-size:16px}
+.asis__lista .lis__form textarea{min-height:180px;font-size:16px}
+.asis__lista .lis__form .btn{width:100%}
+.asis__lista .lis__foto{justify-items:stretch}
+.asis__lista .lis__res{padding:8px 16px 18px}
+.asis__lista .lis__res h2{font-size:21px}
+.asis__lista .lit{grid-template-columns:minmax(0,1fr)}
+.asis__lista .lit__leido{grid-row:auto}.asis__lista .lit__abajo{grid-column:auto;grid-row:auto;margin-top:4px}.asis__lista .lit__rev{grid-column:auto}
+@media (max-width:760px){
+  .flotan{right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  .flota--asis{display:none}
+  .flota--wa{min-height:46px;padding:0 16px;font-size:16px}
+  .asis{inset:auto 0 0 0;width:100%;height:min(92dvh,760px)}
+}

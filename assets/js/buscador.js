@@ -103,6 +103,7 @@
     var s = 0, ini = ' ' + f.n;
     palabras.forEach(function (w, i) {
       var en = dan[0].nom;
+      if (w.length > 4 && /s$/.test(w) && f.n.indexOf(w) !== 0) w = w.replace(/([^aeiou])es$|s$/, '$1');   // «taladros» ordena igual que «taladro»
       if (normal(dan[0].p.codigo) === w) s += 300;
       else if (i === 0 && f.n.indexOf(w) === 0) s += 40;
       else if (ini.indexOf(' ' + w) >= 0) s += 22;
@@ -126,8 +127,15 @@
       var arr = palabras.map(function (w) { return indice.some(function (f) { return f.vars.some(function (v) { return window.DONCOCO_CATALOGO.equivale(v.t, w); }); }) ? w : corregir(w); });
       if (arr.join(' ') !== palabras.join(' ')) { r = hacer(arr); if (r.length) { corregida = arr.join(' '); palabras = arr; } }
     }
-    return { r: r, palabras: palabras, total: r.reduce(function (n, x) { return n + x.dan; }, 0) };
+    // «látex blanco» sin resultado: se muestra lo de «látex» y se avisa
+    var parcial = false, menos = palabras.slice();
+    while (!r.length && menos.length > 1) { menos.pop(); r = hacer(menos); if (r.length) { parcial = true; corregida = menos.join(' '); palabras = menos; } }
+    return { r: r, palabras: palabras, parcial: parcial, total: r.reduce(function (n, x) { return n + x.dan; }, 0) };
   }
+
+  // El asistente (asistente.js) busca con las mismas reglas y muestra los mismos precios
+  window.DONCOCO_BUSCAR = function (q, max) { return cargar().then(function () { var x = buscar(q); return { total: x.total, parcial: x.parcial, q: corregida || q, r: x.r.slice(0, max || 3).map(function (e) { var pr = precioDe(e.p, e.f.m); return { p: e.p, m: e.f.m, nombre: e.f.nombre, opciones: e.dan, precio: pr.n, chip: pr.menos, url: ir('precios.html?art=' + encodeURIComponent(e.p.codigo)) }; }) }; }); };
+  window.DONCOCO_BUSCAR.cargar = cargar;
 
   /* ---------- panel ---------- */
   function opcion(clase, href) {

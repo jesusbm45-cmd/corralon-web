@@ -39,7 +39,7 @@ assets/img/  black-coco (artículos) · luz · obra · calc · rubros · marcas 
 - No inventar artículos, precios, plazos ni características. No nombrar a la competencia ni mostrar sus precios.
 - Nunca «envío gratis»: «bonificado desde $X». Nunca «cuotas sin interés» ni «hasta 12 cuotas» sueltas. En diciembre no decir «descuento», «oferta», «feria» ni «no te lo pierdas»: «23% menos», «Precio de Navidad».
 - Nunca mostrar el precio Club por artículo ni el porcentaje extra por efectivo. Losa y estructura: siempre «lo define el profesional».
-- No volver a ofrecer la foto de la lista, los combos de obra, Marcos Paz (LDN010–017), Rotoplas ni la Septitank, salvo que lo pida.
+- No volver a ofrecer los combos de obra, Marcos Paz (LDN010–017), Rotoplas ni la Septitank, salvo que lo pida.
 - Todo lo de la web va con factura. Español rioplatense con voseo, frases cortas, sin tecnicismos.
 
 ## Marca
@@ -61,7 +61,7 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 
 - **Encabezado**: logo, buscador, WhatsApp y un menú de 5 (Productos, Navidad hasta el 26/12, Calculadora, Tu pedido, Club, Mi cuenta) más «Tu carrito». No sumarle enlaces. Encabezado y pie son iguales en todas las páginas: se editan en `index.html` y se copian con `paginas_tienda.py` y `pie.py`.
 - **Buscador**: artículos con foto y precio, rubros, marcas y la calculadora; corrige errores de tipeo; `IGUALES` traduce cómo lo pide la gente. Un número suelto es una medida exacta.
-- **Inicio**: carrusel corto con la foto entera (las flechas en su propia columna: nunca tapan texto ni botón), 10 artículos por pestañas, marcas, rubros con foto, Navidad, calculadora, promos, «Comprar es fácil», envío por barrio, trío y contacto. Al tocar una placa del carrusel, correr `pruebas/qa_placas.py`.
+- **Inicio**: pasarela a todo el ancho que cambia sola cada 6 s, con pestañas que se llenan y «Pausa» (`data-rotulo` en cada `.lam`; la foto siempre entera), 10 artículos por pestañas, marcas, rubros con foto, Navidad, calculadora, promos, «Comprar es fácil», envío por barrio, trío y contacto. Al tocar una placa del carrusel, correr `pruebas/qa_placas.py`.
 - **Catálogo** (`precios-rubros.js`, lo usan precios, navidad y jadever): rubros, familias y filtros al costado (disponibilidad, precio, marca, color, medida), orden por lo más pedido, de a 24. `#rubro`, `?fam=Familia#rubro`, `#marca`, `?q=texto`, `?art=CÓDIGO`. En Oportunidades y Navidad las familias van intercaladas.
 - **Tarjeta** (`.tarj`): marca, chip, familia, stock, nombre, medida, precio, ahorro, 3 y 6 cuotas con el logo de Mercado Pago al costado, lista y «Agregar» o «Elegir color y medida». Las puertas usan `corte` en el inicio y `escena` en el catálogo.
 - **Detalle**: fotos, color y medidas (borde punteado = hoy sin stock), precio, cantidad, «Para qué sirve», características, «Va bien con» y enlace para compartir. Una familia nueva necesita su regla en `SUBS` y su línea en `VAN_CON`.
@@ -88,7 +88,11 @@ Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido, 
 - **Club** (no agregar beneficios): 1 pase por compra de $100.000 o más, uno por día; 5 pases = cupón de 10 % (tope $15.000, hasta 2 por mes, vence a fin del mes siguiente) en pinturas, herramientas y terminaciones. Cliente Club: tarjeta completa y una compra de $600.000 o más; se mantiene con una por trimestre. Envío prioritario de 24 a 48 h, solo Club y Profesionales. Profesionales: $50.000 en nota de crédito por recomendado que compra $600.000 o más (hasta 2 por mes). Bono inversor: más de $5.000.000 = 1 %. Se dice «cliente Club», nunca «socio» ni «carnet». El detalle, en el historial.
 - **Sorteo**: el anteúltimo día hábil del mes a las 11 h, en vivo por Instagram; siempre «Sin obligación de compra. Bases en el local». Cada mes se cambian en `club.html` el premio, la fecha (con `data-hasta`) y `premio-del-mes.webp`.
 - **Mi cuenta y cocos**: reglas en el proyecto, `claude/mi-cuenta-y-cocos-21-12.md`. Diseño sobrio, una sola moneda; no volver a las cajas de colores.
-- **Lista escrita** (`lista.html`): el cliente pega su lista, el servidor la lee y pasa al carrito. Sin foto.
+- **Lista de materiales** (`lista.html` y el asistente, los dos con `lista.js`): escrita o en foto (la pidió de nuevo el 24/12). El servidor la lee, el cliente revisa y pasa al carrito. La opción de la foto aparece sola cuando el servidor avisa que la lee (`/c/modo`).
+
+## Asistente y WhatsApp flotante (24/12/2026)
+
+Jesús: «para atención primaria», «que no tenga información sensible». `asistente.js` contesta primero con respuestas fijas (`RESP`), después con el buscador de la web (mismos precios) y recién al final con `/c/asistente`, que solo conoce una hoja de información pública: nunca darle acceso a PalJet, clientes, chats, correos ni costos. Si no sabe, pasa al vendedor con la pregunta escrita. Los horarios de las fiestas están en `RESP` y en la hoja del servidor. En el celular el asistente va en la barra de abajo y WhatsApp flota; no están en `mi-cuenta` ni en `lista`.
 
 ## Campañas y promos
 
@@ -110,6 +114,6 @@ Piezas para imprimir, cada una cerrada y con su tamaño exacto; ahí sí van est
 
 ## Antes de dar algo por terminado
 
-1. Servidor local en el puerto 8811 y correr `.herramientas/pruebas/`: `qa_paginas.py` (15 páginas × 4 anchos: errores, imágenes, textos cortados), `qa_uso.py` y `qa_uso2.py` (buscador, todos los filtros, detalle, carrito, calculadora, fechas que vienen).
+1. Servidor local en el puerto 8811 y correr `.herramientas/pruebas/`: `qa_paginas.py` (15 páginas × 4 anchos: errores, imágenes, textos cortados), `qa_placas.py` (pasarela), `qa_asistente.py`, `qa_uso.py` y `qa_uso2.py` (buscador, todos los filtros, detalle, carrito, calculadora, fechas que vienen).
 2. Mirar con los ojos a 390, 980, 1440 y 2545 px (la pantalla de Jesús): las pruebas no ven lo feo.
 3. Después de publicar, repetir contra https://cdoncoco.com/.

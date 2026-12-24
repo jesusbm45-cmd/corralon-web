@@ -1,6 +1,5 @@
 /* lista.html (22/12/2026): la hoja del pedido sobre el salón; el resultado, como un presupuesto */
 .lis{background:var(--blanco)}
-.wa{display:none} /* tapaba el formulario; WhatsApp sigue en el menú y en el pie */
 .lis h1,.lis h2,.lis p{margin:0}
 .lis [hidden]{display:none!important}
 .lis__arriba{background:linear-gradient(rgba(20,20,20,.84),rgba(20,20,20,.84)),url(../img/fotos/hero-salon.webp) 50% 40%/cover var(--negro);color:var(--blanco)}
@@ -40,3 +39,7 @@
 .lis__regla{width:min(420px,100%);height:4px;background:#DDD6CA;overflow:hidden;margin-top:8px}
 .lis__regla::before{content:"";display:block;height:100%;background:var(--rojo);width:8%;animation:leer 18s cubic-bezier(.1,.7,.3,1) forwards}
 @keyframes leer{to{width:94%}}
+.lis__foto{display:grid;gap:10px;justify-items:start}
+.lis__subir{position:relative;cursor:pointer}
+.lis__subir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.lis__subir:focus-within{outline:3px solid var(--negro);outline-offset:3px}

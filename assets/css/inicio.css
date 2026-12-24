@@ -2,51 +2,62 @@
 
 /* ---------- portada: gris oscuro liso; la foto de cada lámina va ENTERA (Jesús, 24/12: «las imágenes están cortadas») ---------- */
 .portada{background:var(--carbon);color:var(--blanco);overflow:hidden}
-.portada__grilla{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:center;padding-block:22px}
-.portada__texto{display:grid;gap:20px;min-width:0}
-.portada__titulo{font-size:clamp(38px,3.7vw,54px);line-height:.92}
-.portada__titulo span{display:block}
+.portada__grilla{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding-block:18px 14px}
+.portada__texto{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;min-width:0}
+.portada__titulo{font-size:clamp(32px,2.9vw,42px);line-height:.95}
 .portada__texto .acciones{gap:10px}
 .portada__texto .btn{padding:10px 16px;letter-spacing:.04em}
 .portada .carrusel{display:block;position:relative;min-width:0;margin:0;padding:0;max-width:none}
-.laminas{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:4px;background:var(--negro)}
-.laminas::-webkit-scrollbar{display:none}
+/* pasarela: las placas van una sobre otra y se funden; ocupa todo el ancho */
+.laminas{display:grid;border-radius:4px;overflow:hidden;background:var(--negro);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .laminas:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px}
-.lam{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(250px,18.6vw,300px);background:var(--negro);color:var(--blanco);overflow:hidden}
+.lam{grid-area:1/1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(330px,27vw,420px);background:var(--negro);color:var(--blanco);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.lam--ve{opacity:1;visibility:visible;transition:opacity .6s ease;z-index:1}
+.lam__texto>*{transform:translateX(26px);opacity:0;transition:transform .5s ease,opacity .5s ease}
+.lam--ve .lam__texto>*{transform:none;opacity:1;transition-delay:.18s}
+.lam--ve .lam__texto>*:nth-child(2){transition-delay:.26s}
+.lam--ve .lam__texto>*:nth-child(n+3){transition-delay:.34s}
+@media (prefers-reduced-motion:reduce){.lam,.lam__texto>*{transition:none!important;transform:none}}
+.lam--verde{background:#17602D}
 .lam--rojo{background:var(--rojo)}
 .lam__foto{display:block;height:100%;min-width:0}
 .lam__foto img{display:block;height:100%;width:auto;max-width:none}
-.lam__texto{display:grid;align-content:center;justify-items:start;gap:9px;min-width:0;padding:12px 72px 12px clamp(18px,2vw,32px)}
-.lam__titulo{font-size:clamp(26px,2.2vw,36px);line-height:.96}
-.lam__baja{font-size:15px;line-height:1.36;font-weight:600}
+.lam__texto{display:grid;align-content:center;justify-items:start;gap:clamp(9px,1vw,16px);min-width:0;padding:12px clamp(18px,2.4vw,40px)}
+.lam__titulo{font-size:clamp(36px,3.3vw,56px);line-height:.93}
+.lam__baja{font-size:clamp(16px,1.25vw,19px);line-height:1.4;font-weight:600}
 .lam .btn{margin-top:3px;white-space:nowrap}
-.lam .nav-marca{--nm:clamp(30px,2.5vw,44px)}
+.lam .nav-marca{--nm:clamp(38px,3.6vw,60px)}
 .lam .nav-marca__a{color:var(--amarillo)}
 /* horarios de las fiestas */
 .lam--fiestas{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:var(--negro)}
 .dias{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:center;padding:18px 0 18px 20px}
-.dias li{display:grid;gap:4px;align-content:center;justify-items:center;text-align:center;min-height:150px;padding:12px 6px;background:var(--blanco);color:var(--negro);border-radius:4px;font-size:13px;font-weight:600;line-height:1.3}
-.dias .d{font-size:clamp(28px,2.4vw,40px);line-height:.9}
+.dias li{display:grid;gap:4px;align-content:center;justify-items:center;text-align:center;min-height:clamp(150px,15vw,230px);padding:12px 6px;background:var(--blanco);color:var(--negro);border-radius:4px;font-size:clamp(13px,1.1vw,16px);font-weight:600;line-height:1.3}
+.dias .d{font-size:clamp(28px,3.1vw,52px);line-height:.9}
 .dias .lab{font-size:14px;letter-spacing:.06em}
 .dias .dias__no{background:var(--carbon);color:var(--blanco)}
 /* todas las promos con tarjeta, en una lámina */
 .lam--pagos{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
-.pagos{display:grid;gap:5px;align-content:center;padding:10px 0 10px 16px}
+.pagos{display:grid;gap:clamp(5px,.7vw,10px);align-content:center;padding:10px 0 10px 16px}
 .pagos li{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:14px;padding:4px 14px 4px 5px;background:var(--carbon);border-radius:4px}
-.pagos__logos{display:flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:5px 8px;background:var(--blanco);border-radius:3px}
+.pagos__logos{display:flex;align-items:center;justify-content:center;gap:10px;height:clamp(42px,4.2vw,62px);padding:5px 8px;background:var(--blanco);border-radius:3px}
 .pagos__logos img{max-width:100%;max-height:100%;width:auto;min-width:0;object-fit:contain}
 .pagos__logos img:nth-last-child(2),.pagos__logos img:nth-last-child(2)+img{max-width:48%}
-.pagos__plan{font:900 22px/1 var(--display);text-transform:uppercase}
+.pagos__plan{font:900 clamp(22px,2vw,30px)/1 var(--display);text-transform:uppercase}
 .pagos__plan b{color:var(--amarillo);font-weight:900}
 .pagos__dias{font-size:13px;margin-top:3px}
-/* controles: abajo a la derecha, sin tapar la foto ni el texto */
-.carrusel__pie{position:absolute;right:12px;bottom:12px;z-index:3;margin:0}
-/* las flechas van una arriba de la otra, en su propia columna: nunca tapan el texto ni el botón (24/12) */
-@media (min-width:761px){.carrusel__pie>div{display:grid;gap:8px}}
-.carrusel__controles{display:flex;align-items:center;gap:6px}
-.carrusel__contador{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.carrusel__btn{width:44px;height:44px;border:1.5px solid rgba(255,255,255,.55);border-radius:4px;background:var(--negro);color:var(--blanco);font:700 18px/1 var(--texto);cursor:pointer}
-.carrusel__btn:hover{background:var(--blanco);color:var(--negro)}
+/* pestañas de la pasarela: la de la placa que se ve se va llenando */
+.pasos-carrusel{display:flex;gap:10px;align-items:stretch;margin-top:4px}
+.paso-carrusel{flex:1;display:grid;gap:7px;align-content:center;min-width:0;min-height:44px;padding:0;border:0;background:none;color:#CFC9BE;font:700 16px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-align:left;cursor:pointer}
+.paso-carrusel:hover,.paso-carrusel[aria-current="true"]{color:var(--blanco)}
+.paso-carrusel:focus-visible,.pausa-carrusel:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+.paso-carrusel__barra{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.24);overflow:hidden}
+.paso-carrusel__barra::after{content:"";position:absolute;inset:0;background:var(--amarillo);transform:scaleX(0);transform-origin:left}
+.paso-carrusel--va .paso-carrusel__barra::after{animation:llenar 6s linear forwards paused}
+.carrusel--anda .paso-carrusel--va .paso-carrusel__barra::after{animation-play-state:running}
+@keyframes llenar{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.paso-carrusel--va .paso-carrusel__barra::after{animation:none;transform:none}}
+.pausa-carrusel{flex:none;min-width:58px;min-height:44px;padding:0 4px;border:0;background:none;color:#CFC9BE;font:600 13px/1 var(--texto);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pausa-carrusel:hover{color:var(--blanco)}
 
 /* ---------- productos: 8 tarjetas (4 por fila), 9 en tablet, 10 en pantallas muy anchas ---------- */
 .ini--productos{padding-top:clamp(24px,2.4vw,36px)}
@@ -87,9 +98,14 @@
 /* ---------- promos con tarjeta ---------- */
 .promos--cortas{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:16px}
 .promos--cortas .promo{border:1px solid var(--junta);border-radius:4px;background:var(--negro)}
-.promos--cortas .promo__logos{min-height:64px;padding:10px 16px}
-.promos--cortas .promo__logos img{height:28px}
-.promos--cortas .promo__logos img[src*="hipotecario"]{height:40px}
+.promos--cortas .promo{border:0}
+/* franja con el color de cada marca (Jesús, 24/12); el logo oficial va en su placa blanca, sin recolorear */
+.promos--cortas .promo__logos{min-height:72px;padding:12px 16px;gap:8px;background:#45413C}
+.promos--cortas .promo__logos--hipotecario{background:#F07D1A}
+.promos--cortas .promo__logos--visa{background:#1A1F71}
+.promos--cortas .promo__logos--mercadopago{background:#009EE3}
+.promos--cortas .promo__logos img{height:48px;padding:10px 12px;background:var(--blanco);border-radius:4px;object-fit:contain}
+.promos--cortas .promo__logos img[src*="hipotecario"]{height:48px;padding:5px 12px}
 .promos--cortas .promo__cuerpo{padding:18px 18px 18px;gap:8px;background:var(--negro);color:var(--blanco)}
 .promos--cortas .promo__cuerpo::before{content:none}
 .promos--cortas .promo__dias{margin-top:0;padding:0;background:none;color:var(--blanco);letter-spacing:.06em}
@@ -130,6 +146,7 @@
 .trio__caja{background:var(--blanco);padding:24px;border-radius:4px;display:grid;gap:12px;align-content:space-between;justify-items:start}
 .trio__caja p{font-size:15px;line-height:1.5}
 .trio__caja--negro{background:var(--negro);color:var(--blanco)}
+.trio__caja--rojo{background:var(--rojo);color:var(--blanco)}
 .trio__titulo{font-size:32px;line-height:.95}
 .trio__club{width:150px;height:auto}
 .trio__caja .trio__nota{display:flex;align-items:center;gap:14px}
@@ -149,11 +166,10 @@
 .visita__datos dd{font-weight:600}
 
 @media (max-width:1180px){
-  .portada__grilla{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:16px 20px}
-  .portada__texto{grid-template-columns:minmax(0,1fr) auto;align-items:center}
-  .portada__titulo{font-size:36px}
-  .portada__titulo span{display:inline}
-  .lam{height:250px}
+  .lam{height:max(240px,29vw)}
+  .lam__titulo{font-size:clamp(25px,3.4vw,40px)}
+  .lam__baja{font-size:15px}
+  .lam .nav-marca{--nm:clamp(30px,3.6vw,44px)}
   .pagos li{grid-template-columns:104px minmax(0,1fr)}
   .marcas-fila{grid-template-columns:repeat(7,minmax(0,1fr))}
   .promos--cortas{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -161,21 +177,20 @@
 @media (max-width:960px){
   .comprar,.navi__grilla,.zona{grid-template-columns:minmax(0,1fr)}
 }
-@media (min-width:761px) and (max-width:960px){   /* tableta: se pasa con el dedo */
-  .carrusel__pie{display:none}
-  .lam__texto{padding-right:18px}
-}
 @media (max-width:760px){
   .calcu__frase{line-height:1.8}
   .calcu__medida{min-width:2.6ch;padding:9px .25em 7px;text-align:center}      /* se toca con el dedo */
   .portada__texto .acciones{display:none}      /* en el celular están en la barra de abajo y en el menú */
   .portada__titulo{font-size:27px;line-height:1}
-  .portada__grilla{padding-block:14px 16px;gap:12px}
+  .portada__grilla{padding-block:14px 8px;gap:12px}
+  .portada__texto{grid-template-columns:minmax(0,1fr)}
+  .paso-carrusel__txt{display:none}
+  .pasos-carrusel{gap:6px}
   .lam,.lam--fiestas,.lam--pagos{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:auto}
   .lam__foto{height:auto}
   .lam__foto img{width:100%;height:auto}
-  .lam__texto{padding:14px 16px 18px;gap:8px;align-content:start}
-  .lam__titulo{font-size:25px}
+  .lam__texto{padding:16px 16px 20px;gap:9px;align-content:center}
+  .lam__titulo{font-size:29px}
   .lam .nav-marca{--nm:36px}
   .lam .btn{min-height:44px;padding:8px 16px;font-size:16px}
   .dias{padding:14px 14px 0;gap:6px}
@@ -183,8 +198,6 @@
   .dias .d{font-size:27px}
   .pagos{padding:14px 14px 0}
   .pagos__plan{font-size:20px}
-  .carrusel__pie{right:8px;bottom:8px}
-  .carrusel__btn{width:44px;height:40px}
   .marcas-fila{display:flex;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
   .marcas-fila a{flex:0 0 104px}
   .trio,.visita{grid-template-columns:minmax(0,1fr)}

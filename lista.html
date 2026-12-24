@@ -19,12 +19,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224k">
-  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224k">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224k">
-  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224k">
-  <link rel="stylesheet" href="assets/css/lista.css?v=20261224k">
-    <script src="assets/js/medicion.js?v=20261224k" defer></script>
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224l">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224l">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224l">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224l">
+  <link rel="stylesheet" href="assets/css/lista.css?v=20261224l">
+    <script src="assets/js/medicion.js?v=20261224l" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -41,7 +41,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="index.html" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122419 assets/js/mostrador-productos.js?v=2026122419 assets/js/completo-productos.js?v=2026122419 assets/js/catalogo.js?v=20261224k">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122419 assets/js/mostrador-productos.js?v=2026122419 assets/js/completo-productos.js?v=2026122419 assets/js/catalogo.js?v=20261224l">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -73,6 +73,7 @@
         <form class="lis__form" data-lista-form>
           <label class="lis__o" for="lista-texto">Tu lista, un material por renglón</label>
           <textarea id="lista-texto" rows="8" maxlength="4000" placeholder="10 bolsas de cemento&#10;6 hierros del 8&#10;1 malla sima 15 x 15"></textarea>
+          <div class="lis__foto" data-lista-foto hidden><label class="btn btn--linea lis__subir">Subir una foto de la lista<input type="file" accept="image/*" data-lista-img></label><p class="lis__nota">Que se lea bien, sin sombras y con todos los renglones. La usamos solo para leer la lista: no la guardamos.</p></div>
           <p class="lis__err" role="alert" data-lista-err hidden></p>
           <button class="btn btn--rojo" type="submit">Armar mi pedido</button>
           <p class="lis__nota">La lee una inteligencia artificial de Anthropic y puede equivocarse. Antes de mandar el pedido, lo revisás vos.</p>
@@ -129,19 +130,19 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224k" defer></script>
-<script src="assets/js/capas.js?v=20261224k" defer></script>
-<script src="assets/js/navidad.js?v=20261224k" defer></script>
-<script src="assets/js/v3.js?v=20261224k" defer></script>
+<script src="assets/js/vigencia.js?v=20261224l" defer></script>
+<script src="assets/js/capas.js?v=20261224l" defer></script>
+<script src="assets/js/navidad.js?v=20261224l" defer></script>
+<script src="assets/js/v3.js?v=20261224l" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122419" defer></script>
 <script src="assets/js/mostrador-productos.js?v=2026122419" defer></script>
 <script src="assets/js/completo-productos.js?v=2026122419" defer></script>
-<script src="assets/js/catalogo.js?v=20261224k" defer></script>
-<script src="assets/js/fletes-zonas.js?v=20261224k" defer></script>
-<script src="assets/js/pedido-datos.js?v=20261224k" defer></script>
-<script src="assets/js/ubicacion.js?v=20261224k" defer></script>
-<script src="assets/js/carrito.js?v=20261224k" defer></script>
-<script src="assets/js/lista.js?v=20261224k" defer></script>
-<script src="assets/js/buscador.js?v=20261224k" defer></script>
+<script src="assets/js/catalogo.js?v=20261224l" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224l" defer></script>
+<script src="assets/js/pedido-datos.js?v=20261224l" defer></script>
+<script src="assets/js/ubicacion.js?v=20261224l" defer></script>
+<script src="assets/js/carrito.js?v=20261224l" defer></script>
+<script src="assets/js/lista.js?v=20261224l" defer></script>
+<script src="assets/js/buscador.js?v=20261224l" defer></script>
 </body>
 </html>
