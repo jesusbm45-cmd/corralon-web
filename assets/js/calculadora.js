@@ -466,14 +466,14 @@
     (r.avisos || []).forEach(function (x) { res.appendChild(crear('p', 'calc__aviso', x)); });
     var ac = crear('div', 'calc__acciones');
     if (faltan) {
-      var a = crear('a', 'btn btn--rojo', 'Pedir precio por WhatsApp');
+      var a = crear('a', 'btn btn--linea', 'Pedir precio por WhatsApp');
       a.href = 'https://wa.me/' + numeroWA() + '?text=' + encodeURIComponent('Hola Don Coco, calculé en la web «' + t.nombre + '» (' + o[0] + ')' + (r.sup ? ' para ' + num(r.sup, 2) + ' m²' : '') + '. Quiero precio de:\n' +
         lineas.map(function (l) { return '- ' + (l.texto || l.cant + ' × ' + l.nom + ', cód. ' + l.codigo); }).join('\n'));
       a.target = '_blank'; a.rel = 'noopener';
       ac.appendChild(a);
     }
     if (CAR) {
-      var b = crear('button', 'btn ' + (faltan ? 'btn--linea' : 'btn--rojo'), 'Agregar todo al carrito');
+      var b = crear('button', 'btn btn--rojo', 'Agregar todo al carrito');   // primero el carrito: ahí se completan la entrega y los datos
       b.type = 'button';
       b.addEventListener('click', function () {
         lineas.forEach(function (l) {
@@ -481,7 +481,7 @@
           else CAR.agregar({ codigo: l.texto ? l.codigo + '-' + l.texto : l.codigo, nombre: l.nom, precio: 0 }, l.cant);
         });
       });
-      ac.appendChild(b);
+      ac.insertBefore(b, ac.firstChild);
     }
     res.appendChild(ac);
     res.appendChild(crear('p', 'calc__nota', 'Es una estimación. Antes de comprar, tu asesor revisa las medidas y el stock con vos.' + (r.fuente ? ' Datos: ' + r.fuente + '.' : '')));
