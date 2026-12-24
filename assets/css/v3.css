@@ -793,12 +793,13 @@ ul,ol{padding:0;list-style:none}
 .calcu__titulo{font-size:clamp(38px,5vw,72px);line-height:1}
 .calcu__bajada{font-size:clamp(17px,1.4vw,21px);line-height:1.45;margin-top:12px}
 .calcu__grilla{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.calcu__item{display:flex;flex-direction:column;align-items:center;gap:12px;height:100%;padding:20px 10px 18px;background:var(--blanco);border-radius:8px;color:var(--negro);text-decoration:none;text-align:center;font:800 clamp(18px,1.6vw,24px)/1.05 var(--display);text-transform:uppercase;transition:background .15s,color .15s}
-.calcu__item img{width:clamp(64px,7vw,104px);height:auto}
+.calcu__item{display:flex;flex-direction:column;height:100%;background:var(--blanco);border-radius:8px;overflow:hidden;color:var(--negro);text-decoration:none;text-align:center;font:800 clamp(18px,1.5vw,22px)/1.05 var(--display);text-transform:uppercase;transition:background .15s,color .15s}
+.calcu__item img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.calcu__item span{flex:1;display:flex;align-items:center;justify-content:center;padding:12px 8px;min-height:62px;box-sizing:border-box}
 .calcu__item:hover{background:var(--negro);color:var(--blanco)}
 .calcu__item:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
 @media (max-width:1000px){.calcu__grilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:620px){.calcu__grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.calcu__item{padding:12px 4px;font-size:15px;gap:8px}.calcu__item img{width:56px}.calcu__cabeza .btn{width:100%}}
+@media (max-width:620px){.calcu__grilla{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.calcu__item{font-size:15px}.calcu__item span{padding:8px 4px;min-height:52px}.calcu__cabeza .btn{width:100%}}
 .calcu-precios{margin-top:18px}
 /* Menú de 9 enlaces desde el 27/12 (se suma «Calculadora»): cada nombre en un solo renglón */
 @media (min-width:1181px){.nav>a{white-space:nowrap}}

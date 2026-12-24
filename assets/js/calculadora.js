@@ -151,7 +151,7 @@
         var m2 = v.largo * v.ancho, tot = m2 ? m2 + 2 * (v.largo + v.ancho) * v.sube / 100 : 0, n = techoN(tot / 9);
         return { sup: tot, cant: n + (n === 1 ? ' rollo' : ' rollos'), nota: 'Cada rollo es de 1 × 10 m y cubre 9 m² con el solape de 10 cm. La superficie ya suma la babeta de todo el borde.', lineas: n ? [art(o[1], n, o[2])] : [] };
       } },
-    { id: 'seco', nombre: 'Placa de yeso', img: 'rubros/construccion-seco', rotulo: 'Qué vas a hacer',
+    { id: 'seco', nombre: 'Placa de yeso', img: 'calc/seco', rotulo: 'Qué vas a hacer',
       campos: function (o) {
         return o[1] === 'cielo' ? [LARGO, ANCHO, { id: 'baja', lab: 'Cuánto baja (cm)', def: 30, paso: '1', ayuda: 'Del techo al cielorraso' }] :
           [LARGO, ALTO, ABERTURAS, elegir('placa', 'Placa', [['std', 'Común de 12,5 mm'], ['rh', 'Verde RH, para baño y cocina']])];
@@ -179,7 +179,7 @@
         l.push(art('CCP006', techoN(m2 * cinta / 75), 'Cinta de papel × 75 m', cinta + ' m por m²'), granel('fijaciones', 'Fijaciones con taco de 8 mm: ' + techoN(m2 * fij), fij + ' por m²'));
         return { sup: m2, cant: pl + (pl === 1 ? ' placa' : ' placas'), nota: 'Placas de 1,20 × 2,40 m, más 5 % de cortes. No incluye aislante ni refuerzos para puertas o muebles colgados.', lineas: l, fuente: 'Durlock: consumo por m² de su guía de instalación' };
       } },
-    { id: 'ceramicos', nombre: 'Cerámicos y porcellanato', img: 'rubros/ceramicos', rotulo: 'Pieza',
+    { id: 'ceramicos', nombre: 'Cerámicos y porcellanato', img: 'calc/ceramicos', rotulo: 'Pieza',
       campos: [c(LARGO, 4), c(ANCHO, 3), { id: 'resta', lab: 'Restá (m²)', def: 0, ayuda: 'Lo que no se cubre' }, { id: 'junta', lab: 'Junta (mm)', paso: '1', deOpcion: 6 }],
       opciones: [
         // [nombre, lado a, lado b (cm), código, pegamento, kg por m², junta sugerida, llana]
@@ -192,7 +192,7 @@
           lineas: m2 ? [granel('piso', o[0] + ': ' + num(dec(t), 1) + ' m²', 'Elegí el modelo con tu asesor'), art(o[3], bolsas25(m2 * o[5]), o[4], o[5] + ' kg por m², ' + o[7]), granel('pastina', 'Pastina de 2 kg: ' + Math.max(1, techoN(pas / 2)), num(dec(pas), 1) + ' kg. Elegí el color')] : [],
           fuente: 'Weber: consumo de pegamento por llana y de pastina por junta' };
       } },
-    { id: 'pintura', nombre: 'Pintura y revestimiento', img: 'rubros/pintureria', rotulo: 'Producto',
+    { id: 'pintura', nombre: 'Pintura y revestimiento', img: 'calc/pintura', rotulo: 'Producto',
       campos: [LARGO, ALTO, ABERTURAS, { id: 'manos', lab: 'Manos', def: 2, paso: '1', ayuda: 'Solo en los que rinden «por mano»' }],
       opciones: [
         // [nombre, familia (códigos), rendimiento, unidad, por mano?]
@@ -249,7 +249,7 @@
   TIPOS.forEach(function (t) {
     var b = crear('button', 'calc__tipo');
     b.type = 'button';
-    var im = document.createElement('img'); im.src = 'assets/img/' + t.img + '.svg'; im.alt = ''; im.width = 64; im.height = 64;
+    var im = document.createElement('img'); im.src = 'assets/img/' + t.img + '.webp'; im.alt = ''; im.width = 640; im.height = 480;
     b.appendChild(im); b.appendChild(crear('span', null, t.nombre));
     b.addEventListener('click', function () { elegirTipo(t, true); });
     t.boton = b; tabs.appendChild(b);
