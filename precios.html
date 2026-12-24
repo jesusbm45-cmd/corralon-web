@@ -81,8 +81,11 @@
 
       <div class="bc-panel" id="marca-panel" role="tabpanel" aria-labelledby="titulo-marca">
         <div class="bc-panel__cabeza">
-          <h2 class="d bc-panel__titulo" id="titulo-marca" data-bc-titulo>Oportunidades</h2>
-          <p class="bc-panel__cuenta"><span data-bc-subtitulo></span><span aria-live="polite" data-bc-contador></span> <button class="bc-quitar" type="button" data-bc-quitar hidden>Quitar la búsqueda</button></p>
+          <div class="bc-panel__txt">
+            <h2 class="d bc-panel__titulo" id="titulo-marca" data-bc-titulo>Oportunidades</h2>
+            <p class="bc-panel__cuenta"><span class="bc-panel__menos" data-bc-menos hidden></span><span data-bc-subtitulo></span><span aria-live="polite" data-bc-contador></span> <button class="bc-quitar" type="button" data-bc-quitar hidden>Quitar la búsqueda</button></p>
+          </div>
+          <img class="bc-panel__foto" src="assets/img/calc/ladrillones.webp" alt="" width="240" height="190" data-bc-foto hidden>
         </div>
         <!-- la búsqueda se escribe en el encabezado (buscador.js); este campo guarda el texto que se está filtrando -->
         <input type="hidden" data-bc-buscar>

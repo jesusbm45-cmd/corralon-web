@@ -918,3 +918,10 @@ body:has(.busca--abierta) .wa,body:has(.busca--abierta) .carrito-flot{visibility
 .ini__titulo{font-size:clamp(32px,3.1vw,46px);line-height:.95}
 .ini__nota{font-size:14px;font-weight:600}
 .ini__link{font-weight:700;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+/* cuotas con el logo de Mercado Pago (tarjetas del inicio y filas del catálogo) */
+.cuotas-mp{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;font-size:14px;font-weight:700}
+.cuotas-mp img{height:20px;width:auto;display:block}
+/* la barra roja delante de cada título, como el canto de un cartel */
+.ini__titulo{position:relative;padding-left:20px}
+.ini__titulo::before{content:"";position:absolute;left:0;top:.02em;bottom:.12em;width:9px;background:var(--rojo)}
+.ini--rojo .ini__titulo::before,.ini--contacto .ini__titulo::before{background:var(--amarillo)}

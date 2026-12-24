@@ -17,7 +17,7 @@
 
   // Rubros del catálogo: los de la vidriera del inicio y de PalJet, armados con los grupos de black-coco-productos.js
   // (la lista está en catalogo.js: la usa también el buscador del encabezado)
-  var RUBROS = window.DONCOCO_CATALOGO.RUBROS.map(function (r) { return { id: r.id, nombre: r.nombre, grupos: r.grupos.slice() }; });
+  var RUBROS = window.DONCOCO_CATALOGO.RUBROS.map(function (r) { return { id: r.id, nombre: r.nombre, foto: r.foto, grupos: r.grupos.slice() }; });
 
   var vigente = window.DONCOCO_VIGENTE || function () { return true; };
   var NAV = window.DONCOCO_NAVIDAD || null;
@@ -159,7 +159,13 @@
       caja.appendChild(antes);
     }
     caja.appendChild(crear('p', 'd precio', pesos(contado(p))));
-    if (corto) { caja.appendChild(crear('p', 'precio__cuotas', '6 cuotas de ' + pesos(cuota(p, CUOTAS[1])))); return caja; }
+    if (corto) {
+      if (esPromo(p) && p.contado_normal > contado(p)) caja.appendChild(crear('p', 'precio__ahorro', 'Ahorrás ' + pesos(Math.round(p.contado_normal) - Math.round(contado(p)))));
+      var c6 = crear('p', 'precio__cuotas cuotas-mp'), l6 = document.createElement('img');
+      l6.src = 'assets/img/pagos/mercado-pago.png'; l6.alt = 'Mercado Pago'; l6.width = 276; l6.height = 71; l6.loading = 'lazy';
+      c6.appendChild(l6); c6.appendChild(crear('span', null, '6 cuotas de ' + pesos(cuota(p, CUOTAS[1])))); caja.appendChild(c6);
+      return caja;
+    }
     var cuotas = crear('p', 'precio__cuotas');
     var mpLab = crear('span', 'precio__cuotas-lab precio__cuotas-lab--mp'); var mpImg = document.createElement('img'); mpImg.src = 'assets/img/pagos/mercado-pago.png'; mpImg.alt = 'Con Mercado Pago'; mpImg.width = 276; mpImg.height = 71; mpImg.loading = 'lazy'; mpLab.appendChild(mpImg); cuotas.appendChild(mpLab);
     CUOTAS.forEach(function (c) { cuotas.appendChild(crear('span', 'precio__cuota', c[0] + ' cuotas de ' + pesos(cuota(p, c)))); });
@@ -611,6 +617,7 @@
 
     if (indice) {
       indice.textContent = '';
+      indice.appendChild(crear('p', 'bc-indice__tit', 'Familias'));
       r.indice.forEach(function (x) {
         var a = crear('button', '', x.nombre); a.type = 'button';
         a.setAttribute('data-id', x.id);
@@ -683,9 +690,16 @@
     if (pestanas) pestanas.classList.toggle('marcas--buscando', buscando);
     if (caja) caja.hidden = buscando;
     if (titulo) titulo.textContent = q ? 'Resultados de «' + q + '»' : soloMarca ? soloMarca.nombre : actual.nombre;
+    var foto = document.querySelector('[data-bc-foto]'), menos = document.querySelector('[data-bc-menos]');
+    if (foto) { foto.hidden = buscando || !actual.foto; if (!foto.hidden) foto.src = actual.foto; }
+    if (menos) {   // cuánto menos lleva el rubro: solo si alcanza a buena parte de sus artículos
+      var nav = modo === 'navidad' ? actual.productos.filter(function (p) { return p._nav != null && !opor(p); }).length : 0, op = actual.productos.filter(opor).length, tot = actual.productos.length;
+      menos.textContent = op === tot ? '25% menos sobre lista' : nav >= tot * 0.25 ? (nav === tot ? '23% menos' : 'Hasta 23% menos') : op >= tot * 0.25 ? 'Hasta 25% menos' : '';
+      menos.hidden = buscando || !menos.textContent;
+    }
     if (subtitulo) subtitulo.textContent = buscando ? '' : cantidad(actual.productos.length);
     if (quitar) { quitar.hidden = !buscando; quitar.textContent = q ? 'Quitar la búsqueda' : 'Ver todos los rubros'; }
-    if (indice) { indice.hidden = buscando; Array.prototype.forEach.call(indice.children, function (a) { a.setAttribute('aria-pressed', a.getAttribute('data-id') === familiaF ? 'true' : 'false'); }); }
+    if (indice) { indice.hidden = buscando; Array.prototype.forEach.call(indice.querySelectorAll('button'), function (a) { a.setAttribute('aria-pressed', a.getAttribute('data-id') === familiaF ? 'true' : 'false'); }); }
     if (contador) {
       contador.textContent = buscando
         ? (total ? cantidad(total) : 'No encontramos ese artículo en la web. Probá con otra palabra o preguntanos por WhatsApp.')
@@ -739,6 +753,8 @@
       b.setAttribute('role', 'tab');
       b.setAttribute('data-rubro', r.id);
       b.setAttribute('aria-controls', 'marca-panel');
+      if (r.foto) { var fr = document.createElement('img'); fr.src = r.foto; fr.alt = ''; fr.width = 96; fr.height = 76; fr.className = 'marca__foto'; b.appendChild(fr); }
+      else { b.classList.add('marca--menos'); b.appendChild(crear('span', 'd marca__menos', r.id === 'oportunidades' ? '25%' : r.id === 'precio-de-navidad' ? '23%' : '$')); }
       b.appendChild(crear('span', 'd marca__nombre', r.nombre));
       b.addEventListener('click', function () {
         irRubro(r.id);

@@ -38,7 +38,11 @@
 .hero--corto .carrusel__contador{display:none}
 
 /* productos: tarjeta única (foto, marca, nombre, un precio, 6 cuotas, un botón) */
-.ini--productos{padding-top:22px}
+.ini--productos{padding-top:24px;background:linear-gradient(var(--amarillo) 0 330px,var(--crema) 330px)}
+.ini--productos .vidriera-rubros__tab{background:var(--blanco);border-color:var(--blanco)}
+.ini--productos .vidriera-rubros__tab:hover{border-color:var(--negro)}
+.ini--productos .vidriera-rubros__tab[aria-selected="true"]{background:var(--negro);border-color:var(--negro);color:var(--amarillo)}
+.tarj__ahorro{font:800 17px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--rojo)}
 .ini--productos .ini__cabeza{margin-bottom:12px}
 .ini--productos .vidriera-rubros{margin-bottom:14px;gap:6px}
 @media (min-width:1181px){.ini--productos .vidriera-rubros{flex-wrap:nowrap;justify-content:space-between}.ini--productos .vidriera-rubros__tab{flex:1 1 auto;padding:10px 8px;letter-spacing:.02em;white-space:nowrap}}
@@ -59,21 +63,24 @@
 .tarj__antes{font-size:14px;line-height:1.2;color:#45413C}
 .tarj__num{font-size:36px;line-height:1;background:var(--amarillo);padding:4px 8px 1px}
 .tarj__cuotas{font-size:14px;font-weight:600}
-.tarj .tarj__btn{width:100%;margin-top:10px;background:var(--negro);border-color:var(--negro);color:var(--blanco)}
-.tarj .tarj__btn:hover{background:var(--rojo);border-color:var(--rojo)}
+.tarj .tarj__btn{width:100%;margin-top:10px;background:var(--rojo);border-color:var(--rojo);color:var(--blanco)}
+.tarj .tarj__btn:hover{background:var(--negro);border-color:var(--negro)}
 .vidriera__ver{margin-top:18px}
 
-/* rubros con foto */
+/* rubros con foto: la foto en blanco y el nombre en su banda amarilla, como un cartel de góndola */
 .rubs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
-.rub{display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;padding:10px 6px 12px;text-decoration:none;text-align:center;border:1px solid #E4DED2;border-radius:4px;transition:border-color .15s}
-.rub img{width:100%;max-width:112px;aspect-ratio:1/.8;object-fit:contain}
-.rub span{font:800 18px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;margin-block:auto}
-.rub:hover{border-color:var(--rojo);color:var(--rojo)}
-.rub--texto{background:var(--crema);border-color:var(--crema);justify-content:center}
-.rub--texto span{font-size:22px;line-height:1}
-.rub--texto:hover{color:var(--negro);border-color:var(--negro)}
-.rub--todo{background:var(--negro);border-color:var(--negro);color:var(--blanco)}
-.rub--todo:hover{color:var(--amarillo)}
+.rub{position:relative;display:grid;grid-template-rows:minmax(0,1fr) 58px;height:100%;text-decoration:none;text-align:center;background:var(--blanco);border:2px solid var(--amarillo);border-radius:4px;overflow:hidden;transition:border-color .15s,transform .15s}
+.rub img{width:100%;aspect-ratio:1/.82;object-fit:contain;padding:12px 12px 8px;transition:transform .2s}
+.rub span{display:grid;place-items:center;padding:4px 6px 2px;background:var(--amarillo);font:800 18px/1 var(--display);text-transform:uppercase;letter-spacing:.01em;text-wrap:balance;transition:background .15s,color .15s}
+.rub:hover{border-color:var(--rojo);transform:translateY(-3px)}
+.rub:hover span{background:var(--rojo);color:var(--blanco)}
+.rub:hover img{transform:scale(1.06)}
+.rub__menos{position:absolute;left:0;top:8px;z-index:1;background:var(--verde-nav,#1F7A3A);color:var(--blanco);font:800 14px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:5px 8px 4px}
+.rub--opor{background:var(--rojo);border-color:var(--rojo);color:var(--blanco)}
+.rub--opor strong{display:grid;align-content:center;font-size:62px;line-height:.8;color:var(--amarillo)}
+.rub--opor strong::after{content:"menos";font-size:22px;line-height:1;margin-top:6px;color:var(--blanco)}
+.rub--opor span{background:var(--negro);color:var(--amarillo)}
+.ini__links{display:flex;gap:4px 24px;flex-wrap:wrap}
 .marcas-fila{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin-top:16px}
 .marcas-fila a{display:grid;place-items:center;height:48px;padding:8px;background:var(--negro);color:var(--blanco);text-decoration:none;font:800 16px/1 var(--display);text-transform:uppercase;border-radius:3px}
 .marcas-fila img{max-width:100%;max-height:24px;width:auto;object-fit:contain}
@@ -94,7 +101,9 @@
 .calcu__op{margin-top:10px}
 
 /* promos con tarjeta en una fila */
-.promos--cortas{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.promos--cortas{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:14px}
+.promo--tabla .promo__tabla{grid-template-columns:1fr 1fr;gap:0 20px}
+.promos--cortas .promo--tabla .promo__plan br{display:none}
 .promos--cortas .promo{border:1px solid #E4DED2;border-radius:4px}
 .promos--cortas .promo__logos{min-height:60px;padding:10px 16px}
 .promos--cortas .promo__logos img{height:26px}
@@ -183,11 +192,12 @@
   .tarj__num{font-size:29px;padding:4px 6px 1px}
   .tarj__chip{font-size:15px}
   .rubs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .rub{grid-template-rows:minmax(0,1fr) 48px}
   .rub span{font-size:16px}
-  .rub--texto span{font-size:18px}
+  .rub__menos{font-size:12px;padding:4px 6px 3px;top:4px}
   .rubs li:last-child{grid-column:1/-1}
-  .rub--todo{padding:16px}
-  .rub img{max-width:84px}
+  .rubs li:last-child .rub{grid-template-columns:auto 1fr;grid-template-rows:64px}
+  .rub--opor strong{font-size:44px;padding-inline:20px;display:flex;align-items:center;gap:8px}
   .marcas-fila{display:flex;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}
   .marcas-fila a{flex:0 0 104px}
   .promos--cortas{grid-template-columns:none}
@@ -195,3 +205,7 @@
   .visita>img{height:160px}
   .visita__datos div{grid-template-columns:84px minmax(0,1fr)}
 }
+.calcu__titulo{position:relative;padding-left:20px}
+.calcu__titulo::before{content:"";position:absolute;left:0;top:.02em;bottom:.12em;width:9px;background:var(--rojo)}
+@media (max-width:620px){.ini__links{gap:0 20px}.tarj__num{font-size:30px}}
+.tarj__cuotas.cuotas-mp{flex-direction:column;align-items:flex-start}

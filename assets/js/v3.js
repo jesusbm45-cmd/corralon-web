@@ -70,7 +70,7 @@
       if (p.tabla) { // 11/12: la tabla completa del plan (ej. Mercado Pago de 1 a 12 cuotas, con el recargo de 9 y 12)
         var tb = crear('dl', 'promo__tabla');
         p.tabla.forEach(function (f) { var fila = crear('div', 'promo__fila' + (/más/.test(f[1]) ? ' promo__fila--rec' : '')); fila.appendChild(crear('dt', null, f[0])); fila.appendChild(crear('dd', null, f[1])); tb.appendChild(fila); });
-        cuerpo.appendChild(tb);
+        cuerpo.appendChild(tb); a.classList.add('promo--tabla');
       }
       a.appendChild(cuerpo);
       if (p.hasta) { var f = p.hasta.split('-'); cuerpo.appendChild(crear('p', 'lab promo__hasta', 'Hasta el ' + Number(f[2]) + '/' + Number(f[1]))); }
@@ -102,12 +102,17 @@
     img.src = o.img; img.alt = ''; img.width = 400; img.height = 400; img.loading = 'lazy';
     foto.appendChild(img); a.appendChild(foto);
     var c = crear('div', 'tarj__cuerpo');
-    c.appendChild(crear('p', 'tarj__marca', o.marca));
+    c.appendChild(crear('p', 'tarj__marca', /otras marcas/i.test(o.marca) ? '\u00a0' : o.marca));
     var h3 = crear('h3', 'tarj__nombre'), nl = crear('a', null, o.nombre + (o.detalle ? ' ' + o.detalle : '')); nl.href = o.ver; h3.appendChild(nl); c.appendChild(h3);
     var pr = crear('div', 'tarj__precio');
     if (o.antes && o.antes > o.precio) { var an = crear('p', 'tarj__antes'); an.appendChild(crear('span', 'visually-hidden', 'Antes ')); an.appendChild(crear('del', null, pesos(o.antes))); pr.appendChild(an); }
     pr.appendChild(crear('p', 'd tarj__num', pesos(o.precio)));
-    if (o.lista) pr.appendChild(crear('p', 'tarj__cuotas', '6 cuotas de ' + pesos(Math.ceil(o.lista * 0.948 / 6))));   // Mercado Pago, sobre el precio de lista
+    if (o.antes && o.antes > o.precio) pr.appendChild(crear('p', 'tarj__ahorro', 'Ahorrás ' + pesos(Math.round(o.antes) - Math.round(o.precio))));
+    if (o.lista) {   // Mercado Pago, sobre el precio de lista
+      var cu = crear('p', 'tarj__cuotas cuotas-mp'), mp = document.createElement('img');
+      mp.src = 'assets/img/pagos/mercado-pago.png'; mp.alt = 'Mercado Pago'; mp.width = 276; mp.height = 71; mp.loading = 'lazy';
+      cu.appendChild(mp); cu.appendChild(crear('span', null, '6 cuotas de ' + pesos(Math.ceil(o.lista * 0.948 / 6)))); pr.appendChild(cu);
+    }
     c.appendChild(pr);
     var CAR = window.DONCOCO_CARRITO, b;
     if (CAR) { b = CAR.boton(function () { return o.item; }, 'btn--negro tarj__btn'); b.setAttribute('aria-label', 'Agregar al carrito: ' + o.nombre + ' ' + o.marca); }
@@ -122,12 +127,15 @@
     // después los "destacado", después el resto con foto; los "A pedido" van al final.
     var RUBROS = [
       { id: 'oportunidades', nombre: 'Oportunidades', opor: true },
+      { id: 'obra', nombre: 'Obra gruesa', cat: 'obra-gruesa', grupos: ['cem', 'lad', 'bloq'] },
+      { id: 'hierros', nombre: 'Hierros y chapas', cat: 'hierros', grupos: ['hie', 'chap'] },
       { id: 'herramientas', nombre: 'Herramientas', cat: 'herramientas-electricas', marcas: ['jadever', 'lusqtoff', 'total'] },
+      { id: 'luz', nombre: 'Electricidad', cat: 'electricidad', grupos: ['luz'] },
       { id: 'griferias', nombre: 'Griferías', cat: 'griferias', marcas: ['mozart', 'peirano', 'fv'] },
       { id: 'sanitarios', nombre: 'Sanitarios', cat: 'sanitarios', marcas: ['roca', 'ferrum', 'mipileta', 'capea'] },
-      { id: 'pinturas', nombre: 'Pinturas y membranas', cat: 'pinturas', marcas: ['polacrin', 'casablanca', 'talento', 'megaflex'] },
-      { id: 'agua', nombre: 'Tanques y biodigestores', cat: 'agua', marcas: ['tinacos', 'mym'] },
-      { id: 'terminaciones', nombre: 'Puertas y cielorrasos', cat: 'aberturas', marcas: ['oblak', 'cielofacil'] }
+      { id: 'pinturas', nombre: 'Pinturas', cat: 'pinturas', marcas: ['polacrin', 'casablanca', 'talento', 'megaflex'] },
+      { id: 'agua', nombre: 'Tanques', cat: 'agua', marcas: ['tinacos', 'mym'] },
+      { id: 'terminaciones', nombre: 'Puertas', cat: 'aberturas', marcas: ['oblak', 'cielofacil'] }
     ];
     var POR_RUBRO = 10;
     var vigente = window.DONCOCO_VIGENTE || function () { return true; };
@@ -148,6 +156,18 @@
         BC.marcas.forEach(function (m) { if (!vigente(m.desde || null, null)) return; m.productos.forEach(function (p) { if (p.oportunidad && p.stock !== 0 && p.foto) todosO.push({ p: p, m: m }); }); });
         todosO.sort(function (a, b) { return a.p.oportunidad_orden - b.p.oportunidad_orden; });
         return todosO.filter(function (e) { var k = e.m.id + '|' + e.p.nombre; if (vistosO[k]) return false; vistosO[k] = 1; return true; }).slice(0, 10);
+      }
+      if (r.grupos) {
+        // Rubros de mostrador (24/12): por familia, alternando, con foto distinta y precio al día
+        var fams = [], porFam = {}, fotos = {}, salen = [];
+        BC.marcas.forEach(function (m) { m.productos.forEach(function (p) {
+          if (r.grupos.indexOf(p.grupo) < 0 || !p.foto || p.pedido || p.stock === 0 || !(p.contado_normal || p.contado)) return;
+          var f = p.sub || p.grupo; if (!porFam[f]) { porFam[f] = []; fams.push(f); } porFam[f].push({ p: p, m: m });
+        }); });
+        for (var v = 0; v < 40 && salen.length < POR_RUBRO; v++) fams.forEach(function (f) {
+          while (porFam[f].length && salen.length < POR_RUBRO) { var e = porFam[f].shift(); if (fotos[e.p.foto]) continue; fotos[e.p.foto] = 1; salen.push(e); break; }
+        });
+        return salen;
       }
       var colas = r.marcas.map(marcaBC).filter(function (m) { return m && vigente(m.desde || null, null); }).map(function (m) {
         return m.productos.filter(function (p) { return p.foto; }).slice().sort(function (x, y) { return orden(x) - orden(y); }).map(function (p) { return { p: p, m: m }; });

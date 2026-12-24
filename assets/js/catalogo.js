@@ -275,21 +275,21 @@
 
   // Rubros del catálogo (precios.html y buscador): cada uno junta varios grupos de los archivos de productos
   var RUBROS = [
-    { id: 'obra-gruesa', nombre: 'Obra gruesa', tambien: 'cemento ladrillo material', grupos: ['cem', 'lad', 'bloq'] },
-    { id: 'hierros', nombre: 'Hierros y chapas', tambien: 'techo perfil cano malla', grupos: ['hie', 'chap'] },
-    { id: 'en-seco', nombre: 'Construcción en seco', tambien: 'durlock', grupos: ['seco'] },
-    { id: 'herramientas-electricas', nombre: 'Herramientas eléctricas', grupos: ['inal', 'elec', 'bat', 'sold'] },
-    { id: 'herramientas-manuales', nombre: 'Herramientas manuales', grupos: ['man', 'caj'] },
-    { id: 'ferreteria', nombre: 'Ferretería', grupos: ['fer', 'cons', 'cand', 'hog'] },
-    { id: 'electricidad', nombre: 'Electricidad e iluminación', tambien: 'luz foco cable enchufe', grupos: ['luz'] },
-    { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
-    { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
-    { id: 'sanitarios', nombre: 'Sanitarios y baño', tambien: 'inodoro bacha', grupos: ['san', 'acb', 'bach', 'term'] },
-    { id: 'plomeria', nombre: 'Plomería y canaletas', tambien: 'agua cano termofusion desague', grupos: ['fus', 'des', 'can', 'rep', 'pluv'] },
-    { id: 'gas', nombre: 'Gas', grupos: ['gas'] },
-    { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
-    { id: 'agua', nombre: 'Tanques, bombas y agua', tambien: 'cisterna biodigestor bomba', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
-    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
+    { id: 'obra-gruesa', foto: 'assets/img/calc/ladrillones.webp', nombre: 'Obra gruesa', tambien: 'cemento ladrillo material', grupos: ['cem', 'lad', 'bloq'] },
+    { id: 'hierros', foto: 'assets/img/obra/hierro-adn.webp', nombre: 'Hierros y chapas', tambien: 'techo perfil cano malla', grupos: ['hie', 'chap'] },
+    { id: 'en-seco', foto: 'assets/img/calc/seco.webp', nombre: 'Construcción en seco', tambien: 'durlock', grupos: ['seco'] },
+    { id: 'herramientas-electricas', foto: 'assets/img/black-coco/NTJ001.webp', nombre: 'Herramientas eléctricas', grupos: ['inal', 'elec', 'bat', 'sold'] },
+    { id: 'herramientas-manuales', foto: 'assets/img/black-coco/MPJ001.webp', nombre: 'Herramientas manuales', grupos: ['man', 'caj'] },
+    { id: 'ferreteria', foto: 'assets/img/black-coco/HCO007.webp', nombre: 'Ferretería', grupos: ['fer', 'cons', 'cand', 'hog'] },
+    { id: 'electricidad', foto: 'assets/img/luz/1467809.webp', nombre: 'Electricidad e iluminación', tambien: 'luz foco cable enchufe', grupos: ['luz'] },
+    { id: 'jardin', foto: 'assets/img/black-coco/IOJ001.webp', nombre: 'Jardín', grupos: ['jar'] },
+    { id: 'griferias', foto: 'assets/img/black-coco/GMZ042.webp', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
+    { id: 'sanitarios', foto: 'assets/img/black-coco/LRM006.webp', nombre: 'Sanitarios y baño', tambien: 'inodoro bacha', grupos: ['san', 'acb', 'bach', 'term'] },
+    { id: 'plomeria', foto: 'assets/img/black-coco/SFW125.webp', nombre: 'Plomería y canaletas', tambien: 'agua cano termofusion desague', grupos: ['fus', 'des', 'can', 'rep', 'pluv'] },
+    { id: 'gas', foto: 'assets/img/luz/1449206.webp', nombre: 'Gas', grupos: ['gas'] },
+    { id: 'pinturas', foto: 'assets/img/black-coco/PLP001.webp', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
+    { id: 'agua', foto: 'assets/img/black-coco/TNQ003.webp', nombre: 'Tanques, bombas y agua', tambien: 'cisterna biodigestor bomba', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
+    { id: 'aberturas', foto: 'assets/img/black-coco/APT005.webp', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
   ];
 
   // Cómo lo pide la gente -> cómo está cargado (24/12). Se busca la palabra o cualquiera de sus equivalentes.
