@@ -295,6 +295,7 @@
         mas.appendChild(crear('li', null, x.texto || x.cant.toLocaleString('es-AR') + ' × ' + (x.p ? x.p.nombre + (x.p.detalle ? ' · ' + x.p.detalle : '') : x.nombre)));
       });
       var t$ = 0, sin = 0; l.forEach(function (x) { var pr = x.p ? contado(x.p) * x.cant : 0; t$ += pr; if (!pr) sin++; });
+      if (l[0] && !(l[0].p && contado(l[0].p))) t$ = 0;   // sin el precio de lo principal no se muestra total
       pre.textContent = ''; pre.hidden = !t$;
       if (t$) { pre.appendChild(crear('strong', null, pesos(t$))); pre.appendChild(document.createTextNode(' de contado' + (sin ? ', más lo que te confirma tu asesor' : ''))); }
       ir.href = 'calculadora.html?' + q.join('&') + '#' + t.id;
@@ -443,7 +444,9 @@
       tabla.appendChild(li);
     });
     res.appendChild(tabla);
-    if (total && CAR) res.appendChild(cuenta(lineas, faltan));
+    // si falta el precio de lo principal (primera línea), un total de lo accesorio confunde: no se muestra
+    if (total && CAR && lineas[0].precio) res.appendChild(cuenta(lineas, faltan));
+    else if (total) res.appendChild(crear('p', 'calc__aviso', 'El precio de ' + (lineas[0].nom || 'lo principal').replace(/^(.)/, function (x) { return x.toLowerCase(); }) + ' te lo pasa tu asesor, con el total y el envío.'));
     (r.avisos || []).forEach(function (x) { res.appendChild(crear('p', 'calc__aviso', x)); });
     var ac = crear('div', 'calc__acciones');
     if (faltan) {
