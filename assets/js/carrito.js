@@ -33,8 +33,8 @@
     var por = {}; items.forEach(function (it) { por[it.codigo] = it; });
     BC.marcas.forEach(function (m) { m.productos.forEach(function (p) {
       var it = por[p.codigo]; if (!it) return;
-      var x = CAT.precioDe(p, m), club = p.club || 0;
-      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club || it.iva !== p.iva) { it.precio = x.n; it.lista = x.lista; it.club = club; it.iva = p.iva; cambio = true; }
+      var x = CAT.precioDe(p, m), club = p.club || 0, iva = CAT.ivaDe(p);
+      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club || it.iva !== iva) { it.precio = x.n; it.lista = x.lista; it.club = club; it.iva = iva; cambio = true; }
     }); });
     if (cambio) guardar();
   }
@@ -157,7 +157,7 @@
           ? 'Te faltan ' + pesos(f.falta) + ' para el flete bonificado (compras desde ' + pesos(f.z.gratis) + ' en esta zona).'
           : 'Tu compra pasa los ' + pesos(f.z.gratis) + ' de esta zona: no pagás flete.'));
       } else if (f && firme) nota.appendChild(crear('p', 'carrito__flete carrito__flete--aviso', completa
-        ? 'Tu barrio no está en nuestra lista, pero llegamos igual: poné la dirección, marcá la ubicación y tu asesor te confirma el flete.'
+        ? 'Tu barrio no está en la lista. No hay problema: poné la dirección, marcá la ubicación y tu asesor te confirma el flete.'
         : 'Ese barrio no está en la lista. Seguí igual: en el carrito ponés la dirección y la ubicación, y tu asesor te confirma el flete.'));
     }
     cBarrio = DAT.campo({ id: donde + '-barrio', lab: 'Barrio, loteo o localidad', val: envio.lugar, ph: 'Ej.: Santa Ana, Limache, Cerrillos', al: function (v) { envio.lugar = v; guardarEnvio(); zona(false); alCambiar(); } });
@@ -261,12 +261,12 @@
     tAviso = setTimeout(function () { aviso.hidden = true; }, 4000);
   }
 
-  // Formas de pago con su total. «efectivo»: con Lista Club, el cliente puede pedirle un precio mejor a su asesor (Jesús, 24/12)
+  // Formas de pago con su total. «efectivo»: en compras de Lista Club (desde CLUB_DESDE) puede pedirle un precio mejor a su asesor (Jesús, 24/12)
   function formas() {
     var lis = total('lista'), cta = cuentaDe(items);
     var l = [{ id: 'contado', txt: cta.club ? 'Contado o transferencia · Lista Club' : 'Contado o transferencia', total: cta.total, cuotas: 1 }];
     if (lis) CUOTAS.forEach(function (c) { l.push({ id: 'mp' + c[0], txt: c[0] + ' cuotas con Mercado Pago', total: Math.ceil(lis * c[1] / c[0]) * c[0], cuotas: c[0], factor: c[1] }); });
-    if (cta.club) l.push({ id: 'efectivo', txt: 'Quiero un precio mejor pagando en efectivo', det: 'Lo arreglás con tu asesor por WhatsApp', total: cta.total, cuotas: 1 });
+    if (cta.contado >= CLUB_DESDE) l.push({ id: 'efectivo', txt: 'Quiero un precio mejor pagando en efectivo', det: 'Lo arreglás con tu asesor por WhatsApp', total: cta.total, cuotas: 1 });
     if (!l.some(function (o) { return o.id === pago; })) pago = 'contado';
     return l;
   }

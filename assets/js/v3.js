@@ -207,10 +207,21 @@
   if (zona && CARR && CARR.zona) {
     CARR.barrios();
     var zi = zona.querySelector('input'), zr = zona.querySelector('[data-zona-res]'), plata = function (n) { return '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+    // Loteo o barrio que no está en la lista (Jesús, 24/12): marca la ubicación y la consulta sale con el punto en el mapa
+    var fueraDeLista = function (t) {
+      var U = window.DONCOCO_UBICACION, pedir = function (p) {
+        zr.textContent = ''; zr.appendChild(document.createTextNode(p ? 'Listo, ya tenemos el punto en el mapa. ' : 'Ese barrio no está en la lista. Marcá el punto y te pasamos el costo. '));
+        if (!p && U) { var b = crear('button', 'enlace', 'Marcar la ubicación en el mapa'); b.type = 'button'; b.addEventListener('click', function () { U.mapa({ barrio: t }, pedir); }); zr.appendChild(b); zr.appendChild(document.createTextNode(' ')); }
+        var a = crear('a', 'enlace', 'Preguntar el costo por WhatsApp'); a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-wa-fijo', '');
+        a.href = 'https://wa.me/' + asesor + '?text=' + encodeURIComponent('Hola Don Coco, quiero saber cuánto sale el envío a ' + t + '.' + (p ? '\nUbicación: ' + U.enlace(p) + (U.coordenadas(p) ? '\nLat y long: ' + U.coordenadas(p) : '') : ''));
+        zr.appendChild(a); if (p) a.focus();
+      };
+      pedir();
+    };
     var verZona = function () {
       var t = zi.value.trim(); if (!t) { zr.textContent = 'Escribí tu barrio y te decimos el costo y desde qué compra va bonificado.'; return; }
       var z = CARR.zona(t); zr.textContent = '';
-      if (!z) { zr.textContent = 'No encontramos ese barrio. Elegilo de la lista que aparece al escribir, o preguntanos por WhatsApp y te pasamos el costo.'; return; }
+      if (!z) { fueraDeLista(t); return; }
       zr.appendChild(crear('strong', null, plata(z.flete))); zr.appendChild(document.createTextNode(' a ' + t + ' (' + z.n + ').'));
       zr.appendChild(document.createElement('br')); zr.appendChild(document.createTextNode('Bonificado en compras desde ' + plata(z.gratis) + '. Entrega a pie de camión.'));
     };

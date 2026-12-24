@@ -147,7 +147,7 @@ window.DONCOCO_DATOS = (function () {
     var cl = cuenta(), l = [], t = telSolo(d.tel).length === 10 ? telLindo(d.tel) : '';
     if (cl.cod) l.push(cl.nom + ', cliente N.º ' + cl.cod); else { if (d.nom.trim()) l.push(d.nom.trim()); if (!errorDoc()) l.push((solo(d.doc).length === 11 ? 'CUIT ' : 'DNI ') + docLindo(d.doc)); }
     if (t) l.push('Tel. ' + t);
-    if (!cl.cod) l.push('Factura ' + factura().letra + ', ' + factura().nom.toLowerCase());
+    if (!cl.cod) l.push('Factura ' + factura().letra + ', ' + factura().nom.charAt(0).toLowerCase() + factura().nom.slice(1));
     return l;
   }
   // Renglones del mensaje de WhatsApp, en el orden en que se carga el cliente en PalJet

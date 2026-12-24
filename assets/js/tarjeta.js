@@ -108,7 +108,7 @@
   /* ---------- carrito y WhatsApp ---------- */
   function item(p, m) {
     var x = CAT.precioDe(p, m);
-    return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: CAT.marcaVisible(m), precio: x.n, lista: x.lista, club: p.club, iva: p.iva, foto: p.foto ? IMG + (p.corte || p.foto) : '' };
+    return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: CAT.marcaVisible(m), precio: x.n, lista: x.lista, club: p.club, iva: CAT.ivaDe(p), foto: p.foto ? IMG + (p.corte || p.foto) : '' };
   }
   function whatsapp(p, m) {
     var x = CAT.precioDe(p, m), n = null, que = p.nombre + (p.detalle ? ' (' + p.detalle + ')' : '') + (CAT.marcaVisible(m) ? ' ' + m.nombre : '') + ', cód. ' + p.codigo;

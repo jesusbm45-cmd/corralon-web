@@ -118,7 +118,11 @@ window.DONCOCO_UBICACION = (function () {
     }));
     cartel = crear('p', 'mapa__cartel', AYUDA); cartel.setAttribute('role', 'status');
     var pie = crear('div', 'mapa__pie');
-    ok = boton('btn btn--rojo', 'Confirmar la ubicación', function () { var c = mapaL.getCenter(); terminar({ lat: redondo(c.lat), lng: redondo(c.lng) }); });
+    ok = boton('btn btn--rojo', 'Confirmar la ubicación', function () {
+      // de lejos el pin puede errarle por varias cuadras: primero se acerca y recién ahí se confirma
+      if (mapaL.getZoom() < 15) { mapaL.setZoom(16); decir('Te acercamos el mapa. Poné el pin justo en la entrada y confirmá.'); return; }
+      var c = mapaL.getCenter(); terminar({ lat: redondo(c.lat), lng: redondo(c.lng) });
+    });
     pie.appendChild(cartel); pie.appendChild(ok);
     capa.appendChild(cab); capa.appendChild(f); capa.appendChild(zona); capa.appendChild(pie);
     capa.addEventListener('click', function (e) { if (e.target === capa) capa.close(); });

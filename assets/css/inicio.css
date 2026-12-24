@@ -122,6 +122,8 @@
 .zona__campo input:focus{outline:3px solid var(--amarillo);outline-offset:1px}
 .zona__res{min-height:52px;font-size:16px;line-height:1.45}
 .zona__res strong{font:900 30px/1 var(--display);color:var(--amarillo)}
+.zona__res .enlace{color:var(--amarillo);margin-right:18px;font-size:16px}
+.zona__res .enlace:hover{color:var(--blanco)}
 
 /* ---------- ya sos cliente ---------- */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}

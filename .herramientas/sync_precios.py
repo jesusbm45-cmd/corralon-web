@@ -8,6 +8,8 @@ Uso:  python3 .herramientas/sync_precios.py WA_CONF.json [--seco]
 Qué hace con assets/js/black-coco-productos.js:
   - lista = precio final de la LISTA CONSUMIDOR FINAL (lista 0) de PalJet.
   - contado y contado_normal: mantienen la misma proporción sobre la lista que tenían (0,8265, 0,77...).
+  - iva: alícuota de cada artículo (24/12/2026), para discriminarla en el carrito y mostrar el precio sin impuestos nacionales.
+    El archivo lleva "iva": 21 y cada artículo solo si es otra (10.5, 0…) o null si PalJet no la informa.
   - stock = disponible sumando depósitos activos. Los sin stock quedan en la web con «Sin stock · consultá»;
     los que habían salido antes (.herramientas/sin_stock.json) vuelven cuando tienen stock.
   - Sube la versión ?v= de black-coco-productos.js en todos los .html para que no quede en la caché.
@@ -42,6 +44,27 @@ def pagina(page, size):
     for k in range(size // sub): out += pagina(page * (size // sub) + k, sub)
     return out
 
+def alicuota(a, l):
+    """IVA del artículo: de impuestos[] («IVA 21%», alicuota) o, si no viene, de precio final ÷ precio sin IVA. None si no se reconoce."""
+    validas = (0, 2.5, 5, 10.5, 21, 27)
+    try:
+        for x in a.get('impuestos') or []:
+            t = x.get('impuesto') if isinstance(x.get('impuesto'), dict) else x
+            d = str(t.get('descripcion') or t.get('nombre') or '')
+            if 'IVA' not in d.upper(): continue
+            v = t.get('alicuota') if t.get('alicuota') is not None else x.get('alicuota')
+            if v is None:
+                m = re.search(r'(\d+(?:[.,]\d+)?)\s*%', d); v = m and m[1].replace(',', '.')
+            if v is None: continue
+            v = float(v); v = v * 100 if 0 < v < 1 else v
+            if v in validas: return int(v) if v == int(v) else v
+        if l and l.get('pr_vta') and l.get('pr_final'):
+            r = (l['pr_final'] / l['pr_vta'] - 1) * 100
+            for v in validas:
+                if abs(r - v) < 0.15: return v
+    except Exception: pass
+    return None
+
 total = pj('/articulos?page=0&size=1')['totalElements']
 arts = {}
 for p in range((total + 59) // 60):
@@ -49,7 +72,7 @@ for p in range((total + 59) // 60):
         l = [x for x in (a.get('listas') or []) if x['lista']['id'] == 0]
         k = [x for x in (a.get('listas') or []) if x['lista']['id'] == 2]   # Lista Club: la usa el carrito desde $600.000
         disp = sum(s['disponible'] for s in (a.get('stock') or []) if s['deposito']['activo'] == 'S')
-        arts[a['codigo']] = {'pf': l[0]['pr_final'] if l else None, 'f': (l[0].get('fh_pr_vta_modif') or '')[:10] if l else '', 'disp': disp, 'club': round(k[0]['pr_final'], 2) if k and k[0]['pr_final'] else None}
+        arts[a['codigo']] = {'pf': l[0]['pr_final'] if l else None, 'f': (l[0].get('fh_pr_vta_modif') or '')[:10] if l else '', 'disp': disp, 'club': round(k[0]['pr_final'], 2) if k and k[0]['pr_final'] else None, 'iva': alicuota(a, l[0] if l else None)}
 if len(arts) < total * 0.95: raise SystemExit('Lectura incompleta (%d de %d): no se cambia nada' % (len(arts), total))
 
 s = open(DATOS).read()
@@ -97,6 +120,16 @@ for cod, g in list(guardados.items()):
         for m in d['marcas']:
             if m['id'] == g['marca']: m['productos'].append(p); vuelven.append(cod); del guardados[cod]; break
 
+# IVA: solo si PalJet lo informó en casi todos; si no, la web sigue diciendo «los precios incluyen IVA» y no discrimina
+con_iva = sum(1 for a in arts.values() if a['iva'] is not None)
+otras_ali = {}
+if con_iva >= len(arts) * 0.9:
+    d['iva'] = 21
+    for m in d['marcas'] + otras:
+        for p in m['productos']:
+            v = arts[p['codigo']]['iva'] if p['codigo'] in arts else None
+            if v == 21: p.pop('iva', None)
+            else: p['iva'] = v; otras_ali.setdefault(v, []).append(p['codigo'])
 hoy = datetime.date.today().strftime('%d/%m/%Y')
 for m in d['marcas'] + otras:
     if m.get('pres', '').startswith('Lista consumidor final de PalJet'):
@@ -104,6 +137,7 @@ for m in d['marcas'] + otras:
 
 print('Artículos leídos: %d · cambios de precio: %d · salen sin stock: %d · vuelven: %d · no están en PalJet: %d'
       % (len(arts), len(cambios), len(salen), len(vuelven), len(nohay)))
+print('IVA informado en %d de %d · distintos de 21 %%: %s' % (con_iva, len(arts), ', '.join('%s → %d' % (k, len(v)) for k, v in otras_ali.items()) or 'ninguno'))
 for c in cambios[:40]: print('  precio %s: %s -> %s (%+.1f %%)' % (c[0], c[1], c[2], (c[2] / c[1] - 1) * 100))
 if salen: print('  salen: ' + ', '.join(salen))
 if vuelven: print('  vuelven: ' + ', '.join(vuelven))

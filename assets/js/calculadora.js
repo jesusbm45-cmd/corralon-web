@@ -477,7 +477,7 @@
       b.type = 'button';
       b.addEventListener('click', function () {
         lineas.forEach(function (l) {
-          if (l.p) CAR.agregar({ codigo: l.p.codigo, nombre: l.p.nombre, detalle: l.p.detalle, marca: l.p._m.nombre, precio: contado(l.p), lista: l.p.lista, club: l.p.club, iva: l.p.iva, foto: l.p.foto ? IMG + l.p.foto : '' }, l.cant);
+          if (l.p) CAR.agregar({ codigo: l.p.codigo, nombre: l.p.nombre, detalle: l.p.detalle, marca: l.p._m.nombre, precio: contado(l.p), lista: l.p.lista, club: l.p.club, iva: window.DONCOCO_CATALOGO ? window.DONCOCO_CATALOGO.ivaDe(l.p) : undefined, foto: l.p.foto ? IMG + l.p.foto : '' }, l.cant);
           else CAR.agregar({ codigo: l.texto ? l.codigo + '-' + l.texto : l.codigo, nombre: l.nom, precio: 0 }, l.cant);
         });
       });

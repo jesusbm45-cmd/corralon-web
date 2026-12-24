@@ -69,6 +69,7 @@
     ejes.forEach(function (e) { i.appendChild(TAR.eje(e, vs, p, elegir, true, 12)); });
     if (i.querySelector('.eje__op--sin:not([aria-pressed="true"])')) i.appendChild(crear('p', 'det__leyenda', 'Con borde punteado: hoy sin stock.'));
     var pr = TAR.precio(p, m), st = TAR.stock(p); if (st) pr.insertBefore(st, pr.firstChild); i.appendChild(pr);
+    var iva = CAT.ivaDe(p), hoy = CAT.precioDe(p, m).n; if (iva != null && hoy) pr.appendChild(crear('p', 'px__lista', 'Precio sin impuestos nacionales: ' + TAR.pesos(hoy / (1 + iva / 100))));
     var ca = calculo(); if (ca) i.appendChild(ca);
     // cantidad y botones
     var c = crear('div', 'det__compra'), q = crear('div', 'cant'), men = crear('button', 'cant__b', '−'), inp = document.createElement('input'), ma = crear('button', 'cant__b', '+');

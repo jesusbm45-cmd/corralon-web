@@ -149,6 +149,7 @@
 .enlace{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--negro);font:700 14.5px/1.2 var(--texto);text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .enlace:hover{color:#B8000F}
 .pdatos__bloque{gap:12px}
+.pdatos__bloque>.carrito__pago-tit{margin-bottom:4px}
 .pdatos{margin-top:26px}
 .pdatos__fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:-6px}
 .pdatos__fac .carrito__op{align-items:flex-start}
@@ -179,7 +180,7 @@
 .mapa--mueve .pin--centro{transform:translate(-50%,-116%)}
 .mapa__gps{position:absolute;left:12px;bottom:12px;z-index:600;background:var(--blanco);border-color:var(--negro);color:var(--negro)}
 .mapa__gps:hover{background:var(--negro);color:var(--blanco)}
-.mapa__vista .leaflet-control-zoom a{width:44px;height:44px;line-height:42px;font-size:24px;color:var(--negro)}
+.mapa .mapa__vista .leaflet-control-zoom a{width:44px;height:44px;line-height:42px;font-size:24px;color:var(--negro)}
 .mapa__pie{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:2px solid var(--negro);background:var(--blanco)}
 .mapa__cartel{margin:0;font:600 15px/1.35 var(--texto)}
 .mapa__cartel--mal{color:#B8000F}

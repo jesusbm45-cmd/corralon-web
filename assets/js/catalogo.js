@@ -344,6 +344,9 @@
     if (m.tipo === 'liq') return { tipo: 'liq', n: base_, antes: 0, lista: p.lista, chip: 'Liquidación', rotulo: 'Hasta agotar stock' };
     return { tipo: 'contado', n: base_, antes: 0, lista: p.lista, chip: p.pedido ? 'A pedido' : '', rotulo: 'Contado o transferencia' };
   }
+  // Alícuota de IVA del artículo: la escribe sync_precios.py desde PalJet (21 para todo, salvo los que llevan p.iva).
+  // Mientras el archivo no la traiga da undefined, y ni el carrito ni el detalle discriminan nada
+  function ivaDe(p) { var D = window.DONCOCO_BLACKCOCO; return !D || !D.iva || p.iva === null ? undefined : p.iva === undefined ? D.iva : p.iva; }
   function cuota(lista, i) { return Math.ceil(lista * CUOTAS[i][1] / CUOTAS[i][0]); }
 
   // Logos de marca en blanco, para la placa negra de las tarjetas. Sin logo oficial, va el nombre.
@@ -414,5 +417,5 @@
     return salen;
   }
 
-  window.DONCOCO_CATALOGO = { agrupar: agrupar, precioDe: precioDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
+  window.DONCOCO_CATALOGO = { agrupar: agrupar, precioDe: precioDe, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();
