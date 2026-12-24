@@ -319,3 +319,87 @@ button.articulo__nombre:hover,button.articulo__nombre:focus-visible{text-decorat
 
 .visor--sin-foto .visor__fig{display:block}
 .precio__conf{font:800 20px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+
+/* ==========================================================
+   24/12: precios.html y navidad.html más cortas y a la manera de una tienda: rubros, familias al costado,
+   filas livianas (foto, nombre, un precio, un botón) y «Ver más». El buscador está en el encabezado.
+   ========================================================== */
+.cat-cabeza__fila{display:flex;justify-content:space-between;align-items:center;gap:14px 32px;flex-wrap:wrap;padding-block:20px}
+.cat-cabeza__titulo{font-size:clamp(34px,3.6vw,54px);line-height:.95}
+.cat-cabeza p{font-weight:600;margin-top:6px}
+.ini--catalogo{padding-top:20px}
+.ini--catalogo .marcas.marcas--rubros{display:flex;flex-wrap:wrap;gap:6px;padding:0}
+.ini--catalogo .marcas.marcas--rubros .marca{display:inline-flex;align-items:center;min-height:40px;padding:6px 9px;box-shadow:inset 0 0 0 1.5px var(--negro);border-radius:4px}
+.ini--catalogo .marcas.marcas--rubros .marca__nombre{font-size:16.5px;font-weight:800;letter-spacing:.01em;line-height:1}
+.ini--catalogo .marcas--buscando .marca[aria-selected="true"]{background:transparent;color:var(--negro)}
+.rubro-sel,.rubro-sel[hidden],.ini--catalogo .filtros__campo[hidden]{display:none!important}
+.rubro-sel label{font-weight:700;font-size:14px}
+.rubro-sel select{width:100%;min-height:50px;padding:0 14px;border:2px solid var(--negro);border-radius:4px;background:var(--blanco);color:var(--negro);font:700 17px/1.2 var(--texto)}
+.ini--catalogo .bc-panel{margin-top:24px}
+.ini--catalogo .bc-panel__cabeza{align-items:baseline;padding-bottom:10px}
+.ini--catalogo .bc-panel__titulo{font-size:clamp(30px,3.2vw,48px)}
+.bc-panel__cuenta{font-weight:600;font-size:15px}
+.bc-quitar{border:0;background:none;color:var(--rojo-profundo,#B8000F);font:700 15px/1.2 var(--texto);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;cursor:pointer}
+.bc-quitar[hidden]{display:none}
+.ini--catalogo .bc-lista{margin-top:18px;grid-template-columns:minmax(0,232px) minmax(0,1fr);gap:clamp(24px,3vw,44px)}
+.ini--catalogo .bc-lista__lado{top:124px;max-height:calc(100vh - 140px);overflow-y:auto}
+.ini--catalogo .bc-indice{border-top:0}
+.ini--catalogo .bc-indice[hidden]{display:none}
+.bc-indice button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;padding:6px 8px;border:0;border-radius:3px;background:none;color:var(--negro);font:600 14px/1.25 var(--texto);text-align:left;cursor:pointer}
+.bc-indice button span{font-size:13px;color:#45413C}
+.bc-indice button:hover{background:var(--blanco)}
+.bc-indice button[aria-pressed="true"]{background:var(--negro);color:var(--blanco)}
+.bc-indice button[aria-pressed="true"] span{color:var(--amarillo)}
+.ini--catalogo .filtros{margin-bottom:12px}
+.ini--catalogo .bc-lista__grupos{gap:26px}
+.ini--catalogo .articulo{grid-template-columns:104px minmax(0,1fr) auto 124px;gap:8px 22px;padding:12px;margin-bottom:8px;border-bottom:0;background:var(--blanco);border-radius:4px}
+.ini--catalogo .articulo--sin-foto{grid-template-columns:minmax(0,1fr) auto 124px}
+.ini--catalogo .articulo__foto{width:104px;height:104px;border:0;padding:2px}
+.ini--catalogo .articulo__marca{font:600 13px/1.3 var(--texto);letter-spacing:0;text-transform:none;color:#45413C}
+.ini--catalogo button.articulo__nombre{font-size:16px}
+.ini--catalogo .articulo__precio .precio{font-size:32px}
+.ini--catalogo .precio__cuotas{font-size:14px}
+.precio__chip{background:var(--rojo);color:var(--blanco);font:800 15px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;padding:4px 8px 3px;margin:0}
+.es-navidad .precio__chip{background:var(--verde-nav,#1F7A3A)}
+.precio__chip.precio__chip--liq{background:var(--negro)}
+.btn--lista{background:var(--negro);border-color:var(--negro);color:var(--blanco);width:100%}
+.btn--lista:hover{background:var(--rojo);border-color:var(--rojo);color:var(--blanco)}
+.ver-mas{display:flex;margin:18px auto 0;min-width:240px}
+.ver-mas[hidden]{display:none}
+/* una fila, menos renglones: el stock va al lado de la marca y «23% menos» al lado del precio tachado */
+.ini--catalogo .articulo__texto{grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center}
+.ini--catalogo .articulo__texto>*{grid-column:1/-1}
+.ini--catalogo .articulo__texto>.articulo__marca{grid-column:1;grid-row:1}
+.ini--catalogo .articulo__texto>.disp{grid-column:2;grid-row:1;justify-self:start;font-size:11px;padding:2px 6px}
+.ini--catalogo .articulo__precio{grid-template-columns:auto auto;justify-content:end;align-items:center;gap:4px 8px}
+.ini--catalogo .articulo__precio>.precio,.ini--catalogo .articulo__precio>.precio__cuotas,.ini--catalogo .articulo__precio>.precio__mejor,.ini--catalogo .articulo__precio>.precio__conf{grid-column:1/-1;justify-self:end}
+.ini--catalogo .articulo__precio .precio__antes-lab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ini--catalogo .grupo__nombre{font-size:26px}
+.ini--catalogo .grupo__cabeza{border:0;margin-bottom:6px;padding:0}
+.ini--catalogo .grupo__cantidad{display:none}
+.ini--catalogo .sub__nombre{background:none;color:var(--negro);padding:0;margin:14px 0 8px;font:700 15px/1.3 var(--texto);letter-spacing:0;text-transform:none}
+@media (min-width:961px){.ini--catalogo .filtros{display:flex;justify-content:flex-end;align-items:center;gap:12px;border:0;padding:0;background:none}.ini--catalogo .filtros__campo{display:flex;align-items:center;gap:10px;flex:0 0 auto}.ini--catalogo .filtros__sel{min-width:240px}}
+@media (min-width:961px){.ini--catalogo .filtros__campo:first-child{display:none}}
+@media (max-width:960px){
+  .ini--catalogo .marcas.marcas--rubros{display:none}
+  .rubro-sel:not([hidden]){display:grid!important;gap:6px}
+  .ini--catalogo .bc-lista{grid-template-columns:minmax(0,1fr)}
+  .ini--catalogo .bc-indice{display:none}
+  .ini--catalogo .bc-lista__lado{order:2;max-height:none}
+  .ini--catalogo .bc-lista__col{order:1}
+}
+@media (max-width:620px){
+  .cat-cabeza__fila{padding-block:14px}
+  .cat-cabeza .acciones{width:100%;flex-wrap:nowrap;gap:8px}
+  .cat-cabeza .acciones .btn{flex:1;padding:8px 10px;font-size:15px;letter-spacing:.04em}
+  .cat-cabeza .acciones .btn::after{content:none}
+  .ini--catalogo .articulo,.ini--catalogo .articulo:not(.articulo--sin-foto){grid-template-columns:84px minmax(0,1fr) auto;gap:8px 12px;padding:10px}
+  .ini--catalogo .articulo--sin-foto{grid-template-columns:minmax(0,1fr) auto}
+  .ini--catalogo .articulo__foto{width:84px;height:84px}
+  .ini--catalogo button.articulo__nombre{font-size:15px}
+  .ini--catalogo .articulo__precio{justify-content:start}
+  .ini--catalogo .articulo__precio>.precio,.ini--catalogo .articulo__precio>.precio__cuotas,.ini--catalogo .articulo__precio>.precio__mejor,.ini--catalogo .articulo__precio>.precio__conf{justify-self:start}
+  .ini--catalogo .articulo__precio .precio{font-size:27px}
+  .ini--catalogo .filtros{grid-template-columns:1fr 1fr;gap:10px;padding:0;border:0;background:none}
+  .ini--catalogo .articulo .btn--lista{width:auto;align-self:end;padding:8px 14px}
+}

@@ -1,11 +1,11 @@
 /* ==========================================================
-   Don Coco — Precios por RUBRO (desde el 13/12/2026): un solo catálogo para precios.html.
-   Lo usa solo precios.html. black-coco.js sigue igual para black-coco.html, navidad.html y jadever.html.
+   Don Coco — Precios por RUBRO (desde el 13/12/2026): un solo catálogo.
+   Lo usan precios.html y, desde el 24/12, navidad.html. black-coco.js sigue para black-coco.html y jadever.html.
    Los artículos y precios salen de la misma fuente de siempre (black-coco-productos.js): acá solo se ordenan
    por rubro en lugar de por marca. Cada artículo lleva su marca a la vista.
    Precio grande: contado o transferencia de siempre (contado_normal). Del 14 al 26/12, si navidad.js tiene los
    precios prendidos, el Precio de Navidad (mismas reglas que navidad.html).
-   Los enlaces viejos por marca (precios.html#roca) muestran esa marca buscada en todo el catálogo.
+   Los enlaces por marca (precios.html#roca) muestran solo esa marca, de todo el catálogo; ?q=texto, los resultados de una búsqueda.
    ?informe muestra abajo cuántos artículos hay por rubro y lo que quedó raro (repetidos, sin subrubro, etc.).
    Va después de vigencia.js, navidad.js, black-coco-productos.js, fichas.js y catalogo.js, y ANTES de v3.js.
    ========================================================== */
@@ -16,27 +16,14 @@
   if (!datos || !datos.marcas) return;
 
   // Rubros del catálogo: los de la vidriera del inicio y de PalJet, armados con los grupos de black-coco-productos.js
-  var RUBROS = [
-    { id: 'obra-gruesa', nombre: 'Obra gruesa', grupos: ['cem', 'lad', 'bloq'] },
-    { id: 'hierros', nombre: 'Hierros y chapas', grupos: ['hie', 'chap'] },
-    { id: 'en-seco', nombre: 'Construcción en seco', grupos: ['seco'] },
-    { id: 'herramientas-electricas', nombre: 'Herramientas eléctricas', grupos: ['inal', 'elec', 'bat', 'sold'] },
-    { id: 'herramientas-manuales', nombre: 'Herramientas manuales', grupos: ['man', 'caj'] },
-    { id: 'ferreteria', nombre: 'Ferretería', grupos: ['fer', 'cons', 'cand', 'hog'] },
-    { id: 'electricidad', nombre: 'Electricidad e iluminación', grupos: ['luz'] },
-    { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
-    { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
-    { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach', 'term'] },
-    { id: 'plomeria', nombre: 'Plomería y canaletas', grupos: ['fus', 'des', 'can', 'rep', 'pluv'] },
-    { id: 'gas', nombre: 'Gas', grupos: ['gas'] },
-    { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
-    { id: 'agua', nombre: 'Tanques, bombas y agua', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
-    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
-  ];
+  // (la lista está en catalogo.js: la usa también el buscador del encabezado)
+  var RUBROS = window.DONCOCO_CATALOGO.RUBROS.map(function (r) { return { id: r.id, nombre: r.nombre, grupos: r.grupos.slice() }; });
 
   var vigente = window.DONCOCO_VIGENTE || function () { return true; };
   var NAV = window.DONCOCO_NAVIDAD || null;
   var modo = NAV && NAV.activa() && NAV.conPrecios() ? 'navidad' : 'contado';
+  var EN_NAVIDAD = document.body && document.body.getAttribute('data-bc-modo') === 'navidad';   // navidad.html
+  if (EN_NAVIDAD && NAV && !NAV.activa() && !NAV.antes()) { location.replace('precios.html' + location.search + location.hash); return; }   // desde el 27/12
   if (document.body) document.body.setAttribute('data-bc-modo', modo);
   var CAT = window.DONCOCO_CATALOGO || null;
   var INFORME = /[?&]informe/.test(location.search);
@@ -85,6 +72,12 @@
     mejores.forEach(function (p) { if (rM.marcas.indexOf(p._m) < 0) rM.marcas.push(p._m); if (rM.grupos.indexOf(p.grupo) < 0) rM.grupos.push(p.grupo); });
     RUBROS.splice(opors.length ? 1 : 0, 0, rM);
   }
+  // navidad.html abre con todo lo que lleva el Precio de Navidad, junto
+  if (EN_NAVIDAD && modo === 'navidad') {
+    var rN = { id: 'precio-de-navidad', nombre: 'Precio de Navidad', grupos: [], productos: todos.filter(function (p) { return p._nav != null && !(p.oportunidad && p.stock !== 0); }), marcas: [] };
+    rN.productos.forEach(function (p) { if (rN.marcas.indexOf(p._m) < 0) rN.marcas.push(p._m); if (rN.grupos.indexOf(p.grupo) < 0) rN.grupos.push(p.grupo); });
+    RUBROS.unshift(rN);
+  }
   RUBROS = RUBROS.filter(function (r) { return r.productos.length; });
 
   // Oportunidades (19/12, Jesús): artículos parados con el contado de siempre −15 %, hasta agotar stock
@@ -102,7 +95,6 @@
   var IMG = 'assets/img/black-coco/';
 
   var pestanas = document.querySelector('[data-bc-marcas]');
-  var destacados = document.querySelector('[data-bc-destacados]');
   var lista = document.querySelector('[data-bc-lista]');
   var indice = document.querySelector('[data-bc-indice]');
   var buscador = document.querySelector('[data-bc-buscar]');
@@ -156,7 +148,9 @@
     var m = p._m;
     var caja = crear('div', clase);
     if (!contado(p)) { caja.appendChild(crear('p', 'precio__conf', 'Precio a confirmar')); return caja; }   // precio viejo en PalJet
-    caja.appendChild(crear('p', 'lab', opor(p) ? 'Oportunidad · hasta agotar stock' : p._nav != null ? 'Precio de Navidad · 14 al 26/12' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
+    var corto = clase !== 'visor__precio';   // 24/12: en la lista va lo justo; 3 cuotas, precio de lista y código están en el detalle
+    if (corto) { if (esPromo(p) || !deLista(m)) caja.appendChild(crear('p', 'precio__chip' + (esPromo(p) ? '' : ' precio__chip--liq'), opor(p) ? '25% menos' : p._nav != null ? '23% menos' : 'Liquidación')); }
+    else caja.appendChild(crear('p', 'lab', opor(p) ? 'Oportunidad · hasta agotar stock' : p._nav != null ? 'Precio de Navidad · 14 al 26/12' : deLista(m) ? 'Contado o transf.' : 'Liquidación'));
     if (p.mejor_precio != null && !opor(p)) caja.appendChild(crear('p', 'precio__mejor', 'Acá está más barato'));
     if (esPromo(p) && p.contado_normal && p.contado_normal > contado(p)) {
       var antes = crear('p', 'precio__antes');
@@ -165,6 +159,7 @@
       caja.appendChild(antes);
     }
     caja.appendChild(crear('p', 'd precio', pesos(contado(p))));
+    if (corto) { caja.appendChild(crear('p', 'precio__cuotas', '6 cuotas de ' + pesos(cuota(p, CUOTAS[1])))); return caja; }
     var cuotas = crear('p', 'precio__cuotas');
     var mpLab = crear('span', 'precio__cuotas-lab precio__cuotas-lab--mp'); var mpImg = document.createElement('img'); mpImg.src = 'assets/img/pagos/mercado-pago.png'; mpImg.alt = 'Con Mercado Pago'; mpImg.width = 276; mpImg.height = 71; mpImg.loading = 'lazy'; mpLab.appendChild(mpImg); cuotas.appendChild(mpLab);
     CUOTAS.forEach(function (c) { cuotas.appendChild(crear('span', 'precio__cuota', c[0] + ' cuotas de ' + pesos(cuota(p, c)))); });
@@ -173,6 +168,13 @@
     return caja;
   }
 
+  // Un solo botón en la lista: «Agregar». «Consultar» queda en el detalle.
+  function botonLista(p) {
+    var CAR = window.DONCOCO_CARRITO; if (!CAR) return boton(p, 'btn--negro btn--sin-flecha');
+    var b = CAR.boton(function () { return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: p._m.nombre, precio: contado(p), lista: p.lista, club: p.club, foto: p.foto ? IMG + p.foto : '' }; }, 'btn--lista');
+    b.setAttribute('aria-label', 'Agregar al carrito: ' + p.nombre + (p.detalle ? ', ' + p.detalle : ''));
+    return b;
+  }
   function boton(p, clase) {
     var a = crear('a', 'btn btn--chico ' + clase, 'Consultar');
     a.href = linkWhatsApp(p);
@@ -211,31 +213,6 @@
       ul.appendChild(li);
     });
     return ul;
-  }
-
-  function tarjeta(p) {
-    var m = p._m;
-    var art = crear('article', 'producto');
-    var foto = crear('div', 'producto__foto');
-    if (esPromo(p) || !deLista(m)) foto.appendChild(crear('span', 'lab producto__chip' + (deLista(m) ? ' producto__chip--nav' : ' producto__chip--liq'), deLista(m) ? '23% menos' : m.chip));
-    var verFoto = crear('button', 'producto__ver');
-    verFoto.type = 'button';
-    verFoto.setAttribute('aria-label', 'Ver detalle: ' + p.nombre + ' ' + m.nombre);
-    verFoto.appendChild(imagen(IMG + p.foto, p.nombre + ' ' + m.nombre, 400));
-    verFoto.addEventListener('click', function () { abrirFoto(p); });
-    foto.appendChild(verFoto);
-    art.appendChild(foto);
-    var cuerpo = crear('div', 'producto__cuerpo');
-    cuerpo.appendChild(crear('p', 'lab producto__cat', m.nombre + ' · ' + (p._sub && p._sub.nombre && p._sub.nombre !== 'Otros' ? p._sub.nombre : nombreGrupo(p.grupo))));
-    cuerpo.appendChild(crear('h4', 'producto__nombre', p.nombre));
-    if (p.detalle) cuerpo.appendChild(crear('p', 'producto__detalle', p.detalle));
-    var dsp = disponibilidad(p); if (dsp) cuerpo.appendChild(dsp);
-    var sp = listaClaves(p, 3, 'specs producto__specs');
-    if (sp) cuerpo.appendChild(sp);
-    cuerpo.appendChild(precio(p, 'producto__precio'));
-    cuerpo.appendChild(boton(p, 'btn--negro'));
-    art.appendChild(cuerpo);
-    return art;
   }
 
   /* Detalle: foto grande, precio, presentaciones, características y «Va bien con» */
@@ -481,13 +458,10 @@
         });
         texto.appendChild(pres);
       } else if (q.detalle) texto.appendChild(crear('p', 'articulo__detalle', q._color && q._color.enDetalle && fam ? q._color.resto : q.detalle));
-      var sq = listaClaves(q, 2, 'specs articulo__specs');
-      if (sq) texto.appendChild(sq);
       var dsp3 = disponibilidad(q); if (dsp3) texto.appendChild(dsp3);
-      texto.appendChild(crear('p', 'lab articulo__codigo', 'Cód. ' + q.codigo));
       li.appendChild(texto);
       li.appendChild(precio(q, 'articulo__precio'));
-      li.appendChild(boton(q, 'btn--rojo btn--sin-flecha'));
+      li.appendChild(botonLista(q));
     }
     pintar(p);
     return li;
@@ -540,13 +514,12 @@
 
   /* Arma todo el catálogo una sola vez: un bloque por rubro, dentro sus grupos y subrubros */
   lista.textContent = '';
-  var filasPorRubro = {};
+  var filasPorRubro = {}, filasTodas = [];
   RUBROS.forEach(function (r) {
     var bloqueRubro = crear('div', 'cat-rubro');
     bloqueRubro.id = 'rubro-' + r.id;
     bloqueRubro.setAttribute('data-rubro', r.id);
-    var cab = crear('h3', 'd cat-rubro__titulo', r.nombre);
-    bloqueRubro.appendChild(cab);
+    bloqueRubro.setAttribute('aria-label', r.nombre);
     r.indice = [];
     var filas = 0;
     r.grupos.forEach(function (gid) {
@@ -587,6 +560,7 @@
             // arranca por el color más vendido de la lista: el primero que aparece, en su presentación más chica
             var v0 = variantes(p);
             var li = fila(r.id === 'oportunidades' || r.id === 'mejor-precio' ? p : v0[0], v0, fam);
+            filasTodas.push({ li: li, p: p, vars: v0, fam: fam, r: r.id });
             li.setAttribute('data-texto', normal(fam.map(function (q) { return q.nombre + ' ' + q.detalle + ' ' + q.codigo; }).join(' ') + ' ' + p._m.nombre + ' ' + (p._sub ? p._sub.nombre : '')));
             ul.appendChild(li);
             filas++;
@@ -594,7 +568,9 @@
           }
           var vars = variantes(p);
           vars.forEach(function (q) { vistos[q.codigo + '|' + q._m.id] = true; });
-          ul.appendChild(fila(r.id === 'oportunidades' || r.id === 'mejor-precio' ? p : vars[0], vars));
+          var lf = fila(r.id === 'oportunidades' || r.id === 'mejor-precio' ? p : vars[0], vars);
+          filasTodas.push({ li: lf, p: vars[0], vars: vars, fam: null, r: r.id });
+          ul.appendChild(lf);
           filas++;
         });
         bloque.appendChild(ul);
@@ -608,10 +584,12 @@
   });
 
   var actual = null;
+  // (con una búsqueda o una marca elegida, mostrar() solo deja listo el rubro)
   function mostrar(id, enfocar) {
     var r = RUBROS[0];
     for (var i = 0; i < RUBROS.length; i++) if (RUBROS[i].id === id) r = RUBROS[i];
     actual = r;
+    if (selRubro) selRubro.value = r.id;
     if (pestanas) {
       Array.prototype.forEach.call(pestanas.querySelectorAll('[role="tab"]'), function (b) {
         var si = b.getAttribute('data-rubro') === r.id;
@@ -620,26 +598,9 @@
         if (si && enfocar) b.focus();
       });
     }
-    if (titulo) titulo.textContent = r.nombre;
-    if (subtitulo) subtitulo.textContent = cantidad(r.productos.length) + ' · ' + r.marcas.map(function (m) { return m.nombre; }).join(', ');
     if (nota) nota.textContent = modo === 'navidad'
       ? 'Precio grande: contado o transferencia. Los que dicen «23% menos» llevan el Precio de Navidad (del 14 al 26/12, sobre el precio de lista); arriba, tachado, el de contado de siempre. Cuotas con Mercado Pago sobre el precio de lista. Pueden cambiar sin aviso y dependen del stock.'
       : 'Precio grande: contado o transferencia. Cuotas con Mercado Pago sobre el precio de lista: 3 cuotas −9,94 % y 6 cuotas −5,20 %. Pueden cambiar sin aviso y dependen del stock.';
-
-    if (destacados) {
-      // Hasta 8 con foto, alternando marcas: primero los de la vidriera, después los destacados de cada marca
-      destacados.textContent = '';
-      var colas = r.marcas.map(function (m) {
-        return r.productos.filter(function (p) { return p._m === m && p.foto && !p.pedido && (p.vidriera != null || p.destacado != null); })
-          .sort(function (a, b) { return (a.vidriera != null ? a.vidriera : 20 + a.destacado) - (b.vidriera != null ? b.vidriera : 20 + b.destacado); });
-      });
-      var elegidos = [];
-      for (var ronda = 0; ronda < 8 && elegidos.length < 8; ronda++)
-        colas.forEach(function (c) { if (c[ronda] && elegidos.length < 8) elegidos.push(c[ronda]); });
-      elegidos.forEach(function (p) { destacados.appendChild(tarjeta(p)); });
-      var rot = destacados.previousElementSibling;
-      if (rot) rot.hidden = !elegidos.length;
-    }
 
     opciones(selFamilia, r.indice.map(function (x) { return [x.id, x.nombre + ' (' + x.n + ')']; }), 'Todas las familias');
     opciones(selMarca, r.marcas.slice().sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }).map(function (m) {
@@ -651,8 +612,9 @@
     if (indice) {
       indice.textContent = '';
       r.indice.forEach(function (x) {
-        var a = crear('a', '', x.nombre);
-        a.href = '#' + x.id;
+        var a = crear('button', '', x.nombre); a.type = 'button';
+        a.setAttribute('data-id', x.id);
+        a.addEventListener('click', function () { selFamilia.value = selFamilia.value === x.id ? '' : x.id; filtrar(); });
         a.appendChild(crear('span', '', String(x.n)));
         indice.appendChild(a);
       });
@@ -660,56 +622,114 @@
     filtrar();
   }
 
-  // Cómo lo pide la gente -> cómo está cargado (24/12). Se busca la palabra o cualquiera de sus equivalentes.
-  var IGUALES = { foco: ['lampara'], focos: ['lampara'], bombita: ['lampara'], lamparita: ['lampara'], enchufe: ['toma', 'ficha'], enchufes: ['toma', 'ficha'], interruptor: ['llave', 'modulo'], alargue: ['prolongacion', 'zapatilla'], alargador: ['prolongacion'],
-    durlock: ['placa de yeso', 'placa yeso'], portland: ['cemento'], canilla: ['griferia', 'canilla'], inodoro: ['inodoro'], bidet: ['bidet', 'bide'], pileta: ['pileta', 'bacha'], termofusion: ['fusion'], tarugo: ['taco'], klaukol: ['pegamento'], ladrillo: ['ladrill'], ladrillos: ['ladrill'], cano: ['cano', 'tubo'], canos: ['cano', 'tubo'], disyuntor: ['disyuntor', 'diferencial'], cinta: ['cinta'] };
-  function equivale(t, w) {
-    if (t.indexOf(w) !== -1) return true;
-    var a = IGUALES[w]; if (a && a.some(function (x) { return t.indexOf(x) !== -1; })) return true;
-    // plural: «cables» encuentra «cable»
-    return w.length > 4 && /s$/.test(w) && t.indexOf(w.replace(/(?:es|s)$/, '')) !== -1;
+  var equivale = window.DONCOCO_CATALOGO.equivale;
+  // 24/12: de a 20 filas, con «Ver más» (antes salían todas juntas y la página medía 40 pantallas en el celular)
+  var PASO = 20, limite = PASO;
+  var verMas = crear('button', 'btn btn--linea btn--sin-flecha ver-mas', 'Ver más'); verMas.type = 'button'; verMas.hidden = true;
+  columna.appendChild(verMas);
+  verMas.addEventListener('click', function () {
+    var antes = limite; limite += PASO; aplicar();
+    var f = lista.querySelectorAll('.articulo:not([hidden])')[antes], b = f && f.querySelector('button'); if (b) b.focus({ preventScroll: true });
+  });
+  // Resultados de una búsqueda o de una marca: una sola lista, sin títulos, lo más parecido primero
+  var hallados = crear('ul', 'grupo__lista'); hallados.hidden = true; lista.appendChild(hallados);
+  var soloMarca = null, orden = [];
+  var REPETIDOS = { oportunidades: 1, 'mejor-precio': 1, 'precio-de-navidad': 1 };   // esos artículos también están en su rubro
+  function parecido(f, palabras) {
+    var n = ' ' + normal(f.p.nombre), s = f.p.foto ? 1 : 0;
+    if (!f.p.pedido && f.p.stock !== 0) s += 1;
+    if (contado(f.p)) s += 1;
+    palabras.forEach(function (w, i) { s += n.indexOf(' ' + w) === 0 && i === 0 ? 12 : n.indexOf(' ' + w) >= 0 ? 8 : n.indexOf(w) >= 0 ? 5 : 0; });
+    return s;
   }
-  function filtrar() {
-    var q = buscador ? normal(buscador.value.trim()) : '';
-    var palabras = q ? q.split(/\s+/) : [];
-    var total = 0;
-    var marcaF = selMarca.value, familiaF = q ? '' : selFamilia.value;
-    selFamilia.disabled = !!q;
+  function filtrar() { limite = PASO; orden = null; aplicar(); }
+  function aplicar() {
+    var q = buscador ? buscador.value.trim() : '', buscando = !!(q || soloMarca);
+    var total = 0, marcaF = selMarca.value, familiaF = buscando ? '' : selFamilia.value;
+    selFamilia.parentNode.hidden = buscando; selMarca.parentNode.hidden = !!soloMarca;
     limpiar.hidden = !marcaF && !familiaF;
+    hallados.hidden = !buscando;
     Array.prototype.forEach.call(lista.querySelectorAll('.cat-rubro'), function (br) {
-      // Sin búsqueda se ve solo el rubro elegido; con búsqueda, todo el catálogo
-      var enRubro = 0;
-      if (!q && br.getAttribute('data-rubro') !== actual.id) { br.hidden = true; return; }
-      // Con búsqueda, Oportunidades no se repite (esos artículos también están en su rubro)
-      if (q && (br.getAttribute('data-rubro') === 'oportunidades' || br.getAttribute('data-rubro') === 'mejor-precio')) { br.hidden = true; return; }
+      if (buscando || br.getAttribute('data-rubro') !== actual.id) { br.hidden = true; return; }
+      br.hidden = false;
       Array.prototype.forEach.call(br.querySelectorAll('.grupo'), function (sec) {
         var vis = 0;
         Array.prototype.forEach.call(sec.querySelectorAll('.articulo'), function (li) {
-          var t = li.getAttribute('data-texto');
-          var ok = palabras.every(function (w) { return equivale(t, w); });
-          if (ok && marcaF && li.getAttribute('data-marca') !== marcaF) ok = false;
-          if (ok && familiaF && !li.closest('[id="' + familiaF + '"]')) ok = false;
-          li.hidden = !ok;
-          if (ok) vis++;
+          var ok = !(marcaF && li.getAttribute('data-marca') !== marcaF) && !(familiaF && !li.closest('[id="' + familiaF + '"]'));
+          if (ok) total++;
+          li.hidden = !ok || total > limite;
+          if (!li.hidden) vis++;
         });
         sec.hidden = vis === 0;
         Array.prototype.forEach.call(sec.querySelectorAll('.sub'), function (b) { b.hidden = !b.querySelector('.articulo:not([hidden])'); });
-        enRubro += vis;
       });
-      br.hidden = enRubro === 0;
-      br.querySelector('.cat-rubro__titulo').hidden = !q;
-      total += enRubro;
     });
-    if (destacados) destacados.hidden = !!(q || marcaF || familiaF);
-    var rot = destacados && destacados.previousElementSibling;
-    if (rot && q) rot.hidden = true;
+    if (buscando) {
+      if (!orden) {
+        var palabras = q ? window.DONCOCO_CATALOGO.palabras(q) : [];
+        orden = filasTodas.filter(function (f) {
+          if (REPETIDOS[f.r] || (soloMarca && f.p._m !== soloMarca) || (marcaF && f.p._m.id !== marcaF)) return false;
+          var t = f.li.getAttribute('data-texto');
+          return palabras.every(function (w) { return equivale(t, w); });
+        }).map(function (f, i) { return { f: f, i: i, s: q ? parecido(f, palabras) : 0 }; }).sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+        hallados.textContent = '';
+        if (q && !marcaF) opcionesMarca(orden);
+      }
+      total = orden.length;
+      for (var k = hallados.children.length; k < Math.min(limite, total); k++) { var f = orden[k].f; hallados.appendChild(fila(elegida(f), f.vars, f.fam)); }
+    }
+    verMas.hidden = total <= limite;
+    verMas.textContent = 'Ver más (' + (total - limite) + ')';
+    if (pestanas) pestanas.classList.toggle('marcas--buscando', buscando);
+    if (caja) caja.hidden = buscando;
+    if (titulo) titulo.textContent = q ? 'Resultados de «' + q + '»' : soloMarca ? soloMarca.nombre : actual.nombre;
+    if (subtitulo) subtitulo.textContent = buscando ? '' : cantidad(actual.productos.length);
+    if (quitar) { quitar.hidden = !buscando; quitar.textContent = q ? 'Quitar la búsqueda' : 'Ver todos los rubros'; }
+    if (indice) { indice.hidden = buscando; Array.prototype.forEach.call(indice.children, function (a) { a.setAttribute('aria-pressed', a.getAttribute('data-id') === familiaF ? 'true' : 'false'); }); }
     if (contador) {
-      contador.textContent = q
-        ? (total ? total + (total === 1 ? ' artículo encontrado en todo el catálogo' : ' artículos encontrados en todo el catálogo') : 'No encontramos ese artículo. Probá con otra palabra o el código.')
-        : (marcaF || familiaF ? cantidad(total) + ' con ese filtro' : cantidad(actual.productos.length) + ' en ' + actual.nombre);
+      contador.textContent = buscando
+        ? (total ? cantidad(total) : 'No encontramos ese artículo en la web. Probá con otra palabra o preguntanos por WhatsApp.')
+        : (marcaF || familiaF ? cantidad(total) + ' con ese filtro' : '');
     }
   }
+  // Si se buscó una medida («hierro del 8»), la fila abre en esa medida
+  function elegida(f) {
+    var q = buscador ? buscador.value.trim() : '';
+    if (!q || f.vars.length < 2) return f.vars[0];
+    var ps = window.DONCOCO_CATALOGO.palabras(q);
+    return (f.fam || f.vars).filter(function (v) { var t = normal(v.nombre + ' ' + v.detalle + ' ' + v.codigo + ' ' + v._m.nombre + ' ' + (v._sub ? v._sub.nombre : '')); return ps.every(function (w) { return equivale(t, w); }); })[0] || f.vars[0];
+  }
+  // En una búsqueda, el filtro de marca ofrece solo las marcas encontradas
+  function opcionesMarca(o) {
+    var c = {}; o.forEach(function (x) { var m = x.f.p._m; (c[m.id] = c[m.id] || { m: m, n: 0 }).n++; });
+    opciones(selMarca, Object.keys(c).map(function (k) { return c[k]; }).sort(function (a, b) { return a.m.nombre.localeCompare(b.m.nombre, 'es'); }).map(function (x) { return [x.m.id, x.m.nombre + ' (' + x.n + ')']; }), 'Todas las marcas');
+  }
+  var quitar = document.querySelector('[data-bc-quitar]');
+  function ponerUrl(params, ancla) {
+    var previa = (location.search.match(/[?&](previa=[\d-]+)/) || [])[1], q = [previa, params].filter(Boolean).join('&');
+    if (history.replaceState) history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + (ancla ? '#' + ancla : ''));
+  }
+  // Lo usa el buscador del encabezado (buscador.js) cuando ya estamos en esta página
+  function buscarTexto(t) {
+    if (!buscador) return;
+    soloMarca = null; selMarca.value = ''; buscador.value = t; if (t) filtrar(); else mostrar(actual.id); ponerUrl(t ? 'q=' + encodeURIComponent(t) : '', t ? '' : actual.id);
+    if (t) { var d = document.getElementById('marca-panel'); if (d) d.scrollIntoView({ block: 'start' }); }
+  }
+  window.DONCOCO_LISTA = { buscar: buscarTexto, ver: function (cod) { var p = todos.filter(function (x) { return x.codigo === cod; })[0]; if (p) abrirFoto(p); } };
+  if (quitar) quitar.addEventListener('click', function () { var i = document.getElementById('busca'); if (i) i.value = ''; buscarTexto(''); });
 
+  function irRubro(id) {
+    soloMarca = null; if (buscador) buscador.value = '';
+    var h = document.getElementById('busca'); if (h) h.value = '';
+    ponerUrl('', id); mostrar(id);
+  }
+  // En celular los rubros van en una lista desplegable (las pestañas ocupaban una pantalla entera)
+  var caja = document.querySelector('[data-bc-rubro]');
+  var selRubro = caja ? caja.querySelector('select') : null;
+  if (selRubro) {
+    RUBROS.forEach(function (r) { var o = document.createElement('option'); o.value = r.id; o.textContent = r.nombre; selRubro.appendChild(o); });
+    selRubro.addEventListener('change', function () { irRubro(selRubro.value); });
+  }
   // Pestañas de rubros
   if (pestanas) {
     pestanas.classList.add('marcas--rubros');
@@ -719,16 +739,9 @@
       b.setAttribute('role', 'tab');
       b.setAttribute('data-rubro', r.id);
       b.setAttribute('aria-controls', 'marca-panel');
-      // el rótulo va solo si el Precio de Navidad alcanza a buena parte del rubro (con uno solo confunde)
-      var nNav = modo === 'navidad' ? r.productos.filter(function (p) { return p._nav != null; }).length : 0, conNav = nNav >= r.productos.length * 0.25;
-      if (!nNav) conNav = false;
-      b.appendChild(crear('span', 'lab marca__chip', r.id === 'oportunidades' ? '25% menos sobre lista' : r.id === 'mejor-precio' ? 'Contra tiendas online' : conNav ? 'Hasta 23% menos' : r.marcas.length + (r.marcas.length === 1 ? ' marca' : ' marcas')));
       b.appendChild(crear('span', 'd marca__nombre', r.nombre));
-      b.appendChild(crear('span', 'marca__cant', cantidad(r.productos.length)));
       b.addEventListener('click', function () {
-        if (buscador && buscador.value) buscador.value = '';
-        if (history.replaceState) history.replaceState(null, '', location.search + '#' + r.id); else location.hash = r.id;
-        mostrar(r.id);
+        irRubro(r.id);
       });
       pestanas.appendChild(b);
     });
@@ -741,20 +754,26 @@
       e.preventDefault();
     });
   }
-  if (buscador) buscador.addEventListener('input', filtrar);
 
-  var inicial = (location.hash || '').replace('#', '');
-  var marcaHash = null;
-  datos.marcas.forEach(function (m) { if (m.id === inicial) marcaHash = m; });
-  if (marcaHash && buscador) {
-    // Enlace viejo por marca (precios.html#roca): esa marca, buscada en todo el catálogo
-    var rubroMarca = RUBROS.filter(function (r) { return r.marcas.indexOf(marcaHash) >= 0; })[0];
-    mostrar(rubroMarca ? rubroMarca.id : '');
-    buscador.value = marcaHash.nombre;
-    filtrar();
-  } else {
-    mostrar(inicial);
+  // Entrada: #rubro, #marca (esa marca buscada en todo el catálogo) o ?q=texto
+  function desdeAncla() {
+    var a = (location.hash || '').replace('#', ''), marcaHash = datos.marcas.filter(function (m) { return m.id === a; })[0];
+    if (marcaHash && buscador) {
+      var rubroMarca = RUBROS.filter(function (r) { return r.marcas.indexOf(marcaHash) >= 0; })[0];
+      mostrar(rubroMarca ? rubroMarca.id : ''); buscador.value = ''; soloMarca = marcaHash; filtrar();
+      return true;
+    }
+    if (buscador) buscador.value = ''; soloMarca = null;
+    mostrar(a);
+    return RUBROS.some(function (r) { return r.id === a; });
   }
+  var texto = (location.search.match(/[?&]q=([^&]*)/) || [])[1];
+  if (texto && buscador) {
+    try { texto = decodeURIComponent(texto.replace(/\+/g, ' ')); } catch (e) {}
+    mostrar(''); buscador.value = texto; filtrar();
+    window.addEventListener('load', function () { document.getElementById('marca-panel').scrollIntoView(); });
+  } else if (desdeAncla()) window.addEventListener('load', function () { var d = document.getElementById('precios'); if (d) d.scrollIntoView(); });
+  window.addEventListener('hashchange', function () { if (desdeAncla()) { var d = document.getElementById('precios'); if (d) d.scrollIntoView(); } });
   // 15/12: precios.html?art=CÓDIGO (desde las tarjetas del inicio) abre el detalle de ese artículo
   var art = (location.search.match(/[?&]art=([^&]+)/) || [])[1];
   if (art) {

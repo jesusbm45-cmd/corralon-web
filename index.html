@@ -20,14 +20,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224h">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224h">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224i">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224i">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224i">
+  <link rel="stylesheet" href="assets/css/inicio.css?v=20261224i">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HardwareStore","name":"Don Coco — Corralón y Ferretería","url":"https://cdoncoco.com/",
    "telephone":"+5493874742440","address":{"@type":"PostalAddress","streetAddress":"Barrio 31 de Octubre, Mza. 1B Lote 1","addressLocality":"Salta","addressRegion":"Salta","addressCountry":"AR"},
    "openingHours":"Mo-Fr 08:30-18:00, Sa 08:30-14:00","logo":"https://cdoncoco.com/assets/img/iconos/apple-touch-icon.png","image":"https://cdoncoco.com/assets/img/og-don-coco.jpg","areaServed":{"@type":"City","name":"Salta"},"geo":{"@type":"GeoCoordinates","latitude":-24.8555159,"longitude":-65.4599909},"hasMap":"https://www.google.com/maps?cid=16507912379036645513","currenciesAccepted":"ARS","paymentAccepted":"Efectivo, transferencia, tarjeta de débito y crédito, Mercado Pago","sameAs":["https://www.google.com/maps?cid=16507912379036645513","https://instagram.com/corralon.doncoco","https://facebook.com/doncoco.corralonyferreteria"]}
   </script>
-  <script src="assets/js/medicion.js?v=20261224h" defer></script>
+  <script src="assets/js/medicion.js?v=20261224i" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -46,17 +48,21 @@
 <header class="header">
   <div class="contenedor header__fila">
     <a class="header__logo" href="./" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
+    <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224i">
+      <label class="visually-hidden" for="busca">Buscar artículos</label>
+      <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
+      <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
+      <button class="busca__ir" type="submit">Buscar</button>
+      <div class="busca__panel" id="busca-panel" role="listbox" aria-label="Sugerencias" data-busca-panel hidden></div>
+    </form>
     <nav class="nav" id="menu" aria-label="Principal">
-      <a href="#catalogo">Catálogo</a>
-      <a href="jadever.html">Jadever</a>
-      <a href="black-coco.html" data-hasta="2026-11-28">Black Coco</a>
+      <a href="precios.html">Productos</a>
       <a class="nav__navidad" href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26"><svg class="arbol nav__arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg>Navidad</a>
-      <a href="precios.html">Precios</a>
-      <a href="calculadora.html" data-desde="2026-12-27">Calculadora</a>
+      <a href="calculadora.html">Calculadora</a>
       <a href="#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
       <a href="mi-cuenta.html">Mi cuenta</a>
-      <a href="#contacto">Contacto</a>
       <a class="btn btn--amarillo btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
@@ -65,45 +71,23 @@
 
 <main id="contenido">
 
-  <!-- PORTADA -->
-  <section class="hero grano">
-    <!-- Fondo: foto propia de materiales, tapada al 80% con negro para que apenas se vea -->
+  <!-- PORTADA CORTA (Jesús, 24/12: «que el hero no sea tan extenso, directamente se vean los artículos»). El buscador está en el encabezado. -->
+  <section class="hero hero--corto grano" aria-label="Don Coco">
     <div class="hero__fondo" aria-hidden="true"><picture><source media="(max-width: 620px)" srcset="assets/img/fotos/hero-salon-v.webp" width="900" height="1600"><img src="assets/img/fotos/hero-salon.webp" alt="" width="1600" height="867" fetchpriority="high"></picture></div>
-    <div class="regla-v" data-regla aria-hidden="true"></div>
     <div class="contenedor hero__grilla">
       <div class="hero__texto">
-        <p class="lab">Corralón y ferretería · Salta</p>
         <h1 class="d hero__titulo">Todo para tu obra, <span>en un solo lugar.</span></h1>
-        <p class="bajada">Materiales de construcción, ferretería y pinturería con asesoramiento de mostrador. Pedí por WhatsApp sin hacer fila: pasás a retirar o te lo llevamos a la obra.</p>
         <div class="acciones">
-          <a class="btn btn--amarillo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20pedir%20un%20presupuesto">Pedir presupuesto</a>
-          <a class="btn btn--linea" href="#calculadora">Calcular materiales</a>
-        </div>
-        <div class="hero__datos">
-          <p><span class="lab">Horario</span> &nbsp;Lun a vie 8:30 a 18 · Sáb 8:30 a 14</p>
-          <p><span class="lab">Dónde</span> &nbsp;Barrio 31 de Octubre, Salta</p>
+          <a class="btn btn--amarillo btn--chico" href="#calculadora">Calcular materiales</a>
+          <a class="btn btn--linea btn--chico" href="lista.html">Pasanos tu lista</a>
         </div>
       </div>
-      <!-- Carrusel de promociones. Las diapositivas con data-hasta/data-desde se sacan o aparecen solas (vigencia.js);
-           las de tarjeta salen de promos-bancarias.js (vitrina: true) y las inserta v3.js donde está el template. -->
+      <!-- Carrusel: las placas con data-hasta/data-desde se sacan o aparecen solas (vigencia.js); las de tarjeta salen de promos-bancarias.js -->
       <div class="hero__visual carrusel" aria-roledescription="carrusel" aria-label="Promociones">
         <div class="carrusel__pista" data-pista tabindex="0">
 
           <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026): 4 placas que aparecen y se van solas.
                Se viene (9 al 13) · Lanzamiento (14 al 26) · Ideal para regalar (14 al 24) · Horarios de las fiestas (14/12 al 1/1) -->
-          <article class="slide slide--nav" data-desde="2026-12-09" data-hasta="2026-12-13" aria-roledescription="diapositiva">
-            <div class="slide__visual slide__visual--nav">
-              <div class="papelitos" aria-hidden="true"></div>
-              <p class="nav-marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p>
-              <p class="slide__cuenta"><span class="d" data-nav-num>5</span><span class="lab" data-nav-num-lab>días</span></p>
-            </div>
-            <div class="slide__texto">
-              <p class="lab slide__etiqueta slide__etiqueta--amarilla">Se viene · lunes 14</p>
-              <p class="d slide__titulo">Hasta 23% menos en 16 rubros</p>
-              <p class="slide__bajada">Del lunes 14 al sábado 26 de diciembre. Para dejar la casa lista para las fiestas y para regalar. De contado o transferencia.</p>
-              <div class="acciones"><a class="btn btn--amarillo" href="#navidad">Ver qué entra</a></div>
-            </div>
-          </article>
 
           <article class="slide slide--nav" data-desde="2026-12-14" data-hasta="2026-12-26" aria-roledescription="diapositiva">
             <div class="slide__visual slide__visual--arbol slide__visual--foto">
@@ -152,38 +136,9 @@
             </div>
           </article>
   
-          <article class="slide slide--negro grano" data-hasta="2026-11-28" aria-roledescription="diapositiva">
-            <div class="slide__visual slide__visual--trio">
-              <figure><img src="assets/img/black-coco/NTJ001.webp" alt="Taladro percutor inalámbrico Jadever" width="400" height="400" loading="lazy"><figcaption><img src="assets/img/marcas/jadever-blanco.svg" alt="Jadever" width="138" height="28" loading="lazy"></figcaption></figure>
-              <figure><img src="assets/img/black-coco/RTQ001.webp" alt="Rotomartillo Lusqtoff" width="400" height="400" loading="lazy"><figcaption><img src="assets/img/marcas/lusqtoff-blanco.svg" alt="Lusqtoff" width="232" height="39" loading="lazy"></figcaption></figure>
-              <figure><img src="assets/img/black-coco/GMZ042.webp" alt="Monocomando de cocina Mozart" width="400" height="400" loading="lazy"><figcaption><img src="assets/img/marcas/mozart-blanco.png" alt="Mozart" width="410" height="120" loading="lazy"></figcaption></figure>
-              <p class="d slide__sello" aria-hidden="true">23%<span>off</span></p>
-            </div>
-            <div class="slide__texto">
-              <p class="lab slide__etiqueta">Black Coco · jue 26 al sáb 28</p>
-              <p class="d slide__titulo">Hasta <span class="amarillo">23%</span></p>
-              <p class="slide__bajada">Jadever, Lusqtoff y Mozart con 23% OFF, y liquidación de TOTAL y FV. De contado o transferencia, hasta agotar stock.</p>
-              <div class="acciones"><a class="btn btn--amarillo" href="black-coco.html">Ver los precios</a></div>
-            </div>
-          </article>
   
           <template data-slides-tarjeta></template>
   
-          <article class="slide slide--amarillo" data-hasta="2026-11-28" aria-roledescription="diapositiva">
-            <div class="slide__texto">
-              <img class="slide__club" src="assets/img/club/club-don-coco-horizontal-claro.svg" alt="Club Don Coco" width="1735" height="578" loading="lazy">
-              <p class="lab">Sorteo del mes · sábado 28/11, 11 h</p>
-              <p class="d slide__titulo">Ganate una hidrolavadora</p>
-              <p class="slide__bajada">Lusqtoff 1200 W. Se sortea en vivo por Instagram. Completá tu tarjeta de pases en el mes o pedí un cupón gratis en caja o por WhatsApp.</p>
-              <p class="slide__legal">Sin obligación de compra. Bases en el local.</p>
-              <div class="acciones"><a class="btn btn--negro" href="club.html">Cómo participar</a></div>
-            </div>
-            <div class="slide__visual slide__visual--premio slide__visual--recorte">
-              <img src="assets/img/club/premio-del-mes.webp" alt="Hidrolavadora Lusqtoff 1200 W, premio del sorteo de noviembre" width="579" height="900" loading="lazy">
-              <p class="d slide__sello slide__sello--sorteo" aria-hidden="true">Sorteo<span>28/11</span></p>
-              <span class="slide__marca"><img src="assets/img/marcas/lusqtoff-blanco.svg" alt="Lusqtoff" width="232" height="39" loading="lazy"></span>
-            </div>
-          </article>
   
           <article class="slide slide--rojo slide--envio" aria-roledescription="diapositiva">
             <div class="slide__texto">
@@ -205,7 +160,6 @@
   
         </div>
         <div class="carrusel__pie">
-          <div class="carrusel__puntos" data-puntos></div>
           <div class="carrusel__controles">
             <span class="lab carrusel__contador" data-contador aria-live="polite"></span>
             <button class="carrusel__btn" type="button" data-prev aria-label="Promoción anterior">←</button>
@@ -216,82 +170,104 @@
     </div>
   </section>
 
-  <!-- Beneficios sobre la cinta métrica -->
-  <!-- Beneficios: una cinta métrica que corre (quieta si el visitante pidió menos movimiento) -->
-  <div class="cinta" role="region" aria-label="Beneficios">
-    <ul class="cinta__pista"><li>Envío a domicilio</li><li>Asesoramiento sin cargo</li><li>Presupuesto en el día</li><li>Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li></ul>
-  </div>
-
-
-  <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026): del 9 al 13 anuncia, del 14 al 26 lleva a los precios. Rubros y % del
-       Calendario Comercial (oct-dic 2026). En diciembre no se dice "descuento", "oferta" ni "feria": se dice "menos". -->
-  <section class="navidad navidad--v2 navidad--mezcla navidad--foto" id="navidad" data-desde="2026-12-09" data-hasta="2026-12-26" aria-labelledby="titulo-navidad">
-    <div class="papelitos papelitos--bordes" aria-hidden="true"></div>
-    <div class="nav-foto">
-      <picture><source media="(max-width:620px)" srcset="assets/img/navidad/regalos-jadever-v.webp" width="900" height="1125"><img class="nav-foto__img" src="assets/img/navidad/regalos-jadever.webp" alt="" width="1600" height="1067" loading="lazy"></picture>
-      <div class="contenedor nav-foto__pie"><p class="nav-marca navidad__marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p></div>
-    </div>
-    <div class="contenedor navidad__grilla">
-      <div>
-        <p class="nh2__cartel">Del lunes 14 al sábado 26 de diciembre</p>
-        <h2 class="nh2__titulo" id="titulo-navidad">Hasta 23% menos en 16 rubros</h2>
-        <p class="navidad__estado" data-nav-faltan></p>
-        <p class="bajada">De contado o transferencia. Para dejar la casa lista para las fiestas y para regalar. En el corralón o por WhatsApp.</p>
-        <div class="acciones">
-          <a class="btn btn--amarillo" href="navidad.html" data-desde="2026-12-14">Ver los precios de Navidad</a>
-          <a class="btn btn--amarillo" href="navidad.html" data-hasta="2026-12-13">Ver las marcas</a>
-          <a class="btn btn--linea" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20por%20Navidad%20a%20lo%20grande">Consultar por WhatsApp</a>
-        </div>
+  <!-- PRODUCTOS: pestañas y tarjetas las arma v3.js -->
+  <section class="ini ini--productos" id="marcas" aria-labelledby="titulo-marcas">
+    <div class="contenedor">
+      <div class="ini__cabeza">
+        <h2 class="d ini__titulo" id="titulo-marcas">Con el precio a la vista</h2>
+        <p class="ini__nota">Precio de contado o transferencia. Cuotas con Mercado Pago.</p>
       </div>
-      <div>
-<div class="ladrillos" role="group" aria-label="Los 16 rubros de Navidad a lo grande">
-  <svg class="ladrillos__estrella" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50.0 2.0 L62.3 35.0 L97.6 36.5 L70.0 58.5 L79.4 92.5 L50.0 73.0 L20.6 92.5 L30.0 58.5 L2.4 36.5 L37.7 35.0Z"/></svg>
-  <ul class="ladrillos__fila ladrillos__fila--1">
-    <li class="ladrillo ladrillo--23"><a href="navidad.html#jadever"><span class="ladrillo__n">Herramientas Jadever</span><span class="ladrillo__p">23%</span></a></li>
-  </ul>
-  <ul class="ladrillos__fila ladrillos__fila--2">
-    <li class="ladrillo ladrillo--23"><a href="navidad.html#lusqtoff"><span class="ladrillo__n">Herramientas Lusqtoff</span><span class="ladrillo__p">23%</span></a></li>
-    <li class="ladrillo ladrillo--23"><a href="navidad.html#mozart"><span class="ladrillo__n">Griferías Mozart y Peirano</span><span class="ladrillo__p">23%</span></a></li>
-    <li class="ladrillo ladrillo--23"><a href="navidad.html#tinacos"><span class="ladrillo__n">Tanques Tinacos</span><span class="ladrillo__p">23%</span></a></li>
-  </ul>
-  <ul class="ladrillos__fila ladrillos__fila--3">
-    <li class="ladrillo ladrillo--23"><a href="navidad.html#roca"><span class="ladrillo__n">Sanitarios</span><span class="ladrillo__p">23%</span></a></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Electricidad</span><span class="ladrillo__p">23%</span></li>
-    <li class="ladrillo ladrillo--20"><span class="ladrillo__n">Cerámicos</span><span class="ladrillo__p">20%</span></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Iluminación</span><span class="ladrillo__p">23%</span></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Construcción en seco</span><span class="ladrillo__p">23%</span></li>
-  </ul>
-  <ul class="ladrillos__fila ladrillos__fila--4">
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Membranas líquidas</span><span class="ladrillo__p">23%</span></li>
-    <li class="ladrillo ladrillo--23"><a href="navidad.html#megaflex"><span class="ladrillo__n">Pinturas asfálticas</span><span class="ladrillo__p">23%</span></a></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Instalación eléctrica</span><span class="ladrillo__p">23%</span></li>
-    <li class="ladrillo ladrillo--20"><span class="ladrillo__n">Metalúrgico</span><span class="ladrillo__p">20%</span></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Herrajes</span><span class="ladrillo__p">23%</span></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Mediasombras</span><span class="ladrillo__p">23%</span></li>
-    <li class="ladrillo ladrillo--23"><span class="ladrillo__n">Carretillas</span><span class="ladrillo__p">23%</span></li>
-  </ul>
-  <p class="ladrillos__tronco">Liquidación de TOTAL, HAMILTON y FV</p>
-</div>
-        <p class="ladrillos__ley"><span>23% menos</span><span>20% menos</span></p>
-<ol class="remito" aria-hidden="true">
-  <li><span>Herramientas Jadever</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Herramientas Lusqtoff</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Griferías Mozart y Peirano</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Tanques Tinacos</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Sanitarios</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Electricidad</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Cerámicos</span><span class="remito__pct remito__pct--20">20% menos</span></li>
-  <li><span>Iluminación</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Construcción en seco</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Membranas líquidas</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Pinturas asfálticas</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Instalación eléctrica</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Metalúrgico</span><span class="remito__pct remito__pct--20">20% menos</span></li>
-  <li><span>Herrajes</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Mediasombras</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-  <li><span>Carretillas</span><span class="remito__pct remito__pct--23">23% menos</span></li>
-</ol>
-        <p class="navidad__legal">Del 14 al 26/12/2026, sobre el precio de lista, de contado o transferencia. No se suma a combos, promos, liquidación ni a la Lista Club. Liquidación de TOTAL, HAMILTON, FV y pinturas seleccionadas hasta agotar stock. El 24/12 abrimos de 8:30 a 14 h sin entregas y el 25/12 está cerrado.</p>
+      <div class="vidriera-rubros" data-vidriera-rubros></div>
+      <div class="tarjs" data-vidriera></div>
+    </div>
+  </section>
+
+  <!-- RUBROS con foto: cada uno abre su lista de precios -->
+  <section class="ini ini--blanco" id="catalogo" aria-labelledby="titulo-catalogo">
+    <div class="contenedor">
+      <div class="ini__cabeza">
+        <h2 class="d ini__titulo" id="titulo-catalogo">Elegí el rubro</h2>
+        <a class="ini__link" href="precios.html">Ver todo el catálogo</a>
+      </div>
+      <ul class="rubs">
+        <li><a class="rub" href="precios.html#obra-gruesa"><img src="assets/img/calc/ladrillones.webp" alt="" width="240" height="240" loading="lazy"><span>Obra gruesa</span></a></li>
+        <li><a class="rub" href="precios.html#hierros"><img src="assets/img/obra/hierro-adn.webp" alt="" width="240" height="240" loading="lazy"><span>Hierros y chapas</span></a></li>
+        <li><a class="rub" href="precios.html#en-seco"><img src="assets/img/calc/seco.webp" alt="" width="240" height="240" loading="lazy"><span>Construcción en seco</span></a></li>
+        <li><a class="rub" href="precios.html#herramientas-electricas"><img src="assets/img/black-coco/NTJ001.webp" alt="" width="240" height="240" loading="lazy"><span>Herramientas eléctricas</span></a></li>
+        <li><a class="rub" href="precios.html#herramientas-manuales"><img src="assets/img/black-coco/MPJ001.webp" alt="" width="240" height="240" loading="lazy"><span>Herramientas manuales</span></a></li>
+        <li><a class="rub" href="precios.html#ferreteria"><img src="assets/img/black-coco/HCO007.webp" alt="" width="240" height="240" loading="lazy"><span>Ferretería</span></a></li>
+        <li><a class="rub" href="precios.html#pinturas"><img src="assets/img/black-coco/PLP001.webp" alt="" width="240" height="240" loading="lazy"><span>Pinturas y membranas</span></a></li>
+        <li><a class="rub" href="precios.html#griferias"><img src="assets/img/black-coco/GMZ042.webp" alt="" width="240" height="240" loading="lazy"><span>Griferías</span></a></li>
+        <li><a class="rub" href="precios.html#sanitarios"><img src="assets/img/black-coco/LRM006.webp" alt="" width="240" height="240" loading="lazy"><span>Sanitarios y baño</span></a></li>
+        <li><a class="rub" href="precios.html#plomeria"><img src="assets/img/black-coco/SFW125.webp" alt="" width="240" height="240" loading="lazy"><span>Plomería y canaletas</span></a></li>
+        <li><a class="rub" href="precios.html#agua"><img src="assets/img/black-coco/TNQ003.webp" alt="" width="240" height="240" loading="lazy"><span>Tanques, bombas y agua</span></a></li>
+        <li><a class="rub" href="precios.html#aberturas"><img src="assets/img/black-coco/APT005.webp" alt="" width="240" height="240" loading="lazy"><span>Puertas y cielorrasos</span></a></li>
+        <li><a class="rub" href="precios.html#jardin"><img src="assets/img/black-coco/IOJ001.webp" alt="" width="240" height="240" loading="lazy"><span>Jardín</span></a></li>
+        <li><a class="rub rub--texto" href="precios.html#electricidad"><span>Electricidad e iluminación</span></a></li>
+        <li><a class="rub rub--texto" href="precios.html#gas"><span>Gas</span></a></li>
+        <li><a class="rub rub--texto rub--todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20por%20un%20producto"><span>¿No lo ves? Preguntanos</span></a></li>
+      </ul>
+      <nav class="marcas-fila" aria-label="Precios por marca">
+        <a href="precios.html#jadever"><img src="assets/img/marcas/jadever-blanco.svg" alt="Jadever" width="138" height="28" loading="lazy"></a>
+        <a href="precios.html#lusqtoff"><img src="assets/img/marcas/lusqtoff-blanco.svg" alt="Lusqtoff" width="232" height="39" loading="lazy"></a>
+        <a href="precios.html#total"><img src="assets/img/marcas/total-blanco.png" alt="TOTAL" width="293" height="59" loading="lazy"></a>
+        <a href="precios.html#mozart"><img src="assets/img/marcas/mozart-blanco.png" alt="Mozart" width="410" height="120" loading="lazy"></a>
+        <a href="precios.html#fv"><img src="assets/img/marcas/fv-blanco.png" alt="FV" width="120" height="119" loading="lazy"></a>
+        <a href="precios.html#polacrin"><img src="assets/img/marcas/polacrin-blanco.png" alt="Polacrin" width="315" height="76" loading="lazy"></a>
+        <a href="precios.html#talento"><img src="assets/img/marcas/talento-blanco.png" alt="Talento" width="298" height="77" loading="lazy"></a>
+        <a href="precios.html#megaflex"><span>Megaflex</span></a>
+        <a href="precios.html#tinacos"><span>Tinacos</span></a>
+        <a href="precios.html#peirano"><img src="assets/img/marcas/peirano-blanco.png" alt="Peirano" width="766" height="177" loading="lazy"></a>
+        <a href="precios.html#roca"><img src="assets/img/marcas/roca-blanco.svg" alt="Roca" width="113" height="50" loading="lazy"></a>
+        <a href="precios.html#oblak"><img src="assets/img/marcas/oblak-blanco.png" alt="Oblak" width="198" height="59" loading="lazy"></a>
+        <a href="precios.html#cielofacil"><img src="assets/img/marcas/cielofacil.png" alt="Cielofácil" width="392" height="120" loading="lazy"></a>
+        <a href="precios.html#mym"><img src="assets/img/marcas/mym-blanco.svg" alt="M&amp;M" width="114" height="158" loading="lazy"></a>
+      </nav>
+      <details class="mas-rubros" id="rubros">
+        <summary>Los 27 rubros que manejamos, uno por uno</summary>
+        <ol class="todos">
+        <li><a class="todo" href="obra-gruesa.html"><span class="todo__n">01</span><span class="d todo__nombre">Obra gruesa</span><span class="todo__items">Cemento, cal, áridos, ladrillos, ladrillones, bloques, hidrófugo, mezclas y adoquines.</span></a></li>
+        <li><a class="todo" href="obra-gruesa.html"><span class="todo__n">02</span><span class="d todo__nombre">Hormigón y losas</span><span class="todo__items">Viguetas, bovedillas, aditivos, morteros, anclajes químicos y revoque proyectable.</span></a></li>
+        <li><a class="todo" href="hierros.html"><span class="todo__n">03</span><span class="d todo__nombre">Hierros</span><span class="todo__items">Hierro liso y torsionado, mallas SIMA, alambre, clavos y metal desplegado.</span></a></li>
+        <li><a class="todo" href="hierros.html"><span class="todo__n">04</span><span class="d todo__nombre">Perfiles y caños</span><span class="todo__items">Caños cuadrados, rectangulares y redondos, ángulos, planchuelas y perfiles C, IPN y UPN.</span></a></li>
+        <li><a class="todo" href="chapas-y-techos.html"><span class="todo__n">05</span><span class="d todo__nombre">Chapas y techos</span><span class="todo__items">Chapas acanaladas, trapezoidales y tipo teja: galvanizadas, cincalum, color y traslúcidas. Cumbreras.</span></a></li>
+        <li><a class="todo" href="construccion-en-seco.html"><span class="todo__n">06</span><span class="d todo__nombre">Construcción en seco</span><span class="todo__items">Placas de yeso, de exterior y de madera, perfiles drywall y steel framing, cielorraso PVC, masillas y cintas.</span></a></li>
+        <li><a class="todo" href="construccion-en-seco.html"><span class="todo__n">07</span><span class="d todo__nombre">Aislantes</span><span class="todo__items">Lana de vidrio, EPS, aislantes poliuretánicos y barreras de agua y viento.</span></a></li>
+        <li><a class="todo" href="pinturas.html"><span class="todo__n">08</span><span class="d todo__nombre">Impermeabilizantes</span><span class="todo__items">Membranas asfálticas y líquidas, emulsiones y pinturas asfálticas.</span></a></li>
+        <li><a class="todo" href="pinturas.html"><span class="todo__n">09</span><span class="d todo__nombre">Pinturería</span><span class="todo__items">Látex, sintéticos, barnices, impregnantes, frentes, revestimientos, enduidos, aerosoles y pinceles.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20pisos%20y%20revestimientos"><span class="todo__n">10</span><span class="d todo__nombre">Pisos y revestimientos</span><span class="todo__items">Cerámicos, porcelanatos, azulejos, pastinas, baldosas atérmicas, piedras y pisos flotantes.</span></a></li>
+        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">11</span><span class="d todo__nombre">Sanitarios</span><span class="todo__items">Inodoros, bidets y lavatorios Roca y Ferrum, depósitos, asientos y bachas de acero inoxidable.</span></a></li>
+        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">12</span><span class="d todo__nombre">Agua y desagües</span><span class="todo__items">Caños de PVC y termofusión, tanques, cisternas, bombas, biodigestores, flotantes y llaves de paso.</span></a></li>
+        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">13</span><span class="d todo__nombre">Griferías</span><span class="todo__items">FV, Peirano, Roca, Mozart y Latyn. Cocina, baño, duchas y accesorios.</span></a></li>
+        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">14</span><span class="d todo__nombre">Agua caliente</span><span class="todo__items">Calefones, termotanques eléctricos y duchas eléctricas.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20gas"><span class="todo__n">15</span><span class="d todo__nombre">Gas</span><span class="todo__items">Flexibles y conexiones, llaves de paso, gabinetes, termofusión para gas y ductos de ventilación.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20calefacci%C3%B3n"><span class="todo__n">16</span><span class="d todo__nombre">Calefacción</span><span class="todo__items">Estufas, caloventores, pantallas a gas, calefactores externos y salamandras.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20cocinas%20y%20mesadas"><span class="todo__n">17</span><span class="d todo__nombre">Cocinas y mesadas</span><span class="todo__items">Cocinas a gas natural y envasado, anafes y mesadas de acero inoxidable.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20electricidad"><span class="todo__n">18</span><span class="d todo__nombre">Electricidad</span><span class="todo__items">Cables, térmicas y disyuntores, cajas, corrugados, módulos, iluminación y lámparas LED.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20aberturas"><span class="todo__n">19</span><span class="d todo__nombre">Aberturas</span><span class="todo__items">Puertas placa, de chapa, de madera y plegadizas, ventanas de aluminio, chapa y madera, y portones.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20maderas"><span class="todo__n">20</span><span class="d todo__nombre">Maderas</span><span class="todo__items">Machimbre, tablas y tablones, tirantes, listones, puntales y escaleras.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20el%C3%A9ctricas"><span class="todo__n">21</span><span class="d todo__nombre">Herramientas eléctricas</span><span class="todo__items">Taladros, amoladoras, sierras, soldadoras, hidrolavadoras, hormigoneras y generadores.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20inal%C3%A1mbricas"><span class="todo__n">22</span><span class="d todo__nombre">Herramientas inalámbricas</span><span class="todo__items">Taladros, atornilladores, amoladoras, sierras, baterías y cargadores.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20manuales"><span class="todo__n">23</span><span class="d todo__nombre">Herramientas manuales</span><span class="todo__items">Llaves, cucharas, fratachos, niveles, escuadras, carretillas, mechas y discos.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20ferreter%C3%ADa"><span class="todo__n">24</span><span class="d todo__nombre">Ferretería</span><span class="todo__items">Tornillos, bulones, tarugos, herrajes, adhesivos, mangueras, sogas y rodillos.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20seguridad"><span class="todo__n">25</span><span class="d todo__nombre">Seguridad</span><span class="todo__items">Guantes, anteojos, cascos, máscaras de soldar, fajas y protectores.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20jard%C3%ADn"><span class="todo__n">26</span><span class="d todo__nombre">Jardín</span><span class="todo__items">Bordeadoras, motosierras, cortadoras de césped, aspersores, pulverizadores y regadores.</span></a></li>
+        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20piletas%20y%20hogar"><span class="todo__n">27</span><span class="d todo__nombre">Piletas y hogar</span><span class="todo__items">Accesorios de limpieza de pileta, camping, linternas y escaleras.</span></a></li>
+      </ol>
+      </details>
+    </div>
+  </section>
+
+  <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026), en una franja. Los 16 rubros y sus % están en navidad.html. En diciembre se dice "menos". -->
+  <section class="nav-franja" id="navidad" data-desde="2026-12-09" data-hasta="2026-12-26" aria-labelledby="titulo-navidad">
+    <div class="contenedor nav-franja__grilla">
+      <picture><source media="(max-width:620px)" srcset="assets/img/navidad/regalos-jadever-v.webp" width="900" height="1125"><img class="nav-franja__img" src="assets/img/navidad/regalos-jadever.webp" alt="" width="1600" height="1067" loading="lazy"></picture>
+      <div class="nav-franja__texto">
+        <p class="nh2__cartel">Navidad a lo grande · hasta el sábado 26</p>
+        <h2 class="nh2__titulo" id="titulo-navidad">Hasta 23% menos en 16 rubros</h2>
+        <p class="nav-franja__estado"><strong data-nav-faltan></strong></p>
+        <p>De contado o transferencia, sobre el precio de lista.</p>
+        <a class="btn btn--amarillo btn--chico" href="navidad.html">Ver los precios de Navidad</a>
       </div>
     </div>
   </section>
@@ -321,179 +297,68 @@
     </div>
   </section>
 
-  <section class="seccion seccion--crema" id="marcas" aria-labelledby="titulo-marcas">
+  <!-- PROMOS CON TARJETA: salen de promos-bancarias.js -->
+  <section class="ini ini--blanco" id="tarjetas" aria-labelledby="titulo-tarjetas">
     <div class="contenedor">
-      <header class="encabezado aparece">
-        <div class="encabezado__texto">
-          <p class="lab">Destacados y precios por rubro</p>
-          <h2 class="d titulo" id="titulo-marcas">Con el precio a la vista</h2>
-          <p class="bajada">Herramientas, griferías, sanitarios, pinturas, membranas, tanques, biodigestores, puertas y cielorrasos. <span data-hasta="2026-11-28">Del jueves 26 al sábado 28, hasta 23% OFF en Jadever, Lusqtoff y Mozart con Black Coco.</span><span data-desde="2026-11-29">Precio de contado o transferencia, marca por marca.</span></p>
-        </div>
-        <a class="btn btn--linea" href="black-coco.html" data-hasta="2026-11-28">Ver todos los precios</a>
-        <a class="btn btn--linea" href="precios.html" data-desde="2026-11-29">Ver todos los precios</a>
-      </header>
-      <nav class="marcas-logos aparece" aria-label="Precios por marca">
-        <a href="black-coco.html#jadever"><img src="assets/img/marcas/jadever-blanco.svg" alt="Jadever" width="138" height="28" loading="lazy"></a>
-        <a href="black-coco.html#lusqtoff"><img src="assets/img/marcas/lusqtoff-blanco.svg" alt="Lusqtoff" width="232" height="39" loading="lazy"></a>
-        <a href="black-coco.html#total"><img src="assets/img/marcas/total-blanco.png" alt="TOTAL" width="293" height="59" loading="lazy"></a>
-        <a href="black-coco.html#mozart"><img src="assets/img/marcas/mozart-blanco.png" alt="Mozart" width="410" height="120" loading="lazy"></a>
-        <a href="black-coco.html#fv"><img src="assets/img/marcas/fv-blanco.png" alt="FV" width="120" height="119" loading="lazy"></a>
-      </nav>
-      <nav class="marcas-mas aparece" aria-label="Más marcas con precio">
-        <a href="precios.html#polacrin"><img class="marcas-mas__logo" src="assets/img/marcas/polacrin-blanco.png" alt="Polacrin" width="315" height="76" loading="lazy"><span class="marcas-mas__rubro">Pinturas</span></a>
-        <a href="precios.html#talento"><img class="marcas-mas__logo" src="assets/img/marcas/talento-blanco.png" alt="Talento" width="298" height="77" loading="lazy"><span class="marcas-mas__rubro">Pinturas</span></a>
-        <a href="precios.html#megaflex"><span class="marcas-mas__marca">Megaflex</span><span class="marcas-mas__rubro">Membranas</span></a>
-        <a href="precios.html#tinacos"><span class="marcas-mas__marca">Tinacos</span><span class="marcas-mas__rubro">Tanques</span></a>
-        <a href="precios.html#peirano"><img class="marcas-mas__logo" src="assets/img/marcas/peirano-blanco.png" alt="Peirano" width="766" height="177" loading="lazy"><span class="marcas-mas__rubro">Griferías</span></a>
-        <a href="precios.html#roca"><img class="marcas-mas__logo" src="assets/img/marcas/roca-blanco.svg" alt="Roca" width="113" height="50" loading="lazy"><span class="marcas-mas__rubro">Sanitarios</span></a>
-        <a href="precios.html#oblak"><img class="marcas-mas__logo" src="assets/img/marcas/oblak-blanco.png" alt="Oblak" width="198" height="59" loading="lazy"><span class="marcas-mas__rubro">Puertas</span></a>
-        <a href="precios.html#cielofacil"><img class="marcas-mas__logo" src="assets/img/marcas/cielofacil.png" alt="Cielofácil" width="392" height="120" loading="lazy"><span class="marcas-mas__rubro">Cielorrasos</span></a>
-        <a href="precios.html#mym"><img class="marcas-mas__logo marcas-mas__logo--alto" src="assets/img/marcas/mym-blanco.svg" alt="M&amp;M" width="114" height="158" loading="lazy"><span class="marcas-mas__rubro">Biodigestores</span></a>
-      </nav>
-      <div class="vidriera-rubros" data-vidriera-rubros></div>
-      <!-- Destacados de la semana (elegidos.js): primera pestaña de la vidriera (Jesús, 15/12: «unificar todo en precios a la vista») -->
-      <div class="vidriera" data-elegidos></div>
-      <div class="vidriera" data-vidriera></div>
-      <p class="nota" data-hasta="2026-11-28">Precio Black Coco: de contado o transferencia, con 23% OFF en Jadever, Lusqtoff y Mozart del jueves 26 al sábado 28/11/2026; TOTAL y FV en liquidación hasta agotar stock. Arriba, tachado, el precio de contado de siempre. Cuotas con Mercado Pago sobre el precio de lista (sin el 23%). Pueden cambiar sin aviso y dependen del stock.</p>
-      <p class="nota" data-desde="2026-11-29">Precio grande: contado o transferencia. Cuotas con Mercado Pago sobre el precio de lista. Pueden cambiar sin aviso y dependen del stock disponible.</p>
-    </div>
-  </section>
-
-  <!-- CÓMO PEDIR -->
-  <section class="seccion seccion--blanco" id="tarjetas" aria-labelledby="titulo-tarjetas">
-    <div class="contenedor">
-      <header class="encabezado aparece">
-        <div class="encabezado__texto">
-          <p class="lab">Promos con tu tarjeta</p>
-          <h2 class="d titulo" id="titulo-tarjetas">Pagá en cuotas y pagá menos</h2>
-          <p class="bajada">Las promos de este mes con tu banco o tu billetera. Mostrá la tarjeta en caja o avisanos por WhatsApp cuando pidas.</p>
-        </div>
-      </header>
-      <div class="promos" data-promos><noscript><p class="bajada">Consultá las promos por WhatsApp al 387 474-2440.</p></noscript></div>
+      <div class="ini__cabeza">
+        <h2 class="d ini__titulo" id="titulo-tarjetas">Pagá en cuotas y pagá menos</h2>
+        <p class="ini__nota">Mostrá la tarjeta en caja o avisanos por WhatsApp cuando pidas.</p>
+      </div>
+      <div class="promos promos--cortas" data-promos><noscript><p>Consultá las promos por WhatsApp al 387 474-2440.</p></noscript></div>
       <p class="nota" data-promos-legal></p>
     </div>
   </section>
 
-  <!-- CATÁLOGO: índice tipográfico, sin íconos -->
-  <section class="seccion seccion--crema" id="catalogo" aria-labelledby="titulo-catalogo">
-    <div class="contenedor catalogo">
-      <div class="catalogo__lado">
-        <p class="lab">Catálogo por rubro</p>
-        <h2 class="d titulo" id="titulo-catalogo">De los cimientos al último tornillo</h2>
-        <p class="bajada">Elegí el rubro y mandanos qué necesitás. Te pasamos precio y stock por WhatsApp.</p>
-        <div class="acciones"><a class="btn btn--linea" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20por%20un%20producto">Consultar un producto</a></div>
-        <div class="catalogo__foto"><div class="marco casa"><img class="casa" src="assets/img/fotos/pasillo-v.webp" alt="Mostrador de Don Coco con caños y accesorios para agua" width="1000" height="1250" loading="lazy"></div></div>
+  <!-- CÓMO COMPRAR: los 3 pasos y las razones, juntos -->
+  <section class="ini ini--rojo" id="como-pedir" aria-labelledby="titulo-pedir">
+    <div class="contenedor comprar">
+      <div class="comprar__texto">
+        <h2 class="d ini__titulo" id="titulo-pedir">Comprar es fácil</h2>
+        <ol class="comprar__pasos">
+          <li><strong>Armá el pedido</strong> Buscá, sumá al carrito y mandalo por WhatsApp. También podés pasarnos tu lista.</li>
+          <li><strong>Te confirmamos</strong> Precio, stock y envío, en el día.</li>
+          <li><strong>Retirás o te lo llevamos</strong> No hacés fila: ya está pedido. Si va a tu obra, te avisamos 2 horas antes.</li>
+        </ol>
+        <a class="btn btn--amarillo btn--chico" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20te%20paso%20mi%20lista%20de%20materiales">Empezar mi pedido</a>
       </div>
-      <ol class="rubros">
-        <li><a class="rubro" data-rubro="obra-gruesa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20obra%20gruesa"><span class="rubro__n">01</span><span><span class="d rubro__nombre">Obra gruesa</span><span class="rubro__detalle">Cemento, cal, áridos y ladrillos.</span></span><span class="rubro__accion">Cotizar</span></a></li>
-        <li><a class="rubro" data-rubro="hierros-mallas" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20hierros%20y%20mallas"><span class="rubro__n">02</span><span><span class="d rubro__nombre">Hierros y mallas</span><span class="rubro__detalle">Hierro, mallas, alambres y perfiles.</span></span><span class="rubro__accion">Cotizar</span></a></li>
-        <li><a class="rubro" data-rubro="construccion-seco" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20construcci%C3%B3n%20en%20seco"><span class="rubro__n">03</span><span><span class="d rubro__nombre">Construcción en seco</span><span class="rubro__detalle">Placas, perfiles y masillas.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="precios.html#cielofacil">Cielorraso PVC Cielofácil</a></p></li>
-        <li><a class="rubro" data-rubro="sanitarios" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20sanitarios"><span class="rubro__n">04</span><span><span class="d rubro__nombre">Sanitarios</span><span class="rubro__detalle">Inodoros, bidets y lavatorios.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="precios.html#roca">Roca</a><a href="precios.html#mym">Biodigestores M&amp;M</a></p></li>
-        <li><a class="rubro" data-rubro="agua-desagues" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20agua%20y%20desag%C3%BCes"><span class="rubro__n">05</span><span><span class="d rubro__nombre">Agua y desagües</span><span class="rubro__detalle">Caños, conexiones y tanques.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="precios.html#tinacos">Tanques Tinacos</a></p></li>
-        <li><a class="rubro" data-rubro="griferia" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20grifer%C3%ADa"><span class="rubro__n">06</span><span><span class="d rubro__nombre">Grifería</span><span class="rubro__detalle">Baño, cocina y lavadero.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="black-coco.html#mozart" data-hasta="2026-11-28">Mozart</a><a href="black-coco.html#fv" data-hasta="2026-11-28">FV</a><a href="precios.html#mozart" data-desde="2026-11-29">Mozart</a><a href="precios.html#fv" data-desde="2026-11-29">FV</a><a href="precios.html#peirano">Peirano</a></p></li>
-        <li><a class="rubro" data-rubro="ceramicos" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20cer%C3%A1micos%20y%20porcelanatos"><span class="rubro__n">07</span><span><span class="d rubro__nombre">Cerámicos y porcelanatos</span><span class="rubro__detalle">Pisos, revestimientos y pegamentos.</span></span><span class="rubro__accion">Cotizar</span></a></li>
-        <li><a class="rubro" data-rubro="aberturas" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20aberturas"><span class="rubro__n">08</span><span><span class="d rubro__nombre">Aberturas</span><span class="rubro__detalle">Puertas, ventanas y marcos.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="precios.html#oblak">Puertas Oblak</a></p></li>
-        <li><a class="rubro" data-rubro="electricidad" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20electricidad"><span class="rubro__n">09</span><span><span class="d rubro__nombre">Electricidad</span><span class="rubro__detalle">Cables, térmicas e iluminación.</span></span><span class="rubro__accion">Cotizar</span></a></li>
-        <li><a class="rubro" data-rubro="pintureria" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20pinturer%C3%ADa"><span class="rubro__n">10</span><span><span class="d rubro__nombre">Pinturería</span><span class="rubro__detalle">Látex, esmaltes e impermeabilizantes.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="precios.html#polacrin">Polacrin</a><a href="precios.html#talento">Talento</a><a href="precios.html#megaflex">Megaflex</a></p></li>
-        <li><a class="rubro" data-rubro="ferreteria" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20ferreter%C3%ADa"><span class="rubro__n">11</span><span><span class="d rubro__nombre">Ferretería</span><span class="rubro__detalle">Tornillos, bulones y cerraduras.</span></span><span class="rubro__accion">Cotizar</span></a></li>
-        <li><a class="rubro" data-rubro="herramientas" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas"><span class="rubro__n">12</span><span><span class="d rubro__nombre">Herramientas</span><span class="rubro__detalle">Manuales y eléctricas.</span></span><span class="rubro__accion">Cotizar</span></a><p class="rubro__marcas"><span class="lab">Ver precios</span><a href="jadever.html">Jadever</a><a href="black-coco.html#lusqtoff" data-hasta="2026-11-28">Lusqtoff</a><a href="black-coco.html#total" data-hasta="2026-11-28">TOTAL</a><a href="precios.html#lusqtoff" data-desde="2026-11-29">Lusqtoff</a><a href="precios.html#total" data-desde="2026-11-29">TOTAL</a></p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- TODOS LOS RUBROS: salen de las clasificaciones de PalJet (Inventario › Artículos › Clasificaciones, 23/11/2026) -->
-  <section class="seccion oscuro grano" id="rubros" aria-labelledby="titulo-rubros">
-    <div class="contenedor">
-      <header class="encabezado">
-        <div class="encabezado__texto">
-          <p class="lab amarillo">Todo lo que manejamos</p>
-          <h2 class="d titulo" id="titulo-rubros"><span class="amarillo">27 rubros</span> en un solo corralón</h2>
-          <p class="bajada">De los cimientos al techo, del caño a la canilla. Pocos corralones tienen tanto en un mismo lugar. Si no lo ves acá, preguntanos.</p>
-        </div>
-        <a class="btn btn--amarillo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20por%20un%20producto">Consultar por WhatsApp</a>
-      </header>
-      <ol class="todos">
-        <li><a class="todo" href="obra-gruesa.html"><span class="todo__n">01</span><span class="d todo__nombre">Obra gruesa</span><span class="todo__items">Cemento, cal, áridos, ladrillos, ladrillones, bloques, hidrófugo, mezclas y adoquines.</span></a></li>
-        <li><a class="todo" href="obra-gruesa.html"><span class="todo__n">02</span><span class="d todo__nombre">Hormigón y losas</span><span class="todo__items">Viguetas, bovedillas, aditivos, morteros, anclajes químicos y revoque proyectable.</span></a></li>
-        <li><a class="todo" href="hierros.html"><span class="todo__n">03</span><span class="d todo__nombre">Hierros</span><span class="todo__items">Hierro liso y torsionado, mallas SIMA, alambre, clavos y metal desplegado.</span></a></li>
-        <li><a class="todo" href="hierros.html"><span class="todo__n">04</span><span class="d todo__nombre">Perfiles y caños</span><span class="todo__items">Caños cuadrados, rectangulares y redondos, ángulos, planchuelas y perfiles C, IPN y UPN.</span></a></li>
-        <li><a class="todo" href="chapas-y-techos.html"><span class="todo__n">05</span><span class="d todo__nombre">Chapas y techos</span><span class="todo__items">Chapas acanaladas, trapezoidales y tipo teja: galvanizadas, cincalum, color y traslúcidas. Cumbreras.</span></a></li>
-        <li><a class="todo" href="construccion-en-seco.html"><span class="todo__n">06</span><span class="d todo__nombre">Construcción en seco</span><span class="todo__items">Placas de yeso, de exterior y de madera, perfiles drywall y steel framing, cielorraso PVC, masillas y cintas.</span></a></li>
-        <li><a class="todo" href="construccion-en-seco.html"><span class="todo__n">07</span><span class="d todo__nombre">Aislantes</span><span class="todo__items">Lana de vidrio, EPS, aislantes poliuretánicos y barreras de agua y viento.</span></a></li>
-        <li><a class="todo" href="pinturas.html"><span class="todo__n">08</span><span class="d todo__nombre">Impermeabilizantes</span><span class="todo__items">Membranas asfálticas y líquidas, emulsiones y pinturas asfálticas.</span></a></li>
-        <li><a class="todo" href="pinturas.html"><span class="todo__n">09</span><span class="d todo__nombre">Pinturería</span><span class="todo__items">Látex, sintéticos, barnices, impregnantes, frentes, revestimientos, enduidos, aerosoles y pinceles.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20pisos%20y%20revestimientos"><span class="todo__n">10</span><span class="d todo__nombre">Pisos y revestimientos</span><span class="todo__items">Cerámicos, porcelanatos, azulejos, pastinas, baldosas atérmicas, piedras y pisos flotantes.</span></a></li>
-        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">11</span><span class="d todo__nombre">Sanitarios</span><span class="todo__items">Inodoros, bidets y lavatorios Roca y Ferrum, depósitos, asientos y bachas de acero inoxidable.</span></a></li>
-        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">12</span><span class="d todo__nombre">Agua y desagües</span><span class="todo__items">Caños de PVC y termofusión, tanques, cisternas, bombas, biodigestores, flotantes y llaves de paso.</span></a></li>
-        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">13</span><span class="d todo__nombre">Griferías</span><span class="todo__items">FV, Peirano, Roca, Mozart y Latyn. Cocina, baño, duchas y accesorios.</span></a></li>
-        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">14</span><span class="d todo__nombre">Agua caliente</span><span class="todo__items">Calefones, termotanques eléctricos y duchas eléctricas.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20gas"><span class="todo__n">15</span><span class="d todo__nombre">Gas</span><span class="todo__items">Flexibles y conexiones, llaves de paso, gabinetes, termofusión para gas y ductos de ventilación.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20calefacci%C3%B3n"><span class="todo__n">16</span><span class="d todo__nombre">Calefacción</span><span class="todo__items">Estufas, caloventores, pantallas a gas, calefactores externos y salamandras.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20cocinas%20y%20mesadas"><span class="todo__n">17</span><span class="d todo__nombre">Cocinas y mesadas</span><span class="todo__items">Cocinas a gas natural y envasado, anafes y mesadas de acero inoxidable.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20electricidad"><span class="todo__n">18</span><span class="d todo__nombre">Electricidad</span><span class="todo__items">Cables, térmicas y disyuntores, cajas, corrugados, módulos, iluminación y lámparas LED.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20aberturas"><span class="todo__n">19</span><span class="d todo__nombre">Aberturas</span><span class="todo__items">Puertas placa, de chapa, de madera y plegadizas, ventanas de aluminio, chapa y madera, y portones.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20maderas"><span class="todo__n">20</span><span class="d todo__nombre">Maderas</span><span class="todo__items">Machimbre, tablas y tablones, tirantes, listones, puntales y escaleras.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20el%C3%A9ctricas"><span class="todo__n">21</span><span class="d todo__nombre">Herramientas eléctricas</span><span class="todo__items">Taladros, amoladoras, sierras, soldadoras, hidrolavadoras, hormigoneras y generadores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20inal%C3%A1mbricas"><span class="todo__n">22</span><span class="d todo__nombre">Herramientas inalámbricas</span><span class="todo__items">Taladros, atornilladores, amoladoras, sierras, baterías y cargadores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20manuales"><span class="todo__n">23</span><span class="d todo__nombre">Herramientas manuales</span><span class="todo__items">Llaves, cucharas, fratachos, niveles, escuadras, carretillas, mechas y discos.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20ferreter%C3%ADa"><span class="todo__n">24</span><span class="d todo__nombre">Ferretería</span><span class="todo__items">Tornillos, bulones, tarugos, herrajes, adhesivos, mangueras, sogas y rodillos.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20seguridad"><span class="todo__n">25</span><span class="d todo__nombre">Seguridad</span><span class="todo__items">Guantes, anteojos, cascos, máscaras de soldar, fajas y protectores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20jard%C3%ADn"><span class="todo__n">26</span><span class="d todo__nombre">Jardín</span><span class="todo__items">Bordeadoras, motosierras, cortadoras de césped, aspersores, pulverizadores y regadores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20piletas%20y%20hogar"><span class="todo__n">27</span><span class="d todo__nombre">Piletas y hogar</span><span class="todo__items">Accesorios de limpieza de pileta, camping, linternas y escaleras.</span></a></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- PRECIOS POR MARCA: las 8 tarjetas las arma v3.js con black-coco-productos.js (campo "vidriera") -->
-  <section class="seccion oscuro seccion--rojo grano" id="como-pedir" aria-labelledby="titulo-pedir">
-    <div class="contenedor">
-      <header class="encabezado aparece">
-        <div class="encabezado__texto">
-          <p class="lab">Cómo pedir</p>
-          <h2 class="d titulo" id="titulo-pedir">Mandá tu lista. Nosotros hacemos el resto.</h2>
-        </div>
-      </header>
-      <ol class="pasos">
-        <li class="paso aparece"><span class="d paso__n" aria-hidden="true">01</span><span class="d paso__titulo">Escribinos por WhatsApp</span><span class="paso__texto">Mandanos la lista de materiales que te armó tu albañil o contanos qué querés hacer.</span></li>
-        <li class="paso aparece"><span class="d paso__n" aria-hidden="true">02</span><span class="d paso__titulo">Te pasamos el presupuesto</span><span class="paso__texto">Armamos el presupuesto con tu lista y te confirmamos precio y disponibilidad.</span></li>
-        <li class="paso aparece"><span class="d paso__n" aria-hidden="true">03</span><span class="d paso__titulo">Retirás o te lo llevamos</span><span class="paso__texto">Como ya pediste por WhatsApp, no hacés fila para pedir: pasás solo a retirar o lo entregamos en tu obra.</span></li>
-      </ol>
-      <div class="acciones pasos__accion"><a class="btn btn--amarillo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20te%20paso%20mi%20lista%20de%20materiales">Empezar mi pedido</a></div>
-    </div>
-  </section>
-
-  <!-- RAZONES -->
-  <section class="seccion seccion--crema" id="razones" aria-labelledby="titulo-razones">
-    <div class="contenedor">
-      <header class="encabezado aparece">
-        <div class="encabezado__texto">
-          <p class="lab">Por qué Don Coco</p>
-          <h2 class="d titulo" id="titulo-razones">Razones para elegirnos</h2>
-        </div>
-      </header>
-      <ul class="razones">
-        <li class="razon aparece"><p class="lab">01</p><h3 class="d razon__titulo">Atención que resuelve</h3><p class="razon__texto">Te asesoramos sobre qué conviene para cada trabajo y te pasamos el presupuesto en el día.</p></li>
-        <li class="razon aparece"><p class="lab">02</p><h3 class="d razon__titulo">Gestionamos tu stock</h3><p class="razon__texto">Comprás todo junto y lo vas retirando a medida que avanza la obra. Tu material queda a tu nombre.</p></li>
-        <li class="razon aparece"><p class="lab">03</p><h3 class="d razon__titulo">Cambios con tu vendedor</h3><p class="razon__texto">Tenés un vendedor que conoce tu pedido. Si hay que cambiar o devolver algo, lo resolvés con él.</p></li>
-        <li class="razon aparece"><p class="lab">04</p><h3 class="d razon__titulo">Envío a domicilio</h3><p class="razon__texto">Te lo llevamos a la obra y te avisamos por WhatsApp 2 horas antes de salir. Clientes Club y Profesionales, con envío prioritario de 24 a 48 h.</p></li>
-      </ul>
-      <div class="fotos">
-        <figure class="aparece"><img src="assets/img/fotos/envio-camion.webp" alt="Camión de Don Coco cargado con materiales para una entrega" width="1200" height="650" loading="lazy"><figcaption class="lab">Envío a domicilio</figcaption></figure>
-        <figure class="aparece"><img src="assets/img/fotos/mostrador-h.webp" alt="Vendedores de Don Coco atendiendo en el mostrador" width="1200" height="800" loading="lazy"><figcaption class="lab">Atención de mostrador</figcaption></figure>
-        <figure class="aparece"><img src="assets/img/fotos/gondola-h.webp" alt="Góndola de herramientas Jadever en el salón" width="1200" height="800" loading="lazy"><figcaption class="lab">Herramientas en exhibición</figcaption></figure>
+      <div class="comprar__razones" id="razones">
+        <img src="assets/img/fotos/mostrador-h.webp" alt="Vendedores de Don Coco atendiendo en el mostrador" width="1200" height="800" loading="lazy">
+        <ul>
+          <li><strong>Te asesoramos</strong> sobre qué conviene para cada trabajo.</li>
+          <li><strong>Te guardamos el material:</strong> comprás todo junto y lo retirás a medida que avanza la obra.</li>
+          <li><strong>Un vendedor tuyo:</strong> los cambios los resolvés con él.</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- CONSULTÁ TU PEDIDO O ACOPIO (25/11/2026): va al WhatsApp del vendedor que atendió al cliente. Cuando ETSOL habilite el acceso de solo lectura, se puede hacer automático. -->
-  <section class="seccion oscuro grano" id="pedido" aria-labelledby="titulo-pedido">
-    <div class="contenedor pedido">
-      <div class="pedido__texto aparece">
-        <p class="lab amarillo">Ya compraste</p>
-        <h2 class="d titulo" id="titulo-pedido">Consultá tu pedido <span class="amarillo">o tu acopio</span></h2>
-        <p class="bajada">Si tenés material para retirar o un envío pendiente, poné el número de la factura y elegí quién te atendió. Te contesta tu vendedor, que conoce tu compra.</p>
+  <!-- YA SOS CLIENTE: pedido o acopio, Club y opiniones. Los enlaces #pedido de todas las páginas abren el formulario. -->
+  <section class="ini" aria-label="Para clientes">
+    <div class="contenedor">
+      <div class="trio">
+        <div class="trio__caja trio__caja--negro">
+          <h2 class="d trio__titulo">Tu pedido o tu acopio</h2>
+          <p>Consultá qué te queda por retirar o cuándo sale tu envío. Te contesta el vendedor que te atendió.</p>
+          <button class="btn btn--amarillo btn--chico" type="button" data-abre-pedido aria-expanded="false" aria-controls="pedido">Consultar mi pedido</button>
+        </div>
+        <div class="trio__caja" id="club">
+          <img class="trio__club" src="assets/img/club/club-don-coco-horizontal-claro.svg" alt="Club Don Coco" width="1735" height="578" loading="lazy">
+          <p><strong>5 pases = 10% OFF.</strong> Sumás 1 pase por compra desde $100.000 (máximo 1 por día). Con 5, un cupón para pinturas, herramientas y terminaciones, con tope de $15.000.</p>
+          <a class="btn btn--negro btn--chico" href="club.html">Conocé el Club</a>
+        </div>
+        <!-- Puntaje del perfil de Google «Corralón Don Coco»: actualizar a mano una vez por mes -->
+        <div class="trio__caja" id="opiniones">
+          <p class="trio__nota"><span class="d">4,2</span> <span class="estrellas" role="img" aria-label="4,2 de 5 estrellas"><svg viewBox="0 0 120 24" aria-hidden="true"><defs><clipPath id="estrellas-llenas"><rect width="100.8" height="24"/></clipPath></defs><g class="estrellas__fondo"><g transform="translate(0 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(24 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(48 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(72 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(96 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g></g><g class="estrellas__llenas" clip-path="url(#estrellas-llenas)"><g transform="translate(0 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(24 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(48 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(72 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(96 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g></g></svg></span></p>
+          <p>Más de 570 opiniones en Google. Si ya compraste, contanos cómo te fue.</p>
+          <div class="acciones">
+            <a class="btn btn--negro btn--chico" href="https://www.google.com/maps?cid=16507912379036645513" target="_blank" rel="noopener">Ver opiniones</a>
+            <a class="btn btn--linea btn--chico btn--sin-flecha" href="https://search.google.com/local/writereview?placeid=ChIJsfjE4EzdG5QRibjAl9jiF-U" target="_blank" rel="noopener">Opinar</a>
+          </div>
+        </div>
       </div>
-      <form class="pedido__form aparece" data-pedido novalidate>
+      <div class="pedido-caja" id="pedido" hidden>
+        <h3 class="d trio__titulo">Consultá tu pedido o tu acopio</h3>
+      <form class="pedido__form" data-pedido novalidate>
         <div class="campo">
           <label class="lab" for="pedido-factura">N.º de factura o remito</label>
           <input class="campo__input" id="pedido-factura" name="factura" type="text" inputmode="numeric" autocomplete="off" placeholder="Ej.: 0001-00012345">
@@ -521,78 +386,33 @@
         <p class="campo__error" data-pedido-error role="alert" hidden>Poné el número de factura o tu nombre, así tu vendedor te encuentra.</p>
         <button class="btn btn--amarillo" type="submit">Consultar por WhatsApp</button>
       </form>
-    </div>
-  </section>
-
-  <!-- CLUB -->
-  <section class="seccion seccion--blanco" id="club" aria-labelledby="titulo-club">
-    <div class="contenedor club">
-      <div class="club__texto aparece">
-        <img class="club__logo" src="assets/img/club/club-don-coco-horizontal-claro.svg" alt="Club Don Coco" width="1735" height="578" loading="lazy">
-        <h2 class="d club__titulo" id="titulo-club">Cuanto más construís, <span class="rojo">más ganás.</span></h2>
-        <p class="bajada">Cada compra de $100.000 o más suma 1 pase (máximo 1 por día). Con 5 pases te llevás un <strong>cupón de 10% de descuento</strong> en pinturas, herramientas y terminaciones (tope $15.000).</p>
-        <ul class="club__lista">
-          <li><span>01</span>Sorteo mensual de una herramienta eléctrica. Sin obligación de compra. Bases en el local.</li>
-          <li><span>02</span>Hasta 2 cupones por mes. Vencen a fin del mes siguiente; los pases no vencen.</li>
-          <li><span>03</span>La tarjeta la pedís en caja, en tu próxima compra.</li>
-        </ul>
-        <div class="acciones"><a class="btn btn--negro" href="club.html">Conocé el Club</a></div>
-      </div>
-      <div class="pases aparece" aria-hidden="true">
-        <div class="pases__cabeza"><img src="assets/img/club/club-don-coco-horizontal-oscuro.svg" alt="" width="1735" height="578" loading="lazy"><span class="lab pases__rotulo">Tarjeta de pases</span></div>
-        <p class="pases__titulo">5 pases = <span>10% OFF</span></p>
-        <p class="pases__sub">1 pase por compra desde <b>$100.000</b> <span class="pases__pill">+ sorteo mensual con cupón gratis</span></p>
-        <ol class="casitas">
-          <li class="casita"><span class="casita__forma"><span class="casita__n">1</span></span><span class="casita__lab">Pase 1</span></li>
-          <li class="casita"><span class="casita__forma"><span class="casita__n">2</span></span><span class="casita__lab">Pase 2</span></li>
-          <li class="casita"><span class="casita__forma"><span class="casita__n">3</span></span><span class="casita__lab">Pase 3</span></li>
-          <li class="casita"><span class="casita__forma"><span class="casita__n">4</span></span><span class="casita__lab">Pase 4</span></li>
-          <li class="casita casita--premio"><span class="casita__forma"><span class="casita__premio">Premio</span><span class="casita__n">10%</span></span><span class="casita__lab">Pase 5</span></li>
-        </ol>
       </div>
     </div>
   </section>
 
-  <!-- OPINIONES DE GOOGLE (25/11/2026): puntaje del perfil «Corralón Don Coco» (cid 16507912379036645513). Actualizar el número a mano una vez por mes. -->
-  <section class="seccion seccion--crema" id="opiniones" aria-labelledby="titulo-opiniones">
-    <div class="contenedor opiniones aparece">
-      <div class="opiniones__nota">
-        <p class="d opiniones__numero">4,2</p>
-        <div>
-          <span class="estrellas" role="img" aria-label="4,2 de 5 estrellas"><svg viewBox="0 0 120 24" aria-hidden="true"><defs><clipPath id="estrellas-llenas"><rect width="100.8" height="24"/></clipPath></defs><g class="estrellas__fondo"><g transform="translate(0 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(24 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(48 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(72 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(96 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g></g><g class="estrellas__llenas" clip-path="url(#estrellas-llenas)"><g transform="translate(0 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(24 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(48 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(72 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g><g transform="translate(96 0)"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></g></g></svg></span>
-          <p class="lab opiniones__cuantas">Más de 570 opiniones en Google</p>
-        </div>
-      </div>
-      <div class="opiniones__texto">
-        <h2 class="d titulo" id="titulo-opiniones">Lo que dicen los que <span class="rojo">ya compraron</span></h2>
-        <p class="bajada">Leé las opiniones de nuestros clientes en Google. Y si ya compraste, contanos cómo te fue: nos ayuda a mejorar.</p>
-        <div class="acciones">
-          <a class="btn btn--negro" href="https://www.google.com/maps?cid=16507912379036645513" target="_blank" rel="noopener">Ver opiniones</a>
-          <a class="btn btn--linea" href="https://search.google.com/local/writereview?placeid=ChIJsfjE4EzdG5QRibjAl9jiF-U" target="_blank" rel="noopener">Dejar mi opinión</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="cinta" role="region" aria-label="Beneficios">
+    <ul class="cinta__pista"><li>Envío a domicilio</li><li>Asesoramiento sin cargo</li><li>Presupuesto en el día</li><li>Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li></ul>
+  </div>
 
   <!-- CONTACTO -->
-  <section class="seccion oscuro grano" id="contacto" aria-labelledby="titulo-contacto">
-    <div class="contenedor contacto">
-      <div class="contacto__texto">
-        <h2 class="d contacto__titulo" id="titulo-contacto">Vení a vernos</h2>
-        <dl class="datos">
-          <dt>Dirección</dt><dd>Barrio 31 de Octubre, Mza. 1B Lote 1, Salta</dd>
-          <dt>Horarios</dt><dd>Lun a vie 8:30 a 18 · Sáb 8:30 a 14</dd>
-          <dt>Teléfono</dt><dd><a href="tel:+5493874742440">387 474-2440</a></dd>
-          <dt>WhatsApp</dt><dd><a href="https://wa.me/5493874742440" data-wa-fijo>Luisa · 387 474-2440</a><br><a href="https://wa.me/5493874452416" data-wa-fijo>Dante · 387 445-2416</a></dd>
+  <section class="oscuro grano ini ini--contacto" id="contacto" aria-labelledby="titulo-contacto">
+    <div class="contenedor visita">
+      <img src="assets/img/fotos/hero-salon.webp" alt="El salón de ventas de Don Coco" width="1600" height="867" loading="lazy">
+      <div>
+        <h2 class="d ini__titulo" id="titulo-contacto">Vení a vernos</h2>
+        <dl class="visita__datos">
+          <div><dt>Dirección</dt><dd>Barrio 31 de Octubre, Mza. 1B Lote 1, Salta</dd></div>
+          <div><dt>Horarios</dt><dd>Lun a vie 8:30 a 18 · Sáb 8:30 a 14</dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5493874742440" data-wa-fijo>Luisa 387 474-2440</a> · <a href="https://wa.me/5493874452416" data-wa-fijo>Dante 387 445-2416</a></dd></div>
         </dl>
         <div class="acciones">
-          <a class="btn btn--amarillo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Escribinos</a>
-          <a class="btn btn--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Corral%C3%B3n%20Don%20Coco%20Salta&amp;query_place_id=ChIJsfjE4EzdG5QRibjAl9jiF-U" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--amarillo btn--chico" href="https://www.google.com/maps/search/?api=1&amp;query=Corral%C3%B3n%20Don%20Coco%20Salta&amp;query_place_id=ChIJsfjE4EzdG5QRibjAl9jiF-U" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--linea btn--chico btn--sin-flecha" href="tel:+5493874742440">Llamar</a>
         </div>
       </div>
-      <div class="contacto__foto"><div class="marco casa"><img class="casa" src="assets/img/fotos/salon-v.webp" alt="El salón de ventas de Don Coco" width="1000" height="1100" loading="lazy"></div></div>
     </div>
   </section>
+
 </main>
 
 <footer class="footer">
@@ -607,9 +427,9 @@
         <span class="lab">Productos</span>
         <a href="#catalogo">Catálogo por rubro</a>
         <a href="jadever.html">Herramientas Jadever</a>
-        <a href="black-coco.html" data-hasta="2026-11-28">Black Coco: precios por marca</a>
         <a href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad a lo grande: precios</a>
-        <a href="precios.html">Precios por marca</a>
+        <a href="precios.html">Lista de precios</a>
+        <a href="#tarjetas">Promos con tarjeta</a>
         <a href="calculadora.html">Calculadora de materiales</a>
         <a href="club.html">Club Don Coco</a>
         <a href="mi-cuenta.html">Mi cuenta</a>
@@ -625,6 +445,7 @@
       </div>
       <div class="footer__col">
         <span class="lab">Contacto</span>
+        <a href="#contacto">Dirección y horarios</a>
         <a href="#pedido">Consultá tu pedido o acopio</a>
         <a href="https://wa.me/5493874742440" data-wa-fijo>WhatsApp Luisa</a>
         <a href="https://wa.me/5493874452416" data-wa-fijo>WhatsApp Dante</a>
@@ -639,16 +460,18 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224h" defer></script>
-<script src="assets/js/navidad.js?v=20261224h" defer></script>
-<script src="assets/js/promos-bancarias.js?v=20261224h" defer></script>
-<script src="assets/js/jadever-productos.js?v=20261224h" defer></script>
+<script src="assets/js/vigencia.js?v=20261224i" defer></script>
+<script src="assets/js/navidad.js?v=20261224i" defer></script>
+<script src="assets/js/promos-bancarias.js?v=20261224i" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122415" defer></script>
 <script src="assets/js/mostrador-productos.js?v=2026122415" defer></script>
-<script src="assets/js/catalogo.js?v=20261224h" defer></script>
-<script src="assets/js/calculadora-chapas.js?v=20261224h" defer></script>
-<script src="assets/js/calculadora.js?v=20261224h" defer></script>
-<script src="assets/js/elegidos.js?v=20261224h" defer></script>
-<script src="assets/js/v3.js?v=20261224h" defer></script>
+<script src="assets/js/catalogo.js?v=20261224i" defer></script>
+<script src="assets/js/calculadora-chapas.js?v=20261224i" defer></script>
+<script src="assets/js/calculadora.js?v=20261224i" defer></script>
+<script src="assets/js/elegidos.js?v=20261224i" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224i" defer></script>
+<script src="assets/js/carrito.js?v=20261224i" defer></script>
+<script src="assets/js/v3.js?v=20261224i" defer></script>
+<script src="assets/js/buscador.js?v=20261224i" defer></script>
 </body>
 </html>

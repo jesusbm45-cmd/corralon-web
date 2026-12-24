@@ -273,5 +273,43 @@
     return (p.nombre.substr(0, c.pos) + p.nombre.substr(c.pos + c.largo)).replace(/\s+/g, ' ').trim();
   }
 
-  window.DONCOCO_CATALOGO = { SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
+  // Rubros del catálogo (precios.html y buscador): cada uno junta varios grupos de los archivos de productos
+  var RUBROS = [
+    { id: 'obra-gruesa', nombre: 'Obra gruesa', tambien: 'cemento ladrillo material', grupos: ['cem', 'lad', 'bloq'] },
+    { id: 'hierros', nombre: 'Hierros y chapas', tambien: 'techo perfil cano malla', grupos: ['hie', 'chap'] },
+    { id: 'en-seco', nombre: 'Construcción en seco', tambien: 'durlock', grupos: ['seco'] },
+    { id: 'herramientas-electricas', nombre: 'Herramientas eléctricas', grupos: ['inal', 'elec', 'bat', 'sold'] },
+    { id: 'herramientas-manuales', nombre: 'Herramientas manuales', grupos: ['man', 'caj'] },
+    { id: 'ferreteria', nombre: 'Ferretería', grupos: ['fer', 'cons', 'cand', 'hog'] },
+    { id: 'electricidad', nombre: 'Electricidad e iluminación', tambien: 'luz foco cable enchufe', grupos: ['luz'] },
+    { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
+    { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
+    { id: 'sanitarios', nombre: 'Sanitarios y baño', tambien: 'inodoro bacha', grupos: ['san', 'acb', 'bach', 'term'] },
+    { id: 'plomeria', nombre: 'Plomería y canaletas', tambien: 'agua cano termofusion desague', grupos: ['fus', 'des', 'can', 'rep', 'pluv'] },
+    { id: 'gas', nombre: 'Gas', grupos: ['gas'] },
+    { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
+    { id: 'agua', nombre: 'Tanques, bombas y agua', tambien: 'cisterna biodigestor bomba', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
+    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
+  ];
+
+  // Cómo lo pide la gente -> cómo está cargado (24/12). Se busca la palabra o cualquiera de sus equivalentes.
+  var IGUALES = { luz: ['lampara', 'plafon', 'aplique', 'proyector', 'tortuga', 'llave y toma'], luces: ['lampara', 'plafon', 'aplique', 'proyector'], foco: ['lampara'], focos: ['lampara'], bombita: ['lampara'], lamparita: ['lampara'], enchufe: ['toma', 'ficha'], enchufes: ['toma', 'ficha'], interruptor: ['llave', 'modulo'], alargue: ['prolongacion', 'zapatilla'], alargador: ['prolongacion'],
+    durlock: ['placa de yeso', 'placa yeso'], portland: ['cemento'], canilla: ['griferia', 'canilla'], inodoro: ['inodoro'], bidet: ['bidet', 'bide'], pileta: ['pileta', 'bacha'], termofusion: ['fusion'], tarugo: ['taco'], klaukol: ['pegamento'], ladrillo: ['ladrill'], ladrillos: ['ladrill'], cano: ['cano', 'tubo'], canos: ['cano', 'tubo'], disyuntor: ['disyuntor', 'diferencial'], cinta: ['cinta'] };
+  // Palabras de la búsqueda, sin las que no dicen nada («hierro del 8» → hierro, 8)
+  var MUDAS = { de: 1, del: 1, la: 1, el: 1, los: 1, las: 1, para: 1, con: 1, un: 1, una: 1, y: 1, en: 1 };
+  function palabras(q) {
+    var ps = normal(q).split(/\s+/).filter(Boolean), sin = ps.filter(function (w) { return !MUDAS[w]; });
+    return sin.length ? sin : ps;
+  }
+  function equivale(t, w) {
+    // un número suelto es una medida: «8» no trae «18» ni «0,8»
+    if (/^\d+([.,]\d+)?$/.test(w) && w.length < 4) return new RegExp('(^|[^\\d.,/a-z])' + w.replace(/[.,]/, '[.,]') + '(?![\\d/]|[.,]\\d)').test(t);
+    // palabra corta: tiene que empezar una palabra («roca» no trae «broca»)
+    if (w.length < 5 ? (' ' + t.replace(/[^a-z0-9ñ.,/]+/g, ' ')).indexOf(' ' + w) !== -1 : t.indexOf(w) !== -1) return true;
+    var a = IGUALES[w]; if (a && a.some(function (x) { return t.indexOf(x) !== -1; })) return true;
+    // plural: «cables» encuentra «cable»
+    return w.length > 4 && /s$/.test(w) && t.indexOf(w.replace(/(?:es|s)$/, '')) !== -1;
+  }
+
+  window.DONCOCO_CATALOGO = { RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();

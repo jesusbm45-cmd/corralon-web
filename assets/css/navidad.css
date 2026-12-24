@@ -332,3 +332,22 @@
   .ladrillos__tronco{min-height:22px;padding:0;font-size:0}
 }
 .ladrillos--mudo .ladrillo:not(:has(a)){min-height:22px;padding:0}
+
+/* Navidad en una franja */
+.nav-franja{background:var(--rojo);color:var(--blanco);position:relative;padding-bottom:12px}
+.nav-franja::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--baston)}
+.nav-franja__grilla{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.nav-franja__img{width:100%;height:clamp(220px,19vw,280px);object-fit:cover;object-position:50% 62%}
+.nav-franja__texto{display:grid;gap:12px;justify-items:start;padding-block:20px}
+.nav-franja .nh2__cartel{margin:0;font-size:clamp(18px,1.6vw,22px)}
+.nav-franja .nh2__titulo{margin:0;font-size:clamp(32px,3.4vw,50px)}
+.nav-franja__estado{font-weight:600}
+@media (max-width:620px){
+  .nav-franja__grilla{grid-template-columns:minmax(0,1fr);gap:0}
+  .nav-franja__img{height:170px;width:calc(100% + var(--gutter)*2);max-width:none;margin-inline:calc(var(--gutter)*-1);object-position:50% 78%}
+}
+.nav-franja--pagina .nh2__titulo{font-size:clamp(30px,3.2vw,46px)}
+.nav-rubros{background:var(--rojo);color:var(--blanco)}
+.nav-rubros summary{cursor:pointer;font-weight:700;padding-block:14px;min-height:44px}
+.nav-rubros__cuerpo{padding-block:12px 32px;max-width:900px}
+.nav-franja .nh2__titulo{max-width:none;text-wrap:balance}
