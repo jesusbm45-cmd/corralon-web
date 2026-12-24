@@ -80,7 +80,7 @@
   }
   function envio(t) {
     var b = t ? barrioEn(t.replace(/^.*\b(barrio|a|hasta|para)\s+/i, '')) || barrioEn(t) : null, z = b && CAR() && CAR().zona(b);
-    if (z) return dice('El envío a ' + b + ' sale ' + pesos(z.flete) + ' y va bonificado desde ' + pesos(z.gratis) + ' de compra. El día lo confirma el vendedor.');
+    if (z) return dice('El envío a ' + b.charAt(0).toUpperCase() + b.slice(1) + ' sale ' + pesos(z.flete) + ' y va bonificado desde ' + pesos(z.gratis) + ' de compra. El día lo confirma el vendedor.');
     if (!CAR()) return dice('Poné tu barrio en la página de inicio y ves el costo.', ['Ver el costo', 'index.html#envio']);
     esperaBarrio = true; dice(t ? 'No tengo ese barrio en la lista. Probá con el nombre de otro cercano, o mandale tu ubicación a un vendedor.' : 'Llevamos a la obra en Salta y alrededores. A qué barrio sería?', t ? ['WhatsApp'] : null, t ? 'quiero saber cuánto sale el envío a: ' + t : '');
   }
