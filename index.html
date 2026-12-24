@@ -20,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224d">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224d">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224e">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224e">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HardwareStore","name":"Don Coco — Corralón y Ferretería","url":"https://cdoncoco.com/",
    "telephone":"+5493874742440","address":{"@type":"PostalAddress","streetAddress":"Barrio 31 de Octubre, Mza. 1B Lote 1","addressLocality":"Salta","addressRegion":"Salta","addressCountry":"AR"},
    "openingHours":"Mo-Fr 08:30-18:00, Sa 08:30-14:00","logo":"https://cdoncoco.com/assets/img/iconos/apple-touch-icon.png","image":"https://cdoncoco.com/assets/img/og-don-coco.jpg","areaServed":{"@type":"City","name":"Salta"},"geo":{"@type":"GeoCoordinates","latitude":-24.8555159,"longitude":-65.4599909},"hasMap":"https://www.google.com/maps?cid=16507912379036645513","currenciesAccepted":"ARS","paymentAccepted":"Efectivo, transferencia, tarjeta de débito y crédito, Mercado Pago","sameAs":["https://www.google.com/maps?cid=16507912379036645513","https://instagram.com/corralon.doncoco","https://facebook.com/doncoco.corralonyferreteria"]}
   </script>
-  <script src="assets/js/medicion.js?v=20261224d" defer></script>
+  <script src="assets/js/medicion.js?v=20261224e" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -222,30 +222,27 @@
     <ul class="cinta__pista"><li>Envío a domicilio</li><li>Asesoramiento sin cargo</li><li>Presupuesto en el día</li><li>Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li><li aria-hidden="true">Envío a domicilio</li><li aria-hidden="true">Asesoramiento sin cargo</li><li aria-hidden="true">Presupuesto en el día</li><li aria-hidden="true">Cuotas con tarjeta</li></ul>
   </div>
 
-  <!-- CALCULADORA (Jesús, 24/12: «hacelo más visible»): arriba de todo, con un acceso directo a cada cálculo -->
-  <section class="calcu" id="calculadora" aria-labelledby="titulo-calcu">
+  <!-- CALCULADORA (Jesús, 24/12: «más visible», «fotos reales», «más bonito»): se calcula acá mismo (calculadora.js, [data-calcu]) -->
+  <section class="calcu" id="calculadora" aria-labelledby="titulo-calcu" data-calcu>
     <div class="contenedor">
       <div class="calcu__cabeza">
-        <div>
-          <h2 class="d calcu__titulo" id="titulo-calcu">¿Cuánto material necesitás?</h2>
-          <p class="calcu__bajada">Elegí qué vas a hacer, poné las medidas y te armamos la lista.</p>
-        </div>
-        <a class="btn btn--linea" href="lista.html">Ya tengo mi lista</a>
+        <h2 class="d calcu__titulo" id="titulo-calcu">¿Cuánto material necesitás?</h2>
+        <p class="calcu__bajada">Elegí qué vas a hacer y poné tus medidas. <a href="lista.html">Ya tengo mi lista</a></p>
       </div>
-      <ul class="calcu__grilla">
-        <li><a class="calcu__item" href="calculadora.html#ladrillones"><img src="assets/img/calc/ladrillones.webp" alt="" width="640" height="480" loading="lazy"><span>Ladrillones</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#losa"><img src="assets/img/calc/losa.webp" alt="" width="640" height="480" loading="lazy"><span>Losa de viguetas</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#bloques"><img src="assets/img/calc/bloques.webp" alt="" width="640" height="480" loading="lazy"><span>Bloques</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#hormigon"><img src="assets/img/calc/hormigon.webp" alt="" width="640" height="480" loading="lazy"><span>Hormigón</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#mezcla"><img src="assets/img/calc/mezcla.webp" alt="" width="640" height="480" loading="lazy"><span>Revoque, contrapiso y carpeta</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#techo"><img src="assets/img/calc/techo.webp" alt="" width="640" height="480" loading="lazy"><span>Techo de chapa</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#membrana"><img src="assets/img/calc/membrana.webp" alt="" width="640" height="480" loading="lazy"><span>Membrana</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#seco"><img src="assets/img/calc/seco.webp" alt="" width="640" height="480" loading="lazy"><span>Placa de yeso</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#ceramicos"><img src="assets/img/calc/ceramicos.webp" alt="" width="640" height="480" loading="lazy"><span>Cerámicos y porcellanato</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#pintura"><img src="assets/img/calc/pintura.webp" alt="" width="640" height="480" loading="lazy"><span>Pintura</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#adoquines"><img src="assets/img/calc/adoquines.webp" alt="" width="640" height="480" loading="lazy"><span>Adoquines</span></a></li>
-        <li><a class="calcu__item" href="calculadora.html#pvc"><img src="assets/img/calc/cielorraso-pvc.webp" alt="" width="640" height="480" loading="lazy"><span>Cielorraso de PVC</span></a></li>
-      </ul>
+      <div class="elige" data-calcu-elige role="group" aria-label="Qué vas a hacer"></div>
+      <div class="calcu__mesa">
+        <div class="calcu__foto"><img data-calcu-foto src="assets/img/calc/ladrillones.webp" alt="" width="640" height="480"></div>
+        <div class="calcu__cuenta">
+          <p class="calcu__frase" data-calcu-frase>Una pared de 4 m de largo por 2,6 m de alto</p>
+          <label class="calcu__op"><span data-calcu-rot>Ladrillón</span><select data-calcu-op></select></label>
+          <div class="calcu__dato" aria-live="polite">
+            <p class="d calcu__cant" data-calcu-cant>186 ladrillones</p>
+            <p class="calcu__con" data-calcu-con></p>
+            <ul class="calcu__mas" data-calcu-mas></ul>
+          </div>
+          <a class="btn btn--negro" data-calcu-ir href="calculadora.html">Ver la lista completa</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -640,12 +637,15 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224d" defer></script>
-<script src="assets/js/navidad.js?v=20261224d" defer></script>
-<script src="assets/js/promos-bancarias.js?v=20261224d" defer></script>
-<script src="assets/js/jadever-productos.js?v=20261224d" defer></script>
+<script src="assets/js/vigencia.js?v=20261224e" defer></script>
+<script src="assets/js/navidad.js?v=20261224e" defer></script>
+<script src="assets/js/promos-bancarias.js?v=20261224e" defer></script>
+<script src="assets/js/jadever-productos.js?v=20261224e" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122322" defer></script>
-<script src="assets/js/elegidos.js?v=20261224d" defer></script>
-<script src="assets/js/v3.js?v=20261224d" defer></script>
+<script src="assets/js/catalogo.js?v=20261224e" defer></script>
+<script src="assets/js/calculadora-chapas.js?v=20261224e" defer></script>
+<script src="assets/js/calculadora.js?v=20261224e" defer></script>
+<script src="assets/js/elegidos.js?v=20261224e" defer></script>
+<script src="assets/js/v3.js?v=20261224e" defer></script>
 </body>
 </html>

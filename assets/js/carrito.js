@@ -32,7 +32,8 @@
     return el;
   }
   function buscar(codigo) { for (var i = 0; i < items.length; i++) if (items[i].codigo === codigo) return items[i]; return null; }
-  function unidades() { return items.reduce(function (s, it) { return s + it.cant; }, 0); }
+  // artículos distintos, no unidades: con 312 tornillos el botón decía 442 (Jesús, 24/12)
+  function unidades() { return items.length; }
   // Envío (19/12): retiro o envío a un barrio; el flete sale de fletes-zonas.js (zonas del tablero)
   var FLT = window.DONCOCO_FLETES || null;
   var envio = { modo: 'retiro', lugar: '' };

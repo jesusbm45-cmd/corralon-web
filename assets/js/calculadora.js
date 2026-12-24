@@ -15,7 +15,8 @@
   'use strict';
   var raiz = document.querySelector('[data-calc]');
   var BC = window.DONCOCO_BLACKCOCO;
-  if (!raiz || !BC) return;
+  var mini = document.querySelector('[data-calcu]');   // bloque del inicio
+  if ((!raiz && !mini) || !BC) return;
   var CAR = window.DONCOCO_CARRITO;
   var IMG = 'assets/img/black-coco/';
 
@@ -65,31 +66,33 @@
   // ---------- Qué se puede calcular ----------
   // calc(v, o) devuelve { sup, cant, nota, lineas, avisos, fuente }
   var TIPOS = [
-    { id: 'ladrillones', nombre: 'Ladrillones', img: 'calc/ladrillones', rotulo: 'Ladrillón',
+    { id: 'ladrillones', nombre: 'Ladrillones', frase: 'Una pared de {largo} m de largo por {alto} m de alto', img: 'calc/ladrillones', rotulo: 'Ladrillón',
       campos: [LARGO, ALTO, ABERTURAS],
       opciones: [
         // [nombre, código, espesor, alto, largo] en cm
-        ['Ladrillón 12 × 18 × 30 (8 tubos)', 'LDN001', 12, 18, 30], ['Ladrillón 18 × 18 × 30 (9 tubos)', 'LDN002', 18, 18, 30], ['Ladrillón 8 × 18 × 30 (6 tubos)', 'LDN003', 8, 18, 30],
-        ['Ladrillón 12 × 18 × 33', 'LDN013', 12, 18, 33], ['Ladrillón 18 × 18 × 33', 'LDN012', 18, 18, 33], ['Ladrillón 8 × 18 × 33', 'LDN014', 8, 18, 33],
-        ['Ladrillón portante 12 × 18 × 30', 'LDN019', 12, 18, 30], ['Ladrillón portante 18 × 18 × 30', 'LDN020', 18, 18, 30],
-        ['Ladrillón portante 12 × 19 × 33', 'LDN010', 12, 19, 33], ['Ladrillón portante 18 × 19 × 33', 'LDN011', 18, 19, 33],
+        ['Cerámica del Norte 12 × 18 × 30', 'LDN001', 12, 18, 30], ['Cerámica del Norte 18 × 18 × 30', 'LDN002', 18, 18, 30], ['Cerámica del Norte 8 × 18 × 30', 'LDN003', 8, 18, 30],
+        ['Marcos Paz 12 × 18 × 33', 'LDN013', 12, 18, 33], ['Marcos Paz 18 × 18 × 33', 'LDN012', 18, 18, 33], ['Marcos Paz 8 × 18 × 33', 'LDN014', 8, 18, 33],
+        ['Marcos Paz termoeficiente 20 × 18 × 33', 'LDN016', 20, 18, 33], ['Marcos Paz termoeficiente 27 × 18 × 33', 'LDN017', 27, 18, 33],
+        ['Cerámica del Norte portante 12 × 18 × 30', 'LDN019', 12, 18, 30], ['Cerámica del Norte portante 18 × 18 × 30', 'LDN020', 18, 18, 30],
+        ['Marcos Paz portante 12 × 19 × 33', 'LDN010', 12, 19, 33], ['Marcos Paz portante 18 × 19 × 33', 'LDN011', 18, 19, 33],
         ['Ladrillo común (pared de 12 cm)', 'LDL002', 12, 5, 25]
       ],
       calc: function (v, o) {
-        var m2 = sup(v, 'largo', 'alto'), geo = 1 / ((o[3] + 1.5) * (o[4] + 1.5) / 10000), norte = o[4] === 30, pm = norte ? 17 : geo;
+        var m2 = sup(v, 'largo', 'alto'), geo = 1 / ((o[3] + 1.5) * (o[4] + 1.5) / 10000), norte = o[4] === 30, mpaz = o[4] === 33 && o[3] === 18, pm = norte ? 17 : mpaz ? 15 : geo;
         var u = techoN(m2 * pm * 1.05), vol = m2 * (1 - geo * o[3] * o[4] / 10000) * o[2] / 100 * 1.1;
         return { sup: m2, cant: u.toLocaleString('es-AR') + (o[1] === 'LDL002' ? ' ladrillos' : ' ladrillones'),
-          nota: num(pm, 1) + ' por m²' + (norte ? '' : ' con junta de 1,5 cm') + ', más 5 % por roturas y cortes.' + (o[1] === 'LDL002' ? ' Tomamos un ladrillo de 5 × 12 × 25 cm: la medida cambia según la horneada.' : ''),
-          lineas: m2 ? [art(o[1], u, o[0])].concat(asiento(vol)) : [], fuente: (norte ? 'Cerámica del Norte, rendimiento por m²; ' : '') + 'mezcla de asiento, tabla de Plasticor (Loma Negra)' };
+          nota: num(pm, 1) + ' por m²' + (norte || mpaz ? '' : ' con junta de 1,5 cm') + ', más 5 % por roturas y cortes.' + (o[1] === 'LDL002' ? ' Tomamos un ladrillo de 5 × 12 × 25 cm: la medida cambia según la horneada.' : ''),
+          lineas: m2 ? [art(o[1], u, o[1] === 'LDL002' ? 'Ladrillo común' : 'Ladrillón ' + o[0])].concat(asiento(vol)) : [], fuente: (norte ? 'Cerámica del Norte, rendimiento por m²; ' : mpaz ? 'Marcos Paz, rendimiento por m²; ' : '') + 'mezcla de asiento, tabla de Plasticor (Loma Negra)' };
       } },
-    { id: 'losa', nombre: 'Losa de viguetas', img: 'calc/losa', rotulo: 'Bovedilla',
+    { id: 'losa', nombre: 'Losa de viguetas y bovedillas', corto: 'Viguetas y bovedillas', frase: 'Una losa de {luz} m entre apoyos por {ancho} m de largo', img: 'calc/losa', rotulo: 'Bovedilla',
       campos: [{ id: 'luz', lab: 'Entre apoyos (m)', def: 3, ayuda: 'La luz que salva la vigueta, sin contar las paredes' }, { id: 'ancho', lab: 'El otro lado (m)', def: 4, ayuda: 'El largo del ambiente' },
         elegir('capa', 'Capa de hormigón', [['5', '5 cm'], ['4', '4 cm']])],
       opciones: [
         // [nombre, código, por m², {capa: [m³ hormigón, kg cemento, m³ arena, m³ ripio] por m²}]
         ['Telgopor de 12 cm', 'BOV002', 2, { 4: [0.045, 15, 0.023, 0.034], 5: [0.055, 19, 0.028, 0.042] }],
         ['Telgopor de 16 cm', 'BOV003', 2, { 4: [0.052, 18, 0.027, 0.040], 5: [0.062, 22, 0.032, 0.048] }],
-        ['Ladrillo de techo SCAC 12,5 (40 × 25 cm)', 'LDN006', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }]
+        ['SCAC Cerámica del Norte 12,5 × 40 × 25', 'LDN006', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }],
+        ['SCAC Marcos Paz 12 × 42 × 25', 'LDN015', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }]
       ],
       calc: function (v, o) {
         var m2 = v.luz * v.ancho, t = o[3][v.capa], larg = Math.max(100, techoN((v.luz + 0.2) * 5) * 20);
@@ -98,16 +101,16 @@
         return { sup: m2, cant: n + ' viguetas de ' + txt,
           nota: 'Una vigueta cada 50 cm. El largo suma 10 cm de apoyo por lado y va a la medida que sigue (vienen cada 20 cm).',
           lineas: m2 ? [art(VIGUETAS[larg], n, 'Vigueta pretensada de ' + (larg / 100).toFixed(2).replace('.', ',') + ' m'),
-            art(o[1], bov, o[1] === 'LDN006' ? 'Ladrillo de techo SCAC 12,5 (40 × 25 cm)' : 'Bovedilla de telgopor de ' + (o[1] === 'BOV002' ? 12 : 16) + ' cm', o[2] + ' por m² + 5 %'),
+            art(o[1], bov, o[2] === 8 ? 'Ladrillo de techo ' + o[0] : 'Bovedilla de telgopor de ' + (o[1] === 'BOV002' ? 12 : 16) + ' cm', o[2] + ' por m² + 5 %'),
             art('MAL001', techoN((v.luz + 0.2) * (v.ancho + 0.2) * 1.15 / 12), 'Malla 15 × 15 de 4 mm (6 × 2 m)', 'Con 15 % para los solapes'),
             art('CEM017', bolsas25(cem), 'Cemento Loma Negra, bolsa de 25 kg', num(m2 * t[0] * 1.05, 2) + ' m³ de hormigón'),
             granel('arena-losa', 'Arena: ' + m3(m2 * t[2] * 1.05), '2 partes de arena por 1 de cemento'), granel('ripio-losa', 'Ripio de hasta 2 cm: ' + m3(m2 * t[3] * 1.05), '3 partes de ripio por 1 de cemento')] : [],
           avisos: ['Es una losa simple, con una vigueta por nervio. La serie, la malla, los refuerzos y el hierro de los encadenados los define el profesional de tu obra según la carga.'],
           fuente: 'Tensolite: tabla de consumo por m² de losa' };
       } },
-    { id: 'bloques', nombre: 'Bloques', img: 'calc/bloques', rotulo: 'Modelo', campos: [LARGO, ALTO, ABERTURAS],
+    { id: 'bloques', nombre: 'Bloques', frase: 'Una pared de {largo} m de largo por {alto} m de alto', img: 'calc/bloques', rotulo: 'Modelo', campos: [LARGO, ALTO, ABERTURAS],
       opciones: [['Bloque P13 (12 × 19 × 39 cm)', 'BLO003', 12.5], ['Bloque P20 (19 × 19 × 39 cm)', 'BLO004', 12.5]], calc: porM2('largo', 'alto', 'Blockpro: unidades por m² de cada bloque') },
-    { id: 'hormigon', nombre: 'Hormigón', img: 'calc/hormigon', rotulo: 'Mezcla',
+    { id: 'hormigon', nombre: 'Hormigón', frase: 'Un piso de {largo} m por {ancho} m y {esp} cm de espesor', img: 'calc/hormigon', rotulo: 'Mezcla',
       campos: [c(LARGO, 4), c(ANCHO, 3), { id: 'esp', lab: 'Espesor o alto (cm)', def: 10, paso: '0.5' }, { id: 'veces', lab: 'Cantidad de piezas', def: 1, paso: '1', ayuda: 'Por ejemplo, 6 columnas iguales' }],
       opciones: [['1 : 2 : 3 · losas, vigas y columnas', 345, 0.51, 0.76, '1 de cemento : 2 de arena : 3 de ripio', 'Tensolite'], ['1 : 3 : 3 · veredas, pisos y bases', 310, 0.67, 0.67, '1 de cemento : 3 de arena : 3 de ripio', 'UTN Rosario, apunte de hormigones']],
       calc: function (v, o) {
@@ -117,7 +120,7 @@
             granel('arena-hormigon', 'Arena: ' + m3(vol * o[2]), ''), granel('ripio-hormigon', 'Ripio: ' + m3(vol * o[3]), '')] : [],
           avisos: ['No incluye el hierro ni la malla. En estructuras, la mezcla y la armadura las define el profesional de tu obra.'], fuente: o[5] + ': materiales por m³ de hormigón' };
       } },
-    { id: 'mezcla', nombre: 'Revoque, contrapiso y carpeta', img: 'calc/mezcla', rotulo: 'Trabajo',
+    { id: 'mezcla', nombre: 'Revoque, contrapiso y carpeta', corto: 'Revoque', frase: 'Revocar una pared de {largo} m por {ancho} m', img: 'calc/mezcla', rotulo: 'Trabajo',
       campos: [c(LARGO, 4), { id: 'ancho', lab: 'Ancho o alto (m)', def: 3 }, { id: 'resta', lab: 'Restá (m²)', def: 0, ayuda: 'Aberturas o lo que no se hace' }, { id: 'esp', lab: 'Espesor (cm)', paso: '0.5', deOpcion: 4 }],
       opciones: [
         // [nombre, kg Plasticor, kg arena, kg cascote, espesor sugerido, dosificación]
@@ -129,7 +132,7 @@
           if (o[3]) l.push(granel('cascote', 'Cascote triturado: ' + num(vol * o[3], 0) + ' kg', '')); }
         return { sup: m2, cant: num(vol, 2) + ' m³ de mezcla', nota: 'Dosificación ' + o[5] + ', más 5 % de desperdicio. La arena en m³ es aproximada (suelta, unos 1.600 kg por m³).', lineas: l, fuente: 'Loma Negra: tabla de dosificación de Plasticor' };
       } },
-    { id: 'techo', nombre: 'Techo de chapa', img: 'calc/techo', rotulo: 'Chapa',
+    { id: 'techo', nombre: 'Techo de chapa', corto: 'Chapas', frase: 'Un techo de {ancho} m de ancho y {caida} m de caída', img: 'calc/techo', rotulo: 'Chapa',
       campos: [{ id: 'ancho', lab: 'Ancho del techo (m)', def: 6, ayuda: 'El lado de la cumbrera' }, { id: 'caida', lab: 'Largo de la caída (m)', def: 4, ayuda: 'De la cumbrera al borde, con el alero' },
         elegir('aguas', 'Aguas', [['1', 'Una agua'], ['2', 'Dos aguas']]), { id: 'sep', lab: 'Separación de correas (m)', def: 1, ayuda: 'La que indique tu techista' }],
       opciones: (window.DONCOCO_CHAPAS || []).map(function (x) { return [x[0], x[1]]; }),
@@ -144,14 +147,14 @@
         return { sup: m2, cant: n + (n === 1 ? ' chapa de ' : ' chapas de ') + num(med, 1) + ' m', nota: 'Cada chapa cubre 1 m de ancho con el solape. Vienen cada 50 cm: tomamos la medida que sigue.', lineas: l,
           avisos: ['La medida del perfil C depende de la luz y del peso del techo: la define tu techista o tu profesional.'], fuente: 'Ternium: ancho útil y fijación' };
       } },
-    { id: 'membrana', nombre: 'Membrana', img: 'calc/membrana', rotulo: 'Membrana',
+    { id: 'membrana', nombre: 'Membrana', frase: 'Un techo de {largo} m por {ancho} m', img: 'calc/membrana', rotulo: 'Membrana',
       campos: [c(LARGO, 6), c(ANCHO, 4), { id: 'sube', lab: 'Babeta (cm)', def: 15, paso: '1', ayuda: 'Lo que sube por las paredes o cargas' }],
       opciones: [['Con aluminio, 35 kg (10 m)', 'MEA017', 'Membrana N° 4 con aluminio, rollo de 10 m, 35 kg'], ['Con aluminio, 40 kg (10 m)', 'MEA018', 'Membrana 4P con aluminio, rollo de 10 m, 40 kg'], ['Geotextil, 38 kg (10 m)', 'MEA005', 'Membrana geotextil, rollo de 10 m, 38 kg']],
       calc: function (v, o) {
         var m2 = v.largo * v.ancho, tot = m2 ? m2 + 2 * (v.largo + v.ancho) * v.sube / 100 : 0, n = techoN(tot / 9);
         return { sup: tot, cant: n + (n === 1 ? ' rollo' : ' rollos'), nota: 'Cada rollo es de 1 × 10 m y cubre 9 m² con el solape de 10 cm. La superficie ya suma la babeta de todo el borde.', lineas: n ? [art(o[1], n, o[2])] : [] };
       } },
-    { id: 'seco', nombre: 'Placa de yeso', img: 'calc/seco', rotulo: 'Qué vas a hacer',
+    { id: 'seco', nombre: 'Placa de yeso', corto: 'Placa de yeso', frase: 'Una pared doble de {largo} m de largo por {alto} m de alto', img: 'calc/seco', rotulo: 'Qué vas a hacer',
       campos: function (o) {
         return o[1] === 'cielo' ? [LARGO, ANCHO, { id: 'baja', lab: 'Cuánto baja (cm)', def: 30, paso: '1', ayuda: 'Del techo al cielorraso' }] :
           [LARGO, ALTO, ABERTURAS, elegir('placa', 'Placa', [['std', 'Común de 12,5 mm'], ['rh', 'Verde RH, para baño y cocina']])];
@@ -179,7 +182,7 @@
         l.push(art('CCP006', techoN(m2 * cinta / 75), 'Cinta de papel × 75 m', cinta + ' m por m²'), granel('fijaciones', 'Fijaciones con taco de 8 mm: ' + techoN(m2 * fij), fij + ' por m²'));
         return { sup: m2, cant: pl + (pl === 1 ? ' placa' : ' placas'), nota: 'Placas de 1,20 × 2,40 m, más 5 % de cortes. No incluye aislante ni refuerzos para puertas o muebles colgados.', lineas: l, fuente: 'Durlock: consumo por m² de su guía de instalación' };
       } },
-    { id: 'ceramicos', nombre: 'Cerámicos y porcellanato', img: 'calc/ceramicos', rotulo: 'Pieza',
+    { id: 'ceramicos', nombre: 'Cerámicos y porcellanato', corto: 'Cerámicos', frase: 'Un piso de {largo} m por {ancho} m', img: 'calc/ceramicos', rotulo: 'Pieza',
       campos: [c(LARGO, 4), c(ANCHO, 3), { id: 'resta', lab: 'Restá (m²)', def: 0, ayuda: 'Lo que no se cubre' }, { id: 'junta', lab: 'Junta (mm)', paso: '1', deOpcion: 6 }],
       opciones: [
         // [nombre, lado a, lado b (cm), código, pegamento, kg por m², junta sugerida, llana]
@@ -192,7 +195,7 @@
           lineas: m2 ? [granel('piso', o[0] + ': ' + num(dec(t), 1) + ' m²', 'Elegí el modelo con tu asesor'), art(o[3], bolsas25(m2 * o[5]), o[4], o[5] + ' kg por m², ' + o[7]), granel('pastina', 'Pastina de 2 kg: ' + Math.max(1, techoN(pas / 2)), num(dec(pas), 1) + ' kg. Elegí el color')] : [],
           fuente: 'Weber: consumo de pegamento por llana y de pastina por junta' };
       } },
-    { id: 'pintura', nombre: 'Pintura y revestimiento', img: 'calc/pintura', rotulo: 'Producto',
+    { id: 'pintura', nombre: 'Pintura y revestimiento', corto: 'Pintura', frase: 'Una pared de {largo} m por {alto} m, con {manos} manos', img: 'calc/pintura', rotulo: 'Producto',
       campos: [LARGO, ALTO, ABERTURAS, { id: 'manos', lab: 'Manos', def: 2, paso: '1', ayuda: 'Solo en los que rinden «por mano»' }],
       opciones: [
         // [nombre, familia (códigos), rendimiento, unidad, por mano?]
@@ -210,10 +213,10 @@
         return { sup: m2, cant: num(dec(q)) + ' ' + o[3], nota: (o[4] ? 'Rinde ' + num(o[2]) + ' m² por ' + o[3] + ' por mano, ' + manos + (manos === 1 ? ' mano' : ' manos') : 'Rinde ' + num(o[2], 2) + ' m² por kg, trabajo terminado') + '. Depende de la superficie: consultanos.',
           lineas: envases(fam, q).map(function (x) { return { p: x.p, codigo: x.p.codigo, cant: x.cant }; }), fuente: 'Casablanca: rendimiento que publica el fabricante (tomamos el valor más bajo)' };
       } },
-    { id: 'adoquines', nombre: 'Adoquines', img: 'calc/adoquines', rotulo: 'Modelo', campos: [c(LARGO, 5), c(ANCHO, 4), { id: 'resta', lab: 'Restá (m²)', def: 0, ayuda: 'Lo que no se cubre' }],
+    { id: 'adoquines', nombre: 'Adoquines', frase: 'Un patio de {largo} m por {ancho} m', img: 'calc/adoquines', rotulo: 'Modelo', campos: [c(LARGO, 5), c(ANCHO, 4), { id: 'resta', lab: 'Restá (m²)', def: 0, ayuda: 'Lo que no se cubre' }],
       opciones: [['Adoquín Holanda 6 cm', 'CAK011', 50], ['Adoquín Holanda 8 cm', 'CAK012', 50], ['Adoquín Unistone 6 cm', 'CAK001', 41.32], ['Adoquín Unistone 8 cm', 'CAK002', 41.32], ['Baldosa pasto césped', 'CAK003', 4.17]],
       calc: porM2('largo', 'ancho', 'Blockpro: unidades por m² de cada modelo') },
-    { id: 'pvc', nombre: 'Cielorraso de PVC', img: 'calc/cielorraso-pvc', rotulo: 'Color',
+    { id: 'pvc', nombre: 'Cielorraso de PVC', corto: 'PVC', frase: 'Un cielorraso de {largo} m por {ancho} m', img: 'calc/cielorraso-pvc', rotulo: 'Color',
       campos: [{ id: 'largo', lab: 'Sentido de las tablas (m)', def: 4 }, { id: 'ancho', lab: 'El otro lado (m)', def: 3 }],
       opciones: [['Blanco', 'CCF010', 'CCF011', 'CCF020', 'CCF016'], ['Roble gris', 'CCF012', 'CCF013', 'CCF021', 'CCF017'], ['Nogal', 'CCF014', 'CCF015', 'CCF022', 'CCF018']],
       calc: function (v, o) {
@@ -239,6 +242,63 @@
   var WA_L = '5493874742440', WA_D = '5493874452416';
   function numeroWA() { var n = null; try { n = sessionStorage.getItem('doncoco-wa'); } catch (e) {} return n === WA_D ? WA_D : WA_L; }
 
+  // Tira de fotos para elegir el trabajo (inicio y calculadora)
+  function selector(caja, alElegir) {
+    var botones = TIPOS.map(function (t) {
+      var b = crear('button', 'elige__item'); b.type = 'button';
+      var im = document.createElement('img'); im.src = 'assets/img/' + t.img + '.webp'; im.alt = ''; im.width = 640; im.height = 480; im.loading = 'lazy';
+      b.appendChild(im); b.appendChild(crear('span', null, t.corto || t.nombre));
+      b.setAttribute('aria-label', t.nombre);
+      b.addEventListener('click', function () { alElegir(t, true); });
+      caja.appendChild(b);
+      return b;
+    });
+    return function (t) { botones.forEach(function (b, i) { b.setAttribute('aria-pressed', TIPOS[i] === t ? 'true' : 'false'); }); };
+  }
+  function foto(im, t) { im.src = 'assets/img/' + t.img + '.webp'; im.parentNode.classList.toggle('es-escena', ESCENAS.indexOf(t.id) >= 0); }
+  var ESCENAS = ['losa', 'techo', 'ceramicos'];   // fotos de obra a sangre; el resto son productos sobre blanco
+
+  if (mini) inicio(mini);
+  if (!raiz) return;
+
+  // ---------- Bloque del inicio: una frase con las medidas y el resultado al lado ----------
+  function inicio(caja) {
+    var im = caja.querySelector('[data-calcu-foto]'), fr = caja.querySelector('[data-calcu-frase]'), num1 = caja.querySelector('[data-calcu-cant]'),
+      mas = caja.querySelector('[data-calcu-mas]'), con = caja.querySelector('[data-calcu-con]'), ir = caja.querySelector('[data-calcu-ir]'), sel = caja.querySelector('[data-calcu-op]'), rot = caja.querySelector('[data-calcu-rot]'), t, ent;
+    sel.addEventListener('change', ver);
+    var marcar = selector(caja.querySelector('[data-calcu-elige]'), poner);
+    function poner(nuevo) {
+      t = nuevo; ent = {}; marcar(t); foto(im, t); fr.textContent = '';
+      rot.textContent = t.rotulo; sel.textContent = '';
+      t.opciones.forEach(function (o, i) { var x = document.createElement('option'); x.value = i; x.textContent = o[0]; sel.appendChild(x); });
+      var campos = typeof t.campos === 'function' ? t.campos(t.opciones[0]) : t.campos;
+      t.frase.split(/\{(\w+)\}/).forEach(function (p, i) {
+        if (i % 2 === 0) { if (p) fr.appendChild(document.createTextNode(p)); return; }
+        var f = campos.filter(function (x) { return x.id === p; })[0], e = document.createElement('input');
+        e.type = 'number'; e.inputMode = 'decimal'; e.min = '0'; e.step = f.paso || '0.1'; e.className = 'calcu__medida'; e.setAttribute('aria-label', f.lab);
+        e.value = f.def; e.addEventListener('input', ver); e.addEventListener('focus', function () { this.select(); });
+        ent[p] = e; fr.appendChild(e);
+      });
+      ver();
+    }
+    function ver() {
+      var o = t.opciones[+sel.value || 0], v = {}, q = ['op=' + (+sel.value || 0)];
+      (typeof t.campos === 'function' ? t.campos(o) : t.campos).forEach(function (f) { v[f.id] = f.ops ? f.ops[0][0] : ent[f.id] ? Math.max(0, parseFloat(ent[f.id].value) || 0) : f.deOpcion ? o[f.deOpcion] : f.def; });
+      if (t.id === 'pintura') v.color = colorDe(porCodigo[o[1][0]] || {});
+      for (var k in ent) { q.push(k + '=' + encodeURIComponent(ent[k].value)); ent[k].style.width = Math.max(2, String(ent[k].value).length + .6) + 'ch'; }
+      var r = t.calc(v, o), l = r.lineas || [];
+      num1.textContent = l.length ? r.cant : r.aviso ? 'Consultanos' : 'Poné las medidas';
+      con.textContent = l.length ? '' : r.aviso || '';
+      mas.textContent = '';
+      // lo que acompaña al dato principal
+      l.slice(t.id === 'hormigon' || t.id === 'mezcla' || t.id === 'pintura' || t.id === 'ceramicos' ? 0 : 1).slice(0, 4).forEach(function (x) {
+        mas.appendChild(crear('li', null, x.texto || x.cant.toLocaleString('es-AR') + ' × ' + (x.p ? x.p.nombre + (x.p.detalle ? ' · ' + x.p.detalle : '') : x.nombre)));
+      });
+      ir.href = 'calculadora.html?' + q.join('&') + '#' + t.id;
+    }
+    poner(TIPOS[0]);
+  }
+
   // ---------- Pantalla ----------
   var estado = { tipo: TIPOS[0], op: 0 }, entradas = {};
   var tabs = raiz.querySelector('[data-calc-tipos]');
@@ -246,21 +306,17 @@
   var res = raiz.querySelector('[data-calc-res]');
   var tit = raiz.querySelector('[data-calc-titulo]');
 
-  TIPOS.forEach(function (t) {
-    var b = crear('button', 'calc__tipo');
-    b.type = 'button';
-    var im = document.createElement('img'); im.src = 'assets/img/' + t.img + '.webp'; im.alt = ''; im.width = 640; im.height = 480;
-    b.appendChild(im); b.appendChild(crear('span', null, t.nombre));
-    b.addEventListener('click', function () { elegirTipo(t, true); });
-    t.boton = b; tabs.appendChild(b);
-  });
+  var marcar = selector(tabs, elegirTipo), fotoG = raiz.querySelector('[data-calc-foto]');
+  // medidas que vienen del inicio (?largo=4&alto=2.6#ladrillones)
+  var traidas = {}; try { new URLSearchParams(location.search).forEach(function (x, k) { if (/^\d+([.,]\d+)?$/.test(x)) traidas[k] = x.replace(',', '.'); }); } catch (e) {}
   function elegirTipo(t, usuario) {
-    estado.tipo = t; estado.op = 0;
-    TIPOS.forEach(function (x) { x.boton.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+    estado.tipo = t; estado.op = !usuario && t.opciones[+traidas.op] ? +traidas.op : 0;
+    if (usuario) traidas = {};
+    marcar(t); if (fotoG) foto(fotoG, t);
     if (tit) tit.textContent = t.nombre;
     armarForm(); calcular();
     if (usuario) {
-      try { history.replaceState(null, '', '#' + t.id); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + '#' + t.id); } catch (e) {}
       var g = raiz.querySelector('.calc__grilla'), y = g.getBoundingClientRect().top;
       if (y > window.innerHeight * 0.55 || y < 0) window.scrollTo({ top: window.pageYOffset + y - 110, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
@@ -298,6 +354,7 @@
       e.id = 'calc-' + f.id;
       // al cambiar de modelo se mantienen las medidas ya escritas
       if (antes[f.id] && antes._t === t.id && !f.deOpcion) e.value = antes[f.id].value;
+      if (traidas[f.id] && !f.ops && !f.deOpcion) e.value = traidas[f.id];
       entradas[f.id] = e; form.appendChild(campo(f.lab, e, f.ayuda));
     });
     entradas._t = t.id;
