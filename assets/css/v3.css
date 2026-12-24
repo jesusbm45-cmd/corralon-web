@@ -786,3 +786,14 @@ ul,ol{padding:0;list-style:none}
   .header .nav a:hover,.header .nav a[aria-current]{border-bottom-color:var(--amarillo)}
   .header .nav .btn{position:absolute;top:14px;right:max(var(--gutter),env(safe-area-inset-right,0px));margin:0;padding:12px 16px;border:0;font-size:15px}
 }
+
+/* Franja de la calculadora en el inicio */
+.calcu{background:var(--amarillo);color:var(--negro);padding-block:36px}
+.calcu__fila{display:flex;align-items:center;gap:28px}
+.calcu__img{flex:none;width:96px;height:96px}
+.calcu__texto{flex:1;min-width:0}
+.calcu__titulo{font-size:clamp(30px,2.5vw,48px);line-height:1.1;margin-bottom:8px}
+.calcu__texto p{font-size:17px;line-height:1.5}
+@media (max-width:1100px){.calcu__fila{flex-wrap:wrap}.calcu__acciones{flex-basis:100%}}
+@media (max-width:620px){.calcu__img{display:none}.calcu__acciones .btn{flex:1 1 100%}}
+.calcu-precios{margin-top:18px}
