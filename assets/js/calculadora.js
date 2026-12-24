@@ -8,7 +8,7 @@
    - Hormigón 1:2:3: Tensolite. Hormigón 1:3:3: UTN Rosario, apunte de morteros y hormigones.
    - Techo: Ternium (1 m de ancho útil, 5 tornillos por chapa y correa). Construcción en seco: guía rápida de Durlock.
    - Pegamento y pastina: Weber (kg por m² según llana, y tabla de juntas).
-   - Ladrillones: medida de la pieza + junta de 1,5 cm. Cielorraso PVC: tabla de 20 cm de ancho útil.
+   - Ladrillones de 30 cm: Cerámica del Norte (17 por m²; techo SCAC, 8 por m²). Los de 33 cm y el común: medida de la pieza + junta de 1,5 cm. Cielorraso PVC: tabla de 20 cm de ancho útil.
    Lo que tiene precio en la web sale de black-coco-productos.js; el resto va «Precio a confirmar» (obra gruesa no lleva precio en la web).
    ========================================================== */
 (function () {
@@ -76,11 +76,11 @@
         ['Ladrillo común (pared de 12 cm)', 'LDL002', 12, 5, 25]
       ],
       calc: function (v, o) {
-        var m2 = sup(v, 'largo', 'alto'), pm = 1 / ((o[3] + 1.5) * (o[4] + 1.5) / 10000);
-        var u = techoN(m2 * pm * 1.05), vol = m2 * (1 - pm * o[3] * o[4] / 10000) * o[2] / 100 * 1.1;
+        var m2 = sup(v, 'largo', 'alto'), geo = 1 / ((o[3] + 1.5) * (o[4] + 1.5) / 10000), norte = o[4] === 30, pm = norte ? 17 : geo;
+        var u = techoN(m2 * pm * 1.05), vol = m2 * (1 - geo * o[3] * o[4] / 10000) * o[2] / 100 * 1.1;
         return { sup: m2, cant: u.toLocaleString('es-AR') + (o[1] === 'LDL002' ? ' ladrillos' : ' ladrillones'),
-          nota: num(pm, 1) + ' por m² con junta de 1,5 cm, más 5 % por roturas y cortes.' + (o[1] === 'LDL002' ? ' Tomamos un ladrillo de 5 × 12 × 25 cm: la medida cambia según la horneada.' : ''),
-          lineas: m2 ? [art(o[1], u, o[0])].concat(asiento(vol)) : [], fuente: 'Mezcla de asiento: tabla de Plasticor (Loma Negra)' };
+          nota: num(pm, 1) + ' por m²' + (norte ? '' : ' con junta de 1,5 cm') + ', más 5 % por roturas y cortes.' + (o[1] === 'LDL002' ? ' Tomamos un ladrillo de 5 × 12 × 25 cm: la medida cambia según la horneada.' : ''),
+          lineas: m2 ? [art(o[1], u, o[0])].concat(asiento(vol)) : [], fuente: (norte ? 'Cerámica del Norte, rendimiento por m²; ' : '') + 'mezcla de asiento, tabla de Plasticor (Loma Negra)' };
       } },
     { id: 'losa', nombre: 'Losa de viguetas', img: 'calc/losa', rotulo: 'Bovedilla',
       campos: [{ id: 'luz', lab: 'Entre apoyos (m)', def: 3, ayuda: 'La luz que salva la vigueta, sin contar las paredes' }, { id: 'ancho', lab: 'El otro lado (m)', def: 4, ayuda: 'El largo del ambiente' },
@@ -89,7 +89,7 @@
         // [nombre, código, por m², {capa: [m³ hormigón, kg cemento, m³ arena, m³ ripio] por m²}]
         ['Telgopor de 12 cm', 'BOV002', 2, { 4: [0.045, 15, 0.023, 0.034], 5: [0.055, 19, 0.028, 0.042] }],
         ['Telgopor de 16 cm', 'BOV003', 2, { 4: [0.052, 18, 0.027, 0.040], 5: [0.062, 22, 0.032, 0.048] }],
-        ['Ladrillo de techo cerámico 12 × 42 × 25', 'LDN006', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }]
+        ['Ladrillo de techo SCAC 12,5 (40 × 25 cm)', 'LDN006', 8, { 4: [0.054, 19, 0.027, 0.041], 5: [0.064, 22, 0.033, 0.049] }]
       ],
       calc: function (v, o) {
         var m2 = v.luz * v.ancho, t = o[3][v.capa], larg = Math.max(100, techoN((v.luz + 0.2) * 5) * 20);
@@ -98,7 +98,7 @@
         return { sup: m2, cant: n + ' viguetas de ' + txt,
           nota: 'Una vigueta cada 50 cm. El largo suma 10 cm de apoyo por lado y va a la medida que sigue (vienen cada 20 cm).',
           lineas: m2 ? [art(VIGUETAS[larg], n, 'Vigueta pretensada de ' + (larg / 100).toFixed(2).replace('.', ',') + ' m'),
-            art(o[1], bov, o[1] === 'LDN006' ? 'Ladrillo de techo cerámico 12 × 42 × 25' : 'Bovedilla de telgopor de ' + (o[1] === 'BOV002' ? 12 : 16) + ' cm', o[2] + ' por m² + 5 %'),
+            art(o[1], bov, o[1] === 'LDN006' ? 'Ladrillo de techo SCAC 12,5 (40 × 25 cm)' : 'Bovedilla de telgopor de ' + (o[1] === 'BOV002' ? 12 : 16) + ' cm', o[2] + ' por m² + 5 %'),
             art('MAL001', techoN((v.luz + 0.2) * (v.ancho + 0.2) * 1.15 / 12), 'Malla 15 × 15 de 4 mm (6 × 2 m)', 'Con 15 % para los solapes'),
             art('CEM017', bolsas25(cem), 'Cemento Loma Negra, bolsa de 25 kg', num(m2 * t[0] * 1.05, 2) + ' m³ de hormigón'),
             granel('arena-losa', 'Arena: ' + m3(m2 * t[2] * 1.05), '2 partes de arena por 1 de cemento'), granel('ripio-losa', 'Ripio de hasta 2 cm: ' + m3(m2 * t[3] * 1.05), '3 partes de ripio por 1 de cemento')] : [],
