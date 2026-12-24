@@ -302,7 +302,7 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
 @media (max-width:620px){
   .topbar__datos span{display:none}
   .topbar__fila{flex-wrap:nowrap}
-  .topbar__aviso{min-width:0}
+  .topbar__aviso{min-width:0;padding-block:8px;margin-block:-8px}
   .topbar__aviso span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .footer__fila{padding-block:32px 24px;gap:24px}
   .footer__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;width:100%}

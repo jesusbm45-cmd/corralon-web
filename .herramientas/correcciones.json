@@ -1,0 +1,1003 @@
+{
+ "PLP001": {
+  "color": "Blanco"
+ },
+ "PLP002": {
+  "color": "Blanco"
+ },
+ "PLP003": {
+  "color": "Blanco"
+ },
+ "PLP004": {
+  "color": "Blanco"
+ },
+ "PUP002": {
+  "grupo": "abe",
+  "sub": "Puertas placa de pino",
+  "nombre": "Puerta placa de pino económica",
+  "detalle": "0,75 m · apertura derecha"
+ },
+ "PUP003": {
+  "grupo": "abe",
+  "sub": "Puertas placa de pino",
+  "nombre": "Puerta placa de pino económica",
+  "detalle": "0,85 m · apertura derecha"
+ },
+ "PUP005": {
+  "grupo": "abe",
+  "sub": "Puertas placa de pino",
+  "nombre": "Puerta placa de pino económica",
+  "detalle": "0,75 m · apertura izquierda"
+ },
+ "PUP006": {
+  "grupo": "abe",
+  "sub": "Puertas placa de pino",
+  "nombre": "Puerta placa de pino económica",
+  "detalle": "0,85 m · apertura izquierda"
+ },
+ "BAM003": {
+  "foto": "BAM003.webp",
+  "nombre": "Bacha de cocina simple Vesta 801E",
+  "detalle": "54 × 37 × 20 cm · de encastre"
+ },
+ "HPQ002": {
+  "nombre": "Pistola de pintar por gravedad estándar"
+ },
+ "FER003": {
+  "nombre": "Depósito de apoyo descarga simple 4,5 l Andina"
+ },
+ "CAP009": {
+  "nombre": "Lavatorio chico 1 agujero Italiana"
+ },
+ "CAP010": {
+  "nombre": "Lavatorio grande 1 agujero Italiana"
+ },
+ "BAM017": {
+  "nombre": "Bacha de baño redonda 900 Black Lujo",
+  "detalle": "Ø 37 × 14 cm · de apoyo"
+ },
+ "BAM018": {
+  "nombre": "Bacha de baño cuadrada 910 Lujo",
+  "detalle": "35 × 35 × 13,5 cm · de apoyo"
+ },
+ "BAM019": {
+  "nombre": "Bacha de baño redonda 434-E Black Lujo",
+  "detalle": "Ø 34 × 13,5 cm · de encastre"
+ },
+ "BAM020": {
+  "nombre": "Bacha de baño cuadrada 906 Black Lujo",
+  "detalle": "38 × 38 × 14 cm · de apoyo"
+ },
+ "BAM021": {
+  "nombre": "Bacha de baño cuadrada 906 Black Lujo",
+  "detalle": "38 × 38 × 14 cm · de encastre"
+ },
+ "CAB034": {
+  "nombre": "Cable bipolar 2 × 1,5 mm por m"
+ },
+ "FTZ002": {
+  "nombre": "Tanza flúor para albañil",
+  "detalle": "0,80 mm · 100 m"
+ },
+ "FTZ001": {
+  "nombre": "Tanza flúor para albañil",
+  "detalle": "1 mm · 100 m"
+ },
+ "FTZ012": {
+  "nombre": "Tanza flúor para albañil",
+  "detalle": "0,90 mm · 100 m"
+ },
+ "RGA001": {
+  "nombre": "Reja de ventilación para gas esmaltada 15 × 15, aprobada, 100 cm²"
+ },
+ "RGA002": {
+  "nombre": "Reja de ventilación para gas esmaltada 15 × 30, aprobada, 200 cm²"
+ },
+ "RGA003": {
+  "nombre": "Reja de ventilación para gas esmaltada 20 × 20, aprobada, 100 cm²"
+ },
+ "BOV001": {
+  "nombre": "Bolsa de telgopor molido"
+ },
+ "ELE014": {
+  "nombre": "Riel DIN 2 a 4 bocas (10 cm)"
+ },
+ "HBR004": {
+  "nombre": "Broches para media sombra doble, tipo bisagra"
+ },
+ "SVC025": {
+  "nombre": "Boca de acceso cocina VQ 10 × 63 Serrplast"
+ },
+ "CAB032": {
+  "nombre": "Cable bipolar cristal 2 × 1,5 mm por m"
+ },
+ "CAB033": {
+  "nombre": "Cable bipolar cristal 2 × 2,5 mm por m"
+ },
+ "SRC004": {
+  "nombre": "Resistencia pulmón hierro/aluminio para calefón"
+ },
+ "RPS029": {
+  "nombre": "Descarga de apoyo con flapper rosca fina Capea"
+ },
+ "RPS028": {
+  "nombre": "Descarga de apoyo con flapper para botón superior"
+ },
+ "CPL011": {
+  "nombre": "Tejido para cerco 2 1/2 × 1,50 m, alambre N° 14, rollo de 10 m"
+ },
+ "CAB038": {
+  "nombre": "Cable coaxil CCTV 67% RG-6 negro por m"
+ },
+ "CAB037": {
+  "nombre": "Cable coaxil CCTV 40% por m"
+ },
+ "CAB055": {
+  "nombre": "Cable telefónico 1 par Epuyén"
+ },
+ "SRL004": {
+  "nombre": "Te para lavarropas PVC"
+ },
+ "ECC001": {
+  "nombre": "Conector F59 con arandela para coaxil"
+ },
+ "ECC003": {
+  "nombre": "Conector F RG6 rápido con rosca, coaxil"
+ },
+ "ECC005": {
+  "nombre": "Conector F RG6 exterior profesional Nielsen"
+ },
+ "FIC005": {
+  "nombre": "Ficha adaptador 10 A 2 a 3 Ciocca"
+ },
+ "FIC008": {
+  "nombre": "Ficha adaptador hembra pin grueso / macho pin fino"
+ },
+ "FIC009": {
+  "nombre": "Ficha antena 75 ohm pin fino"
+ },
+ "FIC011": {
+  "nombre": "Ficha antena hembra F59 con anillo"
+ },
+ "FIC027": {
+  "nombre": "Ficha triple pernos redondos pirámide blanco"
+ },
+ "ACN030": {
+  "nombre": "Tuerca bronce para virola 3/8 con agujero 5/16"
+ },
+ "ACN103": {
+  "nombre": "Tuerca bronce para virola 1/4 con agujero 1/8"
+ },
+ "ACN046": {
+  "nombre": "Mariposa bronce con perno completa para garrafa"
+ },
+ "ACN047": {
+  "nombre": "Mariposa bronce con perno completa para garrafa"
+ },
+ "ACN064": {
+  "nombre": "Pico para cocina A. Martin rosca fina gas envasado"
+ },
+ "ACN065": {
+  "nombre": "Pico para cocina A. Martin rosca fina gas natural"
+ },
+ "ACN088": {
+  "nombre": "Válvula de seguridad plástica para termotanque"
+ },
+ "ACN089": {
+  "nombre": "Válvula de seguridad bronce para termotanque"
+ },
+ "ACN112": {
+  "nombre": "Pico para calefón Oro Azul bronce T/M gas envasado"
+ },
+ "ACN118": {
+  "nombre": "Pico para calefón Oro Azul bronce T/M gas natural"
+ },
+ "ACN114": {
+  "nombre": "Pico para calefón Rheem gas envasado 0,80 mm"
+ },
+ "ACN117": {
+  "nombre": "Pico para cocina Escorial modelo nuevo gas natural"
+ },
+ "REP002": {
+  "nombre": "Diafragma Longvie y Orbis con oreja, modelo nuevo"
+ },
+ "REP006": {
+  "nombre": "Unidad magnética UM 11"
+ },
+ "ACC006": {
+  "nombre": "Codo plano/vertical chapa 45° 10 × 10"
+ },
+ "ACC007": {
+  "nombre": "Codo plano/vertical chapa 90° 10 × 10"
+ },
+ "ACC041": {
+  "nombre": "Soporte canaleta americana 15 C/P"
+ },
+ "RPS022": {
+  "nombre": "Brazo PVC articulado para Capea y Ferrum"
+ },
+ "VCN018": {
+  "nombre": "Válvula canilla Peirano para transferencia"
+ },
+ "EXE001": {
+  "nombre": "Morseto bimetálico para cable preensamblado PD5"
+ },
+ "SNL003": {
+  "nombre": "Canilla esférica PVC con manga 1/2 Beta"
+ },
+ "SNL004": {
+  "nombre": "Canilla esférica PVC con manga 3/4 Beta"
+ },
+ "SNL017": {
+  "nombre": "Canilla PVC para lavarropas doble 1/2"
+ },
+ "SNL002": {
+  "nombre": "Canilla cromo para lavarropas doble 1/2"
+ },
+ "SNL027": {
+  "nombre": "Canilla esférica cromo para lavarropas"
+ },
+ "DTP003": {
+  "nombre": "Boca de acceso horizontal 160, 1 entrada de 110 y 3 de 63"
+ },
+ "SSP032": {
+  "nombre": "Espiga triple te 1"
+ },
+ "SSP033": {
+  "nombre": "Espiga triple te 1/2"
+ },
+ "SSP034": {
+  "nombre": "Espiga triple te 3/4"
+ },
+ "SSP035": {
+  "nombre": "Espiga triple te 3/4 × 1/2"
+ },
+ "HBH003": {
+  "nombre": "Bocallave largo hexagonal 1/2, 12 mm"
+ },
+ "HBH022": {
+  "nombre": "Bocallave estándar hexagonal 1/2, 11 mm"
+ },
+ "HBH026": {
+  "nombre": "Bocallave estándar hexagonal 1/2, 15 mm"
+ },
+ "EMH002": {
+  "nombre": "Escuadra magnética 34 kg"
+ },
+ "LTH001": {
+  "nombre": "Llave 6 mm tipo T"
+ },
+ "LTH004": {
+  "nombre": "Llave 9 mm tipo T"
+ },
+ "LTH009": {
+  "nombre": "Llave 14 mm tipo T"
+ },
+ "LTH010": {
+  "nombre": "Llave 15 mm tipo T"
+ },
+ "LTH011": {
+  "nombre": "Llave 17 mm tipo T"
+ },
+ "LTH012": {
+  "nombre": "Llave 19 mm tipo T"
+ },
+ "PHA004": {
+  "nombre": "Prensa G 5 pulgadas hierro fundido"
+ },
+ "HPH002": {
+  "nombre": "Pistola de pintar por succión estándar"
+ },
+ "SCH001": {
+  "nombre": "Sierra caladora 400 W"
+ },
+ "MTH001": {
+  "nombre": "Minitorno 130 W, 10.000 a 35.000 rpm"
+ },
+ "ICH001": {
+  "nombre": "Cargador de batería 20 V Ultimate"
+ },
+ "ARH001": {
+  "nombre": "Atornillador de impacto 20 V con batería y cargador"
+ },
+ "HTQ001": {
+  "nombre": "Taladro atornillador inalámbrico 12 V con maletín"
+ },
+ "BAJ005": {
+  "nombre": "Bacha de cocina doble CC28",
+  "detalle": "55,8 × 34 × 15 cm"
+ },
+ "BAJ007": {
+  "nombre": "Bacha de cocina doble CC37",
+  "detalle": "70,8 × 37 × 15 cm"
+ },
+ "SCV001": {
+  "nombre": "Banda autoadhesiva de aluminio para exterior"
+ },
+ "STH041": {
+  "nombre": "Codo 90° fusión rosca metal hembra prolongada 1/2"
+ },
+ "STH042": {
+  "nombre": "Codo 90° fusión rosca metal hembra prolongada 3/4"
+ },
+ "AWA049": {
+  "nombre": "Pileta de patio Poliang con o’ring y sifón 40 × 63, 7 entradas"
+ },
+ "AWA048": {
+  "nombre": "Pileta de patio octogonal con sifón MH 110 × 160"
+ },
+ "AWA078": {
+  "nombre": "Grapa fija y deslizante 40-50-63 Rapiclak"
+ },
+ "AWA079": {
+  "nombre": "Grapa fija y deslizante 110 Rapiclak"
+ },
+ "AWA080": {
+  "nombre": "Grapa fija y deslizante 160 Rapiclak"
+ },
+ "CAJ005": {
+  "nombre": "Caja de inspección PVC 15 × 15 para jabalina"
+ },
+ "COR005": {
+  "nombre": "Caño corrugado semipesado gris 20 mm - 3/4 por m"
+ },
+ "COR006": {
+  "nombre": "Caño corrugado semipesado gris 22 mm - 7/8 por m"
+ },
+ "COR007": {
+  "nombre": "Caño corrugado semipesado gris 25 mm - 1 por m"
+ },
+ "EIS001": {
+  "nombre": "Luz de emergencia 60 LED litio 8 h"
+ },
+ "MOD036": {
+  "nombre": "Módulo interruptor teclón 10 A 3 módulos blanco Platinum"
+ },
+ "MOD026": {
+  "nombre": "Módulo interruptor teclón 10 A 3 módulos negro Platinum"
+ },
+ "ZIN012": {
+  "nombre": "Sombrerete chapa 100 mm aprobado"
+ },
+ "ZIN013": {
+  "nombre": "Sombrerete chapa 125 mm aprobado"
+ },
+ "ZIN014": {
+  "nombre": "Sombrerete chapa 75 mm aprobado"
+ },
+ "GAB001": {
+  "nombre": "Gabinete para gas chapa aprobado 40 × 50 × 25 Gasnor"
+ },
+ "GAB002": {
+  "nombre": "Gabinete para gas chapa aprobado 40 × 60 × 25 Gasnor"
+ },
+ "HCD009": {
+  "nombre": "Cerradura Art. 101"
+ },
+ "LVE001": {
+  "nombre": "Llave 1 combinación exterior mini"
+ },
+ "LVE008": {
+  "nombre": "Llave bipolar 20 A para cortadora de césped, naranja"
+ },
+ "LVE009": {
+  "nombre": "Llave para calefón, base porcelana"
+ },
+ "ILU049": {
+  "nombre": "Spot de embutir para dicroica móvil redondo 105 mm blanco"
+ },
+ "ILU068": {
+  "nombre": "Spot de embutir para dicroica móvil redondo 105 mm negro"
+ },
+ "EPJ001": {
+  "nombre": "Plafón lenteja grande vidrio"
+ },
+ "ILU067": {
+  "nombre": "Difusor policarbonato 1 luz 25 cm metal"
+ },
+ "PLY009": {
+  "nombre": "Placa de yeso RH 12,5 mm, 1,20 × 2,40 m"
+ },
+ "ILU030": {
+  "nombre": "Portalámpara porcelana casquillo 3/8"
+ },
+ "ILU031": {
+  "nombre": "Portalámpara porcelana casquillo 5/8"
+ },
+ "ILU032": {
+  "nombre": "Portalámpara Edison 3 piezas blanco"
+ },
+ "ILU033": {
+  "nombre": "Portalámpara Edison 3 piezas negro"
+ },
+ "ILU034": {
+  "nombre": "Portalámpara Mignon 3 piezas blanco"
+ },
+ "ILU035": {
+  "nombre": "Portalámpara Mignon 3 piezas negro"
+ },
+ "ILU046": {
+  "nombre": "Receptáculo recto baquelita marfil"
+ },
+ "ILU047": {
+  "nombre": "Receptáculo recto baquelita negro"
+ },
+ "ILU004": {
+  "nombre": "Arrancador S10 4-65 W"
+ },
+ "HHS002": {
+  "nombre": "Hoja de sierra AC bimetal 24 dientes"
+ },
+ "HHS004": {
+  "nombre": "Hoja para sierra caladora 100 mm, 18 dientes"
+ },
+ "DLA013": {
+  "nombre": "Desagüe lineal Río ABS acero inoxidable mate clásico"
+ },
+ "HEZ003": {
+  "nombre": "Desmalezadora 52 cc, 2 tiempos, EX PRO-52"
+ },
+ "FSR010": {
+  "nombre": "Electrodos 2,5 mm por kg"
+ },
+ "VTC029": {
+  "nombre": "Llave de paso gas fusión, cabeza metálica"
+ },
+ "FEA001": {
+  "nombre": "Espátula para enduir N° 10"
+ },
+ "FEA002": {
+  "nombre": "Espátula para enduir N° 12"
+ },
+ "FEA003": {
+  "nombre": "Espátula para enduir N° 15"
+ },
+ "FEA005": {
+  "nombre": "Espátula para enduir N° 20"
+ },
+ "FEA008": {
+  "nombre": "Espátula de pintor N° 4"
+ },
+ "FEA009": {
+  "nombre": "Espátula de pintor N° 5"
+ },
+ "FEA010": {
+  "nombre": "Espátula de pintor N° 6"
+ },
+ "FEA011": {
+  "nombre": "Espátula de pintor N° 7"
+ },
+ "FEA012": {
+  "nombre": "Espátula de pintor N° 8"
+ },
+ "FEA013": {
+  "nombre": "Espátula de pintor N° 9"
+ },
+ "BUL011": {
+  "nombre": "Bulón cabeza hexagonal galvanizado 1/4 × 1"
+ },
+ "BUL012": {
+  "nombre": "Bulón cabeza hexagonal galvanizado 1/4 × 1 1/2"
+ },
+ "BUL030": {
+  "nombre": "Bulón cabeza hexagonal galvanizado 5/16 × 1"
+ },
+ "BUL031": {
+  "nombre": "Bulón cabeza hexagonal galvanizado 5/16 × 1 1/2"
+ },
+ "BUL035": {
+  "nombre": "Bulón cabeza hexagonal galvanizado 5/16 × 3 1/2"
+ },
+ "HCL006": {
+  "nombre": "Arco para alinear cerámicos × 100 u"
+ },
+ "HCL005": {
+  "nombre": "Cuña para alinear cerámicos × 100 u"
+ },
+ "HCL001": {
+  "nombre": "Crucetas de alineación C 2 mm × 250 u"
+ },
+ "HCL007": {
+  "nombre": "Crucetas de alineación C 1,5 mm × 250 u"
+ },
+ "HCL002": {
+  "nombre": "Crucetas de alineación C 3 mm × 200 u"
+ },
+ "STE001": {
+  "nombre": "Termotanque eléctrico de colgar, conexión inferior"
+ },
+ "STE002": {
+  "nombre": "Termotanque eléctrico de colgar, conexión inferior"
+ },
+ "STM001": {
+  "nombre": "Termotanque multigas de pie, conexión superior"
+ },
+ "STM002": {
+  "nombre": "Termotanque multigas de pie, conexión superior"
+ },
+ "PRI005": {
+  "nombre": "Inodoro largo Jade"
+ },
+ "PRI006": {
+  "nombre": "Lavatorio para vanitory 50 cm, 3 agujeros"
+ },
+ "SVC108": {
+  "nombre": "Codo 90° MH 160"
+ },
+ "PAR002": {
+  "nombre": "Purificador de agua negro con filtro"
+ },
+ "SCN001": {
+  "nombre": "Calefón 25 l plástico con visor, resistencia cobreada"
+ },
+ "EMT002": {
+  "nombre": "Martillo demoledor 1700 W 45 J industrial"
+ },
+ "MHA002": {
+  "nombre": "Martillo bolita 450 g, cabo de fibra"
+ },
+ "HFR016": {
+  "nombre": "Fratachín algarrobo 7 × 20"
+ },
+ "MZH001": {
+  "nombre": "Mezclador de pintura 100 × 600 mm"
+ },
+ "MSH001": {
+  "nombre": "Mecha SDS Plus 5 × 110 mm"
+ },
+ "HCT001": {
+  "nombre": "Cincel SDS Max plano 18 × 400 × 25 mm"
+ },
+ "HCT002": {
+  "nombre": "Cincel SDS Max punta 18 × 280 mm"
+ },
+ "HCT003": {
+  "nombre": "Cincel SDS Max punta 18 × 400 mm"
+ },
+ "PVD003": {
+  "nombre": "Venda para membrana líquida 20 cm"
+ },
+ "PVD001": {
+  "nombre": "Venda para membrana líquida 1 m"
+ },
+ "FVL003": {
+  "nombre": "Disco de lija de velcro 125 mm P120, pack de 10"
+ },
+ "BIK001": {
+  "nombre": "Biodigestor autolimpiante 600 l + cámara de lodos 100 l",
+  "detalle": ""
+ },
+ "BAM001": {
+  "nombre": "Bacha de cocina doble Designia 786E",
+  "detalle": "78,5 × 43,5 × 18 cm · de encastre"
+ },
+ "BAM004": {
+  "nombre": "Bacha de cocina redonda Vesta 460E",
+  "detalle": "Ø 37 × 20 cm · de encastre"
+ },
+ "BAM022": {
+  "nombre": "Bacha de cocina simple Vesta 410E",
+  "detalle": "66,5 × 43,5 × 20 cm · de encastre"
+ },
+ "BAM013": {
+  "nombre": "Bacha de baño redonda Nova 452E",
+  "detalle": "Ø 26 × 15 cm · de encastre"
+ },
+ "BAM014": {
+  "nombre": "Bacha de baño redonda Nova 453E",
+  "detalle": "Ø 30 × 15 cm · de encastre"
+ },
+ "BAJ004": {
+  "nombre": "Bacha de cocina simple ZZ52/18",
+  "detalle": "52 × 32 × 18 cm"
+ },
+ "BAJ006": {
+  "nombre": "Bacha de cocina doble RR63",
+  "detalle": "63,8 × 37 × 15 cm"
+ },
+ "HAS003": {
+  "nombre": "Sierra de mano 6\""
+ },
+ "HAS005": {
+  "nombre": "Sierra de podar 11\""
+ },
+ "HTM003": {
+  "nombre": "Cortapernos 12\""
+ },
+ "HTM001": {
+  "nombre": "Cortapernos 14\""
+ },
+ "HSH001": {
+  "nombre": "Serrucho carpintero 20\""
+ },
+ "HSH002": {
+  "nombre": "Serrucho carpintero 18\""
+ },
+ "HLV001": {
+  "nombre": "Llave ajustable 8\""
+ },
+ "HLV002": {
+  "nombre": "Llave ajustable 10\""
+ },
+ "MPJ001": {
+  "nombre": "Kit de pinzas y alicates, 4 piezas de 6\""
+ },
+ "MPJ002": {
+  "nombre": "Kit de pinzas mango ranurado, 3 piezas de 6\""
+ },
+ "MPJ003": {
+  "nombre": "Pinza de fuerza curva CR-V 10\""
+ },
+ "HSH004": {
+  "nombre": "Serrucho costilla 12\""
+ },
+ "FPL013": {
+  "nombre": "Pincel mango plástico económico 1\""
+ },
+ "FPL014": {
+  "nombre": "Pincel mango plástico económico 1 1/2\""
+ },
+ "FPL015": {
+  "nombre": "Pincel mango plástico económico 2\""
+ },
+ "FPL016": {
+  "nombre": "Pincel mango plástico económico 2 1/2\""
+ },
+ "FPL017": {
+  "nombre": "Pincel mango plástico económico 3\""
+ },
+ "HTZ001": {
+  "nombre": "Tenaza armador 12\""
+ },
+ "HTZ002": {
+  "nombre": "Tenaza armador 9\""
+ },
+ "HTZ003": {
+  "nombre": "Tenaza armador 12\""
+ },
+ "PIH007": {
+  "nombre": "Pinza universal 8\""
+ },
+ "LCH021": {
+  "nombre": "Llave combinada 5/16\""
+ },
+ "HVH001": {
+  "nombre": "Llave ajustable fosfatizada 6\""
+ },
+ "HSV001": {
+  "nombre": "Soporte TV basculante, de 14 a 55\""
+ },
+ "FPL001": {
+  "nombre": "Pincel mango de madera económico 1 1/2\""
+ },
+ "FPL002": {
+  "nombre": "Pincel mango de madera económico 1\""
+ },
+ "FPL003": {
+  "nombre": "Pincel mango de madera económico 1/2\""
+ },
+ "FPL004": {
+  "nombre": "Pincel mango de madera económico 2 1/2\""
+ },
+ "FPL005": {
+  "nombre": "Pincel mango de madera económico 2\""
+ },
+ "FPL006": {
+  "nombre": "Pincel mango de madera económico 3\""
+ },
+ "CAB031": {
+  "nombre": "Cable bafle bicolor 2 × 0,75 mm por m"
+ },
+ "FLA001": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 80"
+ },
+ "FLA002": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 100"
+ },
+ "FLA003": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 120"
+ },
+ "FLA004": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 150"
+ },
+ "FLA005": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 180"
+ },
+ "FLA006": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 220"
+ },
+ "FLA007": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 240"
+ },
+ "FLA010": {
+  "nombre": "Lija al agua",
+  "detalle": "grano 60"
+ },
+ "APT001": {
+  "foto": "puerta-blanco.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-blanco-detalle.webp"
+  ],
+  "corte": "APT001.webp"
+ },
+ "APT002": {
+  "foto": "puerta-blanco.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-blanco-detalle.webp"
+  ],
+  "corte": "APT002.webp"
+ },
+ "APT003": {
+  "foto": "puerta-wengue.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-wengue-detalle.webp"
+  ],
+  "corte": "APT003.webp"
+ },
+ "APT004": {
+  "foto": "puerta-wengue.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-wengue-detalle.webp"
+  ],
+  "corte": "APT004.webp"
+ },
+ "APT005": {
+  "foto": "puerta-roble-natural.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-roble-natural-detalle.webp"
+  ],
+  "corte": "APT005.webp"
+ },
+ "APT006": {
+  "foto": "puerta-roble-natural.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-roble-natural-detalle.webp"
+  ],
+  "corte": "APT006.webp"
+ },
+ "APT007": {
+  "foto": "puerta-nevada.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nevada-detalle.webp"
+  ],
+  "corte": "APT007.webp"
+ },
+ "APT008": {
+  "foto": "puerta-nevada.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nevada-detalle.webp"
+  ],
+  "corte": "APT008.webp"
+ },
+ "APT009": {
+  "foto": "puerta-nogal.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nogal-detalle.webp"
+  ],
+  "corte": "APT009.webp"
+ },
+ "APT010": {
+  "foto": "puerta-nogal.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nogal-detalle.webp"
+  ],
+  "corte": "APT010.webp"
+ },
+ "APT011": {
+  "foto": "puerta-grafito.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-grafito-detalle.webp"
+  ],
+  "corte": "APT011.webp"
+ },
+ "APT012": {
+  "foto": "puerta-grafito.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-grafito-detalle.webp"
+  ],
+  "corte": "APT012.webp"
+ },
+ "APT013": {
+  "foto": "puerta-blanco.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-blanco-detalle.webp"
+  ],
+  "corte": "APT013.webp"
+ },
+ "APT014": {
+  "foto": "puerta-blanco.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-blanco-detalle.webp"
+  ],
+  "corte": "APT014.webp"
+ },
+ "APT015": {
+  "foto": "puerta-wengue.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-wengue-detalle.webp"
+  ],
+  "corte": "APT015.webp"
+ },
+ "APT016": {
+  "foto": "puerta-wengue.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-wengue-detalle.webp"
+  ],
+  "corte": "APT016.webp"
+ },
+ "APT017": {
+  "foto": "puerta-roble-natural.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-roble-natural-detalle.webp"
+  ],
+  "corte": "APT017.webp"
+ },
+ "APT018": {
+  "foto": "puerta-roble-natural.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-roble-natural-detalle.webp"
+  ],
+  "corte": "APT018.webp"
+ },
+ "APT019": {
+  "foto": "puerta-nevada.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nevada-detalle.webp"
+  ],
+  "corte": "APT019.webp"
+ },
+ "APT020": {
+  "foto": "puerta-nevada.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nevada-detalle.webp"
+  ],
+  "corte": "APT020.webp"
+ },
+ "APT021": {
+  "foto": "puerta-nogal.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nogal-detalle.webp"
+  ],
+  "corte": "APT021.webp"
+ },
+ "APT022": {
+  "foto": "puerta-nogal.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-nogal-detalle.webp"
+  ],
+  "corte": "APT022.webp"
+ },
+ "APT023": {
+  "foto": "puerta-grafito.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-grafito-detalle.webp"
+  ],
+  "corte": "APT023.webp"
+ },
+ "APT024": {
+  "foto": "puerta-grafito.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-grafito-detalle.webp"
+  ],
+  "corte": "APT024.webp"
+ },
+ "ATP023": {
+  "foto": "puerta-cedro.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-cedro-detalle.webp"
+  ],
+  "corte": "ATP023.webp"
+ },
+ "ATP024": {
+  "foto": "puerta-cedro.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-cedro-detalle.webp"
+  ],
+  "corte": "ATP024.webp"
+ },
+ "ATP025": {
+  "foto": "puerta-cedro.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-cedro-detalle.webp"
+  ],
+  "corte": "ATP025.webp"
+ },
+ "APT029": {
+  "foto": "puerta-cedro.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-cedro-detalle.webp"
+  ],
+  "corte": "APT029.webp"
+ },
+ "APT030": {
+  "foto": "puerta-practika-blanco.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-practika-blanco-detalle.webp"
+  ],
+  "corte": "APT030.webp"
+ },
+ "APT031": {
+  "foto": "puerta-practika-blanco.webp",
+  "escena": 1,
+  "fotos": [
+   "puerta-practika-blanco-detalle.webp"
+  ],
+  "corte": "APT031.webp"
+ },
+ "IPS001": {
+  "nombre": "Caño 4 × 4",
+  "detalle": "1\" · 6 m"
+ },
+ "IPS002": {
+  "nombre": "Caño 4 × 4",
+  "detalle": "1/2\" · 6 m"
+ },
+ "IPS003": {
+  "nombre": "Caño 4 × 4",
+  "detalle": "3/4\" · 6 m"
+ },
+ "IPS114": {
+  "nombre": "Caño 4 × 4",
+  "detalle": "1 1/4\" · 6 m"
+ },
+ "SFW001": {
+  "nombre": "Caño fusión PN 20",
+  "detalle": "20 mm · 4 m"
+ },
+ "SFW002": {
+  "nombre": "Caño fusión PN 20",
+  "detalle": "25 mm · 4 m"
+ },
+ "SFW003": {
+  "nombre": "Caño fusión PN 20",
+  "detalle": "32 mm · 4 m"
+ },
+ "SFW004": {
+  "nombre": "Caño fusión PN 20",
+  "detalle": "40 mm · 4 m"
+ },
+ "SFW005": {
+  "nombre": "Caño fusión PN 20",
+  "detalle": "50 mm · 4 m"
+ },
+ "SFW006": {
+  "nombre": "Caño fusión PN 20",
+  "detalle": "63 mm · 4 m"
+ }
+}
