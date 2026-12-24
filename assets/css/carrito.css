@@ -149,7 +149,7 @@
 .enlace{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--negro);font:700 14.5px/1.2 var(--texto);text-align:left;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 .enlace:hover{color:#B8000F}
 .pdatos__bloque{gap:12px}
-.pdatos__bloque>.carrito__pago-tit{margin-bottom:4px}
+.pdatos__bloque>.carrito__pago-tit{margin-bottom:12px}
 .pdatos{margin-top:26px}
 .pdatos__fac{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:-6px}
 .pdatos__fac .carrito__op{align-items:flex-start}
@@ -211,6 +211,10 @@
   .carrito__barra{padding-inline:16px;gap:10px}
   .carrito__barra-tot strong{font-size:26px}
   .carrito__barra .btn{padding-inline:16px}
+  /* último paso: el botón es largo; el total va arriba y el botón abajo, a lo ancho */
+  .carrito__barra--fin{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .carrito__barra--fin .carrito__barra-tot{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .carrito__barra--fin .btn{width:100%}
   .pdatos__fila{grid-template-columns:minmax(0,1fr)}
   .mapa__buscar{padding:10px 12px}
   .mapa__pie{flex-direction:column;align-items:stretch;padding-inline:16px}

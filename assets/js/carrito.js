@@ -412,7 +412,7 @@
   // Abajo, siempre a la vista: el total y el botón del paso
   function pintarBarra() {
     if (!items.length) return;
-    barra.textContent = '';
+    barra.textContent = ''; barra.className = 'carrito__barra' + (paso === 2 && !enviado ? ' carrito__barra--fin' : '');
     if (enviado) {
       var ok = crear('div', 'carrito__ok'); ok.setAttribute('role', 'status');
       ok.appendChild(crear('p', 'carrito__ok-tit', 'Abrimos WhatsApp con tu pedido'));

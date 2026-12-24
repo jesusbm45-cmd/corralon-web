@@ -254,12 +254,13 @@
     visibles = ordenar(visibles);
     // encabezado
     titulo.textContent = S.q ? 'Resultados de «' + S.q + '»' : S.marca ? (FIJA ? 'Herramientas ' + S.marca.nombre : S.marca.nombre) : S.rubro.nombre;
-    var nv = visibles.reduce(function (n, a) { return n + (hayFiltros() || S.q ? 1 : a.vars.length); }, 0);
+    // el mismo número que suman las familias del costado; aparte, cuántos son con cada medida y color
+    var nv = visibles.length, nt = visibles.reduce(function (n, a) { return n + a.vars.length; }, 0);
     cuenta.textContent = '';
     var tipos = { nav: 0, opor: 0 }, tot = 0; as.forEach(function (a) { solo(a).forEach(function (p) { tot++; var t = CAT.precioDe(p, a.m).tipo; if (tipos[t] != null) tipos[t]++; }); });
     var menos = tipos.opor === tot ? '25% menos sobre lista' : tipos.nav === tot ? '23% menos sobre lista' : tipos.nav >= tot * 0.25 ? 'Hasta 23% menos' : tipos.opor >= tot * 0.25 ? 'Hasta 25% menos' : '';
     if (menos && !S.q && tot) cuenta.appendChild(crear('span', 'cat__menos', menos));
-    cuenta.appendChild(crear('span', null, nv ? nv + (nv === 1 ? ' artículo' : ' artículos') : 'Sin resultados'));
+    cuenta.appendChild(crear('span', null, nv ? nv + (nv === 1 ? ' artículo' : ' artículos') + (nt > nv && !hayFiltros() && !S.q ? ', ' + nt + ' contando medidas y colores' : '') : 'Sin resultados'));
     if (S.q || (S.marca && !FIJA)) { var q = crear('button', 'cat__quitar', S.q ? 'Quitar la búsqueda' : 'Ver todos los rubros'); q.type = 'button'; q.setAttribute('data-bc-quitar', ''); q.addEventListener('click', function () { var i = document.getElementById('busca'); if (i) i.value = ''; irRubro(S.rubro ? S.rubro.id : RUBROS[0].id); }); cuenta.appendChild(q); }
     cabFoto.textContent = ''; var pl = S.marca && !FIJA ? TAR.placa(S.marca) : null;
     if (pl) cabFoto.appendChild(pl); else if (!S.q && S.rubro && S.rubro.foto && !S.marca) cabFoto.appendChild(TAR.imagen(S.rubro.foto, '', 240, true));
