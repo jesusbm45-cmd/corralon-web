@@ -155,7 +155,7 @@
     var CAR = window.DONCOCO_CARRITO;
     if (!CAR) return a;
     return CAR.acciones(a, function () {
-      return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: m.nombre, precio: contado(p), lista: p.lista, foto: p.foto ? IMG + p.foto : '' };
+      return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: m.nombre, precio: contado(p), lista: p.lista, club: p.club, foto: p.foto ? IMG + p.foto : '' };
     });
   }
 

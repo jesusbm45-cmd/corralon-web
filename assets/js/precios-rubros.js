@@ -17,16 +17,19 @@
 
   // Rubros del catálogo: los de la vidriera del inicio y de PalJet, armados con los grupos de black-coco-productos.js
   var RUBROS = [
+    { id: 'obra-gruesa', nombre: 'Obra gruesa', grupos: ['cem', 'lad', 'bloq'] },
+    { id: 'hierros', nombre: 'Hierros y chapas', grupos: ['hie', 'chap'] },
+    { id: 'en-seco', nombre: 'Construcción en seco', grupos: ['seco'] },
     { id: 'herramientas-electricas', nombre: 'Herramientas eléctricas', grupos: ['inal', 'elec', 'bat', 'sold'] },
     { id: 'herramientas-manuales', nombre: 'Herramientas manuales', grupos: ['man', 'caj'] },
-    { id: 'ferreteria', nombre: 'Ferretería', grupos: ['cons', 'cand', 'hog'] },
+    { id: 'ferreteria', nombre: 'Ferretería', grupos: ['fer', 'cons', 'cand', 'hog'] },
+    { id: 'electricidad', nombre: 'Electricidad y gas', grupos: ['luz', 'gas'] },
     { id: 'jardin', nombre: 'Jardín', grupos: ['jar'] },
     { id: 'griferias', nombre: 'Griferías', grupos: ['coc', 'lav', 'duc'] },
     { id: 'sanitarios', nombre: 'Sanitarios y baño', grupos: ['san', 'acb', 'bach', 'can', 'fus', 'des', 'rep', 'pluv', 'term'] },
-    { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'imp'] },
+    { id: 'pinturas', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
     { id: 'agua', nombre: 'Tanques, bombas y agua', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
-    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] },
-    { id: 'obra-gruesa', nombre: 'Bloques y adoquines', grupos: ['bloq'] }
+    { id: 'aberturas', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
   ];
 
   var vigente = window.DONCOCO_VIGENTE || function () { return true; };
@@ -173,7 +176,7 @@
     var CAR = window.DONCOCO_CARRITO;
     if (!CAR) return a;
     return CAR.acciones(a, function () {
-      return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: p._m.nombre, precio: contado(p), lista: p.lista, foto: p.foto ? IMG + p.foto : '' };
+      return { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: p._m.nombre, precio: contado(p), lista: p.lista, club: p.club, foto: p.foto ? IMG + p.foto : '' };
     });
   }
 
@@ -250,9 +253,12 @@
     }
     var fig = visor.querySelector('.visor__fig');
     fig.textContent = '';
-    var img = imagen(IMG + p.foto, p.nombre + ' ' + m.nombre, 800);
-    img.loading = 'eager';
-    fig.appendChild(img);
+    if (p.foto) {
+      var img = imagen(IMG + p.foto, p.nombre + ' ' + m.nombre, 800);
+      img.loading = 'eager';
+      fig.appendChild(img);
+    }
+    visor.classList.toggle('visor--sin-foto', !p.foto);
     var pie = crear('figcaption', 'visor__pie');
     pie.appendChild(crear('p', 'lab visor__marca', m.nombre + ' · Cód. ' + p.codigo));
     pie.appendChild(crear('p', 'visor__nombre', p.nombre + (p.detalle ? ' · ' + p.detalle : '')));
@@ -517,6 +523,15 @@
   columna.appendChild(filtros);
   columna.appendChild(lista);
 
+  // Orden de las familias de obra: primero lo que más se vende
+  var ORDEN_SUB = {
+    hie: ['Hierro ADN', 'Mallas', 'Perfiles C', 'Caños estructurales', 'Ángulos y planchuelas', 'Hierro liso', 'Clavos y alambres'],
+    cem: ['Cemento, cal y mezclas', 'Pegamentos y pastinas', 'Hidrófugos y aditivos'],
+    lad: ['Ladrillos y ladrillones', 'Viguetas y bovedillas'],
+    seco: ['Placas de yeso', 'Perfiles', 'Masillas y cintas'],
+    luz: ['Cables', 'Llaves, tomas y módulos', 'Térmicas, disyuntores y jabalinas', 'Iluminación', 'Cajas y tapas', 'Cablecanal y caños']
+  };
+
   /* Arma todo el catálogo una sola vez: un bloque por rubro, dentro sus grupos y subrubros */
   lista.textContent = '';
   var filasPorRubro = {};
@@ -544,7 +559,7 @@
       seccion.appendChild(cabeza);
       var subs = [];
       items.forEach(function (p) { if (subs.indexOf(p._sub.nombre) === -1) subs.push(p._sub.nombre); });
-      var orden = CAT && CAT.SUBS[gid] ? CAT.SUBS[gid].map(function (x) { return x[1]; }).concat(['Otros']) : subs;
+      var orden = CAT && CAT.SUBS[gid] ? CAT.SUBS[gid].map(function (x) { return x[1]; }).concat(['Otros'], subs) : (ORDEN_SUB[gid] || []).concat(subs);
       subs.sort(function (a, b) { return orden.indexOf(a) - orden.indexOf(b); });
       var partir = subs.length > 1;
       subs.forEach(function (nombreSub) {

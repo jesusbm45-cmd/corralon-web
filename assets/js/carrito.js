@@ -44,6 +44,11 @@
     if (!FLT || !lugar) return null;
     var q = normal(lugar), z = null;
     FLT.lugares.forEach(function (l) { if (!z && normal(l[0]) === q) z = l[1]; });
+    // «Limache» por «Limache Sector 1»...: vale si todos los que empiezan así son de la misma zona
+    if (!z && q.length > 3) {
+      var zs = {}; FLT.lugares.forEach(function (l) { if (normal(l[0]).indexOf(q) === 0) zs[l[1]] = 1; });
+      if (Object.keys(zs).length === 1) z = Object.keys(zs)[0];
+    }
     if (!z) return null;
     return FLT.zonas.filter(function (x) { return x.id === z; })[0] || null;
   }
@@ -53,6 +58,20 @@
     var z = zonaDe(envio.lugar);
     if (!z) return { z: null, monto: 0 };
     return { z: z, monto: base >= z.gratis ? 0 : z.flete, falta: Math.max(0, z.gratis - base) };
+  }
+  // Lista Club (24/12, Jesús): desde este monto de contado, el pedido pasa solo a precio Lista Club (regla del manual)
+  var CLUB_DESDE = 600000;
+  function sumaClub(l) { return l.reduce(function (s, it) { var p = it.precio || 0; return s + (it.club && it.club < p ? it.club : p) * it.cant; }, 0); }
+  function sumaContado(l) { return l.reduce(function (s, it) { return s + (it.precio || 0) * it.cant; }, 0); }
+  // { contado, total (con Club si corresponde), club: true/false, ahorro, falta }
+  function cuentaDe(l) {
+    var c = Math.round(sumaContado(l)), k = Math.round(sumaClub(l)), si = c >= CLUB_DESDE && k < c;
+    return { contado: c, total: si ? k : c, club: si, ahorro: si ? c - k : 0, falta: k < c ? Math.max(0, CLUB_DESDE - c) : 0 };
+  }
+  function notaClub(c) {
+    if (c.club) return crear('p', 'carrito__club', 'Precio Lista Club aplicado: ahorrás ' + pesos(c.ahorro) + ' por comprar desde ' + pesos(CLUB_DESDE) + '.');
+    if (c.falta && c.contado) return crear('p', 'carrito__flete', 'Desde ' + pesos(CLUB_DESDE) + ' de contado pagás precio Lista Club. Te faltan ' + pesos(c.falta) + '.');
+    return null;
   }
   function total(campo) { return items.reduce(function (s, it) { return s + (it[campo] || 0) * it.cant; }, 0); }
   // Artículos que llegan de la foto del pedido y no tienen precio publicado: el precio lo pasa el asesor
@@ -101,6 +120,50 @@
     tAviso = setTimeout(function () { aviso.hidden = true; }, 2600);
   }
 
+  // Retiro o envío, con el barrio y el flete de la zona. Lo usan el carrito y la calculadora.
+  function entrega(baseEnvio, donde, alCambiar) {
+    var fe = crear('fieldset', 'carrito__pago carrito__envio');
+    fe.appendChild(crear('legend', 'carrito__pago-tit', 'Entrega'));
+    [['retiro', 'Retiro en el corralón', 'Sin cargo'], ['envio', 'Envío a domicilio', 'Elegí tu barrio y te mostramos el flete']].forEach(function (o) {
+      var lab = crear('label', 'carrito__op' + (envio.modo === o[0] ? ' carrito__op--activa' : ''));
+      var r = document.createElement('input');
+      r.type = 'radio'; r.name = donde + '-envio'; r.value = o[0]; r.checked = envio.modo === o[0];
+      r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); alCambiar(); });
+      lab.appendChild(r);
+      var tx = crear('span', 'carrito__op-tx');
+      tx.appendChild(crear('span', 'carrito__op-nom', o[1]));
+      tx.appendChild(crear('span', 'carrito__op-det', o[2]));
+      lab.appendChild(tx);
+      fe.appendChild(lab);
+    });
+    if (envio.modo === 'envio' && FLT) {
+      var campo = crear('label', 'carrito__campo');
+      campo.appendChild(crear('span', 'carrito__campo-lab', 'Barrio, loteo o localidad'));
+      var inp = document.createElement('input');
+      inp.className = 'carrito__barrio'; inp.type = 'text'; inp.autocomplete = 'off'; inp.value = envio.lugar;
+      inp.placeholder = 'Ej.: Santa Ana, Limache, Cerrillos';
+      inp.setAttribute('list', 'carrito-barrios');
+      var dl = document.getElementById('carrito-barrios');
+      if (!dl) {
+        dl = document.createElement('datalist'); dl.id = 'carrito-barrios';
+        FLT.lugares.forEach(function (l) { var op = document.createElement('option'); op.value = l[0]; dl.appendChild(op); });
+        document.body.appendChild(dl);
+      }
+      inp.addEventListener('change', function () { envio.lugar = inp.value; guardarEnvio(); alCambiar(); });
+      campo.appendChild(inp);
+      fe.appendChild(campo);
+      var f0 = flete(baseEnvio);
+      if (envio.lugar && f0 && !f0.z) fe.appendChild(crear('p', 'carrito__flete', 'No encontramos ese barrio en la lista. Elegilo de las opciones o mandá el pedido igual: tu asesor te pasa el flete.'));
+      else if (f0 && f0.z) {
+        fe.appendChild(crear('p', 'carrito__flete carrito__flete--zona', 'Zona ' + f0.z.num + ' · ' + f0.z.n + ': ' + (f0.monto ? 'flete ' + pesos(f0.monto) : 'flete bonificado')));
+        fe.appendChild(crear('p', 'carrito__flete', f0.monto
+          ? 'Te faltan ' + pesos(f0.falta) + ' para el flete bonificado (compras desde ' + pesos(f0.z.gratis) + ' en esta zona).'
+          : 'Tu compra pasa los ' + pesos(f0.z.gratis) + ' de esta zona: no pagás flete.'));
+      }
+    }
+    return fe;
+  }
+
   function pintar() {
     if (!flot) return;
     var n = unidades();
@@ -146,49 +209,12 @@
 
     // Forma de pago: el cliente ve cómo le queda el total en cuotas (Mercado Pago, sobre el precio de lista)
     var lis = total('lista');
-    var opciones = [{ id: 'contado', txt: 'Contado o transferencia', total: total('precio'), cuotas: 1 }];
+    var cta = cuentaDe(items);
+    var opciones = [{ id: 'contado', txt: cta.club ? 'Contado o transferencia · Lista Club' : 'Contado o transferencia', total: cta.total, cuotas: 1 }];
     if (lis) CUOTAS.forEach(function (c) { opciones.push({ id: 'mp' + c[0], txt: c[0] + ' cuotas con Mercado Pago', total: Math.ceil(lis * c[1] / c[0]) * c[0], cuotas: c[0] }); });
     if (!opciones.some(function (o) { return o.id === pago; })) pago = 'contado';
     var baseEnvio = (opciones.filter(function (o) { return o.id === pago; })[0] || opciones[0]).total;
-    var fe = crear('fieldset', 'carrito__pago carrito__envio');
-    fe.appendChild(crear('legend', 'carrito__pago-tit', 'Entrega'));
-    [['retiro', 'Retiro en el corralón', 'Sin cargo'], ['envio', 'Envío a domicilio', 'Elegí tu barrio y te mostramos el flete']].forEach(function (o) {
-      var lab = crear('label', 'carrito__op' + (envio.modo === o[0] ? ' carrito__op--activa' : ''));
-      var r = document.createElement('input');
-      r.type = 'radio'; r.name = 'carrito-envio'; r.value = o[0]; r.checked = envio.modo === o[0];
-      r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); pintar(); if (o[0] === 'envio') { var bb = panel.querySelector('.carrito__barrio'); if (bb) bb.focus(); } });
-      lab.appendChild(r);
-      var tx = crear('span', 'carrito__op-tx');
-      tx.appendChild(crear('span', 'carrito__op-nom', o[1]));
-      tx.appendChild(crear('span', 'carrito__op-det', o[2]));
-      lab.appendChild(tx);
-      fe.appendChild(lab);
-    });
-    if (envio.modo === 'envio' && FLT) {
-      var campo = crear('label', 'carrito__campo');
-      campo.appendChild(crear('span', 'carrito__campo-lab', 'Barrio, loteo o localidad'));
-      var inp = document.createElement('input');
-      inp.className = 'carrito__barrio'; inp.type = 'text'; inp.autocomplete = 'off'; inp.value = envio.lugar;
-      inp.placeholder = 'Ej.: Santa Ana, Limache, Cerrillos';
-      inp.setAttribute('list', 'carrito-barrios');
-      var dl = document.getElementById('carrito-barrios');
-      if (!dl) {
-        dl = document.createElement('datalist'); dl.id = 'carrito-barrios';
-        FLT.lugares.forEach(function (l) { var op = document.createElement('option'); op.value = l[0]; dl.appendChild(op); });
-        document.body.appendChild(dl);
-      }
-      inp.addEventListener('change', function () { envio.lugar = inp.value; guardarEnvio(); pintar(); var bb = panel.querySelector('.carrito__barrio'); if (bb) bb.focus(); });
-      campo.appendChild(inp);
-      fe.appendChild(campo);
-      var f0 = flete(baseEnvio);
-      if (envio.lugar && f0 && !f0.z) fe.appendChild(crear('p', 'carrito__flete', 'No encontramos ese barrio en la lista. Elegilo de las opciones o mandá el pedido igual: tu asesor te pasa el flete.'));
-      else if (f0 && f0.z) {
-        fe.appendChild(crear('p', 'carrito__flete carrito__flete--zona', 'Zona ' + f0.z.num + ' · ' + f0.z.n + ': ' + (f0.monto ? 'flete ' + pesos(f0.monto) : 'flete bonificado')));
-        fe.appendChild(crear('p', 'carrito__flete', f0.monto
-          ? 'Te faltan ' + pesos(f0.falta) + ' para el flete bonificado (compras desde ' + pesos(f0.z.gratis) + ' en esta zona).'
-          : 'Tu compra pasa los ' + pesos(f0.z.gratis) + ' de esta zona: no pagás flete.'));
-      }
-    }
+    var fe = entrega(baseEnvio, 'carrito', function () { pintar(); var bb = panel.querySelector('.carrito__barrio'); if (bb && envio.modo === 'envio') bb.focus(); });
     pie.appendChild(fe);
     var grupo = crear('fieldset', 'carrito__pago');
     grupo.appendChild(crear('legend', 'carrito__pago-tit', 'Cómo pagás'));
@@ -213,6 +239,7 @@
     tot.appendChild(crear('span', 'carrito__total-lab', elegida.cuotas > 1 ? elegida.cuotas + ' cuotas de' : (conFlete ? 'Total con flete, de contado o transferencia' : 'Total de contado o transferencia')));
     tot.appendChild(crear('span', 'carrito__total-n', pesos(elegida.cuotas > 1 ? elegida.total / elegida.cuotas : elegida.total + conFlete)));
     if (!todoSin) pie.appendChild(tot);
+    var nc = elegida.cuotas > 1 ? null : notaClub(cta); if (nc) pie.appendChild(nc);
     if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', (todoSin ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.')));
     if (conFlete && elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Más el flete: ' + pesos(conFlete) + '.'));
     if (elegida.cuotas > 1) pie.appendChild(crear('p', 'carrito__cuotas', 'Total con Mercado Pago: ' + pesos(elegida.total) + ', calculado sobre el precio de lista (' + pesos(lis) + '). Las cuotas pueden cambiar según la promo vigente de tu tarjeta.'));
@@ -233,18 +260,21 @@
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca ? ' ' + it.marca : '') +
         (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
     });
-    var lis = total('lista'), c = null;
+    var lis = total('lista'), c = null, ct = cuentaDe(items);
     CUOTAS.forEach(function (x) { if ('mp' + x[0] === pago) c = x; });
     if (c && lis) {
       var t = Math.ceil(lis * c[1] / c[0]) * c[0];
       l.push('Forma de pago: ' + c[0] + ' cuotas con Mercado Pago de ' + pesos(t / c[0]) + ' (total ' + pesos(t) + ').');
-    } else if (total('precio')) l.push('Forma de pago: contado o transferencia. Total' + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(total('precio')) + '.');
-    var base = c && lis ? Math.ceil(lis * c[1] / c[0]) * c[0] : total('precio');
+    } else if (ct.contado) {
+      l.push('Forma de pago: contado o transferencia. Total' + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(ct.contado) + '.');
+      if (ct.club) l.push('Con precio Lista Club (compra desde ' + pesos(CLUB_DESDE) + '): ' + pesos(ct.total) + '.');
+    }
+    var base = c && lis ? Math.ceil(lis * c[1] / c[0]) * c[0] : ct.total;
     if (envio.modo === 'envio') {
       var f = flete(base);
       if (f && f.z) l.push('Envío a ' + envio.lugar + ' (zona ' + f.z.num + ', ' + f.z.n + '): ' + (f.monto ? 'flete ' + pesos(f.monto) : 'flete bonificado') + '.');
       else l.push('Envío a ' + (envio.lugar || '[mi barrio]') + ': me pasan el flete.');
-      if (f && f.monto && !c) l.push('Total con flete: ' + pesos(total('precio') + f.monto) + '.');
+      if (f && f.monto && !c) l.push('Total con flete: ' + pesos(ct.total + f.monto) + '.');
     } else l.push('Retiro en el corralón.');
     l.push(sinPrecio() ? 'Me pasan el precio que falta, y me confirman stock y envío. Gracias.' : 'Me confirman stock y envío, gracias.');
     return l.join('\n');
@@ -264,9 +294,9 @@
     armar();
     cant = Math.max(1, Math.min(9999, Math.round(cant || 1)));
     var it = buscar(item.codigo);
-    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; }
+    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; it.club = item.club || 0; }
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
-      precio: item.precio || 0, lista: item.lista || 0, foto: item.foto || '', cant: cant });
+      precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, foto: item.foto || '', cant: cant });
     guardar(); pintar();
     avisar('Agregaste ' + item.nombre + '. Tenés ' + unidades() + (unidades() === 1 ? ' artículo' : ' artículos') + ' en tu carrito.');
   }
@@ -291,7 +321,7 @@
     return f;
   }
 
-  window.DONCOCO_CARRITO = { abrir: function () { armar(); abrir(); }, agregar: agregar, boton: boton, acciones: acciones };
+  window.DONCOCO_CARRITO = { cuenta: cuentaDe, entrega: entrega, flete: flete, notaClub: notaClub, abrir: function () { armar(); abrir(); }, agregar: agregar, boton: boton, acciones: acciones };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (items.length) armar(); });
   else if (items.length) armar();
 })();

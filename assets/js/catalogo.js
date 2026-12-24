@@ -222,6 +222,7 @@
   var MEDIDA = /\s*(\d+([,.]\d+)?(\s*\d\/\d)?|\d\/\d)\s*(l|lts|litros|kg|kgs|ml|cm|mm|m)?\.?$/i;
 
   function subDe(p) {
+    if (p.sub) return { id: p.grupo + '-' + normal(p.sub).replace(/[^a-z0-9]+/g, '-'), nombre: p.sub };   // mostrador-productos.js
     var reglas = SUBS[p.grupo] || [];
     var t = normal(p.nombre + ' ' + (p.detalle || ''));
     for (var i = 0; i < reglas.length; i++) if (reglas[i][2].test(t)) return { id: reglas[i][0], nombre: reglas[i][1] };

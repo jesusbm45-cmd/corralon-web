@@ -264,7 +264,7 @@
   // ---------- Bloque del inicio: una frase con las medidas y el resultado al lado ----------
   function inicio(caja) {
     var im = caja.querySelector('[data-calcu-foto]'), fr = caja.querySelector('[data-calcu-frase]'), num1 = caja.querySelector('[data-calcu-cant]'),
-      mas = caja.querySelector('[data-calcu-mas]'), con = caja.querySelector('[data-calcu-con]'), ir = caja.querySelector('[data-calcu-ir]'), sel = caja.querySelector('[data-calcu-op]'), rot = caja.querySelector('[data-calcu-rot]'), t, ent;
+      mas = caja.querySelector('[data-calcu-mas]'), con = caja.querySelector('[data-calcu-con]'), ir = caja.querySelector('[data-calcu-ir]'), sel = caja.querySelector('[data-calcu-op]'), rot = caja.querySelector('[data-calcu-rot]'), pre = caja.querySelector('[data-calcu-precio]'), t, ent;
     sel.addEventListener('change', ver);
     var marcar = selector(caja.querySelector('[data-calcu-elige]'), poner);
     function poner(nuevo) {
@@ -294,6 +294,9 @@
       l.slice(t.id === 'hormigon' || t.id === 'mezcla' || t.id === 'pintura' || t.id === 'ceramicos' ? 0 : 1).slice(0, 4).forEach(function (x) {
         mas.appendChild(crear('li', null, x.texto || x.cant.toLocaleString('es-AR') + ' × ' + (x.p ? x.p.nombre + (x.p.detalle ? ' · ' + x.p.detalle : '') : x.nombre)));
       });
+      var t$ = 0, sin = 0; l.forEach(function (x) { var pr = x.p ? contado(x.p) * x.cant : 0; t$ += pr; if (!pr) sin++; });
+      pre.textContent = ''; pre.hidden = !t$;
+      if (t$) { pre.appendChild(crear('strong', null, pesos(t$))); pre.appendChild(document.createTextNode(' de contado' + (sin ? ', más lo que te confirma tu asesor' : ''))); }
       ir.href = 'calculadora.html?' + q.join('&') + '#' + t.id;
     }
     poner(TIPOS[0]);
@@ -394,6 +397,23 @@
     return out;
   }
 
+  // Materiales + Lista Club + flete según la zona (mismas cuentas que el carrito)
+  function cuenta(lineas, faltan) {
+    var caja = crear('div', 'calc__cuenta'), c = CAR.cuenta(lineas), f;
+    caja.appendChild(CAR.entrega(c.total, 'calc', function () { var n = cuenta(lineas, faltan); caja.parentNode.replaceChild(n, caja); var b = n.querySelector('.carrito__barrio'); if (b) b.focus(); }));
+    f = CAR.flete(c.total);
+    var dl = crear('dl', 'calc__filas');
+    function fila(a, b, cl) { var d = crear('div', cl || ''); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, b)); dl.appendChild(d); }
+    fila('Materiales, de contado', pesos(c.contado));
+    if (c.club) fila('Precio Lista Club', '−' + pesos(c.ahorro));
+    if (f && f.z) fila('Envío · ' + f.z.n, f.monto ? pesos(f.monto) : 'Bonificado');
+    fila('Total' + (faltan ? ' de lo que tiene precio' : ''), pesos(c.total + (f && f.monto ? f.monto : 0)), 'calc__filas-total');
+    caja.appendChild(dl);
+    var n = CAR.notaClub(c); if (n) caja.appendChild(n);
+    if (faltan) caja.appendChild(crear('p', 'calc__nota', 'Lo que no muestra precio te lo pasa tu asesor.'));
+    return caja;
+  }
+
   function calcular() {
     var t = estado.tipo, o = t.opciones[estado.op], v = {};
     if (!o) return;
@@ -418,16 +438,12 @@
       if (meta) tx.appendChild(crear('p', 'calc__meta', meta));
       li.appendChild(tx);
       if (precio) li.appendChild(crear('p', 'calc__sub', pesos(precio * l.cant)));
+      l.precio = precio; l.club = l.p && l.p.club;
       total += precio * l.cant; if (!precio) faltan++;
       tabla.appendChild(li);
     });
     res.appendChild(tabla);
-    if (total) {
-      var tot = crear('p', 'calc__total');
-      tot.appendChild(crear('span', 'lab', faltan ? 'Lo que tiene precio en la web' : 'Total de contado o transferencia'));
-      tot.appendChild(crear('span', 'calc__total-n', pesos(total)));
-      res.appendChild(tot);
-    }
+    if (total && CAR) res.appendChild(cuenta(lineas, faltan));
     (r.avisos || []).forEach(function (x) { res.appendChild(crear('p', 'calc__aviso', x)); });
     var ac = crear('div', 'calc__acciones');
     if (faltan) {
@@ -442,7 +458,7 @@
       b.type = 'button';
       b.addEventListener('click', function () {
         lineas.forEach(function (l) {
-          if (l.p) CAR.agregar({ codigo: l.p.codigo, nombre: l.p.nombre, detalle: l.p.detalle, marca: l.p._m.nombre, precio: contado(l.p), lista: l.p.lista, foto: l.p.foto ? IMG + l.p.foto : '' }, l.cant);
+          if (l.p) CAR.agregar({ codigo: l.p.codigo, nombre: l.p.nombre, detalle: l.p.detalle, marca: l.p._m.nombre, precio: contado(l.p), lista: l.p.lista, club: l.p.club, foto: l.p.foto ? IMG + l.p.foto : '' }, l.cant);
           else CAR.agregar({ codigo: l.texto ? l.codigo + '-' + l.texto : l.codigo, nombre: l.nom, precio: 0 }, l.cant);
         });
       });
