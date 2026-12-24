@@ -55,6 +55,8 @@
   }
   function total(campo) { return items.reduce(function (s, it) { return s + (it[campo] || 0) * it.cant; }, 0); }
   // Artículos que llegan de la foto del pedido y no tienen precio publicado: el precio lo pasa el asesor
+  // Arena, ripio, correas...: vienen de la calculadora con la cantidad en el nombre y sin código de PalJet
+  function granel(it) { return it.codigo.indexOf('sc-') === 0; }
   function sinPrecio() { return items.filter(function (it) { return !it.precio; }).length; }
 
   /* ---------- Botón flotante y panel ---------- */
@@ -122,7 +124,7 @@
       }
       var tx = crear('div', 'carrito__tx');
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
-      tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + 'Cód. ' + it.codigo + ' · ' + (it.precio ? pesos(it.precio) + ' c/u de contado' : 'precio a confirmar')));
+      tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(it.precio) + ' c/u de contado' : 'precio a confirmar')));
       var cant = crear('div', 'carrito__cant');
       var menos = crear('button', 'carrito__mas-menos', '−'); menos.type = 'button';
       menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
@@ -228,7 +230,7 @@
     var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca ? ' ' + it.marca : '') +
-        ', cód. ' + it.codigo + (!it.precio ? ': precio a confirmar' : pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
+        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : pago === 'contado' ? ': ' + pesos(it.precio * it.cant) : ''));
     });
     var lis = total('lista'), c = null;
     CUOTAS.forEach(function (x) { if ('mp' + x[0] === pago) c = x; });
