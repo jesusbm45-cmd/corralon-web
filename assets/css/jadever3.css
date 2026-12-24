@@ -1,4 +1,10 @@
-/* Don Coco — página Jadever en el sistema v3 (jadever.html). La lista la arma black-coco.js con la marca jadever. */
-.jad3-hero__titulo{font-size:clamp(52px,6.6vw,100px)}
-.jad3-hero__foto{max-width:460px;justify-self:end;width:100%}
-@media (max-width:960px){.jad3-hero__foto{max-width:360px;justify-self:start}}
+/* Don Coco — portada de jadever.html (24/12/2026). La lista la arma precios-rubros.js; estilos en tienda.css y catalogo.css. */
+.jad{background:var(--negro);color:var(--blanco)}
+.jad__grilla{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px clamp(24px,4vw,64px)}
+.jad__texto{display:grid;gap:16px;justify-items:start;padding-block:32px}
+.jad__logo{width:190px;height:auto}
+.jad__titulo{font-size:clamp(36px,4.2vw,64px);line-height:.94;max-width:16ch;text-wrap:balance}
+.jad__texto p{max-width:54ch;font-weight:500;line-height:1.5}
+.jad__foto{display:block;height:380px;width:auto}
+@media (max-width:1180px){.jad__foto{height:320px}}
+@media (max-width:960px){.jad__grilla{grid-template-columns:minmax(0,1fr);gap:0}.jad__foto{order:-1;height:auto;width:calc(100% + var(--gutter)*2);max-width:none;margin-inline:calc(var(--gutter)*-1)}.jad__texto{padding-block:20px 24px}.jad__logo{width:150px}}

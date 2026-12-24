@@ -18,11 +18,13 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224i">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224j">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://cdoncoco.com/"}, {"@type": "ListItem", "position": 2, "name": "Rubros", "item": "https://cdoncoco.com/#rubros"}, {"@type": "ListItem", "position": 3, "name": "Hierros, perfiles y caños", "item": "https://cdoncoco.com/hierros.html"}]}, {"@type": "WebPage", "name": "Hierros en Salta: hierro torsionado, mallas, perfiles y caños", "url": "https://cdoncoco.com/hierros.html", "description": "Hierro torsionado y liso, mallas SIMA, alambre, perfiles C, IPN y UPN, ángulos, planchuelas y caños cuadrados y rectangulares en Salta. Pedí precio por WhatsApp en Don Coco.", "about": {"@type": "HardwareStore", "name": "Don Coco — Corralón y Ferretería", "url": "https://cdoncoco.com/"}}]}</script>
-  <script src="assets/js/medicion.js?v=20261224i" defer></script>
+  <script src="assets/js/medicion.js?v=20261224j" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -39,7 +41,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="index.html" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224i">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224j">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -53,27 +55,33 @@
       <a href="index.html#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
       <a href="mi-cuenta.html">Mi cuenta</a>
-      <a class="btn btn--amarillo btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
+      <a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>
+      <a class="btn btn--negro btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
 </header>
 
 <main id="contenido">
-  <section class="seccion seccion--crema rp-portada">
+  <section class="rp-cab" aria-labelledby="titulo-rubro">
     <div class="contenedor">
       <nav class="migas" aria-label="Estás en"><a href="index.html">Inicio</a><span aria-hidden="true">›</span><a href="index.html#rubros">Rubros</a><span aria-hidden="true">›</span><span>Hierros, perfiles y caños</span></nav>
-      <div class="encabezado__texto">
-        <p class="lab">Rubro · Don Coco, corralón y ferretería</p>
-        <h1 class="d titulo">Hierros, perfiles y caños en Salta</h1>
-        <p class="bajada">Para la estructura de la obra y para herrería: hierro para hormigón, mallas, perfilería y caños. Decinos diámetro, medida y cantidad, y te pasamos precio y stock.</p>
-        <div class="acciones"><a class="btn btn--rojo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20hierros">Cotizar por WhatsApp</a></div>
-      </div>
-      <div class="rp-precios"><p class="lab">Con precio en la web</p><div class="rp-precios__links"><a class="btn btn--linea btn--chico" href="jadever.html">Soldadoras y amoladoras Jadever</a></div></div>
+      <h1 class="d rp-cab__titulo" id="titulo-rubro">Hierros, perfiles y caños en Salta</h1>
+      <p class="rp-cab__baja">Para la estructura de la obra y para herrería: hierro para hormigón, mallas, perfiles y caños. Elegí la medida y la cantidad acá, o mandanos tu lista.</p>
+      <div class="acciones"><a class="btn btn--amarillo btn--chico" href="precios.html#hierros">Ver los precios</a><a class="btn btn--linea btn--chico" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20hierros">Cotizar por WhatsApp</a></div>
     </div>
   </section>
 
-  <section class="seccion seccion--blanco" aria-labelledby="titulo-tenemos">
+  <!-- Los más pedidos del rubro, con precio: los arma v3.js con los archivos *-productos.js (data-grupos = grupos del catálogo) -->
+  <section class="ini" aria-labelledby="titulo-pedidos">
+    <div class="contenedor">
+      <div class="ini__cabeza"><h2 class="d ini__titulo" id="titulo-pedidos">Lo más pedido</h2><p class="ini__links"><a class="ini__link" href="jadever.html">Soldadoras y amoladoras Jadever</a><a class="ini__link" href="precios.html#hierros">Ver todos con precio</a></p></div>
+      <div class="tarjs" data-vidriera data-grupos="hie"></div>
+      <noscript><p><a href="precios.html#hierros">Ver los precios</a></p></noscript>
+    </div>
+  </section>
+  <!-- fin:rubro-tienda -->
+<section class="seccion seccion--blanco" aria-labelledby="titulo-tenemos">
     <div class="contenedor">
       <h2 class="d titulo titulo--chico" id="titulo-tenemos">Qué tenemos</h2>
       <ul class="rp-grupos">
@@ -112,10 +120,11 @@
         <span class="lab">Productos</span>
         <a href="index.html#catalogo">Catálogo por rubro</a>
         <a href="jadever.html">Herramientas Jadever</a>
-        <a href="black-coco.html" data-hasta="2026-11-28">Black Coco: precios por marca</a>
         <a href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad a lo grande: precios</a>
-        <a href="precios.html">Precios por marca</a>
+        <a href="precios.html">Lista de precios</a>
+        <a href="index.html#tarjetas">Promos con tarjeta</a>
         <a href="calculadora.html">Calculadora de materiales</a>
+        <a href="lista.html">Pasanos tu lista de materiales</a>
         <a href="club.html">Club Don Coco</a>
         <a href="mi-cuenta.html">Mi cuenta</a>
       </div>
@@ -130,6 +139,7 @@
       </div>
       <div class="footer__col">
         <span class="lab">Contacto</span>
+        <a href="index.html#contacto">Dirección y horarios</a>
         <a href="index.html#pedido">Consultá tu pedido o acopio</a>
         <a href="https://wa.me/5493874742440" data-wa-fijo>WhatsApp Luisa</a>
         <a href="https://wa.me/5493874452416" data-wa-fijo>WhatsApp Dante</a>
@@ -144,9 +154,17 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224i" defer></script>
-<script src="assets/js/navidad.js?v=20261224i" defer></script>
-<script src="assets/js/v3.js?v=20261224i" defer></script>
-<script src="assets/js/buscador.js?v=20261224i" defer></script>
+<script src="assets/js/vigencia.js?v=20261224j" defer></script>
+<script src="assets/js/capas.js?v=20261224j" defer></script>
+<script src="assets/js/navidad.js?v=20261224j" defer></script>
+<script src="assets/js/black-coco-productos.js?v=2026122416" defer></script>
+<script src="assets/js/mostrador-productos.js?v=2026122416" defer></script>
+<script src="assets/js/completo-productos.js?v=2026122416" defer></script>
+<script src="assets/js/catalogo.js?v=20261224j" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224j" defer></script>
+<script src="assets/js/carrito.js?v=20261224j" defer></script>
+<script src="assets/js/tarjeta.js?v=20261224j" defer></script>
+<script src="assets/js/v3.js?v=20261224j" defer></script>
+<script src="assets/js/buscador.js?v=20261224j" defer></script>
 </body>
 </html>

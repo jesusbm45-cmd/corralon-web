@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Herramientas Jadever — Don Coco, Salta</title>
   <meta name="description" content="Soldadoras, taladros, rotomartillos, escaleras y más herramientas Jadever en Don Coco, Salta, con el precio a la vista. Consultalas por WhatsApp.">
-  <meta name="theme-color" content="#E30613">
+  <meta name="theme-color" content="#141414">
   <link rel="canonical" href="https://cdoncoco.com/jadever.html">
 
   <meta property="og:type" content="website">
@@ -25,13 +25,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/black-coco.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/jadever3.css?v=20261224i">
-  <script src="assets/js/medicion.js?v=20261224i" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/catalogo.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/jadever3.css?v=20261224j">
+  <script src="assets/js/medicion.js?v=20261224j" defer></script>
 </head>
 <body data-bc-marca="jadever">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -48,7 +49,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="./" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224i">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224j">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -62,7 +63,8 @@
       <a href="./#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
       <a href="mi-cuenta.html">Mi cuenta</a>
-      <a class="btn btn--amarillo btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
+      <a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>
+      <a class="btn btn--negro btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
@@ -70,61 +72,27 @@
 
 <main id="contenido">
 
-  <!-- PORTADA. Los artículos NO se escriben acá: salen de assets/js/black-coco-productos.js (marca jadever).
-       Hasta el 28/11 muestra el precio de Black Coco (23% OFF); desde el 29/11, el de contado o transferencia de siempre. -->
-  <section class="hero grano jad3-hero">
-    <div class="regla-v" data-regla aria-hidden="true"></div>
-    <div class="contenedor hero__grilla">
-      <div class="hero__texto">
-        <p class="lab amarillo">Herramientas Jadever</p>
-        <h1 class="d jad3-hero__titulo">Herramientas Jadever <span class="amarillo">con el precio a la vista.</span></h1>
-        <p class="bajada">Soldadoras, taladros, rotomartillos, inalámbricas, jardín y manuales. Elegí la tuya y consultala por WhatsApp, o vení a verla al corralón.<span data-hasta="2026-11-28"> Del jueves 26 al sábado 28, con 23% OFF en Black Coco.</span></p>
+  <!-- PORTADA. Los artículos NO se escriben acá: salen de assets/js/black-coco-productos.js (marca jadever, <body data-bc-marca="jadever">)
+       y los arma precios-rubros.js con los mismos filtros y tarjetas de precios.html -->
+  <section class="jad" aria-labelledby="titulo-jad">
+    <div class="contenedor jad__grilla">
+      <div class="jad__texto">
+        <img class="jad__logo" src="assets/img/marcas/jadever-blanco.svg" alt="Jadever" width="220" height="48">
+        <h1 class="d jad__titulo" id="titulo-jad">Herramientas Jadever con el precio a la vista</h1>
+        <p>Soldadoras, taladros, rotomartillos, inalámbricas, jardín y manuales. <strong><span data-bc-total>156</span> artículos con el precio a la vista</strong>: elegí la tuya acá o vení a verla al corralón, en Barrio 31 de Octubre, Salta.</p>
         <div class="acciones">
           <a class="btn btn--amarillo" href="#precios">Ver los precios</a>
           <a class="btn btn--linea" href="https://www.google.com/maps/search/?api=1&amp;query=Corral%C3%B3n%20Don%20Coco%20Salta&amp;query_place_id=ChIJsfjE4EzdG5QRibjAl9jiF-U" target="_blank" rel="noopener">Cómo llegar</a>
         </div>
-        <div class="hero__datos"><p><span class="lab">Artículos</span> &nbsp;<span data-bc-total>146</span> con foto y precio</p><p><span class="lab">Dónde</span> &nbsp;Barrio 31 de Octubre, Salta</p></div>
       </div>
-      <div class="hero__visual">
-        <div class="marco casa jad3-hero__foto"><img class="casa" src="assets/img/fotos/gondola-jadever-vertical.webp" alt="Góndola de herramientas Jadever en el salón de Don Coco" width="640" height="800" fetchpriority="high"></div>
-      </div>
+      <img class="jad__foto" src="assets/img/fotos/gondola-h.webp" alt="Góndola de herramientas Jadever en el salón de Don Coco" width="1200" height="800" fetchpriority="high">
     </div>
   </section>
 
-  <div class="cinta" aria-label="Eléctricas, inalámbricas, soldadura, jardín y manuales.">
-    <ul class="cinta__pista" aria-hidden="true">
-      <li>Eléctricas</li><li>Inalámbricas</li><li>Soldadura</li><li>Jardín</li><li>Manuales</li><li>Precio a la vista</li>
-      <li>Eléctricas</li><li>Inalámbricas</li><li>Soldadura</li><li>Jardín</li><li>Manuales</li><li>Precio a la vista</li>
-      <li>Eléctricas</li><li>Inalámbricas</li><li>Soldadura</li><li>Jardín</li><li>Manuales</li><li>Precio a la vista</li>
-      <li>Eléctricas</li><li>Inalámbricas</li><li>Soldadura</li><li>Jardín</li><li>Manuales</li><li>Precio a la vista</li>
-    </ul>
-  </div>
-
-  <section class="seccion seccion--crema" id="precios" aria-labelledby="titulo-marca">
+  <section class="ini ini--catalogo" id="precios" aria-label="Artículos Jadever y precios">
     <div class="contenedor">
-      <div class="bc-panel" id="marca-panel" role="tabpanel" aria-labelledby="titulo-marca">
-        <div class="bc-panel__cabeza">
-          <h2 class="d bc-panel__titulo" id="titulo-marca" data-bc-titulo>Herramientas Jadever</h2>
-          <p class="lab" data-bc-subtitulo></p>
-        </div>
-
-        <p class="lab bc-panel__rotulo">Lo más buscado</p>
-        <div class="vidriera bc-vidriera" data-bc-destacados></div>
-
-        <div class="bc-lista">
-          <aside class="bc-lista__lado">
-            <div class="buscador">
-              <label class="lab" for="bc-buscar">Buscar en esta marca</label>
-              <input id="bc-buscar" type="search" placeholder="Nombre o código" autocomplete="off" data-bc-buscar>
-              <p class="buscador__estado" aria-live="polite" data-bc-contador></p>
-            </div>
-            <nav class="bc-indice" aria-label="Grupos de artículos" data-bc-indice></nav>
-            <p class="nota" data-bc-nota>Precios de contado o transferencia. Pueden cambiar sin aviso y dependen del stock.</p>
-          </aside>
-          <div class="bc-lista__grupos" data-bc-lista>
-            <noscript>
-              <p class="bajada">Para ver la lista de precios hace falta tener JavaScript activado. También podés <a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20la%20lista%20de%20precios">pedirnos la lista por WhatsApp</a>.</p>
-            </noscript>
+      <div data-catalogo>
+        <noscript><p class="bajada">Para ver la lista de precios hace falta tener JavaScript activado. También podés <a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20la%20lista%20de%20precios">pedirnos la lista por WhatsApp</a>.</p></noscript>
 <!--SEO-LISTA-->
 <div class="seo-lista" data-seo-lista>
 <section class="seo-lista__marca"><h2>Jadever · Herramientas</h2>
@@ -294,8 +262,6 @@
 </section>
 </div>
 <!--/SEO-LISTA-->
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -312,12 +278,13 @@
     <nav class="footer__nav" aria-label="Pie de página">
       <div class="footer__col">
         <span class="lab">Productos</span>
-        <a href="./#catalogo">Catálogo por rubro</a>
+        <a href="index.html#catalogo">Catálogo por rubro</a>
         <a href="jadever.html">Herramientas Jadever</a>
-        <a href="black-coco.html" data-hasta="2026-11-28">Black Coco: precios por marca</a>
         <a href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad a lo grande: precios</a>
-        <a href="precios.html">Precios por marca</a>
+        <a href="precios.html">Lista de precios</a>
+        <a href="index.html#tarjetas">Promos con tarjeta</a>
         <a href="calculadora.html">Calculadora de materiales</a>
+        <a href="lista.html">Pasanos tu lista de materiales</a>
         <a href="club.html">Club Don Coco</a>
         <a href="mi-cuenta.html">Mi cuenta</a>
       </div>
@@ -332,7 +299,8 @@
       </div>
       <div class="footer__col">
         <span class="lab">Contacto</span>
-        <a href="./#pedido">Consultá tu pedido o acopio</a>
+        <a href="index.html#contacto">Dirección y horarios</a>
+        <a href="index.html#pedido">Consultá tu pedido o acopio</a>
         <a href="https://wa.me/5493874742440" data-wa-fijo>WhatsApp Luisa</a>
         <a href="https://wa.me/5493874452416" data-wa-fijo>WhatsApp Dante</a>
         <a href="tel:+5493874742440">387 474-2440</a>
@@ -348,15 +316,20 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20por%20herramientas%20Jadever">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224i" defer></script>
-<script src="assets/js/navidad.js?v=20261224i" defer></script>
+<script src="assets/js/vigencia.js?v=20261224j" defer></script>
+<script src="assets/js/capas.js?v=20261224j" defer></script>
+<script src="assets/js/navidad.js?v=20261224j" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122415" defer></script>
-<script src="assets/js/fichas.js?v=20261224i" defer></script>
-<script src="assets/js/catalogo.js?v=20261224i" defer></script>
-<script src="assets/js/fletes-zonas.js?v=20261224i" defer></script>
-<script src="assets/js/carrito.js?v=20261224i" defer></script>
-<script src="assets/js/black-coco.js?v=20261224i" defer></script>
-<script src="assets/js/v3.js?v=20261224i" defer></script>
-<script src="assets/js/buscador.js?v=20261224i" defer></script>
+<script src="assets/js/mostrador-productos.js?v=2026122416" defer></script>
+<script src="assets/js/completo-productos.js?v=2026122416" defer></script>
+<script src="assets/js/fichas.js?v=20261224j" defer></script>
+<script src="assets/js/catalogo.js?v=20261224j" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224j" defer></script>
+<script src="assets/js/carrito.js?v=20261224j" defer></script>
+<script src="assets/js/tarjeta.js?v=20261224j" defer></script>
+<script src="assets/js/detalle.js?v=20261224j" defer></script>
+<script src="assets/js/precios-rubros.js?v=20261224j" defer></script>
+<script src="assets/js/v3.js?v=20261224j" defer></script>
+<script src="assets/js/buscador.js?v=20261224j" defer></script>
 </body>
 </html>

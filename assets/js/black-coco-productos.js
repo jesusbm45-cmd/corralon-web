@@ -168,47 +168,53 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "FCJ002",
-     "nombre": "Cepillo copa trenzado acerado 75 mm",
-     "detalle": "",
+     "nombre": "Cepillo copa trenzado acerado",
+     "detalle": "75 mm",
      "grupo": "cons",
      "lista": 8693.52,
      "contado": 6694.01,
      "contado_normal": 7185.2,
      "foto": "FCJ002.webp",
-     "stock": 12
+     "stock": 12,
+     "med": ""
     },
     {
      "codigo": "FCP009",
-     "nombre": "Cepillo copa ondulado bronceado 100 mm",
-     "detalle": "",
+     "nombre": "Cepillo copa ondulado bronceado",
+     "detalle": "100 mm",
      "grupo": "cons",
      "lista": 10173.27,
      "contado": 7833.42,
      "contado_normal": 8408.21,
      "foto": "FCP009.webp",
-     "stock": 15
+     "stock": 15,
+     "med": ""
     },
     {
      "codigo": "FCP010",
-     "nombre": "Cepillo copa ondulado bronceado 75 mm",
-     "detalle": "",
+     "nombre": "Cepillo copa ondulado bronceado",
+     "detalle": "75 mm",
      "grupo": "cons",
      "lista": 7375.62,
      "contado": 5679.22,
      "contado_normal": 6095.94,
      "foto": "FCP010.webp",
-     "stock": 67
+     "stock": 67,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "FCJ001",
-     "nombre": "Cepillo copa trenzado acerado 100 mm",
-     "detalle": "",
+     "nombre": "Cepillo copa trenzado acerado",
+     "detalle": "100 mm",
      "grupo": "cons",
      "lista": 11907.35,
      "contado": 9168.66,
      "contado_normal": 9841.43,
      "foto": "FCJ001.webp",
-     "stock": 4
+     "stock": 4,
+     "med": "",
+     "v": 5
     },
     {
      "codigo": "FPJ001",
@@ -234,69 +240,80 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HCO002",
-     "nombre": "Candado aro largo de 50 mm",
-     "detalle": "",
+     "nombre": "Candado aro largo",
+     "detalle": "50 mm",
      "grupo": "cand",
      "lista": 20483.82,
      "contado": 15772.54,
      "contado_normal": 16929.87,
      "foto": "HCO002.webp",
-     "stock": 9
+     "stock": 9,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "HCO001",
-     "nombre": "Candado aro largo de 40 mm",
-     "detalle": "",
+     "nombre": "Candado aro largo",
+     "detalle": "40 mm",
      "grupo": "cand",
      "lista": 13634.2,
      "contado": 10498.34,
      "contado_normal": 11268.67,
      "foto": "HCO001.webp",
-     "stock": 7
+     "stock": 7,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "HCO007",
-     "nombre": "Candado latón bronceado 50 mm",
-     "detalle": "",
+     "nombre": "Candado latón bronceado",
+     "detalle": "50 mm",
      "grupo": "cand",
      "lista": 19226.61,
      "contado": 14804.5,
      "contado_normal": 15890.79,
      "foto": "HCO007.webp",
-     "stock": 8
+     "stock": 8,
+     "med": "",
+     "v": 7
     },
     {
      "codigo": "HCO008",
-     "nombre": "Candado latón bronceado 60 mm",
-     "detalle": "",
+     "nombre": "Candado latón bronceado",
+     "detalle": "60 mm",
      "grupo": "cand",
      "lista": 26943.27,
      "contado": 20746.31,
      "contado_normal": 22268.6,
      "foto": "HCO008.webp",
-     "stock": 13
+     "stock": 13,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "CNJ001",
-     "nombre": "Candado de hierro para exterior funda goma 45 mm",
-     "detalle": "",
+     "nombre": "Candado de hierro para exterior funda goma",
+     "detalle": "45 mm",
      "grupo": "cand",
      "lista": 11994.05,
      "contado": 9235.42,
      "contado_normal": 9913.08,
      "foto": "CNJ001.webp",
-     "stock": 7
+     "stock": 7,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "CNJ002",
-     "nombre": "Candado de hierro para exterior funda goma 70 mm",
-     "detalle": "",
+     "nombre": "Candado de hierro para exterior funda goma",
+     "detalle": "70 mm",
      "grupo": "cand",
      "lista": 20137.0,
      "contado": 15505.5,
      "contado_normal": 16643.23,
      "foto": "CNJ002.webp",
-     "stock": 12
+     "stock": 12,
+     "med": ""
     },
     {
      "codigo": "FLJ001",
@@ -311,14 +328,16 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "ADH081",
-     "nombre": "Pack silicona barra gruesa x 7 unidades",
+     "nombre": "Pack silicona barra gruesa × 7 unidades",
      "detalle": "",
-     "grupo": "cons",
+     "grupo": "fer",
      "lista": 6743.64,
      "contado": 5192.61,
      "contado_normal": 5573.62,
      "foto": "ADH081.webp",
-     "stock": 25
+     "stock": 25,
+     "sub": "Adhesivos y selladores",
+     "v": 4
     },
     {
      "codigo": "HXM001",
@@ -352,7 +371,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 230119.7,
      "contado_normal": 247005.11,
      "foto": "HAJ001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "HEG002",
@@ -363,7 +383,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 86311.2,
      "contado_normal": 92644.43,
      "foto": "HEG002.webp",
-     "stock": 4
+     "stock": 4,
+     "v": 7
     },
     {
      "codigo": "HSJ001",
@@ -398,7 +419,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 9,
      "foto": "IOJ001.webp",
      "contado_normal": 93547.27,
-     "stock": 5
+     "stock": 5,
+     "v": 2
     },
     {
      "codigo": "HCJ001",
@@ -420,7 +442,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 91147.1,
      "contado_normal": 97835.17,
      "foto": "HPJ001.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 2
     },
     {
      "codigo": "HPJ002",
@@ -431,11 +454,12 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 72615.57,
      "contado_normal": 77943.85,
      "foto": "HPJ002.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 4
     },
     {
      "codigo": "HLJ001",
-     "nombre": "Lijadora de palma 240 W · 110 x 100 mm",
+     "nombre": "Lijadora de palma 240 W · 110 × 100 mm",
      "detalle": "",
      "grupo": "elec",
      "lista": 157674.84,
@@ -446,7 +470,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HLJ002",
-     "nombre": "Lijadora orbital 320 W · 180 x 90 mm",
+     "nombre": "Lijadora orbital 320 W · 180 × 90 mm",
      "detalle": "",
      "grupo": "elec",
      "lista": 136576.87,
@@ -476,7 +500,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 118762.33,
      "contado_normal": 127476.71,
      "foto": "HIJ001.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 4
     },
     {
      "codigo": "HIJ002",
@@ -487,7 +512,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 51841.67,
      "contado_normal": 55645.63,
      "foto": "HIJ002.webp",
-     "stock": 12
+     "stock": 12,
+     "v": 4
     },
     {
      "codigo": "HKJ001",
@@ -498,7 +524,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 31739.81,
      "contado_normal": 34068.77,
      "foto": "HKJ001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "HRJ002",
@@ -510,7 +537,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 3,
      "foto": "HRJ002.webp",
      "contado_normal": 169386.62,
-     "stock": 4
+     "stock": 4,
+     "v": 2
     },
     {
      "codigo": "HRJ003",
@@ -521,7 +549,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 171131.46,
      "contado_normal": 183688.51,
      "foto": "HRJ003.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 5
     },
     {
      "codigo": "HRJ004",
@@ -533,7 +562,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 2,
      "foto": "HRJ004.webp",
      "contado_normal": 221767.78,
-     "stock": 4
+     "stock": 4,
+     "v": 4
     },
     {
      "codigo": "HRJ005",
@@ -559,7 +589,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HNJ001",
-     "nombre": "Sierra ingletadora 1200 W 6000 rpm 255 x 25,4 mm",
+     "nombre": "Sierra ingletadora 1200 W 6000 rpm 255 × 25,4 mm",
      "detalle": "",
      "grupo": "elec",
      "lista": 452448.29,
@@ -570,7 +600,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HNJ002",
-     "nombre": "Sierra ingletadora 1400 W 5000 rpm 210 x 25,4 mm",
+     "nombre": "Sierra ingletadora 1400 W 5000 rpm 210 × 25,4 mm",
      "detalle": "",
      "grupo": "elec",
      "lista": 321223.77,
@@ -600,7 +630,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14349.84,
      "contado_normal": 15402.79,
      "foto": "HJE001.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 4
     },
     {
      "codigo": "ESJ001",
@@ -633,7 +664,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 201927.49,
      "contado_normal": 216744.23,
      "foto": "IAJ001.webp",
-     "stock": 4
+     "stock": 4,
+     "v": 4
     },
     {
      "codigo": "ITJ001",
@@ -655,7 +687,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 85427.65,
      "contado_normal": 91696.05,
      "foto": "IJT001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "IBJ001",
@@ -677,7 +710,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 44535.87,
      "contado_normal": 47803.76,
      "foto": "ICT007.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "ICJ001",
@@ -688,7 +722,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 309094.53,
      "contado_normal": 331774.84,
      "foto": "ICJ001.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 2
     },
     {
      "codigo": "IXJ001",
@@ -699,7 +734,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 178841.46,
      "contado_normal": 191964.24,
      "foto": "IXJ001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "IKJ001",
@@ -710,7 +746,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 287967.11,
      "contado_normal": 309097.16,
      "foto": "IKJ001.webp",
-     "stock": 4
+     "stock": 4,
+     "v": 2
     },
     {
      "codigo": "ILJ001",
@@ -732,7 +769,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 149658.33,
      "contado_normal": 160639.76,
      "foto": "IRJ001.webp",
-     "stock": 7
+     "stock": 7,
+     "v": 2
     },
     {
      "codigo": "IRJ002",
@@ -747,7 +785,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "IRJ003",
-     "nombre": "Lijadora orbital 20 V · 110 x 100 mm",
+     "nombre": "Lijadora orbital 20 V · 110 × 100 mm",
      "detalle": "",
      "grupo": "inal",
      "lista": 121566.24,
@@ -765,7 +803,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 74133.73,
      "contado_normal": 79573.41,
      "foto": "IMJ001.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 4
     },
     {
      "codigo": "NCJ001",
@@ -846,7 +885,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "NTJ001.webp",
      "contado_normal": 217281.69,
      "vidriera": 2,
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "HAS001",
@@ -861,7 +901,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HAS003",
-     "nombre": "Sierra de mano 6",
+     "nombre": "Sierra de mano 6\"",
      "detalle": "",
      "grupo": "man",
      "lista": 9454.2,
@@ -872,7 +912,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HAS005",
-     "nombre": "Sierra de podar 11",
+     "nombre": "Sierra de podar 11\"",
      "detalle": "",
      "grupo": "jar",
      "lista": 17685.88,
@@ -890,11 +930,12 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 6134.44,
      "contado_normal": 6584.57,
      "foto": "HZD003.webp",
-     "stock": 8
+     "stock": 8,
+     "v": 2
     },
     {
      "codigo": "MOT007",
-     "nombre": "Bolsa para herramientas 16\" · 41 x 23 x 33 cm",
+     "nombre": "Bolsa para herramientas 16\" · 41 × 23 × 33 cm",
      "detalle": "",
      "grupo": "caj",
      "lista": 64865.43,
@@ -912,11 +953,12 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37247.68,
      "contado_normal": 39980.79,
      "foto": "MOT008.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "HCH004",
-     "nombre": "Caja de herramienta metálica 404 x 205 x 160 mm",
+     "nombre": "Caja de herramienta metálica 404 × 205 × 160 mm",
      "detalle": "",
      "grupo": "caj",
      "lista": 89467.69,
@@ -957,7 +999,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 34827.56,
      "contado_normal": 37383.08,
      "foto": "HCH007.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 2
     },
     {
      "codigo": "HRO001",
@@ -979,29 +1022,33 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 67530.94,
      "contado_normal": 72486.13,
      "foto": "HCB002.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 4
     },
     {
      "codigo": "HRH003",
-     "nombre": "Cortafierro 19 x 305 mm con recubrimiento",
+     "nombre": "Cortafierro 19 × 305 mm con recubrimiento",
      "detalle": "",
      "grupo": "man",
      "lista": 13221.4,
      "contado": 10180.47,
      "contado_normal": 10927.48,
      "foto": "HRH003.webp",
-     "stock": 14
+     "stock": 14,
+     "v": 6
     },
     {
      "codigo": "HTM003",
-     "nombre": "Cortaperno 12",
-     "detalle": "",
+     "nombre": "Cortapernos",
      "grupo": "man",
      "lista": 22657.49,
      "contado": 17446.26,
      "contado_normal": 18726.41,
      "foto": "HTM003.webp",
-     "stock": 3
+     "stock": 3,
+     "med": "",
+     "detalle": "12\"",
+     "v": 2
     },
     {
      "codigo": "MDJ001",
@@ -1012,7 +1059,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 10364.82,
      "contado_normal": 11125.35,
      "foto": "MDJ001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "MDJ002",
@@ -1034,7 +1082,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7941.91,
      "contado_normal": 8524.65,
      "foto": "MDJ003.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 4
     },
     {
      "codigo": "MDJ004",
@@ -1045,7 +1094,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 10848.83,
      "contado_normal": 11644.89,
      "foto": "MDJ004.webp",
-     "stock": 4
+     "stock": 4,
+     "v": 2
     },
     {
      "codigo": "MDJ005",
@@ -1056,64 +1106,72 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5410.51,
      "contado_normal": 5807.52,
      "foto": "MDJ005.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 6
     },
     {
      "codigo": "FDA005",
-     "nombre": "Disco diamantado turbo 115 mm",
-     "detalle": "",
+     "nombre": "Disco diamantado turbo",
+     "detalle": "115 mm",
      "grupo": "cons",
      "lista": 6608.77,
      "contado": 5088.75,
      "contado_normal": 5462.14,
      "foto": "FDA005.webp",
      "stock": 52,
-     "club": 4779.07
+     "club": 4779.07,
+     "med": "",
+     "v": 9
     },
     {
      "codigo": "FDA006",
-     "nombre": "Disco diamantado turbo 180 mm",
-     "detalle": "",
+     "nombre": "Disco diamantado turbo",
+     "detalle": "180 mm",
      "grupo": "cons",
      "lista": 17706.88,
      "contado": 13634.3,
      "contado_normal": 14634.74,
      "foto": "FDA006.webp",
      "stock": 21,
-     "club": 12804.56
+     "club": 12804.56,
+     "med": "",
+     "v": 7
     },
     {
      "codigo": "FSP001",
-     "nombre": "Disco corte sensitiva 355 x 3 mm",
+     "nombre": "Disco corte sensitiva 355 × 3 mm",
      "detalle": "",
      "grupo": "cons",
      "lista": 17294.56,
      "contado": 13316.81,
      "contado_normal": 14293.95,
      "foto": "FSP001.webp",
-     "stock": 38
+     "stock": 38,
+     "v": 7
     },
     {
      "codigo": "JPZ001",
-     "nombre": "Pulverizador jardín 1.5 l",
+     "nombre": "Pulverizador jardín 1,5 l",
      "detalle": "",
      "grupo": "jar",
      "lista": 15242.18,
      "contado": 11736.48,
      "contado_normal": 12597.67,
      "foto": "JPZ001.webp",
-     "stock": 7
+     "stock": 7,
+     "v": 4
     },
     {
      "codigo": "SCL001",
-     "nombre": "Capa para lluvia 125x200 cm 100% PVC",
+     "nombre": "Capa para lluvia 125 × 200 cm 100% PVC",
      "detalle": "",
      "grupo": "sold",
      "lista": 23250.55,
      "contado": 17902.93,
      "contado_normal": 19216.58,
      "foto": "SCL001.webp",
-     "stock": 12
+     "stock": 12,
+     "v": 2
     },
     {
      "codigo": "FST001",
@@ -1135,40 +1193,46 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15695.32,
      "contado_normal": 16846.99,
      "foto": "FST003.webp",
-     "stock": 13
+     "stock": 13,
+     "v": 2
     },
     {
      "codigo": "HTM001",
-     "nombre": "Cortaperno 14",
-     "detalle": "",
+     "nombre": "Cortapernos",
      "grupo": "man",
      "lista": 27086.54,
      "contado": 20856.63,
      "contado_normal": 22387.03,
      "foto": "HTM001.webp",
-     "stock": 8
+     "stock": 8,
+     "med": "",
+     "detalle": "14\""
     },
     {
      "codigo": "HSH001",
-     "nombre": "Serrucho carpintero 20",
-     "detalle": "",
+     "nombre": "Serrucho carpintero",
      "grupo": "man",
      "lista": 13264.92,
      "contado": 10213.99,
      "contado_normal": 10963.45,
      "foto": "HSH001.webp",
-     "stock": 5
+     "stock": 5,
+     "med": "",
+     "detalle": "20\"",
+     "v": 2
     },
     {
      "codigo": "HSH002",
-     "nombre": "Serrucho carpintero 18",
-     "detalle": "",
+     "nombre": "Serrucho carpintero",
      "grupo": "man",
      "lista": 16535.8,
      "contado": 12732.57,
      "contado_normal": 13666.84,
      "foto": "HSH002.webp",
-     "stock": 2
+     "stock": 2,
+     "med": "",
+     "detalle": "18\"",
+     "v": 4
     },
     {
      "codigo": "HLM001",
@@ -1190,44 +1254,51 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 6517.68,
      "contado_normal": 6995.92,
      "foto": "HPT003.webp",
-     "stock": 30
+     "stock": 30,
+     "v": 9,
+     "top": 1
     },
     {
      "codigo": "HLV001",
-     "nombre": "Llave ajustable 8",
-     "detalle": "",
+     "nombre": "Llave ajustable",
      "grupo": "man",
      "lista": 11777.0,
      "contado": 9068.28,
      "contado_normal": 9733.69,
      "foto": "HLV001.webp",
-     "stock": 17
+     "stock": 17,
+     "med": "",
+     "detalle": "8\"",
+     "v": 4
     },
     {
      "codigo": "HLV002",
-     "nombre": "Llave ajustable 10",
-     "detalle": "",
+     "nombre": "Llave ajustable",
      "grupo": "man",
      "lista": 16789.36,
      "contado": 12927.81,
      "contado_normal": 13876.41,
      "foto": "HLV002.webp",
-     "stock": 1
+     "stock": 1,
+     "med": "",
+     "detalle": "10\"",
+     "v": 5
     },
     {
      "codigo": "HPS002",
-     "nombre": "Punta hexagonal 19 x 300 con recubrimiento",
+     "nombre": "Punta hexagonal 19 × 300 con recubrimiento",
      "detalle": "",
      "grupo": "man",
      "lista": 19460.23,
      "contado": 14984.38,
      "contado_normal": 16083.88,
      "foto": "HPS002.webp",
-     "stock": 7
+     "stock": 7,
+     "v": 5
     },
     {
      "codigo": "MOT001",
-     "nombre": "Mochila para herramientas 34x17x45 cm industrial",
+     "nombre": "Mochila para herramientas 34 × 17 × 45 cm industrial",
      "detalle": "",
      "grupo": "caj",
      "lista": 67592.99,
@@ -1245,7 +1316,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9977.22,
      "contado_normal": 10709.31,
      "foto": "MOT002.webp",
-     "stock": 8
+     "stock": 8,
+     "v": 4
     },
     {
      "codigo": "MOT003",
@@ -1260,14 +1332,15 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "MOT004",
-     "nombre": "Delantal porta herramientas 52x55 cm",
+     "nombre": "Delantal porta herramientas 52 × 55 cm",
      "detalle": "",
      "grupo": "caj",
      "lista": 18879.8,
      "contado": 14537.44,
      "contado_normal": 15604.15,
      "foto": "MOT004.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 4
     },
     {
      "codigo": "HOJ001",
@@ -1289,7 +1362,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 349181.98,
      "contado_normal": 374803.77,
      "foto": "HOJ003.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "ITJ002",
@@ -1326,36 +1400,39 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "MPJ001",
-     "nombre": "Kit pinzas y alicates 4 piezas de 6",
+     "nombre": "Kit de pinzas y alicates, 4 piezas de 6\"",
      "detalle": "",
      "grupo": "man",
      "lista": 31059.3,
      "contado": 23915.67,
      "contado_normal": 25670.51,
      "foto": "MPJ001.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "MPJ002",
-     "nombre": "Kit de pinzas mango ranurado 3 piezas 6",
+     "nombre": "Kit de pinzas mango ranurado, 3 piezas de 6\"",
      "detalle": "",
      "grupo": "man",
      "lista": 27937.96,
      "contado": 21512.24,
      "contado_normal": 23090.73,
      "foto": "MPJ002.webp",
-     "stock": 7
+     "stock": 7,
+     "v": 4
     },
     {
      "codigo": "MPJ003",
-     "nombre": "Pinza de fuerza curva CR-V 10",
+     "nombre": "Pinza de fuerza curva CR-V 10\"",
      "detalle": "",
      "grupo": "man",
      "lista": 22042.08,
      "contado": 16972.4,
      "contado_normal": 18217.78,
      "foto": "MPJ003.webp",
-     "stock": 8
+     "stock": 8,
+     "v": 2
     },
     {
      "codigo": "GCC001",
@@ -1366,7 +1443,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15739.16,
      "contado_normal": 16894.05,
      "foto": "GCC001.webp",
-     "stock": 9
+     "stock": 9,
+     "v": 4
     },
     {
      "codigo": "HMG001",
@@ -1377,29 +1455,32 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 47637.53,
      "contado_normal": 51133.01,
      "foto": "HMG001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "HLD007",
-     "nombre": "Llana de yeso 230x100 mm",
+     "nombre": "Llana de yeso 230 × 100 mm",
      "detalle": "",
      "grupo": "man",
      "lista": 8273.78,
      "contado": 6370.82,
      "contado_normal": 6838.28,
      "foto": "HLD007.webp",
-     "stock": 56
+     "stock": 56,
+     "v": 4
     },
     {
      "codigo": "HSH004",
-     "nombre": "Serrucho costilla 12",
+     "nombre": "Serrucho costilla 12\"",
      "detalle": "",
      "grupo": "man",
      "lista": 13094.62,
      "contado": 10082.86,
      "contado_normal": 10822.7,
      "foto": "HSH004.webp",
-     "stock": 10
+     "stock": 10,
+     "v": 4
     },
     {
      "codigo": "FST002",
@@ -1410,7 +1491,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 8488.57,
      "contado_normal": 9111.44,
      "foto": "FST002.webp",
-     "stock": 11
+     "stock": 11,
+     "v": 4
     },
     {
      "codigo": "HMG002",
@@ -1421,7 +1503,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 54703.18,
      "contado_normal": 58717.11,
      "foto": "HMG002.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "HTW002",
@@ -1443,7 +1526,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18443.03,
      "contado_normal": 19796.32,
      "foto": "HPL009.webp",
-     "stock": 9
+     "stock": 9,
+     "v": 5
     },
     {
      "codigo": "HPL010",
@@ -1454,7 +1538,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 19166.28,
      "contado_normal": 20572.64,
      "foto": "HPL010.webp",
-     "stock": 9
+     "stock": 9,
+     "v": 4
     },
     {
      "codigo": "HPL011",
@@ -1465,7 +1550,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 19792.17,
      "contado_normal": 21244.46,
      "foto": "HPL011.webp",
-     "stock": 10
+     "stock": 10,
+     "v": 5
     },
     {
      "codigo": "ERJ001",
@@ -1509,7 +1595,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 23823.31,
      "contado_normal": 25571.38,
      "foto": "HTW003.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 6
     },
     {
      "codigo": "MTJ003",
@@ -1531,7 +1618,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15021.47,
      "contado_normal": 16123.7,
      "foto": "MTJ004.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "MTJ005",
@@ -1542,62 +1630,70 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18707.29,
      "contado_normal": 20079.96,
      "foto": "MTJ005.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "HRE004",
-     "nombre": "Rastrillo 14 dientes con cabo 1.25 m",
+     "nombre": "Rastrillo 14 dientes con cabo 1,25 m",
      "detalle": "",
      "grupo": "jar",
      "lista": 30093.51,
      "contado": 23172.0,
      "contado_normal": 24872.28,
      "foto": "HRE004.webp",
-     "stock": 7
+     "stock": 7,
+     "v": 5
     },
     {
      "codigo": "HRE005",
-     "nombre": "Rastrillo 14 dientes con rienda con cabo 1.38 m",
+     "nombre": "Rastrillo 14 dientes con rienda con cabo 1,38 m",
      "detalle": "",
      "grupo": "jar",
      "lista": 26191.83,
      "contado": 20167.71,
      "contado_normal": 21647.55,
      "foto": "HRE005.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 7,
+     "top": 1
     },
     {
      "codigo": "HRE006",
-     "nombre": "Rastrillo de mano jardinería 240 mm",
-     "detalle": "",
+     "nombre": "Rastrillo de mano jardinería",
+     "detalle": "240 mm",
      "grupo": "jar",
      "lista": 8258.56,
      "contado": 6359.09,
      "contado_normal": 6825.7,
      "foto": "HRE006.webp",
-     "stock": 5
+     "stock": 5,
+     "med": ""
     },
     {
      "codigo": "HRE007",
-     "nombre": "Rastrillo de mano jardinería 380 mm",
-     "detalle": "",
+     "nombre": "Rastrillo de mano jardinería",
+     "detalle": "380 mm",
      "grupo": "jar",
      "lista": 8150.18,
      "contado": 6275.64,
      "contado_normal": 6736.13,
      "foto": "HRE007.webp",
-     "stock": 4
+     "stock": 4,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "HLD008",
-     "nombre": "Llana de goma fina 280x140 mm",
+     "nombre": "Llana de goma fina 280 × 140 mm",
      "detalle": "",
      "grupo": "man",
      "lista": 9828.71,
      "contado": 7568.12,
      "contado_normal": 8123.43,
      "foto": "HLD008.webp",
-     "stock": 20
+     "stock": 20,
+     "v": 2
     },
     {
      "codigo": "PHA011",
@@ -1608,7 +1704,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 7922.87,
      "contado_normal": 8504.22,
      "foto": "PHA011.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "FST004",
@@ -1636,12 +1733,13 @@ window.DONCOCO_BLACKCOCO = {
      "codigo": "SEÑ005",
      "nombre": "Cinta de advertencia antideslizante",
      "detalle": "5 m",
-     "grupo": "hog",
+     "grupo": "fer",
      "lista": 9103.92,
      "contado": 7010.02,
      "contado_normal": 7524.39,
      "foto": "SEÑ005.webp",
-     "stock": 18
+     "stock": 18,
+     "sub": "Varios de ferretería"
     },
     {
      "codigo": "HPT007",
@@ -1652,7 +1750,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18609.85,
      "contado_normal": 19975.37,
      "foto": "HPT007.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 6
     },
     {
      "codigo": "HOJ004",
@@ -1667,36 +1766,40 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HSH006",
-     "nombre": "Caja de ingletes plástico 30x14x8 cm",
+     "nombre": "Caja de ingletes plástico 30 × 14 × 8 cm",
      "detalle": "",
      "grupo": "man",
      "lista": 13188.13,
      "contado": 10154.86,
      "contado_normal": 10899.99,
      "foto": "HSH006.webp",
-     "stock": 9
+     "stock": 9,
+     "v": 4
     },
     {
      "codigo": "HMH005",
-     "nombre": "Machete de acero al carbono 20\"",
-     "detalle": "",
+     "nombre": "Machete de acero al carbono",
+     "detalle": "20\"",
      "grupo": "man",
      "lista": 12066.79,
      "contado": 9291.42,
      "contado_normal": 9973.2,
      "foto": "HMH005.webp",
-     "stock": 9
+     "stock": 9,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "HMH006",
-     "nombre": "Machete de acero al carbono 22\"",
-     "detalle": "",
+     "nombre": "Machete de acero al carbono",
+     "detalle": "22\"",
      "grupo": "man",
      "lista": 12610.13,
      "contado": 9709.79,
      "contado_normal": 10422.27,
      "foto": "HMH006.webp",
-     "stock": 12
+     "stock": 12,
+     "med": ""
     },
     {
      "codigo": "HTK002",
@@ -1707,7 +1810,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9868.43,
      "contado_normal": 10592.54,
      "foto": "HTK002.webp",
-     "stock": 10
+     "stock": 10,
+     "v": 4
     },
     {
      "codigo": "HMG003",
@@ -1718,7 +1822,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 13998.04,
      "contado_normal": 15025.17,
      "foto": "HMG003.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 4
     },
     {
      "codigo": "HMG004",
@@ -1729,29 +1834,32 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 22231.31,
      "contado_normal": 23862.57,
      "foto": "HMG004.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 7
     },
     {
      "codigo": "JRJ001",
-     "nombre": "Regadora plástica 5 l",
-     "detalle": "",
+     "nombre": "Regadora plástica",
+     "detalle": "5 l",
      "grupo": "jar",
      "lista": 35974.61,
      "contado": 27700.45,
      "contado_normal": 29733.02,
      "foto": "JRJ001.webp",
-     "stock": 6
+     "stock": 6,
+     "med": ""
     },
     {
      "codigo": "JRJ002",
-     "nombre": "Regadora plástica 9 l",
-     "detalle": "",
+     "nombre": "Regadora plástica",
+     "detalle": "9 l",
      "grupo": "jar",
      "lista": 50295.34,
      "contado": 38727.42,
      "contado_normal": 41569.1,
      "foto": "JRJ002.webp",
-     "stock": 5
+     "stock": 5,
+     "med": ""
     }
    ]
   },
@@ -1784,7 +1892,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37953.18,
      "contado_normal": 40738.05,
      "foto": "CAS002.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "CAS005",
@@ -1817,7 +1926,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 38723.78,
      "contado_normal": 41565.2,
      "foto": "FLL001.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "HBU002",
@@ -1844,36 +1954,41 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "MZH001",
-     "nombre": "Mezclador de pintura 100 x 600 mm",
+     "nombre": "Mezclador de pintura 100 × 600 mm",
      "detalle": "",
-     "grupo": "cons",
+     "grupo": "pin",
      "lista": 13143.96,
      "contado": 10120.85,
      "contado_normal": 10863.48,
      "foto": "MZH001.webp",
-     "stock": 3
+     "stock": 3,
+     "sub": "Rodillos",
+     "v": 4
     },
     {
      "codigo": "HML001",
-     "nombre": "Morsa de banco base giratoria 4\"",
-     "detalle": "",
+     "nombre": "Morsa de banco base giratoria",
+     "detalle": "4\"",
      "grupo": "man",
      "lista": 112453.86,
      "contado": 86589.48,
      "contado_normal": 92943.12,
      "foto": "HML001.webp",
-     "stock": 2
+     "stock": 2,
+     "med": ""
     },
     {
      "codigo": "HML002",
-     "nombre": "Morsa de banco base giratoria 5\"",
-     "detalle": "",
+     "nombre": "Morsa de banco base giratoria",
+     "detalle": "5\"",
      "grupo": "man",
      "lista": 187423.1,
      "contado": 144315.79,
      "contado_normal": 154905.2,
      "foto": "HML002.webp",
-     "stock": 1
+     "stock": 1,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "HPQ001",
@@ -1884,7 +1999,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 37141.53,
      "contado_normal": 39866.85,
      "foto": "HPQ001.webp",
-     "stock": 4
+     "stock": 4,
+     "v": 2
     },
     {
      "codigo": "HPQ003",
@@ -1895,7 +2011,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 57509.46,
      "contado_normal": 61729.31,
      "foto": "HPQ003.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "MOT009",
@@ -1906,7 +2023,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 28754.74,
      "contado_normal": 30864.66,
      "foto": "MOT009.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 4
     },
     {
      "codigo": "MOT010",
@@ -1928,7 +2046,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 31487.07,
      "contado_normal": 33797.49,
      "foto": "MOT011.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 2
     },
     {
      "codigo": "HRS003",
@@ -1939,29 +2058,34 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 25302.12,
      "contado_normal": 27158.7,
      "foto": "HRS003.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 7
     },
     {
      "codigo": "HTZ001",
-     "nombre": "Tenaza armador 12",
-     "detalle": "",
+     "nombre": "Tenaza armador",
      "grupo": "man",
      "lista": 19350.83,
      "contado": 14900.14,
      "contado_normal": 15993.45,
      "foto": "HTZ001.webp",
-     "stock": 10
+     "stock": 10,
+     "med": "",
+     "detalle": "12\"",
+     "v": 6
     },
     {
      "codigo": "HTZ002",
-     "nombre": "Tenaza armador 9",
-     "detalle": "",
+     "nombre": "Tenaza armador",
      "grupo": "man",
      "lista": 17525.28,
      "contado": 13494.47,
      "contado_normal": 14484.65,
      "foto": "HTZ002.webp",
-     "stock": 1
+     "stock": 1,
+     "med": "",
+     "detalle": "9\"",
+     "v": 7
     },
     {
      "codigo": "CAM004",
@@ -2005,7 +2129,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 151812.71,
      "contado_normal": 162952.22,
      "foto": "BCQ001.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 4
     },
     {
      "codigo": "BCQ002",
@@ -2051,7 +2176,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 11,
      "foto": "SBZ002.webp",
      "contado_normal": 150881.68,
-     "stock": 4
+     "stock": 4,
+     "v": 2
     },
     {
      "codigo": "SPR005",
@@ -2062,7 +2188,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 19169.82,
      "contado_normal": 20576.43,
      "foto": "SPR005.webp",
-     "stock": 14
+     "stock": 14,
+     "v": 5
     },
     {
      "codigo": "FDA008",
@@ -2074,7 +2201,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 7623.49,
      "foto": "FDA008.webp",
      "stock": 38,
-     "club": 6670.12
+     "club": 6670.12,
+     "v": 9
     },
     {
      "codigo": "FDA004",
@@ -2086,7 +2214,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 13257.42,
      "foto": "FDA004.webp",
      "stock": 17,
-     "club": 11930.9
+     "club": 11930.9,
+     "v": 6
     },
     {
      "codigo": "FDH001",
@@ -2098,7 +2227,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 8978.08,
      "foto": "FDH001.webp",
      "stock": 4,
-     "club": 8004.15
+     "club": 8004.15,
+     "v": 9
     },
     {
      "codigo": "ABQ001",
@@ -2178,7 +2308,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 143773.65,
      "contado_normal": 154323.28,
      "foto": "HHL001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "XXC003",
@@ -2190,7 +2321,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 7,
      "foto": "XXC003.webp",
      "contado_normal": 142110.75,
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "HBF001",
@@ -2246,7 +2378,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 2,
      "foto": "SCQ002.webp",
      "contado_normal": 146499.05,
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "SIL002",
@@ -2271,7 +2404,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 263662.83,
      "contado_normal": 283009.52,
      "foto": "SIL003.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "TAQ001",
@@ -2305,7 +2439,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 68242.14,
      "contado_normal": 73249.52,
      "foto": "TAQ003.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "CTQ001",
@@ -2316,7 +2451,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 57509.46,
      "contado_normal": 61729.31,
      "foto": "CTQ001.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 4
     },
     {
      "codigo": "CAS003",
@@ -2353,14 +2489,15 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HPQ002",
-     "nombre": "Pistola de pintar por gravedad STD",
+     "nombre": "Pistola de pintar por gravedad estándar",
      "detalle": "",
      "grupo": "elec",
      "lista": 46679.76,
      "contado": 35943.41,
      "contado_normal": 38580.82,
      "foto": "HPQ002.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "HEL002",
@@ -2393,7 +2530,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 115452.63,
      "contado_normal": 123924.15,
      "foto": "HEL001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     }
    ]
   },
@@ -2426,7 +2564,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 135730.24,
      "contado_normal": 145689.67,
      "foto": "GMZ002.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "GMZ003",
@@ -2482,7 +2621,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 78901.44,
      "contado_normal": 84690.96,
      "foto": "GMZ007.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "GMZ008",
@@ -2504,7 +2644,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 49293.43,
      "contado_normal": 52910.42,
      "foto": "GMZ009.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "GMZ010",
@@ -2614,7 +2755,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 54084.41,
      "contado_normal": 58052.94,
      "foto": "GMZ027.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "GMZ028",
@@ -2670,7 +2812,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 51602.61,
      "contado_normal": 55389.04,
      "foto": "GMZ032.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "GMZ033",
@@ -2748,7 +2891,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 145718.94,
      "contado_normal": 156411.3,
      "foto": "GMZ041.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GMZ042",
@@ -2873,7 +3017,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 133893,
      "contado_normal": 143717.61,
      "foto": "GMZ054.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "GMZ055",
@@ -2895,7 +3040,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 104865.26,
      "contado_normal": 112559.92,
      "foto": "GMZ056.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "GMZ057",
@@ -2965,7 +3111,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "GMZ063",
-     "nombre": "Grifería monocomando mesada pico 360º acero 304 Roma",
+     "nombre": "Grifería monocomando mesada pico 360° acero 304 Roma",
      "detalle": "",
      "grupo": "coc",
      "lista": 141302.94,
@@ -3039,7 +3185,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 46371.84,
      "contado_normal": 49774.45,
      "foto": "GMZ071.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "GMZ072",
@@ -3084,7 +3231,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9515.78,
      "contado_normal": 10214.01,
      "foto": "SDZ001.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "SDZ002",
@@ -3154,18 +3302,19 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ009",
-     "nombre": "Ducha con brazo cuadrada 10 x 10 cm baja-roseta y anticalcáreo plástico",
+     "nombre": "Ducha con brazo cuadrada 10 × 10 cm baja-roseta y anticalcáreo plástico",
      "detalle": "",
      "grupo": "duc",
      "lista": 13140.04,
      "contado": 10117.83,
      "contado_normal": 10860.24,
      "foto": "SDZ009.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "SDZ010",
-     "nombre": "Ducha con brazo cuadrada 10 x 10 cm con marco-roseta anticalcáreo plástico",
+     "nombre": "Ducha con brazo cuadrada 10 × 10 cm con marco-roseta anticalcáreo plástico",
      "detalle": "",
      "grupo": "duc",
      "lista": 15601.96,
@@ -3176,14 +3325,15 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ012",
-     "nombre": "Ducha con brazo cuadrada 20 x 20 cm curvo alto-roseta acero inox.",
+     "nombre": "Ducha con brazo cuadrada 20 × 20 cm curvo alto-roseta acero inox.",
      "detalle": "",
      "grupo": "duc",
      "lista": 76761.6,
      "contado": 59106.43,
      "contado_normal": 63443.46,
      "foto": "SDZ012.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "SDZ013",
@@ -3216,7 +3366,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15036.56,
      "contado_normal": 16139.9,
      "foto": "SDZ018.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "SDZ019",
@@ -3231,7 +3382,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ020",
-     "nombre": "Flor de ducha o lluvia cuadrada 15 x 15 cm anticalcárea negra",
+     "nombre": "Flor de ducha o lluvia cuadrada 15 × 15 cm anticalcárea negra",
      "detalle": "",
      "grupo": "duc",
      "lista": 27530.85,
@@ -3242,7 +3393,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ021",
-     "nombre": "Flor de ducha o lluvia cuadrada 20 x 20 cm anticalcárea acero inox.",
+     "nombre": "Flor de ducha o lluvia cuadrada 20 × 20 cm anticalcárea acero inox.",
      "detalle": "",
      "grupo": "duc",
      "lista": 37599.55,
@@ -3253,7 +3404,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ022",
-     "nombre": "Flor de ducha o lluvia cuadrada 20 x 20 cm anticalcárea negro",
+     "nombre": "Flor de ducha o lluvia cuadrada 20 × 20 cm anticalcárea negro",
      "detalle": "",
      "grupo": "duc",
      "lista": 33651.79,
@@ -3271,7 +3422,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 29105.12,
      "contado_normal": 31240.76,
      "foto": "SDZ024.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "SDZ025",
@@ -3286,7 +3438,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ026",
-     "nombre": "Flor ducha redonda ABS 20 x 20 cm",
+     "nombre": "Flor ducha redonda ABS 20 × 20 cm",
      "detalle": "",
      "grupo": "duc",
      "lista": 20131.03,
@@ -3297,7 +3449,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ027",
-     "nombre": "Flor ducha cuadrada ABS cromado 20 x 20",
+     "nombre": "Flor ducha cuadrada ABS cromado 20 × 20",
      "detalle": "",
      "grupo": "duc",
      "lista": 26705.52,
@@ -3362,7 +3514,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SCZ005.webp",
      "contado_normal": 297268.68,
      "vidriera": 4,
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "SCZ006",
@@ -3377,7 +3530,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SDZ011",
-     "nombre": "Ducha con brazo cuadrada 10x10 cm",
+     "nombre": "Ducha con brazo cuadrada 10 × 10 cm",
      "detalle": "Gris · Antisarro",
      "grupo": "duc",
      "lista": 13341.9,
@@ -3428,7 +3581,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 107783.19,
      "contado_normal": 115691.95,
      "foto": "GMZ021.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GMZ022",
@@ -3487,58 +3641,67 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "SRJ017",
-     "nombre": "Reja piso acero inox. 10 cm",
-     "detalle": "",
+     "nombre": "Reja piso acero inox.",
+     "detalle": "10 cm",
      "grupo": "acb",
      "lista": 15985.24,
      "contado": 12308.63,
      "contado_normal": 13211.8,
      "foto": "SRJ017.webp",
-     "stock": 12
+     "stock": 12,
+     "med": ""
     },
     {
      "codigo": "SRJ018",
-     "nombre": "Reja piso acero inox. 12 cm",
-     "detalle": "",
+     "nombre": "Reja piso acero inox.",
+     "detalle": "12 cm",
      "grupo": "acb",
      "lista": 18655.41,
      "contado": 14364.66,
      "contado_normal": 15418.7,
      "foto": "SRJ018.webp",
-     "stock": 1
+     "stock": 1,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "SRJ019",
-     "nombre": "Reja piso acero inox. 15 cm",
-     "detalle": "",
+     "nombre": "Reja piso acero inox.",
+     "detalle": "15 cm",
      "grupo": "acb",
      "lista": 25265.67,
      "contado": 19454.57,
      "contado_normal": 20882.08,
      "foto": "SRJ019.webp",
-     "stock": 3
+     "stock": 3,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "SRJ020",
-     "nombre": "Reja piso acero inox. 20 cm",
-     "detalle": "",
+     "nombre": "Reja piso acero inox.",
+     "detalle": "20 cm",
      "grupo": "acb",
      "lista": 35867.14,
      "contado": 27617.7,
      "contado_normal": 29644.19,
      "foto": "SRJ020.webp",
-     "stock": 1
+     "stock": 1,
+     "med": ""
     },
     {
      "codigo": "SNL026",
      "nombre": "Canilla para lavarropas 1/2",
      "detalle": "Esférica · Pico adaptable",
-     "grupo": "acb",
+     "grupo": "can",
      "lista": 15705.87,
      "contado": 12093.52,
      "contado_normal": 12980.9,
      "foto": "SNL026.webp",
-     "stock": 13
+     "stock": 13,
+     "sub": "Canillas",
+     "v": 9,
+     "top": 1
     }
    ]
   },
@@ -3596,7 +3759,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 74084.87,
      "contado_normal": 74084.87,
      "foto": "HNT001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "HNT002",
@@ -3643,7 +3807,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "ETT001.webp",
      "contado_normal": 114171.79,
      "vidriera": 3,
-     "stock": 4
+     "stock": 4,
+     "v": 5
     },
     {
      "codigo": "HAT001",
@@ -3655,7 +3820,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 1,
      "foto": "HAT001.webp",
      "contado_normal": 118620.79,
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "IBT002",
@@ -3678,7 +3844,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 52317.45,
      "contado_normal": 52317.45,
      "foto": "IBT003.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 2
     },
     {
      "codigo": "IBT005",
@@ -3700,7 +3867,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 107714.34,
      "contado_normal": 107714.34,
      "foto": "IRT001.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "ICT001",
@@ -3780,29 +3948,33 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 3,
      "foto": "IIT001.webp",
      "contado_normal": 90183.23,
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "MOT005",
-     "nombre": "Bolso de tela para herramientas 16\"",
-     "detalle": "",
+     "nombre": "Bolso de tela para herramientas",
+     "detalle": "16\"",
      "grupo": "caj",
      "lista": 25159.8,
      "contado": 20794.57,
      "contado_normal": 20794.57,
      "foto": "MOT005.webp",
-     "stock": 4
+     "stock": 4,
+     "med": ""
     },
     {
      "codigo": "MOT006",
-     "nombre": "Bolso de tela para herramientas 13\"",
-     "detalle": "",
+     "nombre": "Bolso de tela para herramientas",
+     "detalle": "13\"",
      "grupo": "caj",
      "lista": 15649.71,
      "contado": 12934.49,
      "contado_normal": 12934.49,
      "foto": "MOT006.webp",
-     "stock": 14
+     "stock": 14,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "CPT000",
@@ -3813,7 +3985,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18861.6,
      "contado_normal": 18861.6,
      "foto": "CPT000.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "HKT001",
@@ -4157,7 +4330,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PRP006.webp",
      "stock": 4,
      "oportunidad": 123726.43,
-     "oportunidad_orden": 60
+     "oportunidad_orden": 60,
+     "v": 2
     },
     {
      "codigo": "PRP007",
@@ -4234,7 +4408,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 14236.99,
      "foto": "PSP001.webp",
      "stock": 17,
-     "club": 12456.56
+     "club": 12456.56,
+     "v": 8,
+     "top": 1
     },
     {
      "codigo": "PSP002",
@@ -4246,7 +4422,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 20320.26,
      "foto": "PSP002.webp",
      "stock": 9,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 9,
+     "top": 1
     },
     {
      "codigo": "PSP003",
@@ -4258,7 +4436,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 71190.02,
      "foto": "PSP003.webp",
      "stock": 6,
-     "club": 62287.21
+     "club": 62287.21,
+     "v": 5,
+     "top": 1
     },
     {
      "codigo": "PSP004",
@@ -4272,7 +4452,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 24,
      "oportunidad": 12919.23,
      "oportunidad_orden": 83,
-     "club": 12456.56
+     "club": 12456.56,
+     "v": 5
     },
     {
      "codigo": "PSP005",
@@ -4284,7 +4465,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 20320.26,
      "foto": "PSP005.webp",
      "stock": 9,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 8
     },
     {
      "codigo": "PSP015",
@@ -4298,7 +4480,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 4,
      "oportunidad": 64600.74,
      "oportunidad_orden": 96,
-     "club": 62287.21
+     "club": 62287.21,
+     "v": 2
     },
     {
      "codigo": "PSP016",
@@ -4311,7 +4494,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PSP016.webp",
      "destacado": 2,
      "stock": 3,
-     "club": 11626.73
+     "club": 11626.73,
+     "v": 4
     },
     {
      "codigo": "PSP017",
@@ -4353,7 +4537,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 9,
      "oportunidad": 12058.58,
      "oportunidad_orden": 145,
-     "club": 11626.73
+     "club": 11626.73,
+     "v": 4
     },
     {
      "codigo": "PSP020",
@@ -4365,7 +4550,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18474.19,
      "foto": "PSP020.webp",
      "stock": 3,
-     "club": 16163.87
+     "club": 16163.87,
+     "v": 4
     },
     {
      "codigo": "PSP021",
@@ -4379,7 +4565,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 7,
      "oportunidad": 55372.71,
      "oportunidad_orden": 71,
-     "club": 53389.67
+     "club": 53389.67,
+     "v": 2
     },
     {
      "codigo": "PSP022",
@@ -4407,7 +4594,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 5,
      "oportunidad": 18439.44,
      "oportunidad_orden": 154,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 2
     },
     {
      "codigo": "PSP024",
@@ -4449,7 +4637,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 4,
      "oportunidad": 64600.74,
      "oportunidad_orden": 95,
-     "club": 62287.21
+     "club": 62287.21,
+     "v": 2
     },
     {
      "codigo": "PSP007",
@@ -4463,7 +4652,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 33,
      "oportunidad": 12919.23,
      "oportunidad_orden": 62,
-     "club": 12456.56
+     "club": 12456.56,
+     "v": 4
     },
     {
      "codigo": "PSP008",
@@ -4475,7 +4665,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 20320.26,
      "foto": "PSP008.webp",
      "stock": 11,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 6
     },
     {
      "codigo": "PSP009",
@@ -4489,7 +4680,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 27,
      "oportunidad": 64600.74,
      "oportunidad_orden": 12,
-     "club": 62287.21
+     "club": 62287.21,
+     "v": 4
     },
     {
      "codigo": "PSP010",
@@ -4545,7 +4737,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 7,
      "oportunidad": 12919.23,
      "oportunidad_orden": 155,
-     "club": 12456.56
+     "club": 12456.56,
+     "v": 2
     },
     {
      "codigo": "PSP014",
@@ -4559,7 +4752,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 10,
      "oportunidad": 18439.44,
      "oportunidad_orden": 113,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 4
     },
     {
      "codigo": "PSP026",
@@ -4571,7 +4765,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 20320.26,
      "foto": "PSP026.webp",
      "stock": 6,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 4
     },
     {
      "codigo": "PSP027",
@@ -4583,7 +4778,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 71190.02,
      "foto": "PSP027.webp",
      "stock": 6,
-     "club": 62287.21
+     "club": 62287.21,
+     "v": 4
     },
     {
      "codigo": "PSP028",
@@ -4609,7 +4805,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18474.19,
      "foto": "PSP029.webp",
      "stock": 3,
-     "club": 16163.87
+     "club": 16163.87,
+     "v": 4
     },
     {
      "codigo": "PSP030",
@@ -4621,7 +4818,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61020.73,
      "foto": "PSP030.webp",
      "stock": 1,
-     "club": 53389.67
+     "club": 53389.67,
+     "v": 4
     },
     {
      "codigo": "PSP031",
@@ -4649,7 +4847,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 4,
      "oportunidad": 18439.44,
      "oportunidad_orden": 160,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 2
     },
     {
      "codigo": "PSP033",
@@ -4715,7 +4914,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 13288.55,
      "foto": "PSP037.webp",
      "stock": 9,
-     "club": 11626.73
+     "club": 11626.73,
+     "v": 8,
+     "top": 1
     },
     {
      "codigo": "PSP038",
@@ -4727,7 +4928,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18474.19,
      "foto": "PSP038.webp",
      "stock": 4,
-     "club": 16163.87
+     "club": 16163.87,
+     "v": 9,
+     "top": 1
     },
     {
      "codigo": "PSP039",
@@ -4739,7 +4942,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61020.73,
      "foto": "PSP039.webp",
      "stock": 0,
-     "club": 53389.67
+     "club": 53389.67,
+     "v": 8,
+     "top": 1
     },
     {
      "codigo": "PSP040",
@@ -4751,7 +4956,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 13288.55,
      "foto": "PSP040.webp",
      "stock": 14,
-     "club": 11626.73
+     "club": 11626.73,
+     "v": 7
     },
     {
      "codigo": "PSP041",
@@ -4763,7 +4969,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18474.19,
      "foto": "PSP041.webp",
      "stock": 0,
-     "club": 16163.87
+     "club": 16163.87,
+     "v": 9
     },
     {
      "codigo": "PSP042",
@@ -4775,7 +4982,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61020.73,
      "foto": "PSP042.webp",
      "stock": 13,
-     "club": 53389.67
+     "club": 53389.67,
+     "v": 8
     },
     {
      "codigo": "PSP043",
@@ -4787,7 +4995,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 13288.55,
      "foto": "PSP043.webp",
      "stock": 6,
-     "club": 11626.73
+     "club": 11626.73,
+     "v": 7
     },
     {
      "codigo": "PSP044",
@@ -4799,7 +5008,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18474.19,
      "foto": "PSP044.webp",
      "stock": 0,
-     "club": 16163.87
+     "club": 16163.87,
+     "v": 9
     },
     {
      "codigo": "PSP045",
@@ -4811,7 +5021,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61020.73,
      "foto": "PSP045.webp",
      "stock": 4,
-     "club": 53389.67
+     "club": 53389.67,
+     "v": 7
     },
     {
      "codigo": "PSP046",
@@ -4823,7 +5034,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 14236.99,
      "foto": "PSP046.webp",
      "stock": 3,
-     "club": 12456.56
+     "club": 12456.56,
+     "v": 4
     },
     {
      "codigo": "PSP047",
@@ -4835,7 +5047,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 20320.26,
      "foto": "PSP047.webp",
      "stock": 2,
-     "club": 17779.07
+     "club": 17779.07,
+     "v": 6
     },
     {
      "codigo": "PSP048",
@@ -4863,7 +5076,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 13,
      "oportunidad": 12058.58,
      "oportunidad_orden": 125,
-     "club": 11626.73
+     "club": 11626.73,
+     "v": 2
     },
     {
      "codigo": "PSP050",
@@ -4875,7 +5089,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18474.19,
      "foto": "PSP050.webp",
      "stock": 6,
-     "club": 16163.87
+     "club": 16163.87,
+     "v": 5
     },
     {
      "codigo": "PSP051",
@@ -4887,7 +5102,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61020.73,
      "foto": "PSP051.webp",
      "stock": 2,
-     "club": 53389.67
+     "club": 53389.67,
+     "v": 4
     },
     {
      "codigo": "PMP001",
@@ -4902,7 +5118,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 49,
      "oportunidad": 35505.28,
      "oportunidad_orden": 11,
-     "club": 36711.61
+     "club": 36711.61,
+     "v": 4
     },
     {
      "codigo": "PMP002",
@@ -4916,7 +5133,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 41,
      "oportunidad": 81317.29,
      "oportunidad_orden": 3,
-     "club": 84080.14
+     "club": 84080.14,
+     "v": 4
     },
     {
      "codigo": "PMP003",
@@ -4928,7 +5146,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 168098.25,
      "foto": "PMP003.webp",
      "stock": 5,
-     "club": 157721.95
+     "club": 157721.95,
+     "v": 5
     },
     {
      "codigo": "PMP004",
@@ -4942,7 +5161,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 68,
      "oportunidad": 35505.28,
      "oportunidad_orden": 6,
-     "club": 36711.61
+     "club": 36711.61,
+     "v": 6
     },
     {
      "codigo": "PMP005",
@@ -4985,7 +5205,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 39,
      "oportunidad": 36099.98,
      "oportunidad_orden": 15,
-     "club": 37326.52
+     "club": 37326.52,
+     "v": 4
     },
     {
      "codigo": "PMP008",
@@ -4997,7 +5218,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 93446.92,
      "foto": "PMP008.webp",
      "stock": 1,
-     "club": 87678.66
+     "club": 87678.66,
+     "v": 5
     },
     {
      "codigo": "PMP009",
@@ -5011,7 +5233,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 6,
      "oportunidad": 162499.25,
      "oportunidad_orden": 31,
-     "club": 168020.35
+     "club": 168020.35,
+     "v": 4
     },
     {
      "codigo": "PMP010",
@@ -5025,7 +5248,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 119,
      "oportunidad": 36099.98,
      "oportunidad_orden": 1,
-     "club": 37326.52
+     "club": 37326.52,
+     "v": 4
     },
     {
      "codigo": "PMP011",
@@ -5039,7 +5263,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 13,
      "oportunidad": 84797.57,
      "oportunidad_orden": 28,
-     "club": 87678.66
+     "club": 87678.66,
+     "v": 2
     },
     {
      "codigo": "PMP012",
@@ -5053,7 +5278,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 10,
      "oportunidad": 162499.25,
      "oportunidad_orden": 13,
-     "club": 168020.35
+     "club": 168020.35,
+     "v": 2
     },
     {
      "codigo": "PLP001",
@@ -5067,7 +5293,9 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 0,
      "stock": 81,
      "oportunidad": 9664.31,
-     "oportunidad_orden": 37
+     "oportunidad_orden": 37,
+     "color": "Blanco",
+     "v": 2
     },
     {
      "codigo": "PLP002",
@@ -5080,7 +5308,9 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PLP002.webp",
      "stock": 63,
      "oportunidad": 31873.25,
-     "oportunidad_orden": 9
+     "oportunidad_orden": 9,
+     "color": "Blanco",
+     "v": 6
     },
     {
      "codigo": "PLP003",
@@ -5093,7 +5323,9 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PLP003.webp",
      "stock": 18,
      "oportunidad": 72459.71,
-     "oportunidad_orden": 21
+     "oportunidad_orden": 21,
+     "color": "Blanco",
+     "v": 6
     },
     {
      "codigo": "PLP004",
@@ -5105,7 +5337,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 148080.58,
      "foto": "PLP004.webp",
      "stock": 10,
-     "club": 138199.55
+     "club": 138199.55,
+     "color": "Blanco",
+     "v": 7
     },
     {
      "codigo": "LCP001",
@@ -5169,7 +5403,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP005.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "LCP006",
@@ -5180,7 +5415,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP006.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "LCP007",
@@ -5232,7 +5468,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "LCP010.webp",
      "stock": 3,
      "oportunidad": 39359.0,
-     "oportunidad_orden": 138
+     "oportunidad_orden": 138,
+     "v": 2
     },
     {
      "codigo": "LCP011",
@@ -5291,7 +5528,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP015.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "LCP016",
@@ -5315,7 +5553,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP017.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "LCP018",
@@ -5341,7 +5580,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "LCP019.webp",
      "stock": 5,
      "oportunidad": 95672.65,
-     "oportunidad_orden": 58
+     "oportunidad_orden": 58,
+     "v": 2
     },
     {
      "codigo": "LCP020",
@@ -5474,7 +5714,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP030.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "LCP031",
@@ -5548,7 +5789,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 195558.0,
      "contado_normal": 195558.0,
      "foto": "LCP036.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "LCP037",
@@ -5600,7 +5842,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "LCP040.webp",
      "stock": 4,
      "oportunidad": 177457.35,
-     "oportunidad_orden": 42
+     "oportunidad_orden": 42,
+     "v": 2
     },
     {
      "codigo": "LCP041",
@@ -5663,7 +5906,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP045.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "LCP046",
@@ -5674,7 +5918,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP046.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "LCP047",
@@ -5685,7 +5930,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP047.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "LCP049",
@@ -5696,7 +5942,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP049.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "LCP050",
@@ -5822,7 +6069,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 43373.62,
      "contado_normal": 43373.62,
      "foto": "LCP058.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 5
     },
     {
      "codigo": "LCP059",
@@ -5833,7 +6081,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 105431.26,
      "contado_normal": 105431.26,
      "foto": "LCP059.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "LCP060",
@@ -5907,7 +6156,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 12642.02,
      "contado_normal": 12642.02,
      "foto": "LCP065.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "LCP066",
@@ -5981,7 +6231,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 5,
      "stock": 55,
      "oportunidad": 65437.35,
-     "oportunidad_orden": 2
+     "oportunidad_orden": 2,
+     "v": 4
     },
     {
      "codigo": "PFA002",
@@ -6006,7 +6257,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 6334.44,
      "foto": "PLT001.webp",
      "destacado": 1,
-     "stock": 23
+     "stock": 23,
+     "v": 8,
+     "top": 1
     },
     {
      "codigo": "PLT002",
@@ -6017,7 +6270,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 23859.54,
      "contado_normal": 23859.54,
      "foto": "PLT002.webp",
-     "stock": 11
+     "stock": 11,
+     "v": 9,
+     "top": 1
     },
     {
      "codigo": "PLT003",
@@ -6028,7 +6283,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 52316.9,
      "contado_normal": 52316.9,
      "foto": "PLT003.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 8,
+     "top": 1
     },
     {
      "codigo": "PLT004",
@@ -6039,7 +6296,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 90881.83,
      "contado_normal": 90881.83,
      "foto": "PLT004.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 9,
+     "top": 1
     },
     {
      "codigo": "PET001",
@@ -6051,7 +6310,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 5318.21,
      "foto": "PET001.webp",
      "destacado": 0,
-     "stock": 29
+     "stock": 29,
+     "v": 9
     },
     {
      "codigo": "PET002",
@@ -6062,7 +6322,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 15767.15,
      "contado_normal": 15767.15,
      "foto": "PET002.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 9
     },
     {
      "codigo": "PET003",
@@ -6074,7 +6335,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 33195.36,
      "foto": "PET003.webp",
      "stock": 0,
-     "club": 29044.06
+     "club": 29044.06,
+     "v": 7
     },
     {
      "codigo": "PET004",
@@ -6086,7 +6348,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 62244.21,
      "foto": "PET004.webp",
      "stock": 17,
-     "club": 54460.15
+     "club": 54460.15,
+     "v": 8
     },
     {
      "codigo": "CMT002",
@@ -6099,7 +6362,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CMT002.webp",
      "destacado": 3,
      "stock": 16,
-     "club": 10901.86
+     "club": 10901.86,
+     "v": 9
     },
     {
      "codigo": "CMT003",
@@ -6111,7 +6375,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 48716.76,
      "foto": "CMT003.webp",
      "stock": 13,
-     "club": 45234.05
+     "club": 45234.05,
+     "v": 6
     },
     {
      "codigo": "CMT004",
@@ -6123,7 +6388,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 25670.37,
      "foto": "CMT004.webp",
      "stock": 4,
-     "club": 23835.22
+     "club": 23835.22,
+     "v": 8
     },
     {
      "codigo": "PMT001",
@@ -6136,7 +6402,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PMT001.webp",
      "destacado": 2,
      "stock": 14,
-     "club": 7937.05
+     "club": 7937.05,
+     "v": 8
     },
     {
      "codigo": "PMT002",
@@ -6148,7 +6415,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 28456.21,
      "foto": "PMT002.webp",
      "stock": 27,
-     "club": 26699.67
+     "club": 26699.67,
+     "v": 7
     },
     {
      "codigo": "PMT003",
@@ -6160,7 +6428,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 70193.89,
      "foto": "PMT003.webp",
      "stock": 6,
-     "club": 65860.99
+     "club": 65860.99,
+     "v": 6
     },
     {
      "codigo": "PMT004",
@@ -6172,7 +6441,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 131764.92,
      "foto": "PMT004.webp",
      "stock": 12,
-     "club": 123631.39
+     "club": 123631.39,
+     "v": 5
     },
     {
      "codigo": "PMT005",
@@ -6186,7 +6456,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 47,
      "oportunidad": 8187.99,
      "oportunidad_orden": 70,
-     "club": 7937.05
+     "club": 7937.05,
+     "v": 4
     },
     {
      "codigo": "PMT006",
@@ -6200,7 +6471,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 6,
      "oportunidad": 25822.33,
      "oportunidad_orden": 124,
-     "club": 26699.67
+     "club": 26699.67,
+     "v": 2
     },
     {
      "codigo": "PMT007",
@@ -6214,7 +6486,8 @@ window.DONCOCO_BLACKCOCO = {
      "stock": 15,
      "oportunidad": 63696.86,
      "oportunidad_orden": 32,
-     "club": 65861.04
+     "club": 65861.04,
+     "v": 2
     },
     {
      "codigo": "PMT008",
@@ -6226,7 +6499,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 131764.92,
      "foto": "PMT008.webp",
      "stock": 11,
-     "club": 123631.39
+     "club": 123631.39,
+     "v": 4
     },
     {
      "codigo": "PFT002",
@@ -6238,7 +6512,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 14546.83,
      "foto": "PFT002.webp",
      "destacado": 4,
-     "stock": 3
+     "stock": 3,
+     "v": 8
     },
     {
      "codigo": "PFT003",
@@ -6251,7 +6526,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PFT003.webp",
      "stock": 42,
      "oportunidad": 29976.28,
-     "oportunidad_orden": 22
+     "oportunidad_orden": 22,
+     "v": 6
     },
     {
      "codigo": "PFT004",
@@ -6264,7 +6540,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "PFT004.webp",
      "stock": 21,
      "oportunidad": 55421.83,
-     "oportunidad_orden": 30
+     "oportunidad_orden": 30,
+     "v": 4
     }
    ]
   },
@@ -6289,7 +6566,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CMM001.webp",
      "destacado": 4,
      "stock": 0,
-     "club": 123806.0
+     "club": 123806.0,
+     "v": 2
     },
     {
      "codigo": "CMM005",
@@ -6340,7 +6618,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 1,
      "stock": 16,
      "oportunidad": 29958.13,
-     "oportunidad_orden": 57
+     "oportunidad_orden": 57,
+     "v": 2
     },
     {
      "codigo": "CMM007",
@@ -6402,7 +6681,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 485742.5,
      "foto": "TNQ003.webp",
      "stock": 0,
-     "club": 478515.21
+     "club": 478515.21,
+     "v": 4
     },
     {
      "codigo": "TNQ004",
@@ -6428,7 +6708,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "TNQ005.webp",
      "destacado": 0,
      "stock": 1,
-     "club": 266878.76
+     "club": 266878.76,
+     "v": 4
     },
     {
      "codigo": "TNQ006",
@@ -6752,7 +7033,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 93493.81,
      "contado_normal": 93493.81,
      "foto": "GPR001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "GPR002",
@@ -6763,7 +7045,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 67648.51,
      "contado_normal": 67648.51,
      "foto": "GPR002.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR003",
@@ -6774,7 +7057,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 104589.59,
      "contado_normal": 104589.59,
      "foto": "GPR003.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR006",
@@ -6785,7 +7069,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 79725.42,
      "contado_normal": 79725.42,
      "foto": "GPR006.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "GPR010",
@@ -6807,7 +7092,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 93361.07,
      "contado_normal": 93361.07,
      "foto": "GPR011.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "GPR012",
@@ -6840,7 +7126,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 91410.8,
      "contado_normal": 91410.8,
      "foto": "GPR014.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "GPR015",
@@ -6874,7 +7161,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 71021.76,
      "contado_normal": 71021.76,
      "foto": "GPR017.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR018",
@@ -6885,7 +7173,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 98858.32,
      "contado_normal": 98858.32,
      "foto": "GPR018.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "SCR001",
@@ -7001,7 +7290,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 95655.21,
      "contado_normal": 95655.21,
      "foto": "GPR032.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 5
     },
     {
      "codigo": "GPR033",
@@ -7023,7 +7313,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 103417.4,
      "contado_normal": 103417.4,
      "foto": "GPR034.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "GPR035",
@@ -7034,7 +7325,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 142194.52,
      "contado_normal": 142194.52,
      "foto": "GPR035.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "GPR036",
@@ -7103,7 +7395,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 58951.89,
      "contado_normal": 58951.89,
      "foto": "GPR042.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "GPR043",
@@ -7170,7 +7463,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 77565.93,
      "contado_normal": 77565.93,
      "foto": "GPR050.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR051",
@@ -7181,7 +7475,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 86965.34,
      "contado_normal": 86965.34,
      "foto": "GPR051.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 5
     },
     {
      "codigo": "GPR052",
@@ -7192,7 +7487,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 97616.92,
      "contado_normal": 97616.92,
      "foto": "GPR052.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR053",
@@ -7203,7 +7499,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 86341.74,
      "contado_normal": 86341.74,
      "foto": "GPR053.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR054",
@@ -7225,7 +7522,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 95350.49,
      "contado_normal": 95350.49,
      "foto": "GPR055.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "GPR056",
@@ -7247,7 +7545,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 66541.83,
      "contado_normal": 66541.83,
      "foto": "GPR062.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "GPR063",
@@ -7258,7 +7557,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 115742.51,
      "contado_normal": 115742.51,
      "foto": "GPR063.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "GPR064",
@@ -7269,7 +7569,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 103006.12,
      "contado_normal": 103006.12,
      "foto": "GPR064.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "GPR065",
@@ -7451,9 +7752,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT001.webp",
+     "foto": "puerta-blanco.webp",
      "destacado": 1,
-     "stock": 0
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-blanco-detalle.webp"
+     ],
+     "corte": "APT001.webp"
     },
     {
      "codigo": "APT002",
@@ -7463,8 +7769,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT002.webp",
-     "stock": 1
+     "foto": "puerta-blanco.webp",
+     "stock": 1,
+     "escena": 1,
+     "fotos": [
+      "puerta-blanco-detalle.webp"
+     ],
+     "corte": "APT002.webp"
     },
     {
      "codigo": "APT003",
@@ -7474,9 +7785,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT003.webp",
+     "foto": "puerta-wengue.webp",
      "destacado": 2,
-     "stock": 2
+     "stock": 2,
+     "escena": 1,
+     "fotos": [
+      "puerta-wengue-detalle.webp"
+     ],
+     "corte": "APT003.webp"
     },
     {
      "codigo": "APT004",
@@ -7486,8 +7802,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT004.webp",
-     "stock": 1
+     "foto": "puerta-wengue.webp",
+     "stock": 1,
+     "escena": 1,
+     "fotos": [
+      "puerta-wengue-detalle.webp"
+     ],
+     "corte": "APT004.webp"
     },
     {
      "codigo": "APT005",
@@ -7497,9 +7818,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT005.webp",
+     "foto": "puerta-roble-natural.webp",
      "destacado": 3,
-     "stock": 0
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-roble-natural-detalle.webp"
+     ],
+     "corte": "APT005.webp"
     },
     {
      "codigo": "APT006",
@@ -7509,8 +7835,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT006.webp",
-     "stock": 0
+     "foto": "puerta-roble-natural.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-roble-natural-detalle.webp"
+     ],
+     "corte": "APT006.webp"
     },
     {
      "codigo": "APT007",
@@ -7520,9 +7851,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT007.webp",
+     "foto": "puerta-nevada.webp",
      "destacado": 4,
-     "stock": 0
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-nevada-detalle.webp"
+     ],
+     "corte": "APT007.webp"
     },
     {
      "codigo": "APT008",
@@ -7532,8 +7868,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT008.webp",
-     "stock": 1
+     "foto": "puerta-nevada.webp",
+     "stock": 1,
+     "escena": 1,
+     "fotos": [
+      "puerta-nevada-detalle.webp"
+     ],
+     "corte": "APT008.webp"
     },
     {
      "codigo": "APT009",
@@ -7543,9 +7884,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT009.webp",
+     "foto": "puerta-nogal.webp",
      "destacado": 5,
-     "stock": 1
+     "stock": 1,
+     "escena": 1,
+     "fotos": [
+      "puerta-nogal-detalle.webp"
+     ],
+     "corte": "APT009.webp"
     },
     {
      "codigo": "APT010",
@@ -7555,8 +7901,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT010.webp",
-     "stock": 0
+     "foto": "puerta-nogal.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-nogal-detalle.webp"
+     ],
+     "corte": "APT010.webp"
     },
     {
      "codigo": "APT011",
@@ -7566,9 +7917,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT011.webp",
+     "foto": "puerta-grafito.webp",
      "destacado": 6,
-     "stock": 1
+     "stock": 1,
+     "escena": 1,
+     "fotos": [
+      "puerta-grafito-detalle.webp"
+     ],
+     "corte": "APT011.webp"
     },
     {
      "codigo": "APT012",
@@ -7578,8 +7934,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "APT012.webp",
-     "stock": 0
+     "foto": "puerta-grafito.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-grafito-detalle.webp"
+     ],
+     "corte": "APT012.webp"
     },
     {
      "codigo": "APT013",
@@ -7589,8 +7950,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT013.webp",
-     "stock": 0
+     "foto": "puerta-blanco.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-blanco-detalle.webp"
+     ],
+     "corte": "APT013.webp"
     },
     {
      "codigo": "APT014",
@@ -7600,8 +7966,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT014.webp",
-     "stock": 0
+     "foto": "puerta-blanco.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-blanco-detalle.webp"
+     ],
+     "corte": "APT014.webp"
     },
     {
      "codigo": "APT015",
@@ -7611,8 +7982,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT015.webp",
-     "stock": 0
+     "foto": "puerta-wengue.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-wengue-detalle.webp"
+     ],
+     "corte": "APT015.webp"
     },
     {
      "codigo": "APT016",
@@ -7622,8 +7998,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT016.webp",
-     "stock": 1
+     "foto": "puerta-wengue.webp",
+     "stock": 1,
+     "escena": 1,
+     "fotos": [
+      "puerta-wengue-detalle.webp"
+     ],
+     "corte": "APT016.webp"
     },
     {
      "codigo": "APT017",
@@ -7633,8 +8014,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT017.webp",
-     "stock": 0
+     "foto": "puerta-roble-natural.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-roble-natural-detalle.webp"
+     ],
+     "corte": "APT017.webp"
     },
     {
      "codigo": "APT018",
@@ -7644,8 +8030,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT018.webp",
-     "stock": 0
+     "foto": "puerta-roble-natural.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-roble-natural-detalle.webp"
+     ],
+     "corte": "APT018.webp"
     },
     {
      "codigo": "APT019",
@@ -7655,8 +8046,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT019.webp",
-     "stock": 0
+     "foto": "puerta-nevada.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-nevada-detalle.webp"
+     ],
+     "corte": "APT019.webp"
     },
     {
      "codigo": "APT020",
@@ -7666,8 +8062,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT020.webp",
-     "stock": 0
+     "foto": "puerta-nevada.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-nevada-detalle.webp"
+     ],
+     "corte": "APT020.webp"
     },
     {
      "codigo": "APT021",
@@ -7677,8 +8078,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT021.webp",
-     "stock": 0
+     "foto": "puerta-nogal.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-nogal-detalle.webp"
+     ],
+     "corte": "APT021.webp"
     },
     {
      "codigo": "APT022",
@@ -7688,8 +8094,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT022.webp",
-     "stock": 0
+     "foto": "puerta-nogal.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-nogal-detalle.webp"
+     ],
+     "corte": "APT022.webp"
     },
     {
      "codigo": "APT023",
@@ -7699,8 +8110,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT023.webp",
-     "stock": 0
+     "foto": "puerta-grafito.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-grafito-detalle.webp"
+     ],
+     "corte": "APT023.webp"
     },
     {
      "codigo": "APT024",
@@ -7710,8 +8126,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT024.webp",
-     "stock": 0
+     "foto": "puerta-grafito.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-grafito-detalle.webp"
+     ],
+     "corte": "APT024.webp"
     },
     {
      "codigo": "ATP023",
@@ -7721,9 +8142,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "ATP023.webp",
+     "foto": "puerta-cedro.webp",
      "destacado": 7,
-     "stock": 0
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-cedro-detalle.webp"
+     ],
+     "corte": "ATP023.webp"
     },
     {
      "codigo": "ATP024",
@@ -7733,8 +8159,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 564744.01,
      "contado": 466760.92,
      "contado_normal": 466760.92,
-     "foto": "ATP024.webp",
-     "stock": 0
+     "foto": "puerta-cedro.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-cedro-detalle.webp"
+     ],
+     "corte": "ATP024.webp"
     },
     {
      "codigo": "ATP025",
@@ -7744,8 +8175,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "ATP025.webp",
-     "stock": 0
+     "foto": "puerta-cedro.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-cedro-detalle.webp"
+     ],
+     "corte": "ATP025.webp"
     },
     {
      "codigo": "APT029",
@@ -7755,8 +8191,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 569306.15,
      "contado": 470531.53,
      "contado_normal": 470531.53,
-     "foto": "APT029.webp",
-     "stock": 0
+     "foto": "puerta-cedro.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-cedro-detalle.webp"
+     ],
+     "corte": "APT029.webp"
     },
     {
      "codigo": "APT030",
@@ -7766,9 +8207,14 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 324556.27,
      "contado": 268245.76,
      "contado_normal": 268245.76,
-     "foto": "APT030.webp",
+     "foto": "puerta-practika-blanco.webp",
      "destacado": 0,
-     "stock": 0
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-practika-blanco-detalle.webp"
+     ],
+     "corte": "APT030.webp"
     },
     {
      "codigo": "APT031",
@@ -7778,8 +8224,13 @@ window.DONCOCO_BLACKCOCO = {
      "lista": 324556.27,
      "contado": 268245.76,
      "contado_normal": 268245.76,
-     "foto": "APT031.webp",
-     "stock": 0
+     "foto": "puerta-practika-blanco.webp",
+     "stock": 0,
+     "escena": 1,
+     "fotos": [
+      "puerta-practika-blanco-detalle.webp"
+     ],
+     "corte": "APT031.webp"
     }
    ]
   },
@@ -7794,7 +8245,7 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "CCF010",
-     "nombre": "Placa EcoPVC blanco 200 × 8 mm",
+     "nombre": "Placa EcoPVC blanco 200 × 8 mm",
      "detalle": "4 m",
      "grupo": "cielo",
      "lista": 20048.79,
@@ -7808,7 +8259,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF011",
-     "nombre": "Placa EcoPVC blanco 200 × 8 mm",
+     "nombre": "Placa EcoPVC blanco 200 × 8 mm",
      "detalle": "6 m",
      "grupo": "cielo",
      "lista": 30073.38,
@@ -7821,7 +8272,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF012",
-     "nombre": "Placa EcoPVC roble gris 200 × 8 mm",
+     "nombre": "Placa EcoPVC roble gris 200 × 8 mm",
      "detalle": "4 m",
      "grupo": "cielo",
      "lista": 26769.52,
@@ -7835,7 +8286,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF013",
-     "nombre": "Placa EcoPVC roble gris 200 × 8 mm",
+     "nombre": "Placa EcoPVC roble gris 200 × 8 mm",
      "detalle": "6 m",
      "grupo": "cielo",
      "lista": 40154.28,
@@ -7848,7 +8299,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF014",
-     "nombre": "Placa EcoPVC nogal 200 × 8 mm",
+     "nombre": "Placa EcoPVC nogal 200 × 8 mm",
      "detalle": "4 m",
      "grupo": "cielo",
      "lista": 26769.52,
@@ -7862,7 +8313,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF015",
-     "nombre": "Placa EcoPVC nogal 200 × 8 mm",
+     "nombre": "Placa EcoPVC nogal 200 × 8 mm",
      "detalle": "6 m",
      "grupo": "cielo",
      "lista": 40154.28,
@@ -7875,7 +8326,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF016",
-     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
+     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
      "detalle": "blanco",
      "grupo": "cielo",
      "lista": 18014.35,
@@ -7888,7 +8339,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF017",
-     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
+     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
      "detalle": "roble gris",
      "grupo": "cielo",
      "lista": 18014.35,
@@ -7901,7 +8352,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF018",
-     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
+     "nombre": "Perfil unión H EcoPVC 8 mm × 6 m",
      "detalle": "nogal",
      "grupo": "cielo",
      "lista": 18014.35,
@@ -7914,7 +8365,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF020",
-     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
+     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
      "detalle": "blanco",
      "grupo": "cielo",
      "lista": 11432.18,
@@ -7929,7 +8380,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF021",
-     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
+     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
      "detalle": "roble gris",
      "grupo": "cielo",
      "lista": 11432.19,
@@ -7942,7 +8393,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CCF022",
-     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
+     "nombre": "Perfil perimetral U EcoPVC 8 mm × 6 m",
      "detalle": "nogal",
      "grupo": "cielo",
      "lista": 11432.18,
@@ -8057,7 +8508,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SIC007.webp",
      "stock": 9,
      "oportunidad": 26537.58,
-     "oportunidad_orden": 98
+     "oportunidad_orden": 98,
+     "v": 2
     },
     {
      "codigo": "SIC008",
@@ -8270,7 +8722,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 131749.95,
      "foto": "FER001.webp",
      "destacado": 8,
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "FER002",
@@ -8281,7 +8734,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 54543.16,
      "contado_normal": 54543.16,
      "foto": "FER002.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     },
     {
      "codigo": "FER004",
@@ -8293,7 +8747,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 159855.56,
      "foto": "FER004.webp",
      "destacado": 3,
-     "stock": 3
+     "stock": 3,
+     "v": 5
     },
     {
      "codigo": "FER005",
@@ -8305,7 +8760,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 131898.68,
      "foto": "FER005.webp",
      "destacado": 7,
-     "stock": 3
+     "stock": 3,
+     "v": 5
     },
     {
      "codigo": "FER006",
@@ -8319,7 +8775,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 4,
      "stock": 7,
      "oportunidad": 142243.52,
-     "oportunidad_orden": 27
+     "oportunidad_orden": 27,
+     "v": 4
     },
     {
      "codigo": "FER007",
@@ -8330,7 +8787,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 74241.82,
      "contado_normal": 74241.82,
      "foto": "FER007.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "FER009",
@@ -8358,7 +8816,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 9,
      "stock": 4,
      "oportunidad": 103452.33,
-     "oportunidad_orden": 59
+     "oportunidad_orden": 59,
+     "v": 2
     },
     {
      "codigo": "FER011",
@@ -8452,7 +8911,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 211558.94,
      "foto": "FER017.webp",
      "destacado": 0,
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "FER018",
@@ -8464,7 +8924,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 179700.39,
      "foto": "FER018.webp",
      "destacado": 2,
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "SAI017",
@@ -8477,7 +8938,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SAI017.webp",
      "stock": 4,
      "oportunidad": 42616.87,
-     "oportunidad_orden": 115
+     "oportunidad_orden": 115,
+     "v": 2
     },
     {
      "codigo": "SAI018",
@@ -8529,7 +8991,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 0,
      "stock": 9,
      "oportunidad": 151688.42,
-     "oportunidad_orden": 14
+     "oportunidad_orden": 14,
+     "v": 4
     },
     {
      "codigo": "CAP002",
@@ -8553,7 +9016,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 204080.31,
      "contado_normal": 204080.31,
      "foto": "CAP006.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "CAP007",
@@ -8603,7 +9067,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 146486.31,
      "contado_normal": 146486.31,
      "foto": "CAP003.webp",
-     "stock": 8
+     "stock": 8,
+     "v": 4
     }
    ]
   },
@@ -8619,7 +9084,7 @@ window.DONCOCO_BLACKCOCO = {
     {
      "codigo": "BAM001",
      "nombre": "Bacha de cocina doble Designia 786E",
-     "detalle": "76 × 41 × 17 cm · encastrar",
+     "detalle": "78,5 × 43,5 × 18 cm · de encastre",
      "grupo": "bach",
      "lista": 318757.24,
      "contado": 263452.86,
@@ -8633,7 +9098,7 @@ window.DONCOCO_BLACKCOCO = {
     {
      "codigo": "BAM004",
      "nombre": "Bacha de cocina redonda Vesta 460E",
-     "detalle": "Ø 37 × 19 cm · encastrar",
+     "detalle": "Ø 37 × 20 cm · de encastre",
      "grupo": "bach",
      "lista": 138120.99,
      "contado": 114157.0,
@@ -8682,7 +9147,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 75986.46,
      "foto": "BAM007.webp",
      "destacado": 6,
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "BAM008",
@@ -8696,7 +9162,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 10,
      "stock": 2,
      "oportunidad": 40076.39,
-     "oportunidad_orden": 132
+     "oportunidad_orden": 132,
+     "v": 2
     },
     {
      "codigo": "BAM009",
@@ -8737,12 +9204,13 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "BAM011.webp",
      "stock": 3,
      "oportunidad": 38185.8,
-     "oportunidad_orden": 134
+     "oportunidad_orden": 134,
+     "v": 2
     },
     {
      "codigo": "BAM013",
      "nombre": "Bacha de baño redonda Nova 452E",
-     "detalle": "Ø 26 × 15 cm · encastrar",
+     "detalle": "Ø 26 × 15 cm · de encastre",
      "grupo": "bach",
      "lista": 60143.5,
      "contado": 49708.6,
@@ -8756,7 +9224,7 @@ window.DONCOCO_BLACKCOCO = {
     {
      "codigo": "BAM014",
      "nombre": "Bacha de baño redonda Nova 453E",
-     "detalle": "Ø 30 × 15 cm · encastrar",
+     "detalle": "Ø 30 × 15 cm · de encastre",
      "grupo": "bach",
      "lista": 68762.6,
      "contado": 56832.29,
@@ -8784,7 +9252,7 @@ window.DONCOCO_BLACKCOCO = {
     {
      "codigo": "BAM022",
      "nombre": "Bacha de cocina simple Vesta 410E",
-     "detalle": "67 × 39,5 × 20 cm · encastrar",
+     "detalle": "66,5 × 43,5 × 20 cm · de encastre",
      "grupo": "bach",
      "lista": 272276.65,
      "contado": 225036.65,
@@ -8821,30 +9289,34 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "CNX026",
-     "nombre": "Válvula retención bronce 1",
-     "detalle": "",
+     "nombre": "Válvula retención bronce",
+     "detalle": "1",
      "grupo": "fus",
      "lista": 24028.56,
      "contado": 19859.6,
      "contado_normal": 19859.6,
      "foto": "CNX026.webp",
-     "stock": 5
+     "stock": 5,
+     "med": "",
+     "v": 5
     },
     {
      "codigo": "CNX027",
-     "nombre": "Válvula retención bronce 1/2",
-     "detalle": "",
+     "nombre": "Válvula retención bronce",
+     "detalle": "1/2",
      "grupo": "fus",
      "lista": 11452.58,
      "contado": 9465.56,
      "contado_normal": 9465.56,
      "foto": "CNX027.webp",
-     "stock": 8
+     "stock": 8,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "CNX028",
-     "nombre": "Válvula retención bronce 3/4",
-     "detalle": "",
+     "nombre": "Válvula retención bronce",
+     "detalle": "3/4",
      "grupo": "fus",
      "lista": 17697.29,
      "contado": 14626.81,
@@ -8852,29 +9324,36 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CNX028.webp",
      "stock": 11,
      "oportunidad": 13272.97,
-     "oportunidad_orden": 127
+     "oportunidad_orden": 127,
+     "med": ""
     },
     {
      "codigo": "FLX021",
-     "nombre": "Lluvia bidet 1/2",
-     "detalle": "",
+     "nombre": "Lluvia bidet",
+     "detalle": "1/2",
      "grupo": "fus",
      "lista": 20559.43,
      "contado": 16992.37,
      "contado_normal": 16992.37,
      "foto": "FLX021.webp",
-     "stock": 3
+     "stock": 3,
+     "med": "",
+     "sub": "Conexiones de agua",
+     "v": 4
     },
     {
      "codigo": "FLX022",
-     "nombre": "Lluvia bidet 3/8",
-     "detalle": "",
+     "nombre": "Lluvia bidet",
+     "detalle": "3/8",
      "grupo": "fus",
      "lista": 17030.5,
      "contado": 14075.71,
      "contado_normal": 14075.71,
      "foto": "FLX022.webp",
-     "stock": 7
+     "stock": 7,
+     "med": "",
+     "sub": "Conexiones de agua",
+     "v": 7
     },
     {
      "codigo": "SLB004",
@@ -8898,7 +9377,20 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 19093.78,
      "contado_normal": 19093.78,
      "foto": "SLF003.webp",
-     "stock": 5
+     "stock": 5,
+     "v": 4
+    },
+    {
+     "codigo": "TCM001",
+     "nombre": "Tapa cámara inspección galvanizada 20 × 20",
+     "detalle": "",
+     "grupo": "des",
+     "sub": "Cámaras y tapas",
+     "lista": 29986.92,
+     "contado": 24784.19,
+     "contado_normal": 24784.19,
+     "stock": 3,
+     "v": 2
     }
    ]
   },
@@ -8913,8 +9405,8 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "CNX024",
-     "nombre": "Válvula retención PVC 1",
-     "detalle": "",
+     "nombre": "Válvula retención PVC",
+     "detalle": "1",
      "grupo": "fus",
      "lista": 9954.26,
      "contado": 8227.2,
@@ -8922,23 +9414,27 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "CNX024.webp",
      "stock": 33,
      "oportunidad": 7465.69,
-     "oportunidad_orden": 93
+     "oportunidad_orden": 93,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "CNX025",
-     "nombre": "Válvula retención PVC 3/4",
-     "detalle": "",
+     "nombre": "Válvula retención PVC",
+     "detalle": "3/4",
      "grupo": "fus",
      "lista": 8700.13,
      "contado": 7190.66,
      "contado_normal": 7190.66,
      "foto": "CNX025.webp",
-     "stock": 4
+     "stock": 4,
+     "med": "",
+     "v": 4
     },
     {
      "codigo": "SVL010",
-     "nombre": "Válvula esférica PVC 1",
-     "detalle": "",
+     "nombre": "Válvula esférica PVC",
+     "detalle": "1",
      "grupo": "fus",
      "lista": 10139.93,
      "contado": 8380.65,
@@ -8946,12 +9442,13 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SVL010.webp",
      "stock": 8,
      "oportunidad": 7604.95,
-     "oportunidad_orden": 162
+     "oportunidad_orden": 162,
+     "med": ""
     },
     {
      "codigo": "SVL011",
-     "nombre": "Válvula esférica PVC 1/2",
-     "detalle": "",
+     "nombre": "Válvula esférica PVC",
+     "detalle": "1/2",
      "grupo": "fus",
      "lista": 5050.64,
      "contado": 4174.35,
@@ -8959,12 +9456,14 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SVL011.webp",
      "stock": 55,
      "oportunidad": 3787.98,
-     "oportunidad_orden": 102
+     "oportunidad_orden": 102,
+     "med": "",
+     "v": 7
     },
     {
      "codigo": "SVL012",
-     "nombre": "Válvula esférica PVC 3/4",
-     "detalle": "",
+     "nombre": "Válvula esférica PVC",
+     "detalle": "3/4",
      "grupo": "fus",
      "lista": 7056.76,
      "contado": 5832.41,
@@ -8972,7 +9471,9 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SVL012.webp",
      "stock": 51,
      "oportunidad": 5292.57,
-     "oportunidad_orden": 88
+     "oportunidad_orden": 88,
+     "med": "",
+     "v": 7
     }
    ]
   },
@@ -9018,7 +9519,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5173.93,
      "contado_normal": 5173.93,
      "foto": "IPS022.webp",
-     "stock": 4
+     "stock": 4,
+     "sub": "Roscado IPS",
+     "v": 5
     },
     {
      "codigo": "IPS029",
@@ -9031,7 +9534,9 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "IPS029.webp",
      "stock": 17,
      "oportunidad": 5236.49,
-     "oportunidad_orden": 163
+     "oportunidad_orden": 163,
+     "sub": "Roscado IPS",
+     "v": 4
     },
     {
      "codigo": "IPS042",
@@ -9042,11 +9547,13 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5193.55,
      "contado_normal": 5193.55,
      "foto": "IPS042.webp",
-     "stock": 18
+     "stock": 18,
+     "sub": "Roscado IPS",
+     "v": 4
     },
     {
      "codigo": "IPS054",
-     "nombre": "Cupla reducción con inserto metálico hembra 1/2x3/8",
+     "nombre": "Cupla reducción con inserto metálico hembra 1/2 × 3/8",
      "detalle": "",
      "grupo": "fus",
      "lista": 5530.78,
@@ -9055,11 +9562,12 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "IPS054.webp",
      "stock": 81,
      "oportunidad": 4148.09,
-     "oportunidad_orden": 85
+     "oportunidad_orden": 85,
+     "sub": "Roscado IPS"
     },
     {
      "codigo": "IPS098",
-     "nombre": "Te reducción con inserto metálico hembra 3/4x1/2x3/4",
+     "nombre": "Te reducción con inserto metálico hembra 3/4 × 1/2 × 3/4",
      "detalle": "",
      "grupo": "fus",
      "lista": 6939.6,
@@ -9068,7 +9576,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "IPS098.webp",
      "stock": 5,
      "oportunidad": 5204.7,
-     "oportunidad_orden": 173
+     "oportunidad_orden": 173,
+     "sub": "Roscado IPS"
     },
     {
      "codigo": "IPS102",
@@ -9081,7 +9590,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "IPS102.webp",
      "stock": 52,
      "oportunidad": 6096.68,
-     "oportunidad_orden": 79
+     "oportunidad_orden": 79,
+     "sub": "Roscado IPS"
     }
    ]
   },
@@ -9103,7 +9613,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9645.4,
      "contado_normal": 9645.4,
      "foto": "RPS072.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "RPS082",
@@ -9122,7 +9633,7 @@ window.DONCOCO_BLACKCOCO = {
   },
   {
    "id": "tubofusion",
-   "nombre": "Tubofusion",
+   "nombre": "Tubofusión",
    "rubro": "Sanitarios",
    "tipo": "contado",
    "chip": "Contado",
@@ -9131,19 +9642,21 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "SFW001",
-     "nombre": "Caño fusión PN 20 - 20 mm x 4 m",
-     "detalle": "",
+     "nombre": "Caño fusión PN 20",
+     "detalle": "20 mm · 4 m",
      "grupo": "fus",
      "lista": 9879.52,
      "contado": 8165.42,
      "contado_normal": 8165.42,
      "foto": "SFW001.webp",
-     "stock": 7
+     "stock": 7,
+     "sub": "Tubofusión",
+     "v": 8
     },
     {
      "codigo": "SFW045",
-     "nombre": "Te reducción central 50 × 32 × 50 mm",
-     "detalle": "",
+     "nombre": "Te reducción central",
+     "detalle": "50 × 32 × 50 mm",
      "grupo": "fus",
      "lista": 6764.34,
      "contado": 5590.73,
@@ -9151,12 +9664,14 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SFW045.webp",
      "stock": 14,
      "oportunidad": 5073.26,
-     "oportunidad_orden": 167
+     "oportunidad_orden": 167,
+     "med": "",
+     "sub": "Tubofusión"
     },
     {
      "codigo": "SFW046",
-     "nombre": "Te reducción central 50 × 40 × 50 mm",
-     "detalle": "",
+     "nombre": "Te reducción central",
+     "detalle": "50 × 40 × 50 mm",
      "grupo": "fus",
      "lista": 7222.95,
      "contado": 5969.77,
@@ -9164,12 +9679,14 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SFW046.webp",
      "stock": 14,
      "oportunidad": 5417.21,
-     "oportunidad_orden": 166
+     "oportunidad_orden": 166,
+     "med": "",
+     "sub": "Tubofusión"
     },
     {
      "codigo": "SFW104",
-     "nombre": "Codo 90º con inserto macho 25 mm x 3/4\"",
-     "detalle": "",
+     "nombre": "Codo 90° con inserto macho",
+     "detalle": "25 mm × 3/4\"",
      "grupo": "fus",
      "lista": 6363.09,
      "contado": 5259.09,
@@ -9177,12 +9694,14 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SFW104.webp",
      "stock": 107,
      "oportunidad": 4772.32,
-     "oportunidad_orden": 52
+     "oportunidad_orden": 52,
+     "med": "",
+     "sub": "Tubofusión"
     },
     {
      "codigo": "SFW106",
-     "nombre": "Codo 90º con inserto macho 32 mm x 1\"",
-     "detalle": "",
+     "nombre": "Codo 90° con inserto macho",
+     "detalle": "32 mm × 1\"",
      "grupo": "fus",
      "lista": 11665.89,
      "contado": 9641.86,
@@ -9190,23 +9709,28 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SFW106.webp",
      "stock": 22,
      "oportunidad": 8749.42,
-     "oportunidad_orden": 117
+     "oportunidad_orden": 117,
+     "med": "",
+     "sub": "Tubofusión"
     },
     {
      "codigo": "SFW109",
-     "nombre": "Codo 90º con inserto hembra 25 mm x 3/4\"",
-     "detalle": "",
+     "nombre": "Codo 90° con inserto hembra",
+     "detalle": "25 mm × 3/4\"",
      "grupo": "fus",
      "lista": 5136.33,
      "contado": 4245.18,
      "contado_normal": 4245.18,
      "foto": "SFW109.webp",
-     "stock": 5
+     "stock": 5,
+     "med": "",
+     "sub": "Tubofusión",
+     "v": 6
     },
     {
      "codigo": "SFW111",
-     "nombre": "Codo 90º con inserto hembra 32 mm x 1\"",
-     "detalle": "",
+     "nombre": "Codo 90° con inserto hembra",
+     "detalle": "32 mm × 1\"",
      "grupo": "fus",
      "lista": 10275.7,
      "contado": 8492.87,
@@ -9214,23 +9738,27 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SFW111.webp",
      "stock": 25,
      "oportunidad": 7706.78,
-     "oportunidad_orden": 116
+     "oportunidad_orden": 116,
+     "med": "",
+     "sub": "Tubofusión"
     },
     {
      "codigo": "SFW125",
-     "nombre": "Llave de paso vástago bronce 20 mm",
-     "detalle": "",
+     "nombre": "Llave de paso vástago bronce",
+     "detalle": "20 mm",
      "grupo": "fus",
      "lista": 26598.87,
      "contado": 21983.97,
      "contado_normal": 21983.97,
      "foto": "SFW125.webp",
-     "stock": 20
+     "stock": 20,
+     "med": "",
+     "v": 6
     },
     {
      "codigo": "SFW126",
-     "nombre": "Llave de paso vástago bronce 25 mm",
-     "detalle": "",
+     "nombre": "Llave de paso vástago bronce",
+     "detalle": "25 mm",
      "grupo": "fus",
      "lista": 32102.1,
      "contado": 26532.39,
@@ -9238,7 +9766,9 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SFW126.webp",
      "stock": 15,
      "oportunidad": 24076.57,
-     "oportunidad_orden": 75
+     "oportunidad_orden": 75,
+     "med": "",
+     "v": 5
     },
     {
      "codigo": "SFW128",
@@ -9249,7 +9779,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 17435.52,
      "contado_normal": 17435.52,
      "foto": "SFW128.webp",
-     "stock": 13
+     "stock": 13,
+     "v": 4
     }
    ]
   },
@@ -9271,7 +9802,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 14027.99,
      "contado_normal": 14027.99,
      "foto": "SNL006.webp",
-     "stock": 10
+     "stock": 10,
+     "v": 6
     }
    ]
   },
@@ -9286,19 +9818,21 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "SRJ010",
-     "nombre": "Tapa ciega acero inox. con marco 10 × 10",
-     "detalle": "",
+     "nombre": "Tapa ciega acero inox. con marco",
+     "detalle": "10 × 10",
      "grupo": "des",
      "lista": 9725.45,
      "contado": 8038.08,
      "contado_normal": 8038.08,
      "foto": "SRJ010.webp",
-     "stock": 12
+     "stock": 12,
+     "med": "",
+     "v": 7
     },
     {
      "codigo": "SRJ011",
-     "nombre": "Tapa ciega acero inox. con marco 12 × 12",
-     "detalle": "",
+     "nombre": "Tapa ciega acero inox. con marco",
+     "detalle": "12 × 12",
      "grupo": "des",
      "lista": 10235.54,
      "contado": 8459.67,
@@ -9306,7 +9840,9 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SRJ011.webp",
      "stock": 10,
      "oportunidad": 7676.66,
-     "oportunidad_orden": 158
+     "oportunidad_orden": 158,
+     "med": "",
+     "v": 4
     }
    ]
   },
@@ -9328,7 +9864,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 74571.11,
      "contado_normal": 74571.11,
      "foto": "SBP001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     }
    ]
   },
@@ -9352,7 +9889,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "SDE001.webp",
      "stock": 8,
      "oportunidad": 37978.27,
-     "oportunidad_orden": 77
+     "oportunidad_orden": 77,
+     "v": 2
     }
    ]
   },
@@ -9377,7 +9915,8 @@ window.DONCOCO_BLACKCOCO = {
      "pedido": true,
      "destacado": 0,
      "unidad": "c/u",
-     "stock": 0
+     "stock": 0,
+     "v": 4
     },
     {
      "codigo": "BLO004",
@@ -9392,7 +9931,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 1,
      "unidad": "c/u",
      "stock": 0,
-     "club": 1455.03
+     "club": 1455.03,
+     "v": 7
     },
     {
      "codigo": "BLO009",
@@ -9520,7 +10060,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9747.84,
      "contado_normal": 9747.84,
      "foto": "HEE001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 4
     }
    ]
   },
@@ -9546,7 +10087,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HBH003",
-     "nombre": "Bocallave largo hex. 1/2 12mm",
+     "nombre": "Bocallave largo hexagonal 1/2, 12 mm",
      "detalle": "",
      "grupo": "man",
      "lista": 5025.87,
@@ -9557,18 +10098,19 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HBH022",
-     "nombre": "Bocallave std. hex. 1/2-11 mm",
-     "detalle": "",
+     "nombre": "Bocallave estándar hexagonal 1/2",
      "grupo": "man",
      "lista": 2654.45,
      "contado": 2193.9,
      "contado_normal": 2193.9,
      "foto": "HBH022.webp",
-     "stock": 2
+     "stock": 2,
+     "med": "",
+     "detalle": "11 mm"
     },
     {
      "codigo": "HCT001",
-     "nombre": "Cincel sds max plano 18 x 400 x 25mm",
+     "nombre": "Cincel SDS Max plano 18 × 400 × 25 mm",
      "detalle": "",
      "grupo": "cons",
      "lista": 12134.61,
@@ -9579,25 +10121,27 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HCT002",
-     "nombre": "Cincel sds max punta 18 x 280 mm",
-     "detalle": "",
+     "nombre": "Cincel SDS Max punta",
      "grupo": "cons",
      "lista": 12384.33,
      "contado": 10235.65,
      "contado_normal": 10235.65,
      "foto": "HCT002.webp",
-     "stock": 6
+     "stock": 6,
+     "med": "",
+     "detalle": "18 × 280 mm"
     },
     {
      "codigo": "HCT003",
-     "nombre": "Cincel sds max punta 18 x 400 mm",
-     "detalle": "",
+     "nombre": "Cincel SDS Max punta",
      "grupo": "cons",
      "lista": 12955.89,
      "contado": 10708.04,
      "contado_normal": 10708.04,
      "foto": "HCT003.webp",
-     "stock": 6
+     "stock": 6,
+     "med": "",
+     "detalle": "18 × 400 mm"
     },
     {
      "codigo": "HTM005",
@@ -9608,55 +10152,60 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9631.75,
      "contado_normal": 9631.75,
      "foto": "HTM005.webp",
-     "stock": 6
+     "stock": 6,
+     "v": 4
     },
     {
      "codigo": "HDH001",
-     "nombre": "Destornillador phillips corto 1x38",
+     "nombre": "Destornillador Phillips corto 1 × 38",
      "detalle": "",
      "grupo": "man",
      "lista": 3699.58,
      "contado": 3057.7,
      "contado_normal": 3057.7,
      "foto": "HDH001.webp",
-     "stock": 14
+     "stock": 14,
+     "v": 4
     },
     {
      "codigo": "HDH010",
-     "nombre": "Destornillador phillips 3x150",
-     "detalle": "",
+     "nombre": "Destornillador Phillips",
+     "detalle": "3 × 150",
      "grupo": "man",
      "lista": 7824.6,
      "contado": 6467.03,
      "contado_normal": 6467.03,
      "foto": "HDH010.webp",
-     "stock": 34
+     "stock": 34,
+     "med": ""
     },
     {
      "codigo": "HDH017",
-     "nombre": "Destornillador plano 8x150",
-     "detalle": "",
+     "nombre": "Destornillador plano",
+     "detalle": "8 × 150",
      "grupo": "man",
      "lista": 7750.61,
      "contado": 6405.88,
      "contado_normal": 6405.88,
      "foto": "HDH017.webp",
-     "stock": 27
+     "stock": 27,
+     "med": ""
     },
     {
      "codigo": "HDH018",
-     "nombre": "Destornillador plano 8x200",
-     "detalle": "",
+     "nombre": "Destornillador plano",
+     "detalle": "8 × 200",
      "grupo": "man",
      "lista": 6788.72,
      "contado": 5610.88,
      "contado_normal": 5610.88,
      "foto": "HDH018.webp",
-     "stock": 18
+     "stock": 18,
+     "med": ""
     },
     {
      "codigo": "DKH001",
-     "nombre": "Plato para masilla durlock",
+     "nombre": "Plato para masilla Durlock",
      "detalle": "",
      "grupo": "man",
      "lista": 41916.19,
@@ -9667,7 +10216,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "EMH002",
-     "nombre": "Escuadra magnetica 34kg",
+     "nombre": "Escuadra magnética 34 kg",
      "detalle": "",
      "grupo": "sold",
      "lista": 18312.9,
@@ -9678,51 +10227,56 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LCH008",
-     "nombre": "Llave combinada articulada con criquet 15 mm",
-     "detalle": "",
+     "nombre": "Llave combinada articulada con criquet",
+     "detalle": "15 mm",
      "grupo": "man",
      "lista": 15057.27,
      "contado": 12444.83,
      "contado_normal": 12444.83,
      "foto": "LCH008.webp",
-     "stock": 1
+     "stock": 1,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "LCH009",
-     "nombre": "Llave combinada articulada con criquet 16 mm",
-     "detalle": "",
+     "nombre": "Llave combinada articulada con criquet",
+     "detalle": "16 mm",
      "grupo": "man",
      "lista": 15575.21,
      "contado": 12872.91,
      "contado_normal": 12872.91,
      "foto": "LCH009.webp",
-     "stock": 1
+     "stock": 1,
+     "med": ""
     },
     {
      "codigo": "LCH012",
-     "nombre": "Llave combinada articulada con criquet 19 mm",
-     "detalle": "",
+     "nombre": "Llave combinada articulada con criquet",
+     "detalle": "19 mm",
      "grupo": "man",
      "lista": 18312.9,
      "contado": 15135.61,
      "contado_normal": 15135.61,
      "foto": "LCH012.webp",
-     "stock": 3
+     "stock": 3,
+     "med": ""
     },
     {
      "codigo": "LCH002",
-     "nombre": "Llave combinada articulada con criquet 9 mm",
-     "detalle": "",
+     "nombre": "Llave combinada articulada con criquet",
+     "detalle": "9 mm",
      "grupo": "man",
      "lista": 10229.33,
      "contado": 8454.54,
      "contado_normal": 8454.54,
      "foto": "LCH002.webp",
-     "stock": 4
+     "stock": 4,
+     "med": ""
     },
     {
      "codigo": "LTH009",
-     "nombre": "Llave 14 mm tipo t",
+     "nombre": "Llave 14 mm tipo T",
      "detalle": "",
      "grupo": "man",
      "lista": 9398.77,
@@ -9733,7 +10287,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LTH010",
-     "nombre": "Llave 15 mm tipo t",
+     "nombre": "Llave 15 mm tipo T",
      "detalle": "",
      "grupo": "man",
      "lista": 9398.77,
@@ -9744,7 +10298,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LTH011",
-     "nombre": "Llave 17 mm tipo t",
+     "nombre": "Llave 17 mm tipo T",
      "detalle": "",
      "grupo": "man",
      "lista": 9398.77,
@@ -9755,7 +10309,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LTH012",
-     "nombre": "Llave 19 mm tipo t",
+     "nombre": "Llave 19 mm tipo T",
      "detalle": "",
      "grupo": "man",
      "lista": 9398.77,
@@ -9766,7 +10320,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LTH001",
-     "nombre": "Llave 6 mm tipo t",
+     "nombre": "Llave 6 mm tipo T",
      "detalle": "",
      "grupo": "man",
      "lista": 9398.77,
@@ -9777,25 +10331,27 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LTH004",
-     "nombre": "Llave 9 mm tipo t",
+     "nombre": "Llave 9 mm tipo T",
      "detalle": "",
      "grupo": "man",
      "lista": 9398.77,
      "contado": 7768.08,
      "contado_normal": 7768.08,
      "foto": "LTH004.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "MHA002",
-     "nombre": "Martillo bolita 450grs. - cabo fibra",
+     "nombre": "Martillo bolita 450 g, cabo de fibra",
      "detalle": "",
      "grupo": "man",
      "lista": 14150.88,
      "contado": 11695.7,
      "contado_normal": 11695.7,
      "foto": "MHA002.webp",
-     "stock": 3
+     "stock": 3,
+     "v": 2
     },
     {
      "codigo": "PMH001",
@@ -9810,18 +10366,19 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "PIH012",
-     "nombre": "Pinza seeguer externa",
+     "nombre": "Pinza Seeger externa",
      "detalle": "",
      "grupo": "man",
      "lista": 15538.22,
      "contado": 12842.34,
      "contado_normal": 12842.34,
      "foto": "PIH012.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     },
     {
      "codigo": "PIH013",
-     "nombre": "Pinza seeguer interna",
+     "nombre": "Pinza Seeger interna",
      "detalle": "",
      "grupo": "man",
      "lista": 15538.22,
@@ -9832,18 +10389,19 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "PIH007",
-     "nombre": "Pinza universal 8",
+     "nombre": "Pinza universal 8\"",
      "detalle": "",
      "grupo": "man",
      "lista": 17461.99,
      "contado": 14432.33,
      "contado_normal": 14432.33,
      "foto": "PIH007.webp",
-     "stock": 0
+     "stock": 0,
+     "v": 2
     },
     {
      "codigo": "HAM194",
-     "nombre": "Pistola de inflar con manometro",
+     "nombre": "Pistola de inflar con manómetro",
      "detalle": "",
      "grupo": "man",
      "lista": 30484.5,
@@ -9854,7 +10412,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "PHA004",
-     "nombre": "Prensa g 5p. hierro fundido",
+     "nombre": "Prensa G 5\" hierro fundido",
      "detalle": "",
      "grupo": "man",
      "lista": 20234.83,
@@ -9865,62 +10423,68 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "LCH040",
-     "nombre": "Llave combinada 20 mm",
-     "detalle": "",
+     "nombre": "Llave combinada",
+     "detalle": "20 mm",
      "grupo": "man",
      "lista": 13244.48,
      "contado": 10946.56,
      "contado_normal": 10946.56,
      "foto": "LCH040.webp",
-     "stock": 6
+     "stock": 6,
+     "med": "",
+     "v": 2
     },
     {
      "codigo": "LCH021",
-     "nombre": "Llave combinada 5/16",
-     "detalle": "",
+     "nombre": "Llave combinada",
      "grupo": "man",
      "lista": 4420.99,
      "contado": 3653.95,
      "contado_normal": 3653.95,
      "foto": "LCH021.webp",
-     "stock": 2
+     "stock": 2,
+     "med": "",
+     "detalle": "5/16\""
     },
     {
      "codigo": "LCH026",
-     "nombre": "Llave combinada 6 mm",
-     "detalle": "",
+     "nombre": "Llave combinada",
+     "detalle": "6 mm",
      "grupo": "man",
      "lista": 4273.01,
      "contado": 3531.64,
      "contado_normal": 3531.64,
      "foto": "LCH026.webp",
-     "stock": 2
+     "stock": 2,
+     "med": ""
     },
     {
      "codigo": "LCH028",
-     "nombre": "Llave combinada 8 mm",
-     "detalle": "",
+     "nombre": "Llave combinada",
+     "detalle": "8 mm",
      "grupo": "man",
      "lista": 4439.49,
      "contado": 3669.24,
      "contado_normal": 3669.24,
      "foto": "LCH028.webp",
-     "stock": 1
+     "stock": 1,
+     "med": ""
     },
     {
      "codigo": "HBH026",
-     "nombre": "Bocallave std. hex. 1/2-15 mm",
-     "detalle": "",
+     "nombre": "Bocallave estándar hexagonal 1/2",
      "grupo": "man",
      "lista": 2741.39,
      "contado": 2265.76,
      "contado_normal": 2265.76,
      "foto": "HBH026.webp",
-     "stock": 11
+     "stock": 11,
+     "med": "",
+     "detalle": "15 mm"
     },
     {
      "codigo": "HPH002",
-     "nombre": "Pistola de pintar por succion std",
+     "nombre": "Pistola de pintar por succión estándar",
      "detalle": "",
      "grupo": "man",
      "lista": 57874.17,
@@ -9931,29 +10495,31 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "HDH003",
-     "nombre": "Destornillador phillips 0 x 75",
-     "detalle": "",
+     "nombre": "Destornillador Phillips",
+     "detalle": "0 × 75",
      "grupo": "man",
      "lista": 3107.64,
      "contado": 2568.46,
      "contado_normal": 2568.46,
      "foto": "HDH003.webp",
-     "stock": 3
+     "stock": 3,
+     "med": ""
     },
     {
      "codigo": "SCH001",
-     "nombre": "Sierra caladora 400w",
+     "nombre": "Sierra caladora 400 W",
      "detalle": "",
      "grupo": "elec",
      "lista": 82171.97,
      "contado": 67915.13,
      "contado_normal": 67915.13,
      "foto": "SCH001.webp",
-     "stock": 4
+     "stock": 4,
+     "v": 2
     },
     {
      "codigo": "MTH001",
-     "nombre": "Minitorno 130w 10000/35000rpm",
+     "nombre": "Minitorno 130 W, 10.000 a 35.000 rpm",
      "detalle": "",
      "grupo": "elec",
      "lista": 76483.59,
@@ -9964,7 +10530,7 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "TAH001",
-     "nombre": "Taladro percutor 950w 13mm",
+     "nombre": "Taladro percutor 950 W 13 mm",
      "detalle": "",
      "grupo": "elec",
      "lista": 139381.5,
@@ -9975,9 +10541,9 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "ICH001",
-     "nombre": "Cargador bateria 20v ultimate",
+     "nombre": "Cargador de batería 20 V Ultimate",
      "detalle": "",
-     "grupo": "inal",
+     "grupo": "bat",
      "lista": 45689.75,
      "contado": 37762.58,
      "contado_normal": 37762.58,
@@ -9986,36 +10552,40 @@ window.DONCOCO_BLACKCOCO = {
     },
     {
      "codigo": "ARH001",
-     "nombre": "Atornillador impacto 20v (bat+carg)",
+     "nombre": "Atornillador de impacto 20 V con batería y cargador",
      "detalle": "",
      "grupo": "inal",
      "lista": 301413.64,
      "contado": 249118.37,
      "contado_normal": 249118.37,
      "foto": "ARH001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 2
     },
     {
      "codigo": "MSH001",
-     "nombre": "Mecha sds plus 5 x 110 mm",
+     "nombre": "Mecha SDS Plus 5 × 110 mm",
      "detalle": "",
      "grupo": "cons",
      "lista": 2127.26,
      "contado": 1758.18,
      "contado_normal": 1758.18,
      "foto": "MSH001.webp",
-     "stock": 23
+     "stock": 23,
+     "sub": "Mechas y brocas",
+     "v": 2
     },
     {
      "codigo": "HVH001",
-     "nombre": "Llave ajustable fosfatizada 6",
+     "nombre": "Llave ajustable fosfatizada 6\"",
      "detalle": "",
      "grupo": "man",
      "lista": 14983.28,
      "contado": 12383.68,
      "contado_normal": 12383.68,
      "foto": "HVH001.webp",
-     "stock": 2
+     "stock": 2,
+     "v": 2
     }
    ]
   },
@@ -10030,8 +10600,8 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "BAJ004",
-     "nombre": "Bacha a°i° cocina 52x32x18 cm simple zz52/18",
-     "detalle": "",
+     "nombre": "Bacha de cocina simple ZZ52/18",
+     "detalle": "52 × 32 × 18 cm",
      "grupo": "bach",
      "lista": 81154.11,
      "contado": 67073.87,
@@ -10052,14 +10622,15 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "HTQ001",
-     "nombre": "Taladro atornillador inalam 12 v c/maletin",
+     "nombre": "Taladro atornillador inalámbrico 12 V con maletín",
      "detalle": "",
      "grupo": "inal",
      "lista": 90120.8,
      "contado": 74484.84,
      "contado_normal": 74484.84,
      "foto": "HTQ001.webp",
-     "stock": 1
+     "stock": 1,
+     "v": 4
     },
     {
      "codigo": "HKL002",
@@ -10085,25 +10656,27 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "CHS001",
-     "nombre": "Hidrofugo x 1 kg",
+     "nombre": "Hidrófugo × 1 kg",
      "detalle": "",
-     "grupo": "pint",
+     "grupo": "cem",
      "lista": 1698.95,
      "contado": 1404.18,
      "contado_normal": 1404.18,
      "foto": "CHS001.webp",
-     "stock": 30
+     "stock": 30,
+     "sub": "Hidrófugos y aditivos"
     },
     {
      "codigo": "ADS005",
-     "nombre": "Ligante x 5 kg",
+     "nombre": "Ligante × 5 kg",
      "detalle": "",
-     "grupo": "pint",
+     "grupo": "cem",
      "lista": 23927.28,
      "contado": 19775.9,
      "contado_normal": 19775.9,
      "foto": "ADS005.webp",
-     "stock": 18
+     "stock": 18,
+     "sub": "Hidrófugos y aditivos"
     }
    ]
   },
@@ -10118,27 +10691,29 @@ window.DONCOCO_BLACKCOCO = {
    "productos": [
     {
      "codigo": "PMP014",
-     "nombre": "Membrana liquida aluminizada 4 kgs",
-     "detalle": "",
+     "nombre": "Membrana líquida aluminizada",
+     "detalle": "4 kg",
      "grupo": "imp",
      "lista": 51502.64,
      "contado": 42566.93,
      "contado_normal": 42566.93,
      "foto": "PMP014.webp",
      "stock": 2,
-     "club": 39939.37
+     "club": 39939.37,
+     "med": ""
     },
     {
      "codigo": "PMP015",
-     "nombre": "Membrana liquida aluminizada 10 kgs",
-     "detalle": "",
+     "nombre": "Membrana líquida aluminizada",
+     "detalle": "10 kg",
      "grupo": "imp",
      "lista": 120977.88,
      "contado": 99988.22,
      "contado_normal": 99988.22,
      "foto": "PMP015.webp",
      "stock": 5,
-     "club": 93816.18
+     "club": 93816.18,
+     "med": ""
     }
    ]
   }

@@ -18,13 +18,13 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/black-coco.css?v=20261224i">
-  <style>.cat-rubro__titulo{margin:24px 0 8px}.cat-rubro__titulo[hidden]{display:none}.articulo__marca{margin:0 0 2px;opacity:.7}</style>
-  <script src="assets/js/medicion.js?v=20261224i" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/catalogo.css?v=20261224j">
+  <script src="assets/js/medicion.js?v=20261224j" defer></script>
 </head>
 <body data-bc-modo="contado">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -40,7 +40,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="./" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224i">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224j">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -54,7 +54,8 @@
       <a href="./#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
       <a href="mi-cuenta.html">Mi cuenta</a>
-      <a class="btn btn--amarillo btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20un%20precio">Pedir por WhatsApp</a>
+      <a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>
+      <a class="btn btn--negro btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20un%20precio">Pedir por WhatsApp</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
@@ -73,32 +74,11 @@
     </div>
   </section>
 
-  <section class="ini ini--catalogo" id="precios" aria-labelledby="titulo-marca">
+  <section class="ini ini--catalogo" id="precios" aria-label="Artículos y precios">
     <div class="contenedor">
-      <!-- Los rubros: pestañas en PC, lista desplegable en celular (precios-rubros.js) -->
-      <div class="marcas" role="tablist" aria-label="Rubros" data-bc-marcas></div>
-      <div class="rubro-sel" data-bc-rubro><label for="rubro-sel">Rubro</label><select id="rubro-sel"></select></div>
-
-      <div class="bc-panel" id="marca-panel" role="tabpanel" aria-labelledby="titulo-marca">
-        <div class="bc-panel__cabeza">
-          <div class="bc-panel__txt">
-            <h2 class="d bc-panel__titulo" id="titulo-marca" data-bc-titulo>Oportunidades</h2>
-            <p class="bc-panel__cuenta"><span class="bc-panel__menos" data-bc-menos hidden></span><span data-bc-subtitulo></span><span aria-live="polite" data-bc-contador></span> <button class="bc-quitar" type="button" data-bc-quitar hidden>Quitar la búsqueda</button></p>
-          </div>
-          <img class="bc-panel__foto" src="assets/img/calc/ladrillones.webp" alt="" width="240" height="190" data-bc-foto hidden>
-        </div>
-        <!-- la búsqueda se escribe en el encabezado (buscador.js); este campo guarda el texto que se está filtrando -->
-        <input type="hidden" data-bc-buscar>
-
-        <div class="bc-lista">
-          <aside class="bc-lista__lado">
-            <nav class="bc-indice" aria-label="Familias" data-bc-indice></nav>
-            <p class="nota" data-bc-nota>Precios de contado o transferencia. Pueden cambiar sin aviso y dependen del stock.</p>
-          </aside>
-          <div class="bc-lista__grupos" data-bc-lista>
-            <noscript>
-              <p class="bajada">Para ver la lista de precios hace falta tener JavaScript activado. También podés <a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20la%20lista%20de%20precios">pedirnos la lista por WhatsApp</a>.</p>
-            </noscript>
+      <!-- Los artículos NO se escriben acá: salen de los archivos *-productos.js y los arma precios-rubros.js (rubros, filtros, tarjetas) -->
+      <div data-catalogo>
+        <noscript><p class="bajada">Para ver la lista de precios hace falta tener JavaScript activado. También podés <a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20la%20lista%20de%20precios">pedirnos la lista por WhatsApp</a>.</p></noscript>
 <!--SEO-LISTA-->
 <div class="seo-lista" data-seo-lista>
 <section class="seo-lista__marca"><h2>Jadever · Herramientas</h2>
@@ -854,8 +834,6 @@
 </section>
 </div>
 <!--/SEO-LISTA-->
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -872,11 +850,13 @@
     <nav class="footer__nav" aria-label="Pie de página">
       <div class="footer__col">
         <span class="lab">Productos</span>
-        <a href="./#catalogo">Catálogo por rubro</a>
+        <a href="index.html#catalogo">Catálogo por rubro</a>
         <a href="jadever.html">Herramientas Jadever</a>
-        <a href="precios.html">Precios por rubro</a>
         <a href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad a lo grande: precios</a>
+        <a href="precios.html">Lista de precios</a>
+        <a href="index.html#tarjetas">Promos con tarjeta</a>
         <a href="calculadora.html">Calculadora de materiales</a>
+        <a href="lista.html">Pasanos tu lista de materiales</a>
         <a href="club.html">Club Don Coco</a>
         <a href="mi-cuenta.html">Mi cuenta</a>
       </div>
@@ -891,7 +871,8 @@
       </div>
       <div class="footer__col">
         <span class="lab">Contacto</span>
-        <a href="./#pedido">Consultá tu pedido o acopio</a>
+        <a href="index.html#contacto">Dirección y horarios</a>
+        <a href="index.html#pedido">Consultá tu pedido o acopio</a>
         <a href="https://wa.me/5493874742440" data-wa-fijo>WhatsApp Luisa</a>
         <a href="https://wa.me/5493874452416" data-wa-fijo>WhatsApp Dante</a>
         <a href="tel:+5493874742440">387 474-2440</a>
@@ -907,17 +888,20 @@
 
 <!-- El orden importa: vigencia.js, los datos, precios-rubros.js y al final v3.js (reparte el WhatsApp).
      Desde el 13/12 la lista va por rubro con precios-rubros.js; black-coco.js sigue para black-coco.html, navidad.html y jadever.html. -->
-<script src="assets/js/vigencia.js?v=20261224i" defer></script>
-<script src="assets/js/navidad.js?v=20261224i" defer></script>
+<script src="assets/js/vigencia.js?v=20261224j" defer></script>
+<script src="assets/js/capas.js?v=20261224j" defer></script>
+<script src="assets/js/navidad.js?v=20261224j" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122415" defer></script>
 <script src="assets/js/mostrador-productos.js?v=2026122415" defer></script>
 <script src="assets/js/completo-productos.js?v=2026122416" defer></script>
-<script src="assets/js/fichas.js?v=20261224i" defer></script>
-<script src="assets/js/catalogo.js?v=20261224i" defer></script>
-<script src="assets/js/fletes-zonas.js?v=20261224i" defer></script>
-<script src="assets/js/carrito.js?v=20261224i" defer></script>
-<script src="assets/js/precios-rubros.js?v=20261224i" defer></script>
-<script src="assets/js/v3.js?v=20261224i" defer></script>
-<script src="assets/js/buscador.js?v=20261224i" defer></script>
+<script src="assets/js/fichas.js?v=20261224j" defer></script>
+<script src="assets/js/catalogo.js?v=20261224j" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224j" defer></script>
+<script src="assets/js/carrito.js?v=20261224j" defer></script>
+<script src="assets/js/tarjeta.js?v=20261224j" defer></script>
+<script src="assets/js/detalle.js?v=20261224j" defer></script>
+<script src="assets/js/precios-rubros.js?v=20261224j" defer></script>
+<script src="assets/js/v3.js?v=20261224j" defer></script>
+<script src="assets/js/buscador.js?v=20261224j" defer></script>
 </body>
 </html>

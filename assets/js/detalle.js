@@ -1,0 +1,161 @@
+/* ==========================================================
+   Don Coco — detalle de un artículo (24/12/2026): la ficha que cierra la venta.
+   Foto grande (con acercamiento), color y medidas para elegir, precio, stock, cantidad, «Agregar al carrito» y «Consultar»;
+   abajo características, cómo se instala (video, pasos y guía del fabricante) y «Va bien con».
+   Lo abre precios-rubros.js. «Atrás» lo cierra (capas.js) y el enlace ?art=CÓDIGO se puede compartir.
+   Datos: fichas.js (DONCOCO_FICHAS por código, DONCOCO_LINEAS por línea, DONCOCO_INSTALACION). Solo del fabricante; no se nombra la fuente.
+   ========================================================== */
+(function () {
+  'use strict';
+  var CAT = window.DONCOCO_CATALOGO, TAR = window.DONCOCO_TARJETA;
+  if (!CAT || !TAR) return;
+  var crear = TAR.crear, d = null, a = null, p = null, ctx = null, cant = 1;
+
+  function armar() {
+    d = crear('dialog', 'det'); d.setAttribute('aria-labelledby', 'det-nombre');
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('close', function () { Array.prototype.forEach.call(d.querySelectorAll('video'), function (v) { v.pause(); }); });
+    document.body.appendChild(d);
+  }
+  function url() { return ctx.ver(p); }
+
+  function abrir(art, contexto) {
+    if (!d) armar();
+    ctx = contexto; a = art; p = art.p; cant = 1; pintar(true);
+    if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d, url()); else if (!d.open) d.showModal();
+    var h = d.querySelector('#det-nombre'); if (h) h.focus({ preventScroll: true });
+    d.scrollTop = 0;
+  }
+  function elegir(q, que) {
+    p = q; a.p = q;
+    // las puertas y cielorrasos tienen un artículo por color: al cambiar de color se pasa al hermano
+    if (ctx.porCodigo && ctx.porCodigo[q.codigo]) { a = ctx.porCodigo[q.codigo]; a.p = q; }
+    var y = d.scrollTop; pintar(false); d.scrollTop = y;
+    try { history.replaceState(history.state, '', url()); } catch (e) {}
+    var f = d.querySelector(que === 'color' ? '.color[aria-pressed="true"]' : que === 'lista' ? '.eje select' : '.eje__op[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true });
+  }
+
+  function fotos() {
+    var m = a.m, caja = crear('div', 'det__fotos'), marco = crear('div', 'det__foto' + (p.escena ? ' det__foto--escena' : '')), x = CAT.precioDe(p, m), f = TAR.ficha(p, m) || {};
+    var todas = (p.foto ? [p.foto] : []).concat(p.fotos || []).concat((f.g || []).filter(function (g) { return !g.c || g.c === TAR.colorId(p); }).map(function (g) { return g.f || g; }));
+    if (x.chip) marco.appendChild(crear('span', 'tarj__chip tarj__chip--' + x.tipo, x.chip));
+    var pl = TAR.placa(m); if (pl) marco.appendChild(pl);
+    if (!todas.length) { marco.appendChild(crear('span', 'tarj__sinfoto', 'Foto en camino')); caja.appendChild(marco); return caja; }
+    var img = TAR.imagen(TAR.IMG + todas[0], p.nombre + ' ' + CAT.marcaVisible(m), 800, true); marco.appendChild(img);
+    marco.addEventListener('click', function (e) { if (!window.matchMedia('(hover:hover)').matches) return; var z = marco.classList.toggle('det__foto--cerca'); if (z) mover(e); });
+    function mover(e) { if (!marco.classList.contains('det__foto--cerca')) return; var r = marco.getBoundingClientRect(); img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; }
+    marco.addEventListener('mousemove', mover); marco.addEventListener('mouseleave', function () { marco.classList.remove('det__foto--cerca'); });
+    caja.appendChild(marco);
+    if (todas.length > 1) {
+      var t = crear('div', 'det__minis');
+      todas.forEach(function (s, i) {
+        var b = crear('button', 'det__mini'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.setAttribute('aria-pressed', i ? 'false' : 'true'); b.appendChild(TAR.imagen(TAR.IMG + s, '', 80, true));
+        b.addEventListener('click', function () { img.src = TAR.IMG + s; marco.classList.toggle('det__foto--detalle', i > 0); Array.prototype.forEach.call(t.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); }); });
+        t.appendChild(b);
+      });
+      caja.appendChild(t);
+    }
+    return caja;
+  }
+
+  function info() {
+    var m = a.m, col = CAT.colorDe(p), i = crear('div', 'det__info'), marca = CAT.marcaVisible(m), sub = CAT.subDe(p).nombre;
+    i.appendChild(crear('p', 'det__meta', [sub !== 'Otros' ? sub : ctx.grupo(a.grupo), marca, 'Cód. ' + p.codigo].filter(Boolean).join(' · ')));
+    var juntos = a.colores.length > 1 && !a.hermanos, h = crear('h2', 'det__nombre', juntos ? CAT.sinColor(p, col) : p.nombre); h.id = 'det-nombre'; h.tabIndex = -1; i.appendChild(h);
+    var vs = TAR.delColor(a, p), ejes = CAT.ejesDe(vs);
+    var fijo = CAT.partes(p).filter(function (t) { return !ejes.some(function (e) { return e.valores.indexOf(t) >= 0; }); }).join(' · ');
+    if (fijo) i.appendChild(crear('p', 'det__detalle', fijo.charAt(0).toUpperCase() + fijo.slice(1)));
+    var mu = TAR.muestrario(a.hermanos || a.vars, p, elegir); if (mu) i.appendChild(mu);
+    ejes.forEach(function (e) { i.appendChild(TAR.eje(e, vs, p, elegir, true, 12)); });
+    if (i.querySelector('.eje__op--sin:not([aria-pressed="true"])')) i.appendChild(crear('p', 'det__leyenda', 'Con borde punteado: hoy sin stock.'));
+    var pr = TAR.precio(p, m), st = TAR.stock(p); if (st) pr.insertBefore(st, pr.firstChild); i.appendChild(pr);
+    var ca = calculo(); if (ca) i.appendChild(ca);
+    // cantidad y botones
+    var c = crear('div', 'det__compra'), q = crear('div', 'cant'), men = crear('button', 'cant__b', '−'), inp = document.createElement('input'), ma = crear('button', 'cant__b', '+');
+    men.type = ma.type = 'button'; men.setAttribute('aria-label', 'Uno menos'); ma.setAttribute('aria-label', 'Uno más');
+    inp.type = 'number'; inp.min = 1; inp.max = 9999; inp.value = cant; inp.inputMode = 'numeric'; inp.setAttribute('aria-label', 'Cantidad');
+    var poner = function (n) { cant = Math.max(1, Math.min(9999, Math.round(n) || 1)); inp.value = cant; };
+    men.addEventListener('click', function () { poner(cant - 1); }); ma.addEventListener('click', function () { poner(cant + 1); }); inp.addEventListener('change', function () { poner(+inp.value); });
+    q.appendChild(men); q.appendChild(inp); q.appendChild(ma);
+    if (window.DONCOCO_CARRITO) {
+      c.appendChild(q);
+      var b = crear('button', 'btn btn--negro btn--sin-flecha det__agregar', 'Agregar al carrito'); b.type = 'button';
+      b.addEventListener('click', function () { poner(+inp.value); window.DONCOCO_CARRITO.agregar(TAR.item(p, m), cant); b.textContent = 'Agregado'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Agregar al carrito'; }, 1600); });
+      c.appendChild(b);
+    }
+    i.appendChild(c);
+    var w = crear('a', 'btn btn--linea btn--sin-flecha det__wa', 'Consultar por WhatsApp'); w.href = TAR.whatsapp(p, m); w.target = '_blank'; w.rel = 'noopener'; i.appendChild(w);
+    i.appendChild(crear('p', 'det__nota', p.stock === 0 && !p.pedido ? 'Hoy no nos queda. Consultanos cuándo entra o qué opción parecida tenemos.' : p.pedido ? 'Lo traemos a pedido: tu asesor te confirma el plazo.' : 'Retirás en el corralón o te lo llevamos a la obra. Tu asesor te confirma stock y envío antes de cobrarte.'));
+    return i;
+  }
+
+  // Lo que se compra por medida lleva a su cálculo en calculadora.html
+  var CALCULOS = [['lad', /ladrill/, 'ladrillones'], ['lad', /vigueta|bovedilla/, 'losa'], ['bloq', /bloque/, 'bloques'], ['bloq', /adoquin|baldosa/, 'adoquines'], ['cem', /cemento|cal /, 'hormigon'], ['cem', /plasticor|mezcla|revoque/, 'mezcla'], ['cem', /pegamento|pastina/, 'ceramicos'],
+    ['chap', /chapa/, 'techo'], ['imp', /membrana asfaltica/, 'membrana'], ['seco', /placa|montante|solera|masilla|perfil/, 'seco'], ['pint', /latex|sintetico al agua|casadeco/, 'pintura'], ['cielo', /./, 'pvc']];
+  function calculo() {
+    var t = CAT.normal(p.nombre), c = CALCULOS.filter(function (x) { return x[0] === p.grupo && x[1].test(t); })[0]; if (!c) return null;
+    var l = crear('a', 'det__calc', 'Calculá cuánto necesitás'); l.href = 'calculadora.html#' + c[2]; return l;
+  }
+  function lista(titulo, items) {
+    var s = crear('section', 'det__bloque'); s.appendChild(crear('h3', 'd det__tit', titulo)); s.appendChild(TAR.listaClaves(items, 'det__lista')); return s;
+  }
+  function plegable(titulo, items, abierto, pasos) {
+    var x = crear('details', 'instal'); x.open = !!abierto; x.appendChild(crear('summary', 'instal__titulo', titulo));
+    var l = crear(pasos ? 'ol' : 'ul', 'instal__lista' + (pasos ? ' instal__lista--pasos' : '')); items.forEach(function (t) { l.appendChild(crear('li', null, t)); }); x.appendChild(l); return x;
+  }
+  function instalacion() {
+    if (!p.video) return null;
+    var s = crear('section', 'det__bloque det__bloque--ancho'), v = document.createElement('video'), g = (window.DONCOCO_INSTALACION || {})[p.video], md = (window.DONCOCO_INSTALACION_MODELOS || {})[p.codigo] || {};
+    s.appendChild(crear('h3', 'd det__tit', 'Cómo se instala'));
+    v.controls = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.poster = 'assets/video/' + p.video + '.webp'; v.src = 'assets/video/' + p.video + '.mp4'; v.width = 848; v.height = 480; s.appendChild(v);
+    if (g) {
+      var ll = function (t) { return t.replace('{pozo}', md.pozo || 'el tamaño que indica la guía').replace('{lecho}', md.lecho || 'los metros que indica la guía'); };
+      if (g.pasos) s.appendChild(plegable('Paso a paso' + (md.modelo ? ' (' + md.modelo + ')' : ''), g.pasos.map(ll), true, true));
+      if (g.materiales) s.appendChild(plegable('Materiales que vas a necesitar', g.materiales.map(ll)));
+      if (g.terreno) s.appendChild(plegable('El terreno', g.terreno.map(ll)));
+      if (g.cuidados) s.appendChild(plegable('Puesta en marcha y cuidados', g.cuidados.map(ll)));
+      if (md.pdf) { var b = crear('a', 'btn btn--linea btn--chico', 'Guía de instalación del fabricante (PDF)'); b.href = 'assets/docs/' + md.pdf; b.target = '_blank'; b.rel = 'noopener'; s.appendChild(b); }
+      s.appendChild(crear('p', 'nota', 'El fabricante recomienda instaladores certificados por la marca. Ante cualquier duda, consultanos por WhatsApp.'));
+    }
+    return s;
+  }
+  // «Va bien con»: artículos reales de las familias que VAN_CON define como complemento, con foto y stock
+  function vaBien(n) {
+    var subs = (CAT.VAN_CON[CAT.subDe(p).id] || []).filter(function (id) { return id !== 'bateria' || p.grupo !== 'elec'; }); if (!subs.length) return [];   // a una herramienta con cable no se le ofrece batería
+    var colas = subs.map(function (id) {
+      return ctx.arts.filter(function (x) { return x !== a && x.sub.id === id && (id !== 'bateria' || x.m === a.m) && x.p.foto && x.p.stock !== 0 && !x.p.pedido && CAT.precioDe(x.p, x.m).n; }).sort(function (x, y) {
+        return ((x.m === a.m ? 0 : 1) - (y.m === a.m ? 0 : 1)) || ((x.p.destacado != null ? x.p.destacado : 99) - (y.p.destacado != null ? y.p.destacado : 99)) || (CAT.precioDe(x.p, x.m).n - CAT.precioDe(y.p, y.m).n);
+      });
+    });
+    var sale = [];
+    for (var k = 0; k < 4 && sale.length < n; k++) colas.forEach(function (c) { if (c.length && sale.length < n) sale.push(c.shift()); });
+    return sale;
+  }
+
+  function pintar(entrada) {
+    d.textContent = '';
+    d.classList.toggle('det--entra', !!entrada);
+    var x = crear('button', 'capa__cerrar det__cerrar', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.addEventListener('click', function () { d.close(); }); d.appendChild(x);
+    var g = crear('div', 'det__grilla'); g.appendChild(fotos()); g.appendChild(info()); d.appendChild(g);
+    var f = TAR.ficha(p, a.m), ab = crear('div', 'det__abajo');
+    if (f && f.c && f.c.length) ab.appendChild(lista('Características', f.c));
+    if (f && f.i && f.i.length) ab.appendChild(lista('Incluye', f.i));
+    if (f && f.u && f.u.length) ab.appendChild(lista('Para qué sirve', f.u));
+    var te = TAR.terminos(p); if (te.length) ab.appendChild(lista('Para elegir bien', te));
+    var ins = instalacion(); if (ins) ab.appendChild(ins);
+    if (ab.children.length) d.appendChild(ab);
+    var vb = vaBien(5);
+    if (vb.length) {
+      var s = crear('section', 'det__van'); s.appendChild(crear('h3', 'd det__tit', 'Va bien con'));
+      var gr = crear('div', 'mini-tarjs');
+      vb.forEach(function (o) {
+        var q = o.p, l = crear('a', 'mini'); l.href = ctx.ver(q);
+        l.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); a = o; p = q; cant = 1; pintar(true); d.scrollTop = 0; try { history.replaceState(history.state, '', url()); } catch (er) {} });
+        l.appendChild(TAR.imagen(TAR.IMG + (q.corte || q.foto), '', 160)); l.appendChild(crear('span', 'mini__nom', q.nombre)); l.appendChild(crear('span', 'd mini__pr', TAR.pesos(CAT.precioDe(q, o.m).n)));
+        gr.appendChild(l);
+      });
+      s.appendChild(gr); d.appendChild(s);
+    }
+  }
+  window.DONCOCO_DETALLE = { abrir: abrir };
+})();

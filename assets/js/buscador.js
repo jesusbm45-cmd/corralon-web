@@ -54,12 +54,7 @@
     return cargando;
   }
 
-  function precioDe(p, m) {
-    if (p.oportunidad && p.stock !== 0) return { n: p.oportunidad, menos: '25% menos' };
-    var N = window.DONCOCO_NAVIDAD, nav = N && N.activa() ? N.precio(p, m.id) : null;
-    if (nav != null) return { n: nav, menos: '23% menos' };
-    return { n: p.contado_normal || p.contado || 0, menos: '' };
-  }
+  function precioDe(p, m) { var x = window.DONCOCO_CATALOGO.precioDe(p, m); return { n: x.n, menos: x.tipo === 'opor' || x.tipo === 'nav' ? x.chip : '' }; }   // la única regla de precio está en catalogo.js
 
   function armar() {
     var BC = window.DONCOCO_BLACKCOCO, CAT = window.DONCOCO_CATALOGO, vig = window.DONCOCO_VIGENTE || function () { return true; };
@@ -198,7 +193,7 @@
         var p = e.p, pr = precioDe(p, e.f.m), a = opcion('busca__art' + (p.foto ? '' : ' busca__art--sin'), 'precios.html?art=' + encodeURIComponent(p.codigo));
         a.setAttribute('data-art', p.codigo);
         var f = crear('span', 'busca__foto');
-        if (p.foto) { var im = document.createElement('img'); im.src = IMG + p.foto; im.alt = ''; im.width = 56; im.height = 56; f.appendChild(im); }
+        if (p.foto) { var im = document.createElement('img'); im.src = IMG + (p.corte || p.foto); im.alt = ''; im.width = 56; im.height = 56; f.appendChild(im); }
         a.appendChild(f);
         var t = crear('span', 'busca__txt'), nom = crear('span', 'busca__nom'); resaltar(nom, e.f.nombre, x.palabras); t.appendChild(nom);
         var marca = /otras marcas/i.test(e.f.m.nombre) ? '' : e.f.m.nombre;

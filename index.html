@@ -19,17 +19,18 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/inicio.css?v=20261224i">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/inicio.css?v=20261224j">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HardwareStore","name":"Don Coco — Corralón y Ferretería","url":"https://cdoncoco.com/",
    "telephone":"+5493874742440","address":{"@type":"PostalAddress","streetAddress":"Barrio 31 de Octubre, Mza. 1B Lote 1","addressLocality":"Salta","addressRegion":"Salta","addressCountry":"AR"},
    "openingHours":"Mo-Fr 08:30-18:00, Sa 08:30-14:00","logo":"https://cdoncoco.com/assets/img/iconos/apple-touch-icon.png","image":"https://cdoncoco.com/assets/img/og-don-coco.jpg","areaServed":{"@type":"City","name":"Salta"},"geo":{"@type":"GeoCoordinates","latitude":-24.8555159,"longitude":-65.4599909},"hasMap":"https://www.google.com/maps?cid=16507912379036645513","currenciesAccepted":"ARS","paymentAccepted":"Efectivo, transferencia, tarjeta de débito y crédito, Mercado Pago","sameAs":["https://www.google.com/maps?cid=16507912379036645513","https://instagram.com/corralon.doncoco","https://facebook.com/doncoco.corralonyferreteria"]}
   </script>
-  <script src="assets/js/medicion.js?v=20261224i" defer></script>
+  <script src="assets/js/medicion.js?v=20261224j" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,7 +50,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="./" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224i">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224j">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -63,7 +64,8 @@
       <a href="#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
       <a href="mi-cuenta.html">Mi cuenta</a>
-      <a class="btn btn--amarillo btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
+      <a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>
+      <a class="btn btn--negro btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
@@ -71,99 +73,86 @@
 
 <main id="contenido">
 
-  <!-- PORTADA CORTA (Jesús, 24/12: «que el hero no sea tan extenso, directamente se vean los artículos»). El buscador está en el encabezado. -->
-  <section class="hero hero--corto grano" aria-label="Don Coco">
-    <div class="hero__fondo" aria-hidden="true"><picture><source media="(max-width: 620px)" srcset="assets/img/fotos/hero-salon-v.webp" width="900" height="1600"><img src="assets/img/fotos/hero-salon.webp" alt="" width="1600" height="867" fetchpriority="high"></picture></div>
-    <div class="contenedor hero__grilla">
-      <div class="hero__texto">
-        <h1 class="d hero__titulo">Todo para tu obra, <span>en un solo lugar.</span></h1>
+  <!-- PORTADA. Cada lámina lleva su foto ENTERA (nunca recortada) y el texto al lado; nada va encima de la foto (Jesús, 24/12).
+       Las láminas con data-desde / data-hasta aparecen y se van solas (vigencia.js); la de tarjetas la llena v3.js con promos-bancarias.js. -->
+  <section class="portada" aria-label="Don Coco">
+    <div class="contenedor portada__grilla">
+      <div class="portada__texto">
+        <h1 class="d portada__titulo">Todo para tu obra, <span>en un solo lugar.</span></h1>
         <div class="acciones">
           <a class="btn btn--amarillo btn--chico" href="#calculadora">Calcular materiales</a>
           <a class="btn btn--linea btn--chico" href="lista.html">Pasanos tu lista</a>
         </div>
       </div>
-      <!-- Carrusel: las placas con data-hasta/data-desde se sacan o aparecen solas (vigencia.js); las de tarjeta salen de promos-bancarias.js -->
-      <div class="hero__visual carrusel" aria-roledescription="carrusel" aria-label="Promociones">
-        <div class="carrusel__pista" data-pista tabindex="0">
+      <div class="carrusel" aria-roledescription="carrusel" aria-label="Promociones y avisos">
+        <div class="laminas" data-pista tabindex="0">
 
-          <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026): 4 placas que aparecen y se van solas.
-               Se viene (9 al 13) · Lanzamiento (14 al 26) · Ideal para regalar (14 al 24) · Horarios de las fiestas (14/12 al 1/1) -->
-
-          <article class="slide slide--nav" data-desde="2026-12-14" data-hasta="2026-12-26" aria-roledescription="diapositiva">
-            <div class="slide__visual slide__visual--arbol slide__visual--foto">
-              <img class="slide__foto" src="assets/img/navidad/salon-navidad.webp" alt="" width="1600" height="900" loading="lazy">
-              <p class="grande-xl" role="img" aria-label="Navidad a lo grande"><span class="grande-xl__a" aria-hidden="true">Navidad a lo</span><span aria-hidden="true">grande</span></p>
-            </div>
-            <div class="slide__texto">
-              <p class="slide__fecha-nav">Del 14 al 26 de diciembre</p>
-              <p class="d slide__titulo">Hasta 23% menos en 16 rubros</p>
-              <p class="slide__bajada">Herramientas Jadever y Lusqtoff, griferías Mozart y Peirano, tanques Tinacos, sanitarios y más. Liquidación de TOTAL y FV. De contado o transferencia.</p>
-              <div class="acciones"><a class="btn btn--amarillo" href="navidad.html">Ver los precios</a></div>
+          <article class="lam lam--rojo" data-desde="2026-12-14" data-hasta="2026-12-26" aria-roledescription="diapositiva">
+            <div class="lam__foto"><img src="assets/img/navidad/salon-navidad.webp" alt="El salón de Don Coco decorado para Navidad" width="1600" height="900" fetchpriority="high"></div>
+            <div class="lam__texto">
+              <p class="nav-marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p>
+              <p class="d lam__titulo">Hasta 23% menos en 16 rubros</p>
+              <p class="lam__baja">Hasta el sábado 26 de diciembre</p>
+              <a class="btn btn--amarillo btn--chico" href="navidad.html">Ver los precios</a>
             </div>
           </article>
 
-          <article class="slide slide--nav-verde" data-desde="2026-12-14" data-hasta="2026-12-24" aria-roledescription="diapositiva">
-            <div class="slide__visual slide__visual--regalos">
-              <img class="slide__foto" src="assets/img/navidad/gondola-navidad.webp" alt="" width="1600" height="1067" loading="lazy">
-              <figure><img src="assets/img/black-coco/NTJ001.webp" alt="Taladro percutor inalámbrico 20 V Jadever" width="400" height="400" loading="lazy"></figure>
-              <figure><img src="assets/img/black-coco/TAQ002.webp" alt="Taladro percutor atornillador 450 W Lusqtoff" width="400" height="400" loading="lazy"></figure>
-              <figure><img src="assets/img/black-coco/SCQ002.webp" alt="Sierra caladora 710 W Lusqtoff" width="400" height="400" loading="lazy"></figure>
-              <p class="d slide__sello" aria-hidden="true">23%<span>menos</span></p>
-            </div>
-            <div class="slide__texto">
-              <p class="lab slide__etiqueta">Ideal para regalar</p>
-              <p class="d slide__titulo">El regalo <span class="amarillo">está acá</span></p>
-              <p class="slide__bajada">Herramientas Jadever y Lusqtoff con 23% menos de contado o transferencia hasta el sábado 26. Para el que arregla todo en casa.</p>
-              <div class="acciones"><a class="btn btn--amarillo" href="navidad.html#jadever">Ver herramientas</a></div>
+          <article class="lam" data-desde="2026-12-14" data-hasta="2026-12-24" aria-roledescription="diapositiva">
+            <div class="lam__foto"><img src="assets/img/navidad/regalos-jadever.webp" alt="Herramientas Jadever con regalos de Navidad" width="1600" height="1067" loading="lazy"></div>
+            <div class="lam__texto">
+              <p class="d lam__titulo">El regalo está acá</p>
+              <p class="lam__baja">Herramientas Jadever y Lusqtoff con 23% menos, para el que arregla todo en casa.</p>
+              <a class="btn btn--amarillo btn--chico" href="navidad.html#jadever">Ver herramientas</a>
             </div>
           </article>
 
-          <article class="slide slide--crema" data-desde="2026-12-14" data-hasta="2027-01-01" aria-roledescription="diapositiva">
-            <div class="slide__visual slide__visual--nav slide__visual--fiestas">
-              <div class="papelitos papelitos--suaves" aria-hidden="true"></div>
-              <ol class="fiestas" aria-label="Horarios de las fiestas">
-                <li><p class="lab">Jue</p><p class="d">24/12</p><p>8:30 a 14 h<br>sin entregas</p></li>
-                <li class="fiestas__cerrado"><p class="lab">Vie</p><p class="d">25/12</p><p>Cerrado</p></li>
-                <li><p class="lab">Jue</p><p class="d">31/12</p><p>8:30 a 14 h<br>sin entregas</p></li>
-                <li class="fiestas__cerrado"><p class="lab">Vie</p><p class="d">1/1</p><p>Cerrado</p></li>
-              </ol>
-            </div>
-            <div class="slide__texto">
-              <p class="lab slide__etiqueta">Horarios de las fiestas</p>
-              <p class="d slide__titulo">Pedí con tiempo</p>
-              <p class="slide__bajada">El 24 y el 31 abrimos de 8:30 a 14 h y no hacemos entregas. El 25 y el 1 de enero, cerrado. Si necesitás el material antes de las fiestas, pedilo hoy.</p>
-              <div class="acciones"><a class="btn btn--negro" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido%20para%20antes%20de%20las%20fiestas">Pedir por WhatsApp</a></div>
+          <article class="lam lam--fiestas" data-desde="2026-12-14" data-hasta="2027-01-01" aria-roledescription="diapositiva">
+            <ol class="dias" aria-label="Horarios de las fiestas">
+              <li><span class="lab">Jueves</span><span class="d">24/12</span><span>8:30 a 14 h<br>sin entregas</span></li>
+              <li class="dias__no"><span class="lab">Viernes</span><span class="d">25/12</span><span>Cerrado</span></li>
+              <li><span class="lab">Jueves</span><span class="d">31/12</span><span>8:30 a 14 h<br>sin entregas</span></li>
+              <li class="dias__no"><span class="lab">Viernes</span><span class="d">1/1</span><span>Cerrado</span></li>
+            </ol>
+            <div class="lam__texto">
+              <p class="d lam__titulo">Horarios de las fiestas</p>
+              <p class="lam__baja">Si necesitás el material antes, pedilo con tiempo.</p>
+              <a class="btn btn--amarillo btn--chico" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido%20para%20antes%20de%20las%20fiestas">Pedir por WhatsApp</a>
             </div>
           </article>
-  
-  
-          <template data-slides-tarjeta></template>
-  
-  
-          <article class="slide slide--rojo slide--envio" aria-roledescription="diapositiva">
-            <div class="slide__texto">
-              <p class="lab slide__etiqueta slide__etiqueta--amarilla">Envío a domicilio</p>
-              <p class="d slide__titulo">Te lo llevamos <span class="amarillo">a la obra</span></p>
-              <ol class="envio-pasos">
-                <li><span class="d">1</span>Pedís por WhatsApp</li>
-                <li><span class="d">2</span>Te avisamos 2 h antes</li>
-                <li><span class="d">3</span>Llega a tu obra</li>
-              </ol>
-              <p class="slide__bajada">El costo del envío depende de tu zona.</p>
-              <div class="acciones"><a class="btn btn--amarillo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20consultar%20un%20env%C3%ADo">Consultar envío</a></div>
-            </div>
-            <div class="slide__visual slide__visual--foto slide__visual--envio">
-              <img src="assets/img/fotos/envio-camion.webp" alt="Camión de Don Coco cargado con materiales para una entrega" width="1200" height="650" loading="lazy">
-              <p class="d slide__sello slide__sello--envio" aria-hidden="true">Aviso<span>2 h</span>antes</p>
+
+          <article class="lam" data-desde="2026-12-27" aria-roledescription="diapositiva">
+            <div class="lam__foto"><img src="assets/img/fotos/hero-salon.webp" alt="El salón de ventas de Don Coco" width="1600" height="867" loading="lazy"></div>
+            <div class="lam__texto">
+              <p class="d lam__titulo">Más de 3.300 artículos con el precio a la vista</p>
+              <p class="lam__baja">Elegí, sumá al carrito y mandanos el pedido por WhatsApp.</p>
+              <a class="btn btn--amarillo btn--chico" href="precios.html">Ver los precios</a>
             </div>
           </article>
-  
+
+          <article class="lam lam--pagos" data-lamina-pagos hidden aria-roledescription="diapositiva">
+            <ul class="pagos" data-pagos></ul>
+            <div class="lam__texto">
+              <p class="d lam__titulo">Pagá en cuotas y pagá menos</p>
+              <p class="lam__baja">El descuento es sobre el precio de lista.</p>
+              <a class="btn btn--amarillo btn--chico" href="#tarjetas">Ver las promos</a>
+            </div>
+          </article>
+
+          <article class="lam" aria-roledescription="diapositiva">
+            <div class="lam__foto"><img src="assets/img/fotos/envio-camion.webp" alt="Camión de Don Coco cargado con materiales para una entrega" width="1200" height="650" loading="lazy"></div>
+            <div class="lam__texto">
+              <p class="d lam__titulo">Te lo llevamos a la obra</p>
+              <p class="lam__baja">Te avisamos 2 horas antes. El costo depende de tu zona.</p>
+              <a class="btn btn--amarillo btn--chico" href="#envio">Ver el costo a tu barrio</a>
+            </div>
+          </article>
+
         </div>
         <div class="carrusel__pie">
           <div class="carrusel__controles">
-            <span class="lab carrusel__contador" data-contador aria-live="polite"></span>
-            <button class="carrusel__btn" type="button" data-prev aria-label="Promoción anterior">←</button>
-            <button class="carrusel__btn" type="button" data-next aria-label="Promoción siguiente">→</button>
+            <span class="carrusel__contador" data-contador aria-live="polite"></span>
+            <button class="carrusel__btn" type="button" data-prev aria-label="Anterior">←</button>
+            <button class="carrusel__btn" type="button" data-next aria-label="Siguiente">→</button>
           </div>
         </div>
       </div>
@@ -175,12 +164,32 @@
     <div class="contenedor">
       <div class="ini__cabeza">
         <h2 class="d ini__titulo" id="titulo-marcas">Con el precio a la vista</h2>
-        <p class="ini__nota">Precio de contado o transferencia. Cuotas con Mercado Pago.</p>
+        <a class="btn btn--linea btn--chico" href="precios.html">Ver todos los precios</a>
       </div>
       <div class="vidriera-rubros" data-vidriera-rubros></div>
       <div class="tarjs" data-vidriera></div>
     </div>
   </section>
+
+  <!-- MARCAS con lista de precios -->
+  <div class="marcas-banda"><div class="contenedor">
+      <nav class="marcas-fila" aria-label="Precios por marca">
+        <a href="precios.html#jadever"><img src="assets/img/marcas/jadever-blanco.svg" alt="Jadever" width="138" height="28" loading="lazy"></a>
+        <a href="precios.html#lusqtoff"><img src="assets/img/marcas/lusqtoff-blanco.svg" alt="Lusqtoff" width="232" height="39" loading="lazy"></a>
+        <a href="precios.html#total"><img src="assets/img/marcas/total-blanco.png" alt="TOTAL" width="293" height="59" loading="lazy"></a>
+        <a href="precios.html#mozart"><img src="assets/img/marcas/mozart-blanco.png" alt="Mozart" width="410" height="120" loading="lazy"></a>
+        <a href="precios.html#fv"><img src="assets/img/marcas/fv-blanco.png" alt="FV" width="120" height="119" loading="lazy"></a>
+        <a href="precios.html#polacrin"><img src="assets/img/marcas/polacrin-blanco.png" alt="Polacrin" width="315" height="76" loading="lazy"></a>
+        <a href="precios.html#talento"><img src="assets/img/marcas/talento-blanco.png" alt="Talento" width="298" height="77" loading="lazy"></a>
+        <a href="precios.html#megaflex"><span>Megaflex</span></a>
+        <a href="precios.html#tinacos"><span>Tinacos</span></a>
+        <a href="precios.html#peirano"><img src="assets/img/marcas/peirano-blanco.png" alt="Peirano" width="766" height="177" loading="lazy"></a>
+        <a href="precios.html#roca"><img src="assets/img/marcas/roca-blanco.svg" alt="Roca" width="113" height="50" loading="lazy"></a>
+        <a href="precios.html#oblak"><img src="assets/img/marcas/oblak-blanco.png" alt="Oblak" width="198" height="59" loading="lazy"></a>
+        <a href="precios.html#cielofacil"><img src="assets/img/marcas/cielofacil.png" alt="Cielofácil" width="392" height="120" loading="lazy"></a>
+        <a href="precios.html#mym"><img src="assets/img/marcas/mym-blanco.svg" alt="M&amp;M" width="114" height="158" loading="lazy"></a>
+      </nav>
+  </div></div>
 
   <!-- RUBROS con foto: cada uno abre su lista de precios -->
   <section class="ini ini--blanco" id="catalogo" aria-labelledby="titulo-catalogo">
@@ -207,22 +216,7 @@
         <li><a class="rub" href="precios.html#gas"><img src="assets/img/luz/1449206.webp" alt="" width="240" height="240" loading="lazy"><span>Gas</span></a></li>
         <li><a class="rub rub--opor" href="precios.html#oportunidades"><strong class="d">25%</strong><span>Oportunidades</span></a></li>
       </ul>
-      <nav class="marcas-fila" aria-label="Precios por marca">
-        <a href="precios.html#jadever"><img src="assets/img/marcas/jadever-blanco.svg" alt="Jadever" width="138" height="28" loading="lazy"></a>
-        <a href="precios.html#lusqtoff"><img src="assets/img/marcas/lusqtoff-blanco.svg" alt="Lusqtoff" width="232" height="39" loading="lazy"></a>
-        <a href="precios.html#total"><img src="assets/img/marcas/total-blanco.png" alt="TOTAL" width="293" height="59" loading="lazy"></a>
-        <a href="precios.html#mozart"><img src="assets/img/marcas/mozart-blanco.png" alt="Mozart" width="410" height="120" loading="lazy"></a>
-        <a href="precios.html#fv"><img src="assets/img/marcas/fv-blanco.png" alt="FV" width="120" height="119" loading="lazy"></a>
-        <a href="precios.html#polacrin"><img src="assets/img/marcas/polacrin-blanco.png" alt="Polacrin" width="315" height="76" loading="lazy"></a>
-        <a href="precios.html#talento"><img src="assets/img/marcas/talento-blanco.png" alt="Talento" width="298" height="77" loading="lazy"></a>
-        <a href="precios.html#megaflex"><span>Megaflex</span></a>
-        <a href="precios.html#tinacos"><span>Tinacos</span></a>
-        <a href="precios.html#peirano"><img src="assets/img/marcas/peirano-blanco.png" alt="Peirano" width="766" height="177" loading="lazy"></a>
-        <a href="precios.html#roca"><img src="assets/img/marcas/roca-blanco.svg" alt="Roca" width="113" height="50" loading="lazy"></a>
-        <a href="precios.html#oblak"><img src="assets/img/marcas/oblak-blanco.png" alt="Oblak" width="198" height="59" loading="lazy"></a>
-        <a href="precios.html#cielofacil"><img src="assets/img/marcas/cielofacil.png" alt="Cielofácil" width="392" height="120" loading="lazy"></a>
-        <a href="precios.html#mym"><img src="assets/img/marcas/mym-blanco.svg" alt="M&amp;M" width="114" height="158" loading="lazy"></a>
-      </nav>
+      <p class="tambien"><strong>También manejamos</strong> <a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20pisos%20y%20revestimientos">Pisos, cerámicos y porcellanatos</a><a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20maderas">Maderas</a><a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20%C3%A1ridos">Áridos</a><a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20cocinas%20y%20mesadas">Cocinas y mesadas</a><a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20calefacci%C3%B3n">Calefacción</a><a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20ventanas%20y%20portones">Ventanas y portones</a><a href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20piletas%20y%20hogar">Piletas y hogar</a></p>
       <details class="mas-rubros" id="rubros">
         <summary>Los 27 rubros que manejamos, uno por uno</summary>
         <ol class="todos">
@@ -237,21 +231,21 @@
         <li><a class="todo" href="pinturas.html"><span class="todo__n">09</span><span class="d todo__nombre">Pinturería</span><span class="todo__items">Látex, sintéticos, barnices, impregnantes, frentes, revestimientos, enduidos, aerosoles y pinceles.</span></a></li>
         <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20pisos%20y%20revestimientos"><span class="todo__n">10</span><span class="d todo__nombre">Pisos y revestimientos</span><span class="todo__items">Cerámicos, porcelanatos, azulejos, pastinas, baldosas atérmicas, piedras y pisos flotantes.</span></a></li>
         <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">11</span><span class="d todo__nombre">Sanitarios</span><span class="todo__items">Inodoros, bidets y lavatorios Roca y Ferrum, depósitos, asientos y bachas de acero inoxidable.</span></a></li>
-        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">12</span><span class="d todo__nombre">Agua y desagües</span><span class="todo__items">Caños de PVC y termofusión, tanques, cisternas, bombas, biodigestores, flotantes y llaves de paso.</span></a></li>
+        <li><a class="todo" href="precios.html#plomeria"><span class="todo__n">12</span><span class="d todo__nombre">Agua y desagües</span><span class="todo__items">Caños de PVC y termofusión, tanques, cisternas, bombas, biodigestores, flotantes y llaves de paso.</span></a></li>
         <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">13</span><span class="d todo__nombre">Griferías</span><span class="todo__items">FV, Peirano, Roca, Mozart y Latyn. Cocina, baño, duchas y accesorios.</span></a></li>
-        <li><a class="todo" href="sanitarios-y-griferias.html"><span class="todo__n">14</span><span class="d todo__nombre">Agua caliente</span><span class="todo__items">Calefones, termotanques eléctricos y duchas eléctricas.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20gas"><span class="todo__n">15</span><span class="d todo__nombre">Gas</span><span class="todo__items">Flexibles y conexiones, llaves de paso, gabinetes, termofusión para gas y ductos de ventilación.</span></a></li>
+        <li><a class="todo" href="precios.html?fam=Termotanques%2C%20calefones%20y%20duchas#sanitarios"><span class="todo__n">14</span><span class="d todo__nombre">Agua caliente</span><span class="todo__items">Calefones, termotanques eléctricos y duchas eléctricas.</span></a></li>
+        <li><a class="todo" href="precios.html#gas"><span class="todo__n">15</span><span class="d todo__nombre">Gas</span><span class="todo__items">Flexibles y conexiones, llaves de paso, gabinetes, termofusión para gas y ductos de ventilación.</span></a></li>
         <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20calefacci%C3%B3n"><span class="todo__n">16</span><span class="d todo__nombre">Calefacción</span><span class="todo__items">Estufas, caloventores, pantallas a gas, calefactores externos y salamandras.</span></a></li>
         <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20cocinas%20y%20mesadas"><span class="todo__n">17</span><span class="d todo__nombre">Cocinas y mesadas</span><span class="todo__items">Cocinas a gas natural y envasado, anafes y mesadas de acero inoxidable.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20electricidad"><span class="todo__n">18</span><span class="d todo__nombre">Electricidad</span><span class="todo__items">Cables, térmicas y disyuntores, cajas, corrugados, módulos, iluminación y lámparas LED.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20aberturas"><span class="todo__n">19</span><span class="d todo__nombre">Aberturas</span><span class="todo__items">Puertas placa, de chapa, de madera y plegadizas, ventanas de aluminio, chapa y madera, y portones.</span></a></li>
+        <li><a class="todo" href="precios.html#electricidad"><span class="todo__n">18</span><span class="d todo__nombre">Electricidad</span><span class="todo__items">Cables, térmicas y disyuntores, cajas, corrugados, módulos, iluminación y lámparas LED.</span></a></li>
+        <li><a class="todo" href="precios.html#aberturas"><span class="todo__n">19</span><span class="d todo__nombre">Aberturas</span><span class="todo__items">Puertas placa, de chapa, de madera y plegadizas, ventanas de aluminio, chapa y madera, y portones.</span></a></li>
         <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20maderas"><span class="todo__n">20</span><span class="d todo__nombre">Maderas</span><span class="todo__items">Machimbre, tablas y tablones, tirantes, listones, puntales y escaleras.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20el%C3%A9ctricas"><span class="todo__n">21</span><span class="d todo__nombre">Herramientas eléctricas</span><span class="todo__items">Taladros, amoladoras, sierras, soldadoras, hidrolavadoras, hormigoneras y generadores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20inal%C3%A1mbricas"><span class="todo__n">22</span><span class="d todo__nombre">Herramientas inalámbricas</span><span class="todo__items">Taladros, atornilladores, amoladoras, sierras, baterías y cargadores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20herramientas%20manuales"><span class="todo__n">23</span><span class="d todo__nombre">Herramientas manuales</span><span class="todo__items">Llaves, cucharas, fratachos, niveles, escuadras, carretillas, mechas y discos.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20ferreter%C3%ADa"><span class="todo__n">24</span><span class="d todo__nombre">Ferretería</span><span class="todo__items">Tornillos, bulones, tarugos, herrajes, adhesivos, mangueras, sogas y rodillos.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20seguridad"><span class="todo__n">25</span><span class="d todo__nombre">Seguridad</span><span class="todo__items">Guantes, anteojos, cascos, máscaras de soldar, fajas y protectores.</span></a></li>
-        <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20jard%C3%ADn"><span class="todo__n">26</span><span class="d todo__nombre">Jardín</span><span class="todo__items">Bordeadoras, motosierras, cortadoras de césped, aspersores, pulverizadores y regadores.</span></a></li>
+        <li><a class="todo" href="precios.html#herramientas-electricas"><span class="todo__n">21</span><span class="d todo__nombre">Herramientas eléctricas</span><span class="todo__items">Taladros, amoladoras, sierras, soldadoras, hidrolavadoras, hormigoneras y generadores.</span></a></li>
+        <li><a class="todo" href="precios.html?fam=Taladros%20y%20atornilladores#herramientas-electricas"><span class="todo__n">22</span><span class="d todo__nombre">Herramientas inalámbricas</span><span class="todo__items">Taladros, atornilladores, amoladoras, sierras, baterías y cargadores.</span></a></li>
+        <li><a class="todo" href="precios.html#herramientas-manuales"><span class="todo__n">23</span><span class="d todo__nombre">Herramientas manuales</span><span class="todo__items">Llaves, cucharas, fratachos, niveles, escuadras, carretillas, mechas y discos.</span></a></li>
+        <li><a class="todo" href="precios.html#ferreteria"><span class="todo__n">24</span><span class="d todo__nombre">Ferretería</span><span class="todo__items">Tornillos, bulones, tarugos, herrajes, adhesivos, mangueras, sogas y rodillos.</span></a></li>
+        <li><a class="todo" href="precios.html?fam=Protecci%C3%B3n#herramientas-electricas"><span class="todo__n">25</span><span class="d todo__nombre">Seguridad</span><span class="todo__items">Guantes, anteojos, cascos, máscaras de soldar, fajas y protectores.</span></a></li>
+        <li><a class="todo" href="precios.html#jardin"><span class="todo__n">26</span><span class="d todo__nombre">Jardín</span><span class="todo__items">Bordeadoras, motosierras, cortadoras de césped, aspersores, pulverizadores y regadores.</span></a></li>
         <li><a class="todo" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20cotizar%20piletas%20y%20hogar"><span class="todo__n">27</span><span class="d todo__nombre">Piletas y hogar</span><span class="todo__items">Accesorios de limpieza de pileta, camping, linternas y escaleras.</span></a></li>
       </ol>
       </details>
@@ -259,14 +253,14 @@
   </section>
 
   <!-- NAVIDAD A LO GRANDE (14 al 26/12/2026), en una franja. Los 16 rubros y sus % están en navidad.html. En diciembre se dice "menos". -->
-  <section class="nav-franja" id="navidad" data-desde="2026-12-09" data-hasta="2026-12-26" aria-labelledby="titulo-navidad">
-    <div class="contenedor nav-franja__grilla">
-      <picture><source media="(max-width:620px)" srcset="assets/img/navidad/regalos-jadever-v.webp" width="900" height="1125"><img class="nav-franja__img" src="assets/img/navidad/regalos-jadever.webp" alt="" width="1600" height="1067" loading="lazy"></picture>
-      <div class="nav-franja__texto">
-        <p class="nh2__cartel">Navidad a lo grande · hasta el sábado 26</p>
-        <h2 class="nh2__titulo" id="titulo-navidad">Hasta 23% menos en 16 rubros</h2>
-        <p class="nav-franja__estado"><strong data-nav-faltan></strong></p>
-        <p>De contado o transferencia, sobre el precio de lista.</p>
+  <section class="navi" id="navidad" data-desde="2026-12-09" data-hasta="2026-12-26" aria-labelledby="titulo-navidad">
+    <div class="contenedor navi__grilla">
+      <img class="navi__foto" src="assets/img/navidad/gondola-navidad.webp" alt="La góndola de herramientas del salón decorada para Navidad" width="1600" height="1067" loading="lazy">
+      <div class="navi__texto">
+        <p class="nav-marca" role="img" aria-label="Navidad a lo grande"><svg class="arbol" viewBox="0 0 120 130" aria-hidden="true" focusable="false"><path class="arbol__estrella" d="M60.0 0.0 L63.3 8.5 L72.4 9.0 L65.3 14.7 L67.6 23.5 L60.0 18.6 L52.4 23.5 L54.7 14.7 L47.6 9.0 L56.7 8.5Z"/><path class="arbol__techo" d="M35.0 52.8L60 26L85.0 52.8L73.0 52.8L60 38.9L47.0 52.8Z"/><path class="arbol__techo" d="M23.0 85.7L60 46L97.0 85.7L85.0 85.7L60 58.9L35.0 85.7Z"/><path class="arbol__techo" d="M9.0 122.7L60 68L111.0 122.7L99.0 122.7L60 80.9L21.0 122.7Z"/><circle class="arbol__bola1" cx="38.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="82.0" cy="57.3" r="4.5"/><circle class="arbol__bola2" cx="26.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="94.0" cy="90.2" r="4.5"/><circle class="arbol__bola1" cx="12.0" cy="127.2" r="4.5"/><circle class="arbol__bola2" cx="108.0" cy="127.2" r="4.5"/></svg><span class="nav-marca__a" aria-hidden="true">Navidad a lo</span><span class="nav-marca__g" aria-hidden="true">grande</span></p>
+        <h2 class="d navi__titulo" id="titulo-navidad">Hasta 23% menos en 16 rubros</h2>
+        <p>De contado o transferencia, sobre el precio de lista. Hasta el sábado 26 de diciembre.</p>
+        <p class="navi__estado" data-nav-faltan></p>
         <a class="btn btn--amarillo btn--chico" href="navidad.html">Ver los precios de Navidad</a>
       </div>
     </div>
@@ -310,7 +304,7 @@
   </section>
 
   <!-- CÓMO COMPRAR: los 3 pasos y las razones, juntos -->
-  <section class="ini ini--rojo" id="como-pedir" aria-labelledby="titulo-pedir">
+  <section class="ini ini--carbon fondo-carbon" id="como-pedir" aria-labelledby="titulo-pedir">
     <div class="contenedor comprar">
       <div class="comprar__texto">
         <h2 class="d ini__titulo" id="titulo-pedir">Comprar es fácil</h2>
@@ -328,6 +322,20 @@
           <li><strong>Te guardamos el material:</strong> comprás todo junto y lo retirás a medida que avanza la obra.</li>
           <li><strong>Un vendedor tuyo:</strong> los cambios los resolvés con él.</li>
         </ul>
+      </div>
+    </div>
+    <!-- Costo del envío por barrio: mismas zonas que el carrito (fletes-zonas.js) -->
+    <div class="contenedor">
+      <div class="zona" id="envio" data-zona>
+        <div>
+          <h3 class="d zona__titulo">¿Cuánto sale el envío a tu barrio?</h3>
+          <form class="zona__campo" data-zona-form>
+            <label class="visually-hidden" for="zona-barrio">Tu barrio, loteo o localidad</label>
+            <input id="zona-barrio" type="text" list="carrito-barrios" autocomplete="off" placeholder="Ej.: Santa Ana, Limache, Cerrillos">
+            <button class="btn btn--amarillo btn--chico btn--sin-flecha" type="submit">Ver</button>
+          </form>
+        </div>
+        <p class="zona__res" data-zona-res aria-live="polite">Escribí tu barrio y te decimos el costo y desde qué compra va bonificado. Clientes Club y Profesionales: prioridad de 24 a 48 h.</p>
       </div>
     </div>
   </section>
@@ -431,6 +439,7 @@
         <a href="precios.html">Lista de precios</a>
         <a href="#tarjetas">Promos con tarjeta</a>
         <a href="calculadora.html">Calculadora de materiales</a>
+        <a href="lista.html">Pasanos tu lista de materiales</a>
         <a href="club.html">Club Don Coco</a>
         <a href="mi-cuenta.html">Mi cuenta</a>
       </div>
@@ -460,18 +469,20 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224i" defer></script>
-<script src="assets/js/navidad.js?v=20261224i" defer></script>
-<script src="assets/js/promos-bancarias.js?v=20261224i" defer></script>
+<script src="assets/js/vigencia.js?v=20261224j" defer></script>
+<script src="assets/js/capas.js?v=20261224j" defer></script>
+<script src="assets/js/navidad.js?v=20261224j" defer></script>
+<script src="assets/js/promos-bancarias.js?v=20261224j" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122415" defer></script>
 <script src="assets/js/mostrador-productos.js?v=2026122415" defer></script>
-<script src="assets/js/catalogo.js?v=20261224i" defer></script>
-<script src="assets/js/calculadora-chapas.js?v=20261224i" defer></script>
-<script src="assets/js/calculadora.js?v=20261224i" defer></script>
-<script src="assets/js/elegidos.js?v=20261224i" defer></script>
-<script src="assets/js/fletes-zonas.js?v=20261224i" defer></script>
-<script src="assets/js/carrito.js?v=20261224i" defer></script>
-<script src="assets/js/v3.js?v=20261224i" defer></script>
-<script src="assets/js/buscador.js?v=20261224i" defer></script>
+<script src="assets/js/catalogo.js?v=20261224j" defer></script>
+<script src="assets/js/calculadora-chapas.js?v=20261224j" defer></script>
+<script src="assets/js/calculadora.js?v=20261224j" defer></script>
+<script src="assets/js/elegidos.js?v=20261224j" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224j" defer></script>
+<script src="assets/js/carrito.js?v=20261224j" defer></script>
+<script src="assets/js/tarjeta.js?v=20261224j" defer></script>
+<script src="assets/js/v3.js?v=20261224j" defer></script>
+<script src="assets/js/buscador.js?v=20261224j" defer></script>
 </body>
 </html>

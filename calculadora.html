@@ -18,12 +18,13 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224i">
-  <link rel="stylesheet" href="assets/css/calculadora.css?v=20261224i">
-    <script src="assets/js/medicion.js?v=20261224i" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261224j">
+  <link rel="stylesheet" href="assets/css/calculadora.css?v=20261224j">
+    <script src="assets/js/medicion.js?v=20261224j" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -40,7 +41,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="index.html" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224i">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122415 assets/js/mostrador-productos.js?v=2026122415 assets/js/completo-productos.js?v=2026122416 assets/js/catalogo.js?v=20261224j">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -54,7 +55,8 @@
       <a href="index.html#pedido">Tu pedido</a>
       <a href="club.html">Club</a>
       <a href="mi-cuenta.html">Mi cuenta</a>
-      <a class="btn btn--amarillo btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
+      <a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>
+      <a class="btn btn--negro btn--chico btn--sin-flecha" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20hacer%20un%20pedido">Pedir por WhatsApp</a>
     </nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
   </div>
@@ -98,10 +100,11 @@
         <span class="lab">Productos</span>
         <a href="index.html#catalogo">Catálogo por rubro</a>
         <a href="jadever.html">Herramientas Jadever</a>
-        <a href="black-coco.html" data-hasta="2026-11-28">Black Coco: precios por marca</a>
         <a href="navidad.html" data-desde="2026-12-09" data-hasta="2026-12-26">Navidad a lo grande: precios</a>
-        <a href="precios.html">Precios por marca</a>
-        <a href="calculadora.html" aria-current="page">Calculadora de materiales</a>
+        <a href="precios.html">Lista de precios</a>
+        <a href="index.html#tarjetas">Promos con tarjeta</a>
+        <a href="calculadora.html">Calculadora de materiales</a>
+        <a href="lista.html">Pasanos tu lista de materiales</a>
         <a href="club.html">Club Don Coco</a>
         <a href="mi-cuenta.html">Mi cuenta</a>
       </div>
@@ -116,6 +119,7 @@
       </div>
       <div class="footer__col">
         <span class="lab">Contacto</span>
+        <a href="index.html#contacto">Dirección y horarios</a>
         <a href="index.html#pedido">Consultá tu pedido o acopio</a>
         <a href="https://wa.me/5493874742440" data-wa-fijo>WhatsApp Luisa</a>
         <a href="https://wa.me/5493874452416" data-wa-fijo>WhatsApp Dante</a>
@@ -130,16 +134,17 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261224i" defer></script>
-<script src="assets/js/navidad.js?v=20261224i" defer></script>
-<script src="assets/js/v3.js?v=20261224i" defer></script>
+<script src="assets/js/vigencia.js?v=20261224j" defer></script>
+<script src="assets/js/capas.js?v=20261224j" defer></script>
+<script src="assets/js/navidad.js?v=20261224j" defer></script>
+<script src="assets/js/v3.js?v=20261224j" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122415" defer></script>
 <script src="assets/js/mostrador-productos.js?v=2026122415" defer></script>
-<script src="assets/js/catalogo.js?v=20261224i" defer></script>
-<script src="assets/js/fletes-zonas.js?v=20261224i" defer></script>
-<script src="assets/js/carrito.js?v=20261224i" defer></script>
-<script src="assets/js/calculadora-chapas.js?v=20261224i" defer></script>
-<script src="assets/js/calculadora.js?v=20261224i" defer></script>
-<script src="assets/js/buscador.js?v=20261224i" defer></script>
+<script src="assets/js/catalogo.js?v=20261224j" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261224j" defer></script>
+<script src="assets/js/carrito.js?v=20261224j" defer></script>
+<script src="assets/js/calculadora-chapas.js?v=20261224j" defer></script>
+<script src="assets/js/calculadora.js?v=20261224j" defer></script>
+<script src="assets/js/buscador.js?v=20261224j" defer></script>
 </body>
 </html>

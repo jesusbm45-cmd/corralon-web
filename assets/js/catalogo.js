@@ -13,8 +13,8 @@
 
   var SUBS = {
     pint: [
-      ['latex-color', 'Látex de color', /latex premium .*(amarillo|azul|beige|bermellon|borgona|celeste|gris|marron|naranja|negro|ocre|rojo|rosa|verde|violeta)/],
-      ['latex', 'Látex blanco', /latex/],
+      ['latex-color', 'Látex para paredes', /latex premium .*(amarillo|azul|beige|bermellon|borgona|celeste|gris|marron|naranja|negro|ocre|rojo|rosa|verde|violeta)/],
+      ['latex', 'Látex para paredes', /latex/],
       ['esmalte', 'Esmaltes sintéticos', /esmalte|sintetico/],
       ['revest', 'Revestimientos plásticos', /revestimiento|casadeco/],
       ['prep', 'Enduidos y fijadores', /enduido|fijador|sellador/],
@@ -22,7 +22,7 @@
     ],
     imp: [
       ['memb-liq', 'Membranas líquidas', /membrana liquida|tapagoteras/],
-      ['memb-asf', 'Membranas asfálticas', /membrana asfaltica/],
+      ['memb-asf', 'Membranas en rollo', /membrana asfaltica|rollo.*membrana|membrana.*rollo/],
       ['asf', 'Emulsión y pintura asfáltica', /emulsion|pintura asfaltica/]
     ],
     elec: [
@@ -30,8 +30,10 @@
       ['amoladora', 'Amoladoras', /amoladora|sensitiva/],
       ['sierra', 'Sierras y caladoras', /sierra|caladora|router/],
       ['lijadora', 'Lijadoras y pulidoras', /lijadora|pulidora|lustra|cepillo/],
-      ['pintar', 'Pistolas de pintar y de calor', /pistola|encoladora/],
+      ['pintar', 'Pistolas de pintar', /pistola de pintar|pistola para pintar|pistola.*(tolva|revo)/],
+      ['calor', 'Pistolas de calor y encoladoras', /pistola|encoladora/],
       ['termo', 'Termofusoras', /termofusora/],
+      ['hormigonera', 'Hormigoneras', /hormigonera/],
       ['taller', 'Aspiradoras, compresores y más', /aspiradora|compresor|mezclador|minitorno/]
     ],
     inal: [
@@ -45,16 +47,16 @@
     bat: [['bateria', 'Baterías y cargadores', /./]],
     man: [
       ['llaves', 'Llaves y pinzas', /llave|pinza|alicate|tenaza/],
-      ['destorn', 'Destornilladores y puntas', /destornillador|punta|lima/],
-      ['medicion', 'Medición y nivel', /nivel|medidor|calibre|escuadra/],
-      ['corte-man', 'Serruchos, sierras y corte', /serrucho|sierra|cortaperno|cortavidrio|corta cano|tijera|machete|cortafierro|ingletes/],
-      ['golpe', 'Mazas', /maza/],
-      ['albanil', 'Albañilería y placas de yeso', /llana|espatula|ceramicos/],
-      ['fijacion', 'Siliconas, remaches y grapas', /silicona|remachadora|engrapadora/],
+      ['destorn', 'Destornilladores y puntas', /destornillador|punta|lima|boquilla/],
+      ['medicion', 'Medición y nivel', /nivel|medidor|calibre|escuadra|cinta metrica|plomada|chocla|lapiz/],
+      ['corte-man', 'Serruchos, sierras y corte', /serrucho|sierra|cortaperno|cortavidrio|corta cano|tijera|machete|cortafierro|ingletes|cutter/],
+      ['golpe', 'Martillos, mazas y hachas', /maza|martillo|hacha/],
+      ['albanil', 'Albañilería y placas de yeso', /llana|espatula|ceramicos|fratach|fieltro|balde|cuchara|cruceta|plato para masilla|carretilla|pala/],
+      ['fijacion', 'Pistolas, remaches y grapas', /silicona|remachadora|engrapadora|pistola/],
       ['morsa', 'Morsas y prensas', /morsa|prensa|mandril/]
     ],
     jar: [
-      ['jar-corte', 'Corte: bordeadoras, motosierras y tijeras', /bordeadora|motosierra|cortadora|tijera|sierra|arco/],
+      ['jar-corte', 'Bordeadoras, motosierras y tijeras', /bordeadora|desmalezadora|motosierra|cortadora|tijera|sierra|arco/],
       ['jar-mano', 'Palas, rastrillos y azadas', /pala|rastrillo|azada/],
       ['riego', 'Riego y pulverizado', /regadora|pulverizador/],
       ['soplador', 'Sopladores', /soplador/]
@@ -64,13 +66,13 @@
       ['hidro', 'Hidrolavadoras y accesorios', /hidrolavadora|lanza|manguera/]
     ],
     sold: [
-      ['soldadora', 'Soldadoras', /soldad|combo/],
+      ['soldadora', 'Soldadoras y accesorios', /soldad|combo|escuadra/],
       ['proteccion', 'Protección', /capa|protector/]
     ],
     cons: [
       ['disco', 'Discos', /disco/],
-      ['cepillo', 'Cepillos copa', /cepillo/],
-      ['consum', 'Siliconas y accesorios', /./]
+      ['cepillo', 'Cepillos de alambre', /cepillo/],
+      ['consum', 'Puntas, cinceles y accesorios', /./]
     ],
     coc: [
       ['coc-pared', 'De pared', /pared/],
@@ -81,9 +83,10 @@
       ['lavatorio', 'Lavatorio', /./]
     ],
     duc: [
-      ['duc-grif', 'Griferías de ducha', /grif|transferencia|set/],
-      ['flor', 'Flores y lluvias', /flor|ducha con brazo/],
-      ['brazo', 'Brazos para lluvia', /brazo/]
+      ['brazo', 'Brazos para lluvia', /^brazo/],
+      ['duc-grif', 'Griferías de ducha', /grif|transferencia|\bset\b/],
+      ['duchador', 'Duchadores', /duchador|movil|manguera/],
+      ['flor', 'Flores y lluvias', /flor|ducha/]
     ],
     acb: [
       ['rejilla', 'Rejillas de piso', /reja/],
@@ -92,8 +95,8 @@
     san: [
       ['asiento', 'Asientos para inodoro', /asiento/],
       ['lav-loza', 'Lavatorios y columnas', /lavatorio|columna/],
-      ['inodoro', 'Inodoros, bidets y depósitos', /inodoro|bidet|deposito/],
-      ['valvula', 'Válvulas', /valvula/]
+      ['valvula', 'Mingitorios y válvulas', /valvula|mingitorio/],
+      ['inodoro', 'Inodoros, bidets y depósitos', /inodoro|bidet|deposito/]
     ],
     tan: [
       ['tanque', 'Tanques de agua', /tanque/],
@@ -102,12 +105,13 @@
     agro: [['tanque-agro', 'Tanques agroindustriales', /./]],
     sept: [['septica', 'Cámaras sépticas', /./]],
     abe: [
-      ['puerta-tek', 'Puertas Tekstura', /tekstura/],
-      ['puerta', 'Puertas Practika', /./]
+      ['puerta-tek', 'Puertas placa Tekstura', /tekstura/],
+      ['puerta-pino', 'Puertas placa de pino', /pino/],
+      ['puerta', 'Puertas placa Practika', /./]
     ],
     cielo: [
-      ['cielo-placa', 'Placas EcoPVC', /placa/],
-      ['cielo-perfil', 'Perfiles EcoPVC', /./]
+      ['cielo-placa', 'Cielorraso de PVC: placas', /placa/],
+      ['cielo-perfil', 'Cielorraso de PVC: perfiles', /./]
     ],
     bio: [['biodigestor', 'Biodigestores', /./]],
     fus: [
@@ -117,13 +121,13 @@
     ],
     des: [
       ['des-reja', 'Rejillas y tapas', /reja|tapa/],
-      ['des-acc', 'Caños y accesorios de desagüe', /./]
+      ['des-acc', 'Desagüe Duratop', /./]
     ],
     bloq: [
       ['bloque', 'Bloques de hormigón', /bloque/],
       ['adoquin', 'Adoquines y baldosas', /./]
     ],
-    rep: [['rep-dep', 'Repuestos de depósito y flotantes', /./]],
+    rep: [['rep-dep', 'Flotantes y repuestos', /./]],
     can: [['canilla', 'Canillas', /./]],
     pluv: [['canaleta', 'Canaletas', /./]],
     term: [['term', 'Termotanques, calefones y duchas', /./]],
@@ -158,6 +162,7 @@
     'sierra': ['medicion', 'morsa', 'corte-man', 'caja'],
     'lijadora': ['esmalte', 'latex', 'masilla', 'taller'],
     'pintar': ['esmalte', 'latex-color', 'latex', 'escalera'],
+    'calor': ['consum', 'fijacion', 'esmalte', 'medicion'],
     'termo': ['corte-man', 'tanque', 'llaves', 'bomba'],
     'taller': ['caja', 'consum', 'llaves'],
     'jar-inal': ['bateria', 'jar-mano', 'riego'],
@@ -188,6 +193,8 @@
     'duc-grif': ['flor', 'brazo', 'lavatorio', 'rejilla'],
     'flor': ['brazo', 'duc-grif', 'rejilla'],
     'brazo': ['flor', 'duc-grif'],
+    'duchador': ['duc-grif', 'flor', 'rejilla'],
+    'hormigonera': ['albanil', 'golpe', 'medicion'],
     'rejilla': ['duc-grif', 'acc-bano', 'inodoro'],
     'acc-bano': ['lavatorio', 'duc-grif', 'rejilla'],
     'inodoro': ['valvula', 'bidet', 'lavatorio', 'acc-bano'],
@@ -222,8 +229,11 @@
   var MEDIDA = /\s*(\d+([,.]\d+)?(\s*\d\/\d)?|\d\/\d)\s*(l|lts|litros|kg|kgs|ml|cm|mm|m)?\.?$/i;
 
   function subDe(p) {
-    if (p.sub) return { id: p.grupo + '-' + normal(p.sub).replace(/[^a-z0-9]+/g, '-'), nombre: p.sub };   // mostrador-productos.js
     var reglas = SUBS[p.grupo] || [];
+    if (p.sub) {   // familia puesta en el artículo (mostrador y completo): si es una de las de arriba, es la misma
+      var igual = reglas.filter(function (r) { return r[1] === p.sub; })[0];
+      return { id: igual ? igual[0] : p.grupo + '-' + normal(p.sub).replace(/[^a-z0-9]+/g, '-'), nombre: p.sub };
+    }
     var t = normal(p.nombre + ' ' + (p.detalle || ''));
     for (var i = 0; i < reglas.length; i++) if (reglas[i][2].test(t)) return { id: reglas[i][0], nombre: reglas[i][1] };
     return { id: p.grupo + '-otros', nombre: 'Otros' };
@@ -234,8 +244,10 @@
   /* Colores (19/12, Jesús: «como en ML, un solo artículo con el muestrario de colores»).
      Solo en pinturas y membranas. El color sale del nombre (o del detalle «Color · 25 kg» de Casadeco).
      El tono de cada muestra es orientativo: lo que vale es el nombre del color. */
-  var GRUPOS_COLOR = { pint: 1, imp: 1 };
+  // Puertas y cielorrasos (24/12, Jesús: «cada artículo se debe lucir»): el color también se elige, pero cada uno tiene su tarjeta.
+  var GRUPOS_COLOR = { pint: 1, imp: 1, abe: 1, cielo: 1 }, COLOR_APARTE = { abe: 1, cielo: 1 };
   var COLORES = [
+    ['roble natural', '#C9A26A'], ['roble gris', '#B4B5B3'], ['wengue', '#3B2C25'], ['nevada', '#CDC8BF'], ['nogal', '#7B6552'], ['grafito', '#45474A'], ['cedro', '#9B5439'],
     ['savia de ancarado', '#A39E7A'], ['carton postal', '#C9B79C'], ['rosa rubor', '#D9A7A0'], ['piedra paris', '#CFC6B5'],
     ['marfil champagne', '#EFE3C8'], ['marron tinaja', '#8A4B2A'], ['verde ingles', '#1F4D2E'], ['verde manzana', '#8DC63F'],
     ['verde foresta', '#2E5E3A'], ['azul traful', '#2C6E9B'], ['azul marino', '#1B2A4A'], ['gris espacial', '#5F6B75'],
@@ -249,11 +261,14 @@
   // Devuelve { id, nombre, hex, enDetalle, resto } o null
   function colorDe(p) {
     if (!GRUPOS_COLOR[p.grupo]) return null;
+    if (p.color) { var pc = normal(p.color), hc = COLORES.filter(function (x) { return x[0] === pc; })[0]; return { id: pc, nombre: p.color, hex: hc ? hc[1] : '#ccc', aparte: true }; }   // el color no está en el nombre de PalJet
     var det = p.detalle || '';
     var partes = det.split(' · ');
     if (partes.length > 1) {
       var dn = normal(partes[0]);
       for (var i = 0; i < COLORES.length; i++) if (dn === COLORES[i][0]) return { id: COLORES[i][0], nombre: partes[0], hex: COLORES[i][1], enDetalle: true, resto: partes.slice(1).join(' · ') };
+    } else if (det && COLOR_APARTE[p.grupo]) {   // perfiles de cielorraso: el detalle es solo el color
+      for (var h = 0; h < COLORES.length; h++) if (normal(det) === COLORES[h][0]) return { id: COLORES[h][0], nombre: capital(det), hex: COLORES[h][1], enDetalle: true, resto: '' };
     }
     var n = ' ' + normal(p.nombre) + ' ';
     for (var j = 0; j < COLORES.length; j++) {
@@ -261,7 +276,8 @@
       if (k >= 0) {
         // mismo largo en el original (normal() solo cambia acentos y mayúsculas)
         var orig = p.nombre.substr(k, COLORES[j][0].length);
-        return { id: COLORES[j][0], nombre: capital(orig), hex: COLORES[j][1], enDetalle: false, pos: k, largo: COLORES[j][0].length };
+        var fem = COLORES[j][0] === 'blanca';   // «membrana blanca» y «látex blanco» son el mismo color en el filtro
+        return { id: fem ? 'blanco' : COLORES[j][0], nombre: fem ? 'Blanco' : capital(orig), hex: COLORES[j][1], enDetalle: false, pos: k, largo: COLORES[j][0].length };
       }
     }
     return null;
@@ -269,7 +285,7 @@
   // Nombre sin el color (para la fila que junta todos los colores)
   function sinColor(p, c) {
     c = c || colorDe(p);
-    if (!c || c.enDetalle) return p.nombre;
+    if (!c || c.enDetalle || c.aparte) return p.nombre;
     return (p.nombre.substr(0, c.pos) + p.nombre.substr(c.pos + c.largo)).replace(/\s+/g, ' ').trim();
   }
 
@@ -311,5 +327,92 @@
     return w.length > 4 && /s$/.test(w) && t.indexOf(w.replace(/(?:es|s)$/, '')) !== -1;
   }
 
-  window.DONCOCO_CATALOGO = { RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
+  /* ---------- Precio que se muestra: ÚNICA regla (24/12). La usan las tarjetas, el detalle, el buscador, la lista escrita y el carrito ----------
+     conf    sin precio al día en PalJet: «Precio a confirmar»
+     opor    Oportunidad (lista × 0,75), mientras haya stock
+     nav     Precio de Navidad (lista × 0,77), del 14 al 26/12, según navidad.js
+     liq     liquidación: el contado de siempre, hasta agotar stock
+     contado contado o transferencia (lista × 0,8265)
+     El «23% menos» y el «25% menos» son sobre el precio de lista; «antes» es el contado de siempre. Por eso la lista va siempre a la vista. */
+  var CUOTAS = [[3, 0.9006], [6, 0.948]];   // Mercado Pago, sobre el precio de lista
+  function precioDe(p, m) {
+    var base_ = p.contado_normal || p.contado || 0, N = window.DONCOCO_NAVIDAD;
+    if (!base_) return { tipo: 'conf', n: 0, antes: 0, lista: 0, chip: '', rotulo: 'Precio a confirmar' };
+    if (p.oportunidad && p.stock !== 0) return { tipo: 'opor', n: p.oportunidad, antes: base_, lista: p.lista, chip: '25% menos', rotulo: 'Oportunidad · hasta agotar stock' };
+    var nav = N && N.activa() ? N.precio(p, m.id) : null;
+    if (nav != null) return { tipo: 'nav', n: nav, antes: base_, lista: p.lista, chip: '23% menos', rotulo: 'Precio de Navidad · hasta el 26/12' };
+    if (m.tipo === 'liq') return { tipo: 'liq', n: base_, antes: 0, lista: p.lista, chip: 'Liquidación', rotulo: 'Hasta agotar stock' };
+    return { tipo: 'contado', n: base_, antes: 0, lista: p.lista, chip: p.pedido ? 'A pedido' : '', rotulo: 'Contado o transferencia' };
+  }
+  function cuota(lista, i) { return Math.ceil(lista * CUOTAS[i][1] / CUOTAS[i][0]); }
+
+  // Logos de marca en blanco, para la placa negra de las tarjetas. Sin logo oficial, va el nombre.
+  var LOGOS = { jadever: 'jadever-blanco.svg', lusqtoff: 'lusqtoff-blanco.svg', 'lusqtoff-liq': 'lusqtoff-blanco.svg', mozart: 'mozart-blanco.png', total: 'total-blanco.png', 'mos-total': 'total-blanco.png', fv: 'fv-blanco.png', 'mos-fv': 'fv-blanco.png',
+    polacrin: 'polacrin-blanco.png', 'polacrin-liq': 'polacrin-blanco.png', talento: 'talento-blanco.png', peirano: 'peirano-blanco.png', roca: 'roca-blanco.svg', oblak: 'oblak-blanco.png', cielofacil: 'cielofacil.png', mym: 'mym-blanco.svg' };
+  function marcaVisible(m) { return /otras marcas/i.test(m.nombre) ? '' : m.nombre; }
+
+  /* ---------- Un artículo con sus variantes ----------
+     Junta lo que es el mismo artículo en distinto color, medida o apertura. Cada parte del detalle («0,70 m · apertura derecha»)
+     es un eje que se elige por separado. Devuelve [{ nombre, valores: [...], de: function (p) → valor }] solo con lo que cambia. */
+  var NOMBRE_EJE = [[/^apertura/i, 'Apertura'], [/^grano/i, 'Grano'], [/^N°/, 'Número'], [/^\d+([.,]\d+)?\s*(l|cc|ml|lts?)$/i, 'Presentación'], [/^\d+([.,]\d+)?\s*(kg|g|gr)$/i, 'Presentación'], [/^\d+([.,]\d+)?\s*W$/, 'Potencia'], [/^\d.*A$/, 'Corriente'], [/^(para tubo|\d(.*(mm|cm|m|"|\d))?$)/i, 'Medida'], [/^(blanc|negr|gris|roble|nogal|cromad|celeste|rojo|verde|marr|azul|amarill)/i, 'Color']];
+  function partes(p) {
+    var c = colorDe(p), d = c && c.enDetalle ? c.resto : (p.detalle || '');
+    return d ? d.split(' · ') : [];
+  }
+  function ejesDe(vars) {
+    if (vars.length < 2) return [];
+    var ps = vars.map(partes), n = ps[0].length, iguales = ps.every(function (x) { return x.length === n; }), ejes = [];
+    if (!iguales || !n) return [{ nombre: 'Presentación', valores: vars.map(function (p) { return p.detalle || p.codigo; }), de: function (p) { return p.detalle || p.codigo; } }];
+    for (var i = 0; i < n; i++) (function (k) {
+      var vals = []; ps.forEach(function (x) { if (vals.indexOf(x[k]) < 0) vals.push(x[k]); });
+      if (vals.length < 2) return;
+      var nom = NOMBRE_EJE.filter(function (r) { return r[0].test(vals[0]); })[0];
+      var rot = vars[0].grupo === 'abe' && k === 0 ? 'Ancho' : vars[0].grupo === 'chap' ? 'Largo' : vars[0].grupo === 'luz' && nom && nom[1] === 'Medida' && /^Cable/.test(vars[0].nombre) ? 'Sección' : nom ? nom[1] : 'Presentación';
+      if (rot === 'Medida' && ejes.some(function (e) { return e.nombre === 'Medida'; })) rot = 'Largo';   // «63 mm · 2 m»
+      ejes.push({ nombre: rot, valores: vals, de: function (p) { return partes(p)[k]; } });
+    })(i);
+    return ejes;
+  }
+
+  // La variante que se muestra primero: con stock, precio y foto. Si son muchas medidas (chapas, cables), la que más se pide.
+  function preferida(vars) {
+    var ok = vars.filter(function (p) { return p.stock !== 0 && (p.contado || p.contado_normal); }); if (!ok.length) return vars[0];
+    var cf = ok.filter(function (p) { return p.foto; }); if (cf.length) ok = cf;
+    if (ok[0].grupo === 'chap') return ok.filter(function (p) { return p.detalle === '1 m'; })[0] || ok[0];   // el precio del metro es el que se compara
+    return ok.length > 6 && !GRUPOS_COLOR[ok[0].grupo] ? ok.slice().sort(function (a, b) { return (b.v || 0) - (a.v || 0); })[0] : ok[0];
+  }
+  // Números de una medida, para ordenar: «1 1/2 × 3/4» → [1.5, 0.75]
+  function medida(t) {
+    return ((t || '').match(/(?:\d+ \d+\/\d+|\d+\/\d+|\d+(?:,\d+)?)(?: ?(?:mm|cm|m|cc|ml|l|kg|g)\b)?/g) || []).map(function (x) {
+      var q = x.match(/^(?:(\d+) )?(\d+)\/(\d+)/), n = q ? (+q[1] || 0) + q[2] / q[3] : parseFloat(x.replace(',', '.')), u = (x.match(/[a-z]+$/) || [''])[0];
+      return n * ({ l: 1000, kg: 1000, m: 1000, cm: 10 }[u] || 1);
+    });
+  }
+
+  // Todos los artículos de una marca, juntando variantes: [{ m, grupo, sub, nombre, vars, colores }] en el orden de la lista
+  function agrupar(m) {
+    var arts = [], por = {};
+    m.productos.forEach(function (p) {
+      var c = colorDe(p), k = p.grupo + '|' + normal(c ? sinColor(p, c) : p.nombre).replace(/\s+/g, ' ').trim();   // la medida va en el detalle (arreglos.py)
+      if (!por[k]) { por[k] = []; arts.push(por[k]); }
+      if (!por[k].some(function (x) { return x.codigo === p.codigo; })) por[k].push(p);
+    });
+    var salen = [];
+    arts.forEach(function (vars) {
+      var porColor = {}, orden = [], sirve = function (l) { var v = {}; return l.length < 2 || l.every(function (p) { var d = p.detalle || ''; if (!d || v[d]) return false; v[d] = 1; return true; }); };
+      vars.forEach(function (p) { var c = colorDe(p), id = c ? c.id : ''; if (!porColor[id]) { porColor[id] = []; orden.push(id); } porColor[id].push(p); });
+      var todosBien = orden.every(function (id) { return sirve(porColor[id]); });
+      // de menor a mayor: por la medida («1/2» antes que «3/4») y, si no hay número, por precio
+      var juntar = function (l) { return l.map(function (p) { return { p: p, m: medida(p.detalle) }; }).sort(function (a, b) { for (var i = 0; i < 3; i++) { var d = (a.m[i] || 0) - (b.m[i] || 0); if (d) return d; } return (a.p.lista || 0) - (b.p.lista || 0); }).map(function (x) { return x.p; }); };
+      if (todosBien && orden.length > 1 && !COLOR_APARTE[vars[0].grupo]) salen.push({ vars: orden.reduce(function (r, id) { return r.concat(juntar(porColor[id])); }, []), colores: orden });
+      else orden.forEach(function (id) {
+        if (sirve(porColor[id])) salen.push({ vars: juntar(porColor[id]), colores: orden.length > 1 && todosBien ? orden : [], hermanos: orden.length > 1 && todosBien ? vars : null });
+        else porColor[id].forEach(function (p) { salen.push({ vars: [p], colores: [] }); });
+      });
+    });
+    salen.forEach(function (a) { a.m = m; a.grupo = a.vars[0].grupo; a.sub = subDe(a.vars[0]); a.p = a.vars[0]; a.v = Math.max.apply(null, a.vars.map(function (p) { return p.v || 0; })); a.top = a.vars.some(function (p) { return p.top; }); a.p = a.pref = preferida(a.vars); });   // v: qué tan pedido es, 0 a 9
+    return salen;
+  }
+
+  window.DONCOCO_CATALOGO = { agrupar: agrupar, precioDe: precioDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();

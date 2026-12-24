@@ -18,7 +18,21 @@
   try { items = JSON.parse(localStorage.getItem(CLAVE) || '[]') || []; } catch (e) { items = []; }
   if (!Array.isArray(items)) items = [];
 
-  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch (e) {} }
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(items)); } catch (e) {} avisarMenu(); }
+  // El menú y la barra del celular muestran cuántos artículos hay (v3.js escucha este aviso)
+  function avisarMenu() { try { window.dispatchEvent(new CustomEvent('doncoco-carrito', { detail: items.length })); } catch (e) {} }
+  // El carrito queda guardado en el navegador: al abrir la página, cada artículo toma el precio de hoy
+  function ponerAlDia() {
+    var BC = window.DONCOCO_BLACKCOCO, CAT = window.DONCOCO_CATALOGO, cambio = false;
+    if (!BC || !CAT || !CAT.precioDe || !items.length) return;
+    var por = {}; items.forEach(function (it) { por[it.codigo] = it; });
+    BC.marcas.forEach(function (m) { m.productos.forEach(function (p) {
+      var it = por[p.codigo]; if (!it) return;
+      var x = CAT.precioDe(p, m), club = p.club || 0;
+      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club) { it.precio = x.n; it.lista = x.lista; it.club = club; cambio = true; }
+    }); });
+    if (cambio) guardar();
+  }
   function pesos(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
   function numeroWA() {
     var n = null;
@@ -44,6 +58,10 @@
     if (!FLT || !lugar) return null;
     var q = normal(lugar), z = null;
     FLT.lugares.forEach(function (l) { if (!z && normal(l[0]) === q) z = l[1]; });
+    if (!z) {   // «Cerrillos» por «Cerrillos (Cerrillos)»: el nombre sin la localidad, si no hay otro igual en otra zona
+      var zn = {}; FLT.lugares.forEach(function (l) { if (normal(l[0]).replace(/\s*\(.*\)$/, '') === q) zn[l[1]] = 1; });
+      if (Object.keys(zn).length === 1) z = Object.keys(zn)[0];
+    }
     // «Limache» por «Limache Sector 1»...: vale si todos los que empiezan así son de la misma zona
     if (!z && q.length > 3) {
       var zs = {}; FLT.lugares.forEach(function (l) { if (normal(l[0]).indexOf(q) === 0) zs[l[1]] = 1; });
@@ -97,14 +115,9 @@
   function sinPrecio() { return items.filter(function (it) { return !it.precio; }).length; }
 
   /* ---------- Botón flotante y panel ---------- */
-  var flot, panel, lista, pie, aviso;
+  var panel, lista, pie, aviso;
   function armar() {
-    if (flot) return;
-    flot = crear('button', 'carrito-flot');
-    flot.type = 'button';
-    flot.addEventListener('click', abrir);
-    document.body.appendChild(flot);
-
+    if (panel) return;
     panel = crear('dialog', 'carrito');
     panel.setAttribute('aria-labelledby', 'carrito-titulo');
     var cab = crear('div', 'carrito__cab');
@@ -127,16 +140,28 @@
     pintar();
   }
   function abrir() {
-    pintar();
-    if (panel.showModal) panel.showModal(); else panel.setAttribute('open', '');
+    armar(); pintar();
+    if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(panel);
+    else if (panel.showModal) { if (!panel.open) panel.showModal(); } else panel.setAttribute('open', '');
+    panel.scrollTop = 0;
   }
   var tAviso;
   function avisar(t) {
-    aviso.textContent = t; aviso.hidden = false;
+    aviso.textContent = ''; aviso.appendChild(crear('span', null, t));
+    var v = crear('button', null, 'Ver carrito'); v.type = 'button'; v.addEventListener('click', function () { aviso.hidden = true; abrir(); }); aviso.appendChild(v);
+    // con el detalle abierto (capa superior), el aviso va adentro: si no, queda tapado
+    var capa = document.querySelector('dialog[open]'); (capa && capa !== panel ? capa : document.body).appendChild(aviso);
+    aviso.hidden = false;
     clearTimeout(tAviso);
-    tAviso = setTimeout(function () { aviso.hidden = true; }, 2600);
+    tAviso = setTimeout(function () { aviso.hidden = true; }, 4000);
   }
 
+  function barrios() {
+    if (!FLT || document.getElementById('carrito-barrios')) return;
+    var dl = document.createElement('datalist'); dl.id = 'carrito-barrios';
+    FLT.lugares.forEach(function (l) { var op = document.createElement('option'); op.value = l[0]; dl.appendChild(op); });
+    document.body.appendChild(dl);
+  }
   // Retiro o envío, con el barrio y el flete de la zona. Lo usan el carrito y la calculadora.
   function entrega(baseEnvio, donde, alCambiar) {
     var fe = crear('fieldset', 'carrito__pago carrito__envio');
@@ -160,12 +185,7 @@
       inp.className = 'carrito__barrio'; inp.type = 'text'; inp.autocomplete = 'off'; inp.value = envio.lugar;
       inp.placeholder = 'Ej.: Santa Ana, Limache, Cerrillos';
       inp.setAttribute('list', 'carrito-barrios');
-      var dl = document.getElementById('carrito-barrios');
-      if (!dl) {
-        dl = document.createElement('datalist'); dl.id = 'carrito-barrios';
-        FLT.lugares.forEach(function (l) { var op = document.createElement('option'); op.value = l[0]; dl.appendChild(op); });
-        document.body.appendChild(dl);
-      }
+      barrios();
       inp.addEventListener('change', function () { envio.lugar = inp.value; guardarEnvio(); alCambiar(); });
       campo.appendChild(inp);
       fe.appendChild(campo);
@@ -182,14 +202,7 @@
   }
 
   function pintar() {
-    if (!flot) return;
-    var n = unidades();
-    flot.hidden = n === 0;
-    flot.textContent = '';
-    flot.appendChild(document.createTextNode('Tu carrito '));
-    flot.appendChild(crear('span', 'carrito-flot__n', String(n)));
-    flot.setAttribute('aria-label', 'Ver tu carrito: ' + n + (n === 1 ? ' artículo' : ' artículos'));
-
+    if (!panel) return;
     lista.textContent = '';
     pie.textContent = '';
     if (!items.length) {
@@ -312,7 +325,7 @@
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
       precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, foto: item.foto || '', cant: cant });
     guardar(); pintar();
-    avisar('Agregaste ' + item.nombre + '. Tenés ' + unidades() + (unidades() === 1 ? ' artículo' : ' artículos') + ' en tu carrito.');
+    avisar('Agregaste ' + item.nombre + '.');
   }
   // Botón «Agregar» para poner al lado de «Consultar»; dameItem() se llama al tocar (toma el precio y la presentación del momento)
   function boton(dameItem, clase) {
@@ -321,7 +334,9 @@
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
       var it = dameItem();
-      if (it) agregar(it);
+      if (!it) return;
+      agregar(it);
+      b.textContent = 'Agregado'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Agregar'; }, 1600);
     });
     return b;
   }
@@ -335,7 +350,13 @@
     return f;
   }
 
-  window.DONCOCO_CARRITO = { cuenta: cuentaDe, resumen: resumen, deLista: deLista, entrega: entrega, flete: flete, notaClub: notaClub, abrir: function () { armar(); abrir(); }, agregar: agregar, boton: boton, acciones: acciones };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (items.length) armar(); });
-  else if (items.length) armar();
+  window.DONCOCO_CARRITO = { cuenta: cuentaDe, resumen: resumen, deLista: deLista, entrega: entrega, flete: flete, notaClub: notaClub, zona: zonaDe, barrios: barrios, cantidad: unidades, abrir: abrir, agregar: agregar, boton: boton, acciones: acciones };
+  function listo() {
+    ponerAlDia(); avisarMenu();
+    if (/[?&]carrito\b/.test(location.search)) {   // enlace «Tu carrito» desde una página sin carrito
+      try { history.replaceState(null, '', location.pathname + location.search.replace(/[?&]carrito\b/, '').replace(/^&/, '?') + location.hash); } catch (e) {}
+      abrir();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', listo); else listo();
 })();

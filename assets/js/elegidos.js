@@ -1,8 +1,8 @@
 /* Don Coco — bloque «Elegidos de la semana» del inicio (13/12/2026). Primera pestaña de la vidriera del inicio.
    Por qué: con los márgenes del tablero (Power BI, enero al 11/12/2026), ferretería, herramientas manuales,
    pinturas, sanitarios y griferías dejan 27 a 34 %, contra 12 a 14 % de construcción y hierros.
-   Arma 12 tarjetas: 4 de herramientas y ferretería, 3 de pinturas, 2 de sanitarios y 3 de griferías,
-   de black-coco-productos.js (solo con foto y con stock). Cambian solas cada semana.
+   Una tarjeta de cada cola: herramientas, griferías, pinturas, sanitarios, puertas y tanques, de black-coco-productos.js
+   (solo con foto y con stock). Cambian solas cada lunes. 24/12: colas con los artículos que más se lucen.
    Va después de navidad.js y black-coco-productos.js y ANTES de v3.js (v3.js reparte los WhatsApp y anima). */
 (function () {
   'use strict';
@@ -12,9 +12,9 @@
   // Cada fila es una «cola»: marca, grupos y (opcional) palabras del nombre. Sale uno de cada cola, en este orden.
   // (24/12) intercaladas, para que la primera fila muestre un poco de cada rubro
   var COLAS = [
-    ['polacrin', ['pint'], /l[aá]tex/i], ['mozart', ['lav']], ['jadever', ['man']], ['roca', ['san']], ['lusqtoff', ['man']],
-    ['polacrin', ['pint'], /esmalte/i], ['peirano', ['coc']], ['jadever', ['cand']], ['mozart', ['duc']], ['talento', ['pint']],
-    ['jadever', ['cons']], ['peirano', ['san']]
+    ['jadever', ['inal']], ['mozart', ['lav']], ['polacrin', ['pint'], /l[aá]tex/i], ['roca', ['san'], /inodoro|bidet/i],
+    ['lusqtoff', ['elec']], ['peirano', ['coc']], ['oblak', ['abe']], ['tinacos', ['tan']],
+    ['polacrin', ['imp']], ['mipileta', ['bach']], ['jadever', ['man'], /set|juego|kit/i], ['ferrum', ['san'], /inodoro|lavatorio/i]
   ];
   var marca = function (id) { for (var i = 0; i < BC.marcas.length; i++) if (BC.marcas[i].id === id) return BC.marcas[i]; return null; };
   var orden = function (p) { return p.vidriera != null ? p.vidriera : p.destacado != null ? 20 + p.destacado : 100; };
@@ -28,7 +28,7 @@
     var m = marca(cola[0]);
     if (!m || !vigente(m.desde || null, null)) return;
     var pool = [], vistos = {};
-    m.productos.filter(function (p) { return p.foto && !p.pedido && cola[1].indexOf(p.grupo) >= 0 && !/liquidaci|combo|promo/i.test(p.nombre) && (!cola[2] || cola[2].test(p.nombre)); })
+    m.productos.filter(function (p) { return p.foto && !p.pedido && p.stock !== 0 && cola[1].indexOf(p.grupo) >= 0 && !/liquidaci|combo|promo/i.test(p.nombre) && (!cola[2] || cola[2].test(p.nombre)); })
       .sort(function (x, y) { return orden(x) - orden(y); })
       .forEach(function (p) {
         var k = m.id + '|' + base(p.nombre); // una sola presentación o medida por artículo
