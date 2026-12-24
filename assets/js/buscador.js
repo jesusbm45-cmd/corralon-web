@@ -211,7 +211,7 @@
         a.appendChild(pp); caja.appendChild(a);
       });
       var todo = opcion('busca__todo', urlBusca(qf)); todo.setAttribute('data-q', qf);
-      todo.textContent = x.total > 1 ? 'Ver los ' + x.total + ' resultados de «' + qf + '»' : 'Ver el resultado en la lista'; panel.appendChild(todo);
+      todo.textContent = 'Ver todos los resultados de «' + qf + '»'; panel.appendChild(todo);
     } else {
       var no = crear('div', 'busca__nada');
       no.appendChild(crear('p', 'busca__aviso', 'No encontramos «' + q + '» en la web. Puede estar en el corralón: preguntanos.'));
