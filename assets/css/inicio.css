@@ -166,6 +166,8 @@
   .lam__texto{padding-right:18px}
 }
 @media (max-width:760px){
+  .calcu__frase{line-height:1.8}
+  .calcu__medida{min-width:2.6ch;padding:9px .25em 7px;text-align:center}      /* se toca con el dedo */
   .portada__texto .acciones{display:none}      /* en el celular están en la barra de abajo y en el menú */
   .portada__titulo{font-size:27px;line-height:1}
   .portada__grilla{padding-block:14px 16px;gap:12px}
