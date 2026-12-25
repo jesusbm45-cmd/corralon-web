@@ -39,6 +39,9 @@
   var enBarra = document.querySelector('.barra__op--wa');   // en el celular, WhatsApp flota y su lugar de la barra es para el asistente
   if (enBarra) { var bb = crear('button', 'barra__op barra__op--wa', 'Asistente'); bb.type = 'button'; bb.setAttribute('aria-haspopup', 'dialog'); enBarra.replaceWith(bb); bb.addEventListener('click', abrir); }
   bA.addEventListener('click', abrir);
+  // Se corren al bajar y vuelven al subir (botones.css). El margen de 8 px evita que parpadeen con el dedo quieto
+  var antesY = window.scrollY, pide = false;
+  window.addEventListener('scroll', function () { if (pide) return; pide = true; requestAnimationFrame(function () { pide = false; var y = Math.max(0, window.scrollY), dif = y - antesY; if (Math.abs(dif) < 8) return; flot.classList.toggle('flotan--baja', dif > 0 && y > 200); antesY = y; }); }, { passive: true });
 
   /* ---------- panel ---------- */
   var d = null, log, caja, campo, zona, turnos = [], ocupado = false;

@@ -1,0 +1,51 @@
+/* Don Coco — un solo estilo de botón (Jesús, 25/12/2026: «no coincide el resto de botones con el de WhatsApp y el carrito»).
+   Va último en todas las páginas y manda sobre los estilos viejos: redondeado, con relieve suave. Un botón nuevo se suma a estas listas.
+   Los campos para escribir y las tarjetas no son botones: siguen casi rectos. */
+:root{--relieve:inset 0 1px 0 rgba(255,255,255,.2),0 5px 14px rgba(20,20,20,.2);--relieve-alto:inset 0 1px 0 rgba(255,255,255,.2),0 9px 22px rgba(20,20,20,.3);
+  --bt-negro:linear-gradient(180deg,#3A3733,#141414);--bt-amarillo:linear-gradient(180deg,#FFF26B,#FFE500 55%);--bt-rojo:linear-gradient(180deg,#F0222F,#D3000E)}
+.btn,.menu-btn,.busca,.busca__ir,.busca__chip,.vidriera-rubros__tab,.lc-tab,.lc-card__btn,.asis__op,.puesto,.eje__op,.filtro__cortos .filtro__op,.cant,.carrito-flot,
+.cat__orden select,.tira-sel select,.eje__lista select,.filtros__sel{border-radius:999px}
+.btn,.menu-btn,.busca__ir,.lc-card__btn{transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
+
+.btn--negro,.menu-btn,.header .menu-btn,.busca__ir,.busca__ir:hover,.header .nav .btn{background:var(--bt-negro);color:var(--blanco);border-color:transparent;background-origin:border-box;box-shadow:var(--relieve)}
+.btn--amarillo,.btn--amarillo:hover,.lc-card__btn{background:var(--bt-amarillo);color:var(--negro);border-color:transparent;background-origin:border-box;box-shadow:var(--relieve)}
+.btn--rojo,.btn--rojo:hover{background:var(--bt-rojo);color:var(--blanco);border-color:transparent;background-origin:border-box;box-shadow:var(--relieve)}
+.carrito-agregar,.carrito-agregar:hover,.carrito-agregar.btn--negro,.carrito-agregar.btn--negro:hover{background:var(--bt-negro);color:var(--blanco);border-color:transparent;background-origin:border-box}
+.btn--negro:hover,.menu-btn:hover,.header .menu-btn:hover,.header .nav .btn:hover{background:var(--bt-negro);color:var(--blanco);border-color:transparent}
+@media (hover:hover){
+  .btn:hover,.lc-card__btn:hover{transform:translateY(-2px)}
+  .btn--negro:hover,.btn--amarillo:hover,.btn--rojo:hover,.lc-card__btn:hover{box-shadow:var(--relieve-alto)}
+}
+.btn:active,.menu-btn:active,.busca__ir:active{transform:translateY(0) scale(.98);box-shadow:inset 0 2px 5px rgba(20,20,20,.3)}
+.btn:disabled{transform:none;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.btn:hover,.lc-card__btn:hover,.btn:active{transform:none}}
+
+@media (max-width:760px){.header .nav .btn,.header .nav .btn:hover{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}}   /* sobre el menú negro necesita borde */
+.carrito__cerrar,.asis__x{border-radius:999px}
+.carrito__cerrar{border-width:1.5px;padding-inline:18px}
+
+/* los que llevan a WhatsApp muestran el logo oficial, como el flotante */
+.btn[href*="wa.me"]::before{content:"";flex:none;width:28px;height:28px;margin:-6px -2px -6px -8px;border-radius:50%;background:url(../img/iconos/ui-whatsapp-blanco.svg) center/17px no-repeat #25D366}
+.btn[href*="wa.me"]::after{content:none}
+
+/* pestañas, medidas y opciones: la elegida tiene el mismo negro con relieve */
+.vidriera-rubros__tab[aria-selected="true"],.lc-tab[aria-selected="true"],.eje__op[aria-pressed="true"],.eje__op[aria-checked="true"],.filtro__cortos .filtro__op[aria-pressed="true"],.asis__op--1,.puesto{background:var(--bt-negro);background-origin:border-box;border-color:transparent}
+.tira-sel select{background-color:var(--negro)}
+.cat__orden select{padding-left:16px}
+.filtros__sel{padding-left:18px}
+.eje__lista select{padding-left:16px}
+
+/* redondos: cerrar, más y menos, flechas */
+.capa__cerrar,.lc-flecha,.carrusel__btn,.carrito__mas-menos{border-radius:50%}
+.lc-flecha{background:var(--bt-amarillo);border-color:transparent;box-shadow:var(--relieve)}
+.capa__cerrar{background:var(--bt-negro);box-shadow:var(--relieve)}
+.cant{overflow:hidden}
+.carrito__op{border-radius:14px}
+.busca{overflow:visible}
+.busca__input{border-radius:999px 0 0 999px;padding-left:20px}
+.busca__ir{margin:4px}
+
+/* WhatsApp y asistente: se corren al bajar y vuelven al subir, para no tapar «Agregar» (Jesús, 25/12) */
+.flotan{transition:transform .25s ease,opacity .25s ease,visibility 0s}
+@media (max-width:1599px){.flotan--baja:not(:focus-within){transform:translateY(130%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}}
+@media (prefers-reduced-motion:reduce){.flotan,.flotan--baja:not(:focus-within){transition:none}}

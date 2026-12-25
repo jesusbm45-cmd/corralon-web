@@ -20,18 +20,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261225d">
-  <link rel="stylesheet" href="assets/css/carrito.css?v=20261225d">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261225d">
-  <link rel="stylesheet" href="assets/css/tienda.css?v=20261225d">
-  <link rel="stylesheet" href="assets/css/inicio.css?v=20261225d">
-  <link rel="stylesheet" href="assets/css/asistente.css?v=20261225d">
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261225e">
+  <link rel="stylesheet" href="assets/css/carrito.css?v=20261225e">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261225e">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261225e">
+  <link rel="stylesheet" href="assets/css/inicio.css?v=20261225e">
+  <link rel="stylesheet" href="assets/css/asistente.css?v=20261225e">
+  <link rel="stylesheet" href="assets/css/botones.css?v=20261225e">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"HardwareStore","name":"Don Coco — Corralón y Ferretería","url":"https://cdoncoco.com/",
    "telephone":"+5493874742440","address":{"@type":"PostalAddress","streetAddress":"Barrio 31 de Octubre, Mza. 1B Lote 1","addressLocality":"Salta","addressRegion":"Salta","addressCountry":"AR"},
    "openingHours":"Mo-Fr 08:30-18:00, Sa 08:30-14:00","logo":"https://cdoncoco.com/assets/img/iconos/apple-touch-icon.png","image":"https://cdoncoco.com/assets/img/og-don-coco.jpg","areaServed":{"@type":"City","name":"Salta"},"geo":{"@type":"GeoCoordinates","latitude":-24.8555159,"longitude":-65.4599909},"hasMap":"https://www.google.com/maps?cid=16507912379036645513","currenciesAccepted":"ARS","paymentAccepted":"Efectivo, transferencia, tarjeta de débito y crédito, Mercado Pago","sameAs":["https://www.google.com/maps?cid=16507912379036645513","https://instagram.com/corralon.doncoco","https://facebook.com/doncoco.corralonyferreteria"]}
   </script>
-  <script src="assets/js/medicion.js?v=20261225d" defer></script>
+  <script src="assets/js/medicion.js?v=20261225e" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -51,7 +52,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="./" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122419 assets/js/mostrador-productos.js?v=2026122419 assets/js/completo-productos.js?v=2026122419 assets/js/catalogo.js?v=20261225d">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122419 assets/js/mostrador-productos.js?v=2026122419 assets/js/completo-productos.js?v=2026122419 assets/js/catalogo.js?v=20261225e">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -99,7 +100,7 @@
           </article>
 
           <article class="lam lam--verde" data-rotulo="Regalos" data-desde="2026-12-14" data-hasta="2026-12-24" aria-roledescription="diapositiva">
-            <div class="lam__foto"><img src="assets/img/navidad/regalos-jadever.webp" alt="Herramientas Jadever con regalos de Navidad" width="1600" height="1067" loading="lazy"></div>
+            <div class="lam__foto"><img data-src="assets/img/navidad/regalos-jadever.webp" alt="Herramientas Jadever con regalos de Navidad" width="1600" height="1067"></div>
             <div class="lam__texto">
               <p class="d lam__titulo">El regalo está acá</p>
               <p class="lam__baja">Herramientas Jadever y Lusqtoff con 23% menos, para el que arregla todo en casa.</p>
@@ -108,8 +109,8 @@
           </article>
 
           <article class="lam lam--fiestas" data-rotulo="Horarios" data-desde="2026-12-14" data-hasta="2027-01-01" aria-roledescription="diapositiva">
-            <div class="lam__foto" data-hasta="2026-12-25"><img src="assets/img/navidad/pesebre.webp" alt="Pesebre con María, José y el Niño Jesús" width="1500" height="1000" loading="lazy"></div>
-            <div class="lam__foto" data-desde="2026-12-26"><img src="assets/img/navidad/fin-de-anio.webp" alt="Fuegos artificiales de fin de año" width="1500" height="1000" loading="lazy"></div>
+            <div class="lam__foto" data-hasta="2026-12-25"><img data-src="assets/img/navidad/pesebre.webp" alt="Pesebre con María, José y el Niño Jesús" width="1500" height="1000"></div>
+            <div class="lam__foto" data-desde="2026-12-26"><img data-src="assets/img/navidad/fin-de-anio.webp" alt="Fuegos artificiales de fin de año" width="1500" height="1000"></div>
             <div class="lam__texto">
               <p class="d lam__titulo" data-hasta="2026-12-25">Feliz Navidad</p>
               <p class="d lam__titulo" data-desde="2026-12-26">Feliz año nuevo</p>
@@ -125,7 +126,7 @@
           </article>
 
           <article class="lam lam--rojo" data-rotulo="Productos" data-desde="2026-12-27" aria-roledescription="diapositiva">
-            <div class="lam__foto"><img src="assets/img/fotos/hero-salon.webp" alt="El salón de ventas de Don Coco" width="1600" height="867" loading="lazy"></div>
+            <div class="lam__foto"><img data-src="assets/img/fotos/hero-salon.webp" alt="El salón de ventas de Don Coco" width="1600" height="867"></div>
             <div class="lam__texto">
               <p class="d lam__titulo">Más de 3.300 artículos con precio</p>
               <p class="lam__baja">Elegí, sumá al carrito y mandanos el pedido por WhatsApp.</p>
@@ -143,7 +144,7 @@
           </article>
 
           <article class="lam" data-rotulo="Envíos" aria-roledescription="diapositiva">
-            <div class="lam__foto"><img src="assets/img/fotos/envio-camion.webp" alt="Camión de Don Coco cargado con materiales para una entrega" width="1200" height="650" loading="lazy"></div>
+            <div class="lam__foto"><img data-src="assets/img/fotos/envio-camion.webp" alt="Camión de Don Coco cargado con materiales para una entrega" width="1200" height="650"></div>
             <div class="lam__texto">
               <p class="d lam__titulo">Te lo llevamos a la obra</p>
               <p class="lam__baja">Te avisamos 2 horas antes. El costo depende de tu zona.</p>
@@ -467,24 +468,24 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261225d" defer></script>
-<script src="assets/js/capas.js?v=20261225d" defer></script>
-<script src="assets/js/navidad.js?v=20261225d" defer></script>
-<script src="assets/js/promos-bancarias.js?v=20261225d" defer></script>
+<script src="assets/js/vigencia.js?v=20261225e" defer></script>
+<script src="assets/js/capas.js?v=20261225e" defer></script>
+<script src="assets/js/navidad.js?v=20261225e" defer></script>
+<script src="assets/js/promos-bancarias.js?v=20261225e" defer></script>
 <script src="assets/js/black-coco-productos.js?v=2026122419" defer></script>
 <script src="assets/js/mostrador-productos.js?v=2026122419" defer></script>
-<script src="assets/js/catalogo.js?v=20261225d" defer></script>
-<script src="assets/js/calculadora-chapas.js?v=20261225d" defer></script>
-<script src="assets/js/calculadora.js?v=20261225d" defer></script>
-<script src="assets/js/elegidos.js?v=20261225d" defer></script>
-<script src="assets/js/fletes-zonas.js?v=20261225d" defer></script>
-<script src="assets/js/pedido-datos.js?v=20261225d" defer></script>
-<script src="assets/js/ubicacion.js?v=20261225d" defer></script>
-<script src="assets/js/carrito.js?v=20261225d" defer></script>
-<script src="assets/js/tarjeta.js?v=20261225d" defer></script>
-<script src="assets/js/v3.js?v=20261225d" defer></script>
-<script src="assets/js/buscador.js?v=20261225d" defer></script>
-<script src="assets/js/criterios.js?v=20261225d" defer></script>
-<script src="assets/js/asistente.js?v=20261225d" defer></script>
+<script src="assets/js/catalogo.js?v=20261225e" defer></script>
+<script src="assets/js/calculadora-chapas.js?v=20261225e" defer></script>
+<script src="assets/js/calculadora.js?v=20261225e" defer></script>
+<script src="assets/js/elegidos.js?v=20261225e" defer></script>
+<script src="assets/js/fletes-zonas.js?v=20261225e" defer></script>
+<script src="assets/js/pedido-datos.js?v=20261225e" defer></script>
+<script src="assets/js/ubicacion.js?v=20261225e" defer></script>
+<script src="assets/js/carrito.js?v=20261225e" defer></script>
+<script src="assets/js/tarjeta.js?v=20261225e" defer></script>
+<script src="assets/js/v3.js?v=20261225e" defer></script>
+<script src="assets/js/buscador.js?v=20261225e" defer></script>
+<script src="assets/js/criterios.js?v=20261225e" defer></script>
+<script src="assets/js/asistente.js?v=20261225e" defer></script>
 </body>
 </html>

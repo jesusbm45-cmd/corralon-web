@@ -76,7 +76,7 @@ html.con-capa{overflow:hidden}
   .header .menu-btn{display:none}
   .header .header__logo{grid-column:1}
   .header .header__logo img{width:206px}
-  .header .busca{grid-column:2;margin-right:176px}
+  .header .busca{grid-column:2;margin-right:210px}
   .header .nav{grid-column:1/-1;grid-row:2;display:flex;position:static;order:0;width:auto;margin-top:12px;flex-direction:row;justify-content:flex-start;align-items:center;gap:clamp(16px,2.6vw,36px);padding:0;background:none;border:0}
   .header .nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px;padding:0;border-bottom:3px solid transparent;font-size:16px;letter-spacing:.05em;white-space:nowrap}
   .header .nav a:not(.btn):hover,.header .nav a[aria-current]{border-bottom-color:var(--amarillo)}
@@ -254,6 +254,8 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
   .barra__op[data-carrito]{--ico:url(../img/iconos/ui-carrito.svg)}
   .barra__op--wa{--ico:url(../img/iconos/ui-asistente.svg)}
   .barra__op--wa::before{background:var(--amarillo)}
+  a.barra__op--wa{--ico:url(../img/iconos/ui-whatsapp.svg)}
+  a.barra__op--wa::before{background:#25D366}   /* sin asistente (Mi cuenta, lista) ese lugar es WhatsApp */
   .barra__op[aria-current]{color:var(--amarillo)}
   .barra__op[aria-current]::after{content:"";position:absolute;top:0;left:50%;width:34px;height:3px;margin-left:-17px;border-radius:0 0 3px 3px;background:var(--amarillo)}
   .barra__op .nav__n{position:absolute;top:7px;left:calc(50% + 5px);margin:0;min-width:21px;height:21px;padding:0 5px;font-size:14px;background:var(--rojo);color:var(--blanco);box-shadow:0 0 0 2px var(--negro)}

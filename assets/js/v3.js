@@ -299,8 +299,11 @@
       if (si) { desde = Date.now(); timer = setTimeout(function () { ir(actual + 1); }, resta); }
     };
     var frenar = function () { if (timer) resta = Math.max(400, resta - (Date.now() - desde)); correr(); };
+    // Cada placa baja su foto recién cuando le va a tocar (la de ahora y la que sigue). Lo que no se muestra por fecha no se baja
+    var traer = function (s) { if (!s) return; s.classList.add('lam--lista'); Array.prototype.forEach.call(s.querySelectorAll('img[data-src]'), function (im) { if (im.closest('[hidden]')) return; im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); }); };
     var ir = function (i) {
-      actual = (i + slides.length) % slides.length; resta = DURA;
+      actual = (i + slides.length) % slides.length; resta = DURA; traer(slides[actual]);
+      var sigue = slides[(actual + 1) % slides.length]; if (document.readyState === 'complete') traer(sigue); else window.addEventListener('load', function () { traer(sigue); }, { once: true });
       Array.prototype.forEach.call(slides, function (s, k) { s.classList.toggle('lam--ve', k === actual); s.inert = k !== actual; });
       tabs.forEach(function (b, k) { b.classList.remove('paso-carrusel--va'); if (k === actual) { void b.offsetWidth; b.classList.add('paso-carrusel--va'); } b.setAttribute('aria-current', String(k === actual)); });
       correr();
