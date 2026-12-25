@@ -16,7 +16,7 @@
   var raiz = document.querySelector('[data-calc]');
   var BC = window.DONCOCO_BLACKCOCO;
   var mini = document.querySelector('[data-calcu]');   // bloque del inicio
-  if ((!raiz && !mini) || !BC) return;
+  if (!BC) return;
   var CAR = window.DONCOCO_CARRITO;
   var IMG = 'assets/img/black-coco/';
 
@@ -277,6 +277,8 @@
     im.src = src; im.parentNode.classList.toggle('es-escena', A_SANGRE.test(f));
   }
 
+  // Para el asistente (asistente.js): los mismos cálculos, sin otra copia de los rendimientos
+  window.DONCOCO_CALC = { tipos: TIPOS, contado: contado, color: function (o) { return colorDe(porCodigo[(o[1] || [])[0]] || {}); } };
   if (mini) inicio(mini);
   if (!raiz) return;
 

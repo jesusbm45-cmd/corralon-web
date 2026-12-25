@@ -37,6 +37,15 @@
 .asis__caja{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--blanco);border-top:1px solid #DDD6CA}
 .asis__caja input{min-width:0;min-height:46px;padding:0 12px;border:1.5px solid #8C877F;border-radius:4px;background:var(--blanco);color:var(--negro);font:500 16px/1 var(--texto)}
 .asis__caja input:focus{outline:2px solid var(--negro);outline-offset:0}
+/* cuentas de la calculadora en el chat */
+.asis__calc{width:100%;max-width:none}
+.asis__campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;align-items:end}
+.asis__campo{display:grid;gap:4px;font-size:13px;font-weight:600;min-width:0}
+.asis__campo:has(select){grid-column:1/-1}
+.asis__campo input,.asis__campo select{width:100%;min-width:0;min-height:44px;padding:0 10px;border:1.5px solid #8C877F;border-radius:4px;background:var(--blanco);color:var(--negro);font:600 16px/1.2 var(--texto)}
+.asis__campo input:focus,.asis__campo select:focus{outline:2px solid var(--negro);outline-offset:0}
+.asis__cuenta{display:grid;gap:8px;width:100%;padding-top:12px;border-top:1px solid #DDD6CA}
+.asis__cuenta ul{display:grid;gap:4px;margin:0;padding-left:18px;font-size:14px}
 /* la lista de materiales adentro del panel angosto */
 .asis__lista{width:100%;border-radius:4px}
 .asis__lista .lis__form{padding:16px;gap:14px}

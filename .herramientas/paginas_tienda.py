@@ -1,11 +1,11 @@
 # 24/12 noche: encabezado, estilos y scripts nuevos en todas las páginas v3 (se puede correr más de una vez)
 import re,glob,os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261224l'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261225b'
 CARR='<a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>'
 for f in sorted(glob.glob(R+'*.html')):
     n=os.path.basename(f); s=open(f).read()
     if n=='404.html' or 'data-busca' not in s: continue
-    s=re.sub(r'\?v=20261224[a-z]',f'?v={V}',s)
+    s=re.sub(r'\?v=202612\d\d[a-z]',f'?v={V}',s)
     # estilos: v3, carrito, navidad, tienda y recién después los de la página
     links=re.findall(r'[ \t]*<link rel="stylesheet" href="assets/css/[^"]+">\n',s)
     noms=[re.search(r'css/([a-z0-9-]+)\.css',l).group(1) for l in links]

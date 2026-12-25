@@ -14,7 +14,7 @@ with sync_playwright() as p:
         c=b.new_context(viewport={'width':w,'height':h},has_touch=cel,is_mobile=cel); g=c.new_page(); g.er=[]; g.on('pageerror',lambda e:g.er.append(str(e)[:200])); g.on('response',lambda r:r.status>=400 and 'localhost:8811' in r.url and g.er.append(str(r.status)+' '+r.url)); return c,g
     # calculadora completa: cada cálculo × cada opción
     c,g=pag(); g.goto(B+'calculadora.html'); g.wait_for_timeout(900)
-    ids=g.evaluate("DONCOCO_CALC?DONCOCO_CALC.TIPOS.map(t=>t.id):[]") if g.evaluate("!!window.DONCOCO_CALC") else []
+    ids=g.evaluate("DONCOCO_CALC?DONCOCO_CALC.tipos.map(t=>t.id):[]") if g.evaluate("!!window.DONCOCO_CALC") else []
     bts=g.locator('[data-calc-tipos] button'); print('cálculos',bts.count()); ver(bts.count()>=12,'cálculos en la calculadora',bts.count()); n=0
     for i in range(bts.count()):
         bts.nth(i).click(); g.wait_for_timeout(60); nom=g.inner_text('[data-calc-titulo]')
