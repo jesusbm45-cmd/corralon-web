@@ -186,6 +186,7 @@
   .portada__grilla{padding-block:14px 8px;gap:12px}
   .portada__texto{grid-template-columns:minmax(0,1fr)}
   .paso-carrusel__txt{display:none}
+  .pausa-carrusel{order:-1}   /* a la izquierda: a la derecha flota WhatsApp */
   .pasos-carrusel{gap:6px}
   .lam,.lam--pagos{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:auto}
   .lam__foto{height:auto}

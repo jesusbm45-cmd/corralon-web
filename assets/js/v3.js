@@ -195,7 +195,7 @@
   document.body.appendChild(barra);
   document.querySelectorAll('[data-carrito]').forEach(function (l) { l.addEventListener('click', abrirCarrito); });
   var contarCarrito = function (n) {
-    document.querySelectorAll('[data-carrito-n]').forEach(function (e) { e.textContent = n; e.hidden = !n; });
+    document.querySelectorAll('[data-carrito-n]').forEach(function (e) { var sube = n && e.textContent !== String(n); e.textContent = n; e.hidden = !n; if (sube) { e.classList.remove('nav__n--salta'); void e.offsetWidth; e.classList.add('nav__n--salta'); } });
     document.querySelectorAll('[data-carrito]').forEach(function (l) { l.setAttribute('aria-label', 'Tu carrito: ' + (n === 1 ? '1 artículo' : (n || 'sin') + ' artículos')); });
   };
   var guardados = 0; try { var gs = JSON.parse(localStorage.getItem('doncoco-carrito') || '[]'); guardados = Array.isArray(gs) ? gs.length : 0; } catch (e) {}
