@@ -1,7 +1,7 @@
 # 24/12 noche: páginas de rubro (SEO) con encabezado negro y los artículos más pedidos con precio. Se puede correr más de una vez.
 import re
 import os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261225b'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261225c'
 P={
 'obra-gruesa':('cem lad bloq',[('Ver los precios','precios.html#obra-gruesa')],'Todo lo de la base de la obra en un solo corralón: cemento, cal, áridos, ladrillos y losas. Elegí acá con precio o mandanos la lista. Retirás en el corralón o te lo llevamos a la obra.',[]),
 'hierros':('hie',[('Ver los precios','precios.html#hierros')],'Para la estructura de la obra y para herrería: hierro para hormigón, mallas, perfiles y caños. Elegí la medida y la cantidad acá, o mandanos tu lista.',[('Soldadoras y amoladoras Jadever','jadever.html')]),
