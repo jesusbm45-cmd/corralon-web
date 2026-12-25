@@ -173,7 +173,7 @@
   function servidor(t, arts) {
     var v = dice('Buscando…'); ocupado = true; arts = arts || [];
     return pedirLista().then(function () { return fetch(window.DONCOCO_LISTA_PEDIDO.api + '/c/asistente', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: turnos.slice(-6), a: arts.map(function (e) { var f = (window.DONCOCO_FICHAS || {})[e.p.codigo] || {}; return { c: e.p.codigo, n: e.nombre, d: e.p.detalle || '', m: e.m.nombre, p: e.precio || 0, f: (f.u || []).concat(f.c || []).slice(0, 5).join('; ') }; }) }) }); }).then(function (r) { return r.json(); }).then(function (j) {
-      if (!j.ok || !j.t) throw 0; v.remove(); turnos.push({ r: 'a', t: j.t });
+      if (!j.ok || !j.t) throw 0; v.remove(); j.t = j.t.replace(/\s*\([A-Z]{2,4}\d{1,4}\)/g, ''); turnos.push({ r: 'a', t: j.t });
       var IR = { envio: ['Ver el costo', 'index.html#envio'], promos: ['Ver las promos', 'index.html#tarjetas'], club: ['Conocé el Club', 'club.html'], vendedor: ['WhatsApp'] };
       dice(j.t, IR[j.ir] || null, 'tengo una consulta: ' + t); if (j.ir === 'lista') lista(''); if (j.ir === 'calculadora') calcular(t);
       var el = (j.arts || []).map(function (c) { return arts.filter(function (e) { return e.p.codigo === c; })[0]; }).filter(Boolean); if (el.length) return articulos({ r: el, total: el.length }, t);
