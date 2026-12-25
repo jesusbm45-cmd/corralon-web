@@ -30,7 +30,12 @@
 .asis__op--1:hover{background:var(--carbon)}
 .asis__art{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;width:100%;color:inherit;text-decoration:none}
 .asis__art--sin{grid-template-columns:minmax(0,1fr)}
-.asis__art+.asis__art{border-top:1px solid #DDD6CA;padding-top:10px}
+.asis__fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%}
+.asis__fila+.asis__fila{border-top:1px solid #DDD6CA;padding-top:10px}
+.asis__fila .btn{padding:8px 14px;font-size:15px;letter-spacing:.03em}
+.asis__m--arts{width:100%;max-width:none}
+.asis__m--si{border-left:4px solid var(--stock)}
+.asis__ops--rap .asis__op{background:var(--blanco)}
 .asis__foto{width:56px;height:56px;background:var(--blanco)}
 .asis__foto img{width:56px;height:56px;object-fit:contain}
 .asis__txt{display:grid;gap:2px}
