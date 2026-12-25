@@ -271,8 +271,6 @@
 @media (max-width:700px){.papelitos--bordes{display:none}}
 
 /* ---------- ambientación desde el 9/12: bastón bajo el menú y sobre el footer ---------- */
-.es-navidad .header{position:sticky;box-shadow:none}
-.es-navidad .header::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--baston);pointer-events:none}
 .es-navidad .footer{position:relative}
 .es-navidad .footer::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--baston)}
 .es-navidad .nav .nav__navidad::before{display:none}

@@ -26,7 +26,7 @@ html.con-capa{overflow:hidden}
 .topbar__fila{min-height:36px;padding-block:6px}
 .topbar__aviso,.topbar__datos{font-size:13px}
 .es-navidad .topbar__aviso--nav .lab{background:var(--rojo);color:var(--blanco);font-size:12px;letter-spacing:.08em}
-.header{background:var(--rojo);color:var(--blanco);border-bottom:0}
+.header{background:var(--rojo);color:var(--blanco);border-bottom:0;box-shadow:0 1px 0 rgba(255,255,255,.14),0 8px 20px rgba(20,20,20,.24)}   /* borde limpio, sin cinta (Jesús, 25/12) */
 .header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:var(--negro)}
 .header .header__fila{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 clamp(16px,2.6vw,40px);min-height:0;padding-top:12px;padding-bottom:0;position:relative}
 .header__logo{display:block}
