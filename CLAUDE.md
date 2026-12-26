@@ -82,7 +82,7 @@ Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido, 
 
 ## Calculadora
 
-12 cálculos en `TIPOS`; las fuentes de cada rendimiento están al principio de `calculadora.js`. +5 % de desperdicio. La foto grande sigue a la opción elegida (`FOTO_OP` o la foto del artículo): una opción nueva necesita su foto. Lo que no tiene precio publicado va «a confirmar». En el inicio se calcula ahí mismo y pasa las medidas (`calculadora.html?largo=4#bloques`).
+12 cálculos en `TIPOS`; las fuentes de cada rendimiento están al principio de `calculadora.js`. +5 % de desperdicio. Arena (Jesús, 26/12): mediana para asentar, grueso, contrapiso y carpeta; la fina se vende en bolsa de 10 kg y es solo para revoque fino. La foto grande sigue a la opción elegida (`FOTO_OP` o la foto del artículo): una opción nueva necesita su foto. Lo que no tiene precio publicado va «a confirmar». En el inicio se calcula ahí mismo y pasa las medidas (`calculadora.html?largo=4#bloques`).
 
 ## Club, Mi cuenta y lista
 

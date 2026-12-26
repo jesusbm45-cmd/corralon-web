@@ -38,12 +38,14 @@
   }
   function granel(id, texto, meta) { return { codigo: 'sc-' + id, cant: 1, texto: texto, meta: meta }; }
   function m3(n) { return num(dec(n), 1) + ' m³'; }
+  // Asiento, grueso, contrapiso y carpeta llevan arena mediana; la fina (bolsa de 10 kg) es solo para el revoque fino (Jesús, 26/12/2026)
+  function arenaMediana(id, kg, meta) { return granel(id, 'Arena mediana: ' + m3(kg / 1600), num(kg, 0) + ' kg' + (meta ? ', ' + meta : '') + '. La tenemos en bolsa o por m³'); }
   function bolsas25(kg) { return techoN(kg / 25); }
   // Mezcla para asentar: Plasticor 1:5 (247 kg + 1.685 kg de arena por m³); junta = 1,5 cm
   function asiento(vol) {
     var kg = vol * 247;
     return [art('CEM018', bolsas25(kg), 'Plasticor, bolsa de 25 kg', num(kg, 0) + ' kg para la mezcla de asiento'),
-      granel('arena-asiento', 'Arena fina: ' + m3(vol * 1685 / 1600), num(vol * 1685, 0) + ' kg, 5 partes de arena por 1 de Plasticor')];
+      arenaMediana('arena-asiento', vol * 1685, '5 partes de arena por 1 de Plasticor')];
   }
   function envasesDe(lista, necesito, rotulo) {   // lista: [[código, tamaño, nombre]] de mayor a menor
     var out = [], resta = necesito;
@@ -124,7 +126,7 @@
       ],
       calc: function (v, o) {
         var m2 = sup(v, 'largo', 'ancho'), vol = m2 * v.esp / 100 * 1.05, l = [];
-        if (vol) { l = [art('CEM018', bolsas25(vol * o[1]), 'Plasticor, bolsa de 25 kg', num(vol * o[1], 0) + ' kg'), granel('arena-mezcla', 'Arena fina: ' + m3(vol * o[2] / 1600), num(vol * o[2], 0) + ' kg')];
+        if (vol) { l = [art('CEM018', bolsas25(vol * o[1]), 'Plasticor, bolsa de 25 kg', num(vol * o[1], 0) + ' kg'), arenaMediana('arena-mezcla', vol * o[2])];
           if (o[3]) l.push(granel('cascote', 'Cascote triturado: ' + num(vol * o[3], 0) + ' kg', '')); }
         return { sup: m2, cant: num(vol, 2) + ' m³ de mezcla', nota: 'Dosificación ' + o[5] + ', más 5 % de desperdicio. La arena en m³ es aproximada (suelta, unos 1.600 kg por m³).', lineas: l, fuente: 'Loma Negra: tabla de dosificación de Plasticor' };
       } },

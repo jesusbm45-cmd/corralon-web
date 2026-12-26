@@ -260,7 +260,7 @@
     if (MIA.test(n) && !(que === 'interna' && /acopi/.test(n)) && !/(de|a) (otr|un vecino|mi vecin|la constructora)/.test(n)) return cuentaMia(t, n);
     // Cómo se entra y cómo se sigue en el Club: va antes que «interna» (por «socio») y que la dirección (por «llego»)
     if (/(manten|manteng|sigo|seguir|dejo de|pierd|perder|entro|entrar|llego|llegar|hago|hacerme|sumarme|\bser\b|soy)\w*.{0,40}\b(club|socio)|\b(club|socio)\b.{0,40}(manten|manteng|pierd|perder|entro|entrar)/.test(n)) return dice('Entrás al Club completando una tarjeta de pases y haciendo una compra de $600.000 o más. Seguís siendo cliente Club con una compra de $600.000 o más por trimestre.', ['Ver los beneficios', 'club.html#niveles']);
-    if (que !== 'interna' && RESP[0][0].test(n) && !/(taladro|amoladora|soldadora|pistola|membrana|pegamento|producto|maquina|herramienta|articulo)/.test(n)) return dice(RESP[0][1], RESP[0][2]);
+    if (que !== 'interna' && RESP[0][0].test(n) && !/(taladro|amoladora|soldadora|pistola|membrana|pegamento|producto|maquina|herramienta|articulo)/.test(n)) return dice(fija(RESP[0]), RESP[0][2]);
     if (que === 'interna') { turnos.pop(); return dice(K.NO); }   // ni siquiera queda en la charla que se manda
     if (que === 'vendedor') return dice('Eso lo ve un vendedor. Escribile y te contesta en horario de atención.', ['WhatsApp'], 'tengo una consulta: ' + t);
     if (/\b(foto|listado|lista) ?(de)?\b/.test(n) && /(material|foto|listado|tengo una lista|mi lista)/.test(n)) return lista('');
@@ -271,7 +271,7 @@
     if (CUANTO.test(n) && !/(cuant[oa]s? (cuesta|sale|vale)|personas|tanque)/.test(n)) return calcular(t);
     if (CONSEJO.test(n) && pal > 3 && !/\b(club|sorteo|pase|cuota|tarjeta|hora|horario)\b/.test(n)) return consejo(t, n);
     if (!hilo && pal > 6 && /\b(quiero|necesito|busco|comprar|ando buscando)\b/.test(n)) return consejo(t, n);
-    if (pal <= 9 || !hilo) for (var i = 0; i < RESP.length; i++) if (RESP[i][0].test(n) && !(hilo && i >= RESP.length - 2)) { dice(fija(RESP[i]), RESP[i][2], RESP[i][2] && !RESP[i][2][1] && n !== 'hablar con un vendedor' ? 'tengo una consulta: ' + t : ''); if (n === 'horarios y direccion') dice(RESP[2][1], RESP[2][2]); turnos.push({ r: 'a', t: fija(RESP[i]) }); return; }
+    if (pal <= 9 || !hilo) for (var i = 0; i < RESP.length; i++) if (RESP[i][0].test(n) && !(hilo && i >= RESP.length - 2)) { dice(fija(RESP[i]), RESP[i][2], RESP[i][2] && !RESP[i][2][1] && n !== 'hablar con un vendedor' ? 'tengo una consulta: ' + t : ''); if (n === 'horarios y direccion') { var dir = RESP.filter(function (x) { return x[0].test('donde estan'); })[0]; if (dir) dice(fija(dir), dir[2]); } turnos.push({ r: 'a', t: fija(RESP[i]) }); return; }
     var q = n.replace(RELLENO, ' ').replace(/[^a-z0-9ñ.,/\s]/g, ' ').replace(/\s+/g, ' ').trim();
     if (hilo && !(pide && palabrasDe(n).length)) return consejo(t, n);
     if (!window.DONCOCO_BUSCAR || q.length < 3 || q.split(' ').length > 5) return consejo(t, n);

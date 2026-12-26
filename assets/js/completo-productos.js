@@ -376,7 +376,7 @@ window.DONCOCO_MOSTRADOR = {"grupos":[{"id":"piso","nombre":"Cerámicos, zócalo
 {"codigo":"EDL009","nombre":"Dicroica ar111 económico LED 15 W luz cálida GU10 blanca","detalle":"","grupo":"luz","sub":"Lámparas y tubos LED","lista":14552.5,"contado":12027.64,"contado_normal":12027.64,"stock":66},
 {"codigo":"ARI001","nombre":"Arena media común por m³ (zona sur y alrededores)","detalle":"","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":8},
 {"codigo":"ARI002","nombre":"Ripiosa por m³ (zona sur y alrededores)","detalle":"","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":7},
-{"codigo":"ARI003","nombre":"Bolsa de arena fina","detalle":"","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":9},
+{"codigo":"ARI003","nombre":"Bolsa de arena fina","detalle":"10 kg","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":9},
 {"codigo":"ARI004","nombre":"Bolsa de arena mediana","detalle":"","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":9},
 {"codigo":"ARI005","nombre":"Bolsa de ripiosa","detalle":"","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":9},
 {"codigo":"ARI006","nombre":"Viaje de arena media común de 6 m³ (zona sur y alrededores)","detalle":"","grupo":"cem","sub":"Áridos","lista":0,"conf":1,"v":6},
