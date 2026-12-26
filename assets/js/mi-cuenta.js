@@ -25,6 +25,10 @@
       nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, cc: { saldo: 86900, lim: 1500000 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
       pend: [{ n: 'LADRILLO HUECO 12 X 18 X 33', cant: 200, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000012', f: '2026-10-27', c: 600, s: 600 }, { q: 'Retiro o entrega', d: 'R 0001-00000031', f: '2026-11-04', c: -250, s: 350 }, { q: 'Retiro o entrega', d: 'R 0001-00000044', f: '2026-12-02', c: -150, s: 200 }] },
         { n: 'CEMENTO BOLSA X 50 KG', cant: 6, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000014', f: '2026-12-18', c: 10, s: 10 }, { q: 'Retiro o entrega', d: 'R 0001-00000052', f: '2026-12-19', c: -4, s: 6 }] }] };
+    if (ruta === '/c/detalle') return Promise.resolve({ ok: true, faltan: 0, mal: 0, det: {
+      'B 0005-00000014': [['', 'CEMENTO BOLSA X 50 KG', 10, 'UNIDAD', 95000], ['', 'HIERRO ADN 8 MM X 12 M', 8, 'UNIDAD', 86000], ['SER003', 'FLETE', 1, '', 33300]],
+      'B 0005-00000013': [['', 'CAÑO PVC 110 X 4 M', 2, 'UNIDAD', 45800], ['', 'CABLE UNIPOLAR 2,5 MM', 30, 'METRO', 41100]],
+      'B 0005-00000012': [['', 'LADRILLO HUECO 12 X 18 X 33', 600, 'UNIDAD', 456000], ['', 'CEMENTO BOLSA X 50 KG', 4, 'UNIDAD', 38000], ['', 'CAL HIDRATADA X 25 KG', 5, 'UNIDAD', 36000]] } });
     return Promise.resolve(ruta === '/c/yo' ? { ok: true, contacto: null, d: d } : { ok: true, t: 'ejemplo' });
   }
   function limpiar() { raiz.textContent = ''; if (EJ) { var a = el('div', 'cta__ej'), b = el('p', 'contenedor', 'Vista de ejemplo: los datos son inventados.'); a.appendChild(b); raiz.appendChild(a); } }
@@ -148,7 +152,7 @@
       i.appendChild(el('p', 'sal__p', d.cocos ? 'Tenés $' + mil(d.cocos) + ' a favor. Pedí usarlos en tu próxima compra.' : 'Cada coco vale $1 en tus compras. Abajo te contamos cómo se suman.'));
       c.appendChild(i); c.appendChild(moneda('sal__moneda')); s.appendChild(c); raiz.appendChild(s);
 
-      if (window.DONCOCO_OBRA) raiz.appendChild(window.DONCOCO_OBRA.montar(d, { guardar: function (o) { return pedir('/c/obras', o); } }));
+      if (window.DONCOCO_OBRA) raiz.appendChild(window.DONCOCO_OBRA.montar(d, { guardar: function (o) { return pedir('/c/obras', o); }, detalle: function () { return pedir('/c/detalle'); } }));
       var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
       var LP = pendientes(d.pend); if (window.DONCOCO_OBRA && d.pend && d.pend.length) { var be = el('button', 'btn btn--negro btn--sin-flecha res__env', 'Pedir el envío'); be.type = 'button'; be.addEventListener('click', function () { window.DONCOCO_OBRA.envio(); }); LP.appendChild(be); } izq.appendChild(LP);
       var VIG = d.compras.filter(function (x) { return !x.arch; }), LC = lista(seccion('Tus compras'), VIG.map(function (x) { return [fecha(x.f), '$' + mil(x.m), 'Factura ' + x.n, x.debe ? 'Falta pagar $' + mil(x.debe) : '']; }), 'No encontramos compras en los últimos 12 meses.');

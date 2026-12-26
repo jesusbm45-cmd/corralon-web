@@ -302,3 +302,22 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 .nove .ent__acepto{color:var(--blanco);font-size:15px}.nove .nove__e{margin:0;font-weight:700}.nove__e:empty{display:none}
 @media (min-width:900px){.nove__c{grid-template-columns:1fr 1fr;gap:60px}}
 @media (min-width:900px){.eta__f img{height:190px;min-height:0}}
+
+/* en qué gastaste (25/12) */
+.con__cab{display:flex;flex-wrap:wrap;gap:16px 36px;margin-top:18px}
+.con__g{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.con__g>span{flex:0 0 100%;font-weight:700;font-size:14px;color:#45413C}
+.con__g .obra__chip{min-height:44px;padding:6px 15px;font-size:17px}
+.con__mi{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.con__mi:empty{display:none}
+.con__f{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--rojo);color:var(--blanco);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer}
+.con__l{margin-top:16px;padding:6px 18px;background:var(--blanco);border:2px solid var(--negro);border-radius:4px}
+.con__l>.btn{margin:14px 0}.con__l>.aco__baj{margin:14px 0}
+.con__r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;width:100%;padding:13px 0;border:0;border-bottom:1px solid #DDD6CA;background:none;color:var(--negro);text-align:left;font:500 16px/1.3 Montserrat,sans-serif;cursor:pointer}
+.con__r:last-child{border-bottom:0}
+.con__n{font-weight:700;overflow-wrap:anywhere}.con__r:hover .con__n{text-decoration:underline;text-underline-offset:3px}
+.con__r b{font:900 27px/1 var(--display);font-variant-numeric:tabular-nums}
+.con__r .obra__barra,.con__r small{grid-column:1/-1}.con__r small{font-size:14px;color:#45413C}
+.con__r .obra__barra{height:20px}.con__r .obra__barra i{transition:width .25s ease}
+.con__r:focus-visible,.con__f:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.con__r .obra__barra i{transition:none}}
+@media (min-width:900px){.con__r{grid-template-columns:240px minmax(0,1fr) 150px;align-items:center;gap:4px 20px}.con__r .obra__barra{grid-column:2;grid-row:1}.con__r b{grid-column:3;grid-row:1;text-align:right}.con__r small{grid-column:2;grid-row:2}}
