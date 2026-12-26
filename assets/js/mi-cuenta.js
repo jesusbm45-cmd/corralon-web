@@ -1,5 +1,5 @@
 /* Mi cuenta Don Coco (21/12/2026). Habla con el módulo cuenta.js del servidor (solo lee PalJet).
-   1 coco = $1 de nota de crédito. Con ?ejemplo muestra datos inventados y lo avisa arriba.
+   El saldo a favor (campo `cocos` del servidor) es la suma de las notas de crédito, en pesos. Con ?ejemplo muestra datos inventados y lo avisa arriba.
    API vacía = solo ejemplo. */
 (function () {
   'use strict';
@@ -56,8 +56,8 @@
     limpiar();
     var s = el('div', 'ent'), t = el('div', 'ent__lado'), x = el('div', 'ent__txt');
     x.appendChild(el('h1', null, 'Tu cuenta en el corralón'));
-    x.appendChild(el('p', null, 'Mirá tus compras, lo que te falta retirar y los cocos que tenés a favor.'));
-    t.appendChild(moneda('ent__moneda')); t.appendChild(x); s.appendChild(t);
+    x.appendChild(el('p', null, 'Mirá tus compras, lo que te falta retirar y el saldo que tenés a favor.'));
+    t.appendChild(logoClub()); t.appendChild(x); s.appendChild(t);
     var d = el('div', 'ent__der'), f = el('form', 'ent__form'); hacerForm(f); d.appendChild(f); s.appendChild(d); raiz.appendChild(s);
   }
   function cambio(txt, bot, hacer) { var p = el('p', 'ent__cambio', txt + ' '), b = el('button', 'ent__link', bot); b.type = 'button'; b.addEventListener('click', hacer); p.appendChild(b); return p; }
@@ -105,8 +105,7 @@
     });
   }
 
-  // Moneda: render 3D propio con el isotipo oficial (fuente: .herramientas/moneda-noche.html)
-  function moneda(clase) { var i = el('img', clase); i.src = 'assets/img/cuenta/coco-noche.webp'; i.width = 1050; i.height = 1200; i.alt = 'Moneda de 1 coco, con el techo de Don Coco'; return i; }
+  function logoClub() { var i = el('img', 'ent__club'); i.src = 'assets/img/club/club-don-coco-horizontal-oscuro.svg'; i.alt = 'Club Don Coco'; return i; }
   function caja(c) { return el('div', 'contenedor' + (c ? ' ' + c : '')); }
   function seccion(tit, ayuda) { var s = el('section', 'res'); s.appendChild(el('h2', null, tit)); if (ayuda) s.appendChild(el('p', 'res__ayuda', ayuda)); return s; }
   function lista(s, filas, vacio) {
@@ -146,11 +145,11 @@
   function panel() {
     return pedir('/c/yo').then(function (r) {
       var d = r.d; limpiar(); if (!EJ) { var c0 = cliente(); cliente({ mail: c0.mail || '', cod: d.cod, nom: d.nom }); }
-      var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tus cocos');
+      var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tu saldo a favor');
       i.appendChild(el('h1', null, d.nom)); i.appendChild(el('p', 'sal__cli', 'Cliente N.º ' + d.cod));
-      var n = el('p', 'sal__n', mil(d.cocos)); n.appendChild(el('span', null, d.cocos === 1 ? 'coco' : 'cocos')); i.appendChild(n);
-      i.appendChild(el('p', 'sal__p', d.cocos ? 'Tenés $' + mil(d.cocos) + ' a favor. Pedí usarlos en tu próxima compra.' : 'Cada coco vale $1 en tus compras. Abajo te contamos cómo se suman.'));
-      c.appendChild(i); c.appendChild(moneda('sal__moneda')); s.appendChild(c); raiz.appendChild(s);
+      if (d.cocos) { i.appendChild(el('p', 'sal__rot', 'Saldo a favor')); i.appendChild(el('p', 'sal__n', '$' + mil(d.cocos))); }
+      i.appendChild(el('p', 'sal__p', d.cocos ? 'Pedí que te lo descuenten en tu próxima compra.' : 'Hoy no tenés saldo a favor. Abajo te contamos cómo sumar.'));
+      c.appendChild(i); s.appendChild(c); raiz.appendChild(s);
 
       if (window.DONCOCO_OBRA) raiz.appendChild(window.DONCOCO_OBRA.montar(d, { guardar: function (o) { return pedir('/c/obras', o); }, detalle: function () { return pedir('/c/detalle'); } }));
       var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
@@ -159,9 +158,9 @@
       if (window.DONCOCO_OBRA) Array.prototype.forEach.call(LC.querySelectorAll('.res__filas li'), function (li, i) { var b = el('button', 'res__cam', 'Pedir un cambio'); b.type = 'button'; b.setAttribute('aria-label', 'Pedir un cambio de la factura ' + VIG[i].n); b.addEventListener('click', function () { window.DONCOCO_OBRA.cambio(VIG[i].n); }); li.firstChild.appendChild(b); li.firstChild.appendChild(window.DONCOCO_OBRA.selector(VIG[i].n)); if (i >= 12) li.hidden = true; });
       if (window.DONCOCO_OBRA && VIG.length > 12) { var mas = el('button', 'ent__link', 'Ver las ' + VIG.length + ' compras'); mas.type = 'button'; mas.addEventListener('click', function () { Array.prototype.forEach.call(LC.querySelectorAll('li[hidden]'), function (x) { x.hidden = false; }); mas.remove(); }); LC.appendChild(mas); }
       LC.id = 'compras'; izq.appendChild(LC);
-      der.id = 'cocos'; der.appendChild(lista(seccion('De dónde salen tus cocos'), d.nc.map(function (x) { return [fecha(x.f), mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
+      der.id = 'favor'; der.appendChild(lista(seccion('Tu saldo a favor'), d.nc.map(function (x) { return [fecha(x.f), '$' + mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
       var su = seccion('Cómo sumar más');
-      [['50.000 cocos', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1%', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
+      [['$50.000 a favor', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1% a favor', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 
       if (r.nov === undefined) raiz.appendChild(correoNov(r.contacto));
       var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));

@@ -95,7 +95,7 @@ Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido, 
 - **En qué gastaste** (Jesús, 25/12: gráficos interactivos): barras de un solo color por rubro, artículo, obra o mes; plata, cantidad (solo por artículo: no se suman unidades distintas) o compras; tocar una barra entra. `/c/detalle` lee cada factura de a tandas y queda en memoria del servidor. El rubro sale del catálogo por código y, si no está, de `ADIVINA`.
 - **Cambios** (manual del equipo): dentro de las 72 h de recibido; hierro, cemento y ladrillón, nunca; por encargo, no; liquidación, solo por falla. Por ahora no hay venta a distancia (Jesús, 25/12).
 - **Acopio**: principal, 6 meses sin costo, después 3% por mes, máximo 12; secundario, 3 meses, después 10% fijo, máximo 6. PalJet no informa el esquema: se muestran las dos fechas. El N.º de cliente es el «Nº CTA» del presupuesto.
-- **Mi cuenta y cocos**: reglas en el proyecto, `claude/mi-cuenta-y-cocos-21-12.md`. Diseño sobrio, una sola moneda; no volver a las cajas de colores.
+- **Saldo a favor** (Jesús, 26/12: sacar la moneda «coco», «es ridícula la idea»): las notas de crédito se muestran en pesos como «Saldo a favor». No volver a hablar de cocos como moneda; el campo del servidor se sigue llamando `cocos`. Diseño sobrio; no volver a las cajas de colores.
 - **Lista de materiales** (`lista.html` y el asistente, los dos con `lista.js`): escrita o en foto (la pidió de nuevo el 24/12). El servidor la lee, el cliente revisa y pasa al carrito. La opción de la foto aparece sola cuando el servidor avisa que la lee (`/c/modo`).
 
 ## Asistente y WhatsApp flotante (24/12/2026)
