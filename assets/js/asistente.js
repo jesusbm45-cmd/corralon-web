@@ -85,8 +85,9 @@
   }
   function opciones() {
     var c = crear('div', 'asis__ops');
-    [['Tengo una lista de materiales', function () { lista(''); }], ['Cuánto sale el envío', function () { envio(); }], ['Cuánto material necesito', function () { calcular(''); }], ['Cuál me conviene', function () { charla = true; dice('Contame qué querés hacer y te digo cuál llevar. Por ejemplo: colgar estantes en una pared de ladrillo.'); campo.focus(); }],
-      ['Horarios y dirección', function () { preguntar('Horarios y dirección'); }], ['Formas de pago', function () { preguntar('Formas de pago'); }], ['Hablar con un vendedor', function () { preguntar('Hablar con un vendedor'); }]].forEach(function (o, i) {
+    var EN = document.querySelector('[data-cuenta]');
+    (EN ? [['Resumen de mi obra'], ['Qué me falta retirar'], ['Mis notas de crédito'], ['Quiero pedir un cambio'], ['Exportar a Excel'], ['Cómo entrar a mi cuenta']].map(function (x) { return [x[0], function () { preguntar(x[0]); }]; }) : [['Tengo una lista de materiales', function () { lista(''); }], ['Cuánto sale el envío', function () { envio(); }], ['Cuánto material necesito', function () { calcular(''); }], ['Cuál me conviene', function () { charla = true; dice('Contame qué querés hacer y te digo cuál llevar. Por ejemplo: colgar estantes en una pared de ladrillo.'); campo.focus(); }],
+      ['Horarios y dirección', function () { preguntar('Horarios y dirección'); }], ['Formas de pago', function () { preguntar('Formas de pago'); }], ['Hablar con un vendedor', function () { preguntar('Hablar con un vendedor'); }]]).forEach(function (o, i) {
       var b = crear('button', 'asis__op' + (i ? '' : ' asis__op--1'), o[0]); b.type = 'button'; b.addEventListener('click', o[1]); c.appendChild(b); });
     log.appendChild(c);
   }
@@ -124,7 +125,7 @@
   // Junta artículos publicados que tengan que ver con la pregunta; la IA elige entre esos y no puede nombrar otros
   var vistos = [], sumados = [], mostrados = '';   // lo último que se mostró y lo que ya fue al carrito: con eso la charla no pierde el hilo
   var NADA = /\b(conviene\w*|recomend\w*|aconsej\w*|mejor\w*|diferencia\w*|sirv\w*|entre|para|uso|usar|usarl\w*|pongo|poner|hacer|hago|como|casa|cuando|sobre|puede|puedo|tengo|quiero|colocar?|coloca|preparo?|llevo|compro|se|mi|mis|o|si|no|mas|menos|barat\w*|economic\w*|marca|buen[oa]?|ese|esa|esos|eso|este|esta|esto|primer[oa]?|segund[oa]?|dale|agreg\w*|sum\w*|carrito|dos|tres|vez|veces|gastar|entiendo|nada|algo|cosas?|trabajos?|soy|cliente|ya|retir\w*|esperar|sin|hoy|mañana|garantia|trae\w*|aparte|tambien|compra\w*|tiene|son|fue|cada|bien|igual|necesit\w*|llev\w*|alcanza)\b/g;
-  var POR_USO = [[/pintura|pintar/, ['latex', 'sintetico', 'esmalte']], [/goter|filtra|humedad/, ['membrana', 'hidrofugo']], [/agua (fria|caliente)/, ['fusion']], [/desague|cloaca/, ['pvc']], [/pegar (ceramic|porcel)|pegamento/, ['pegamento']], [/taladr|agujer|colgar|estante/, ['taladro', 'mecha', 'tarugo']], [/amolad|cortar/, ['amoladora', 'disco']], [/lijar|lijador/, ['lijadora', 'lija']], [/atornill/, ['atornillador']], [/regar|manguera/, ['manguera']], [/regal/, ['amoladora', 'lijadora', 'atornillador', 'llaves', 'pinza', 'linterna']]];
+  var POR_USO = [[/pintura|pintar/, ['latex', 'sintetico', 'esmalte']], [/goter|filtra|humedad/, ['membrana', 'hidrofugo']], [/agua (fria|caliente)/, ['fusion']], [/desague|cloaca/, ['pvc']], [/pegar (ceramic|porcel)|pegamento/, ['pegamento']], [/taladr|agujer|colgar|estante/, ['taladro', 'mecha', 'tarugo']], [/amolad|cortar/, ['amoladora', 'disco']], [/lijar|lijador/, ['lijadora', 'lija']], [/atornill/, ['atornillador']], [/regar|manguera/, ['manguera']], [/biodigest|cloaca|pozo|efluente/, ['biodigestor', 'camara']], [/tanque|agua de lluvia|reserva/, ['tanque', 'bomba']], [/calefon|termotanque|agua caliente/, ['termotanque', 'calefon']], [/reja|soldar|soldad/, ['soldadora', 'electrodos', 'disco']], [/puerta/, ['puerta', 'cerradura', 'manija']], [/techo|chapa/, ['chapa', 'membrana', 'cumbrera']], [/ba(n|ñ)o/, ['inodoro', 'griferia', 'lavatorio']], [/cocina|bacha|mesada/, ['bacha', 'griferia']], [/vereda|entrada|patio|cochera/, ['adoquin', 'malla', 'cemento']], [/\bluz|electric|enchufe|toma/, ['toma', 'cable', 'termica']], [/jardin|pasto|riego/, ['manguera', 'bordeadora']], [/regal/, ['amoladora', 'lijadora', 'atornillador', 'llaves', 'pinza', 'linterna']]];
   function palabrasDe(n) {
     var ws = n.replace(RELLENO, ' ').replace(NADA, ' ').replace(/[^a-z0-9ñ.,/\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 5);
     POR_USO.forEach(function (x) { if (x[0].test(n)) x[1].forEach(function (w) { if (ws.indexOf(w) < 0) ws.push(w); }); }); return ws;
@@ -221,7 +222,7 @@
     var ult = mostrados;
     return pedirLista().then(function () { return fetch(window.DONCOCO_LISTA_PEDIDO.api + '/c/asistente', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: turnos.slice(-14), k: sumados.slice(-10), a: arts.map(function (e) { var f = (window.DONCOCO_FICHAS || {})[e.p.codigo] || {}; return { c: e.p.codigo, n: e.nombre, d: e.p.detalle || '', m: e.m.nombre, p: e.p.conf ? 0 : e.precio || 0, s: stockDe(e.p), o: e.opciones, f: (f.u || []).concat(f.c || []).slice(0, 9).join('; ') }; }) }) }); }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok || !j.t) throw 0; v.remove(); j.t = j.t.replace(/\s*[\[(][A-Z]{2,4}\d{1,4}[\])]/g, ''); turnos.push({ r: 'a', t: j.t }); charla = true;
-      var IR = { envio: ['Ver el costo', 'index.html#envio'], promos: ['Ver las promos', 'index.html#tarjetas'], club: ['Conocé el Club', 'club.html'], cuenta: ['Entrar a Mi cuenta', 'mi-cuenta.html'], vendedor: ['WhatsApp'] };
+      var IR = { envio: ['Ver el costo', 'index.html#envio'], promos: ['Ver las promos', 'index.html#tarjetas'], club: ['Conocé el Club', 'club.html'], cuenta: ['Ir a Mi cuenta', 'mi-cuenta.html'], vendedor: ['WhatsApp'] };
       var de = function (c) { return arts.filter(function (e) { return e.p.codigo === c; })[0]; };
       var m = dice(j.t, IR[j.ir] || null, 'tengo una consulta: ' + t); if (j.ir === 'carrito' && CAR() && !(j.agregar || []).length) m.appendChild(botonCarrito());
       if (j.ir === 'lista' && /lista|foto|varios|materiales/.test(normal(t))) lista(''); if (j.ir === 'calculadora' && !log.querySelector('.asis__calc')) { calcular(t); j.opc = []; }
@@ -232,10 +233,24 @@
       rapidas(j.opc);
     }).catch(function () { v.remove(); if (arts.length && !vistos.length) articulos({ r: arts.slice(0, 3), total: 3 }, t); dice('Eso te lo contesta mejor un vendedor. Tu pregunta ya va escrita.', ['WhatsApp'], 'tengo una consulta: ' + t); }).then(function () { ocupado = false; });
   }
+  /* ---------- Mi cuenta: cómo entrar y, si ya entró, sus números (obra.js; no pasan por la IA) ---------- */
+  var MIA = /\bmi(s)? (cuenta(?! corriente)|compras?|pendientes?|saldo|cocos|obra|facturas?|acopios?|entregas?|remitos?|retiros?|envios?|notas? de credito|deuda)\b|cuanto (gaste|llevo gastad|compre|debo)|(que|cuanto) me (falta|queda) (por )?(retirar|pagar)|(numero|nro|n) ?(o|°|º)?\.? de cliente|(cre[ao]r?|abr[io]r?|hacer|hago|tener|tengo)(me)? (una |la |mi )?cuenta(?! corriente)|registr(ar|arme|o)\b|iniciar sesion|entr(ar|o) a (mi|la) cuenta|(donde|como) .{0,20}(numero|nro) (de|de la) factura|\bdevol(ver|ucion)|(hacer|pedir|quiero|como es) (un |el )?cambio\b|cambiar (un|el|lo|algo) .{0,25}(compre|roto|rota|fallad)|(vino|llego) (rot|fallad|mal)|resumen de (mi|la) obra|exportar|a excel/;
+  function cuentaMia(t, n) {
+    var O = window.DONCOCO_OBRA, r = O && O.hay() ? O.responder(t) : null;
+    if (r) { turnos.pop(); var m = dice(r.t); if (r.b) { var b = crear('button', 'btn btn--negro btn--chico btn--sin-flecha', r.b[0]); b.type = 'button'; b.addEventListener('click', r.b[1]); m.appendChild(b); } bajar(); return; }
+    var IR = ['Ir a Mi cuenta', 'mi-cuenta.html'];
+    if (/factura/.test(n) && /donde|como|numero|nro/.test(n)) dice('El número de factura está arriba a la derecha, al lado de la letra A o B, con esta forma: 0005-00001234. En Mi cuenta ponés los últimos números, sin los ceros.', IR);
+    else if (/cliente/.test(n)) dice('El N.º de cliente es el código con el que te cargamos en el corralón. Si no lo tenés a mano, te lo pasa tu vendedor. Si todavía no compraste, te lo damos con tu primera compra.', ['WhatsApp'], 'necesito mi número de cliente para entrar a Mi cuenta.');
+    else if (/cambi|devol|rot|fallad|mal/.test(n)) dice('El cambio se pide desde Mi cuenta: entrás, tocás «Pedir un cambio», elegís la factura y contás qué pasó. Le llega armado a tu vendedor y él te lo confirma. El hierro, el cemento y el ladrillón no tienen devolución. Guardá la factura y el envase.', IR);
+    else if (/cre[ao]|abr[io]|hac?go?|hacer|ten[eg]|registr|sesion|entr[ao]/.test(n)) { dice('Para entrar a Mi cuenta necesitás tres datos:\n1. Tu N.º de cliente. Si no lo sabés, te lo pasa tu vendedor.\n2. Tu DNI o CUIT.\n3. El número de una factura tuya de los últimos 24 meses. Está arriba a la derecha, al lado de la letra A o B.\nCon eso ves tus compras, lo que te falta retirar y tus notas de crédito.', IR); }
+    else dice('Eso lo ves en Mi cuenta: lo que gastaste, lo que falta pagar o retirar y tus notas de crédito. También lo bajás en Excel. Entrás con tu N.º de cliente, tu DNI o CUIT y el número de una factura.', IR);
+    turnos.push({ r: 'a', t: 'Le expliqué cómo se usa Mi cuenta.' });
+  }
   function preguntar(t) {
     Array.prototype.forEach.call(log.querySelectorAll('.asis__ops--rap'), function (x) { x.remove(); });
     log.appendChild(crear('p', 'asis__yo', t)); bajar(); turnos.push({ r: 'u', t: t.slice(0, 400) });
     var n = normal(t), eb = esperaBarrio, K = window.DONCOCO_CRITERIOS, que = K ? K.ver(t) : ''; esperaBarrio = false;
+    if (MIA.test(n) && !/(de|a) (otr|un vecino|mi vecin|la constructora)/.test(n)) return cuentaMia(t, n);
     if (que === 'interna') { turnos.pop(); return dice(K.NO); }   // ni siquiera queda en la charla que se manda
     if (que === 'vendedor') return dice('Eso lo ve un vendedor. Escribile y te contesta en horario de atención.', ['WhatsApp'], 'tengo una consulta: ' + t);
     if (/\b(foto|listado|lista) ?(de)?\b/.test(n) && /(material|foto|listado|tengo una lista|mi lista)/.test(n)) return lista('');

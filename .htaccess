@@ -15,6 +15,18 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
 
+  # Copiadores de sitios completos y raspadores (25/12/2026). Google, Bing, WhatsApp, Facebook y los asistentes de IA siguen entrando.
+  # Solo en cdoncoco.com: el tablero y el servidor de WhatsApp están en subcarpetas y heredan este archivo.
+  RewriteCond %{HTTP_HOST} ^cdoncoco\.com$ [NC]
+  RewriteCond %{HTTP_USER_AGENT} (HTTrack|WebCopier|WebZIP|WebReaper|Teleport|SiteSnagger|SiteSucker|Offline.?Explorer|BlackWidow|Cyotek|WebCopy|GrabSite|Website.?eXtractor|Wget|python-requests|python-urllib|aiohttp|Scrapy|Go-http-client|libwww-perl|node-fetch|okhttp|Bytespider|CCBot|DotBot|MJ12bot|PetalBot) [NC]
+  RewriteRule !^(robots\.txt|sitemap\.xml)$ - [F,L]
+
+  # Fotos, diseño y lista de artículos usados desde otra página: no. Sin «referer» se deja pasar (navegadores que lo ocultan, WhatsApp).
+  RewriteCond %{HTTP_HOST} ^cdoncoco\.com$ [NC]
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER} !^https?://([a-z0-9-]+\.)*(cdoncoco\.com|google\.[a-z.]+|bing\.com|duckduckgo\.com|facebook\.com|instagram\.com|whatsapp\.com|wa\.me|linktr\.ee|claude\.ai)(:|/|$) [NC]
+  RewriteRule \.(webp|png|jpe?g|svg|js|css)$ - [F,L]
+
   # No publicar archivos internos del proyecto (documentación, git, configuración)
   RewriteRule (^|/)\.(?!well-known/) - [F,L]
   RewriteRule (^|/)(README|CLAUDE)\.md$ - [F,L]
@@ -42,8 +54,15 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # Seguridad básica
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "^cdoncoco\.com$" sitio_web
+</IfModule>
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
+  # Nadie puede meter esta página adentro de la suya
+  Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" env=sitio_web
+  Header always set Strict-Transport-Security "max-age=15552000" env=sitio_web
+  Header always set Permissions-Policy "camera=(), microphone=(), payment=(), usb=(), geolocation=(self)" env=sitio_web
 </IfModule>

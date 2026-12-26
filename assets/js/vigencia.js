@@ -5,6 +5,8 @@
    Va antes que main.js (y que promos.js). */
 (function () {
   'use strict';
+  // Si alguien publica una copia de esta página en otra dirección, la copia manda al sitio verdadero (25/12/2026)
+  var H = location.hostname; if (H && !/(^|\.)cdoncoco\.com$|^localhost$|^127\.|^\[?::1/.test(H)) { location.replace('https://cdoncoco.com' + location.pathname + location.search); return; }
   var d = new Date();
   var dos = function (n) { return (n < 10 ? '0' : '') + n; };
   var hoy = d.getFullYear() + '-' + dos(d.getMonth() + 1) + '-' + dos(d.getDate());
