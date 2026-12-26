@@ -1046,9 +1046,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 18726.41,
      "foto": "HTM003.webp",
      "stock": 3,
+     "v": 2,
      "med": "",
-     "detalle": "12\"",
-     "v": 2
+     "detalle": "12\""
     },
     {
      "codigo": "MDJ001",
@@ -1217,9 +1217,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 10963.45,
      "foto": "HSH001.webp",
      "stock": 5,
+     "v": 2,
      "med": "",
-     "detalle": "20\"",
-     "v": 2
+     "detalle": "20\""
     },
     {
      "codigo": "HSH002",
@@ -1230,9 +1230,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 13666.84,
      "foto": "HSH002.webp",
      "stock": 2,
+     "v": 4,
      "med": "",
-     "detalle": "18\"",
-     "v": 4
+     "detalle": "18\""
     },
     {
      "codigo": "HLM001",
@@ -1267,9 +1267,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 9733.69,
      "foto": "HLV001.webp",
      "stock": 17,
+     "v": 4,
      "med": "",
-     "detalle": "8\"",
-     "v": 4
+     "detalle": "8\""
     },
     {
      "codigo": "HLV002",
@@ -1280,9 +1280,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 13876.41,
      "foto": "HLV002.webp",
      "stock": 1,
+     "v": 5,
      "med": "",
-     "detalle": "10\"",
-     "v": 5
+     "detalle": "10\""
     },
     {
      "codigo": "HPS002",
@@ -2070,9 +2070,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 15993.45,
      "foto": "HTZ001.webp",
      "stock": 10,
+     "v": 6,
      "med": "",
-     "detalle": "12\"",
-     "v": 6
+     "detalle": "12\""
     },
     {
      "codigo": "HTZ002",
@@ -2083,9 +2083,9 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 14484.65,
      "foto": "HTZ002.webp",
      "stock": 1,
+     "v": 7,
      "med": "",
-     "detalle": "9\"",
-     "v": 7
+     "detalle": "9\""
     },
     {
      "codigo": "CAM004",
@@ -9338,8 +9338,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "FLX021.webp",
      "stock": 3,
      "med": "",
-     "sub": "Conexiones de agua",
-     "v": 4
+     "v": 4,
+     "sub": "Conexiones de agua"
     },
     {
      "codigo": "FLX022",
@@ -9352,8 +9352,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "FLX022.webp",
      "stock": 7,
      "med": "",
-     "sub": "Conexiones de agua",
-     "v": 7
+     "v": 7,
+     "sub": "Conexiones de agua"
     },
     {
      "codigo": "SLB004",
@@ -9650,8 +9650,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 8165.42,
      "foto": "SFW001.webp",
      "stock": 7,
-     "sub": "Tubofusión",
-     "v": 8
+     "v": 8,
+     "sub": "Tubofusión"
     },
     {
      "codigo": "SFW045",
@@ -10572,8 +10572,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 1758.18,
      "foto": "MSH001.webp",
      "stock": 23,
-     "sub": "Mechas y brocas",
-     "v": 2
+     "v": 2,
+     "sub": "Mechas y brocas"
     },
     {
      "codigo": "HVH001",

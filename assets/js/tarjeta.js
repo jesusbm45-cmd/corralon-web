@@ -245,23 +245,23 @@
     function pintar(foco) {
       var p = a.p, x = CAT.precioDe(p, m);
       el.textContent = '';
+      // arriba, los rótulos; abajo, siempre a la misma altura, el precio y el botón
+      var rot = crear('p', 'reng__rot'); if (x.chip && x.tipo !== 'contado') rot.appendChild(crear('span', 'reng__chip', x.chip)); if (a.top) rot.appendChild(crear('span', 'reng__top', 'El más pedido'));
       var t = crear('div', 'reng__txt'), n = crear('a', 'reng__nombre', junto(p.nombre)); n.href = o.ver(p);
       if (o.abrir) n.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); o.abrir(a); });
+      if (rot.childNodes.length) t.appendChild(rot);
       t.appendChild(n);
       var vs = delColor(a, p), ejes = CAT.ejesDe(vs), sub = crear('p', 'reng__sub'), marca = CAT.marcaVisible(m);
       if (marca) sub.appendChild(crear('span', null, marca));
       if (p.detalle && !ejes.length) sub.appendChild(crear('span', null, p.detalle));
       var st = stock(p); if (st) sub.appendChild(st);
-      if (x.chip && x.tipo !== 'contado') sub.appendChild(crear('span', 'reng__chip', x.chip));
-      if (a.top) sub.appendChild(crear('span', 'reng__top', 'El más pedido'));
       if (sub.childNodes.length) t.appendChild(sub);
       if (ejes.length) t.appendChild(eje(ejes[0], vs, p, function (q, que) { a.p = q; pintar(que); }, false, 6));
       el.appendChild(t);
       var pr = crear('div', 'reng__precio');
       if (x.n) { pr.appendChild(crear('p', 'd reng__num', pesos(x.n))); pr.appendChild(crear('p', 'reng__lista', 'Lista ' + pesos(x.lista))); }
       else pr.appendChild(crear('p', 'reng__conf', 'Precio a confirmar'));
-      el.appendChild(pr);
-      el.appendChild(agregar(function () { return a.p; }, m, 'reng__btn'));
+      var pie = crear('div', 'reng__pie'); pie.appendChild(pr); pie.appendChild(agregar(function () { return a.p; }, m, 'reng__btn')); el.appendChild(pie);
       if (foco) { var f = el.querySelector(foco === 'lista' ? '.eje select' : '.eje__op[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true }); }
     }
     pintar();
