@@ -49,7 +49,7 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 
 ## Artículos y precios
 
-- **Archivos**: `black-coco-productos.js` (con foto y marca), `mostrador-productos.js` (lo más vendido y obra gruesa) y `completo-productos.js` (plomería, electricidad y gas). 3.507 códigos que `agrupar()` junta en unos 1.940 artículos con sus medidas y colores.
+- **Archivos**: `black-coco-productos.js` (con foto y marca), `mostrador-productos.js` (lo más vendido y obra gruesa) y `completo-productos.js` (plomería, electricidad y gas, y desde el 26/12 el resto con stock; áridos sin precio). Unos 5.200 códigos que `agrupar()` junta con sus medidas y colores.
 - **Campos**: `lista`, `contado` y `contado_normal` (lista × 0,8265), `oportunidad` (lista × 0,75), `club`, `stock`, `iva` (solo si no es 21), `conf` (precio viejo: «Precio a confirmar»), `pedido` (a pedido), `detalle` (medida, color), `med` (el detalle original), `grupo` y `sub` (familia), `v` (0–9, qué tan pedido es), `top` (el más pedido de su familia), `corte` (foto recortada), `escena`, `video`.
 - **Un solo lugar decide el precio**: `DONCOCO_CATALOGO.precioDe(p, marca)`. Orden: Oportunidad (con stock) → Precio de Navidad (lista × 0,77, del 14 al 26/12, marcas de `navidad.js`) → liquidación → contado. Cuotas Mercado Pago sobre la lista: 3 = × 0,9006, 6 = × 0,948, para arriba. «Lista $X» siempre a la vista.
 - **IVA** (24/12): `sync_precios.py` lee la alícuota de PalJet; recién cuando el archivo lleva `"iva": 21` el carrito discrimina neto e IVA y el detalle muestra «Precio sin impuestos nacionales». Hasta entonces dice «Los precios incluyen IVA».

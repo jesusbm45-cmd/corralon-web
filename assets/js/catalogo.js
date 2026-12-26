@@ -305,7 +305,7 @@
     { id: 'gas', foto: 'assets/img/luz/1449206.webp', nombre: 'Gas', grupos: ['gas'] },
     { id: 'pinturas', foto: 'assets/img/black-coco/PLP001.webp', nombre: 'Pinturas y membranas', grupos: ['pint', 'pin', 'imp'] },
     { id: 'agua', foto: 'assets/img/black-coco/TNQ003.webp', nombre: 'Tanques, bombas y agua', tambien: 'cisterna biodigestor bomba', grupos: ['tan', 'agro', 'sept', 'bio', 'agua'] },
-    { id: 'aberturas', foto: 'assets/img/black-coco/APT005.webp', nombre: 'Puertas y cielorrasos', grupos: ['abe', 'cielo'] }
+    { id: 'aberturas', foto: 'assets/img/black-coco/APT005.webp', nombre: 'Aberturas, pisos y cielorrasos', tambien: 'ventana puerta ceramico porcellanato zocalo', grupos: ['abe', 'cielo', 'piso'] }
   ];
 
   // Cómo lo pide la gente -> cómo está cargado (24/12). Se busca la palabra o cualquiera de sus equivalentes.

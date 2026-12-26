@@ -120,7 +120,7 @@
     return s;
   }
   function parecido(a, p) {
-    var n = ' ' + normal(p.nombre), s = puntos(a, p) / 8;
+    var n = ' ' + normal(p.nombre), s = puntos(a, p) / 8 + (p.sub === 'Áridos' && CAT.palabras(S.q).some(function (w) { return n.indexOf(' ' + w) >= 0; }) ? 16 : 0);   // «arena» es el material antes que el color
     CAT.palabras(S.q).forEach(function (w, i) { s += n.indexOf(' ' + w) === 0 && i === 0 ? 12 : n.indexOf(' ' + w) >= 0 ? 8 : n.indexOf(w) >= 0 ? 5 : 0; });
     return s;
   }
@@ -303,6 +303,9 @@
       mas.hidden = true;
       return;
     }
+    // Buscando, si lo que mejor responde no tiene foto va primero igual («arena» no arranca con una pastina)
+    var pri = []; if (S.q && S.orden === 'rec') while (pri.length < Math.min(8, visibles.length) && !visibles[pri.length].p.foto) pri.push(visibles[pri.length]);
+    if (pri.length) { lista.appendChild(renglones(pri)); visibles = visibles.slice(pri.length); }
     var conF = visibles.filter(function (a) { return a.p.foto; }), sinF = visibles.filter(function (a) { return !a.p.foto; });
     var c1 = conF.slice(0, S.limite), r1 = sinF.slice(0, Math.max(0, S.limite - c1.length));
     if (c1.length) lista.appendChild(grilla(c1));

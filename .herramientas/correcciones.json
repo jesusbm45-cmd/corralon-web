@@ -999,5 +999,18 @@
  "SFW006": {
   "nombre": "Caño fusión PN 20",
   "detalle": "63 mm · 4 m"
+ },
+ "APP001": {
+  "nombre": "Espuma aislante con aluminio, rollo 1 × 20 m",
+  "detalle": "10 mm"
+ },
+ "PUC020": {
+  "nombre": "Puerta de chapa multianclaje con barral, izquierda, 1 m"
+ },
+ "BUL053": {
+  "nombre": "Gancho para estirar alambre, completo 5/16 × 8"
+ },
+ "FAQ005": {
+  "nombre": "Sellador en salchicha PU 40 construcción, gris"
  }
 }

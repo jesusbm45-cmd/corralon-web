@@ -100,7 +100,7 @@
   function puntaje(f, palabras) {
     var CAT = window.DONCOCO_CATALOGO, dan = f.vars.filter(function (v) { return palabras.every(function (w) { return CAT.equivale(v.t, w); }); });
     if (!dan.length) return null;
-    var s = 0, ini = ' ' + f.n;
+    var s = 0, ini = ' ' + f.n; if (dan[0].p.sub === 'Áridos' && palabras.some(function (w) { return ini.indexOf(' ' + w) >= 0; })) s = 40;
     palabras.forEach(function (w, i) {
       var en = dan[0].nom;
       if (w.length > 4 && /s$/.test(w) && f.n.indexOf(w) !== 0) w = w.replace(/([^aeiou])es$|s$/, '$1');   // «taladros» ordena igual que «taladro»
