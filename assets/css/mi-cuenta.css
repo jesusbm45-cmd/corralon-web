@@ -349,3 +349,7 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 .obra .tot__f small{display:block;margin:4px 0 0;font-size:14px;font-weight:600;color:var(--amarillo);text-decoration:underline;text-underline-offset:3px}
 .tot__f:focus-visible{outline:3px solid var(--amarillo);outline-offset:-1px}
 @media (min-width:900px){.obra .tot{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.tot__izq{padding:38px 36px}.tot__der{align-content:center;padding:18px 36px}.tot__f:first-child{border-top:0}}
+
+/* Continuar con Google: el botón es de Google y no se cambia */
+.ent__google{display:grid;gap:12px;color-scheme:light}.ent__google>div{min-height:44px;display:grid;justify-items:center}.ent__google .btn{width:100%}
+.ent__form .ent__o{display:flex;align-items:center;gap:12px;margin:0;font-weight:700;font-size:15px}.ent__o::before,.ent__o::after{content:"";flex:1;height:1px;background:currentColor;opacity:.35}

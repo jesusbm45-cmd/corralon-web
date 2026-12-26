@@ -107,6 +107,7 @@
     abe: [
       ['puerta-tek', 'Puertas placa Tekstura', /tekstura/],
       ['puerta-pino', 'Puertas placa de pino', /pino/],
+      ['puerta-chapa', 'Puertas de chapa', /puerta de chapa/],
       ['puerta', 'Puertas placa Practika', /./]
     ],
     cielo: [

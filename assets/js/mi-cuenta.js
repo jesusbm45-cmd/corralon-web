@@ -82,7 +82,7 @@
     return s;
   }
   function recordado(f, n) { var i = f.querySelector('[name=' + n + ']'), v = EJ ? '' : cliente()[n]; if (i && v) i.value = v; }
-  function entrar() { if (EJ) return EJN ? crear() : conClave(); return pedir('/c/modo').then(function (r) { if (r.clave) { if (cliente().mail) conClave(); else primera(); } else if (r.correo) ingreso(); else directo(); }, directo); }
+  function entrar() { if (EJ) return EJN ? crear() : conClave(); return pedir('/c/modo').then(function (r) { GID = r.google || ''; if (r.clave) { if (cliente().mail) conClave(); else primera(); } else if (r.correo) ingreso(); else directo(); }, directo); }
   // 26/12/2026 (Jesús): se registra una vez con N.º de cliente, DNI o CUIT, correo y contraseña; después, correo y contraseña.
   // El navegador sugiere la contraseña (autocomplete="new-password"), la guarda en la cuenta de Google o de Apple y después la completa solo.
   function clave(lab, ac, ayuda) {
@@ -90,6 +90,31 @@
     v.type = 'button'; v.setAttribute('aria-label', 'Ver la contraseña'); v.setAttribute('aria-pressed', 'false'); l.insertBefore(c, i); c.appendChild(i); c.appendChild(v);
     v.addEventListener('click', function () { var ve = i.type === 'password'; i.type = ve ? 'text' : 'password'; v.textContent = ve ? 'Ocultar' : 'Ver'; v.setAttribute('aria-pressed', ve ? 'true' : 'false'); });
     return l;
+  }
+  /* «Continuar con Google» (26/12/2026, Jesús). Aparece solo si el servidor tiene cargado el identificador de Google. El botón lo dibuja Google.
+     Google da el nombre y el correo; el N.º de cliente y el DNI o CUIT se piden una sola vez. */
+  var GID = EJ && EJN ? 'ejemplo' : '';
+  function conGoogle(f, antes) {
+    if (!GID) return; var c = el('div', 'ent__google'), z = el('div'), e = el('p', 'ent__err'); e.hidden = true; e.setAttribute('role', 'alert'); c.appendChild(z); c.appendChild(e); c.appendChild(el('p', 'ent__o', 'o'));
+    f.insertBefore(c, antes || null); if (EJ) { var b = el('button', 'btn btn--linea', 'Continuar con Google'); b.type = 'button'; b.addEventListener('click', function () { completar('', 'cliente@ejemplo.com', 'Ana'); }); z.appendChild(b); return; }
+    function dibujar() {
+      if (!c.isConnected) return; var G = window.google.accounts.id;
+      G.initialize({ client_id: GID, ux_mode: 'popup', callback: function (x) { e.hidden = true;
+        pedir('/c/google', { pase: x.credential }).then(function (r) { if (r.nuevo) return completar(x.credential, r.mail, r.nom); recuerda(r.mail); return adentro(r); }).catch(function (y) { e.textContent = y.message; e.hidden = false; }); } });
+      G.renderButton(z, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'pill', logo_alignment: 'center', locale: 'es-419', width: Math.min(400, Math.max(220, Math.floor(c.clientWidth))) });
+    }
+    if (window.google && window.google.accounts) return void setTimeout(dibujar, 0);
+    var j = el('script'); j.src = 'https://accounts.google.com/gsi/client'; j.async = true; j.onload = dibujar; j.onerror = function () { c.remove(); }; document.head.appendChild(j);
+  }
+  function recuerda(m) { if (!EJ) { var k = cliente(); k.mail = m; cliente(k); } }
+  function completar(pase, mail, nom) {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Hola' + (nom ? ', ' + nom.split(' ')[0] : '') + '. Falta un paso')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con Google (' + mail + ') y listo.'));
+      f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA». Si no lo tenés, te lo pasa tu vendedor.', NUM)); recordado(f, 'cod'); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM));
+      f.appendChild(acepto('Quiero recibir novedades y promociones por correo. Es opcional y me puedo dar de baja cuando quiera.'));
+      var b = boton('Entrar a mi cuenta'); f.appendChild(b); f.appendChild(cambio('¿Preferís usar una contraseña?', 'Creá tu cuenta', crear));
+      enviar(f, b, function (d) { return pedir('/c/google', { pase: pase, cod: d.get('cod'), doc: d.get('doc'), nov: !!d.get('nov') }).then(function (r) { recuerda(mail); return adentro(r); }); });
+    });
   }
   function correoDe(f) { f.appendChild(campo('Correo', 'mail', '', { type: 'email', inputmode: 'email', autocomplete: 'username', id: 'ent-mail', autocapitalize: 'none' })); }
   function guardarClave(m, c) {   // Chrome ofrece guardarla; en los demás navegadores la guarda el propio formulario
@@ -101,12 +126,12 @@
       f.appendChild(el('h2', null, 'Entrá a tu cuenta'));
       var a = el('button', 'btn btn--rojo', 'Es mi primera vez'), b = el('button', 'btn btn--linea', 'Ya tengo cuenta'); a.type = b.type = 'button';
       a.addEventListener('click', crear); b.addEventListener('click', conClave);
-      f.appendChild(a); f.appendChild(el('p', 'ent__baj ent__nota', 'Te registrás una sola vez, con tu N.º de cliente.')); f.appendChild(b);
+      f.appendChild(a); conGoogle(f, a); f.appendChild(el('p', 'ent__baj ent__nota', 'Te registrás una sola vez, con tu N.º de cliente.')); f.appendChild(b);
     });
   }
   function conClave() {
     marco(function (f) {
-      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); correoDe(f); recordado(f, 'mail'); f.appendChild(clave('Contraseña', 'current-password', ''));
+      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); conGoogle(f); correoDe(f); recordado(f, 'mail'); f.appendChild(clave('Contraseña', 'current-password', ''));
       var b = boton('Entrar'); f.appendChild(b); f.appendChild(cambio('¿Es tu primera vez?', 'Creá tu cuenta', crear));
       var o = cambio('¿No te acordás la contraseña?', 'Pedile una nueva a tu vendedor', function () { window.open('https://wa.me/5493874742440?text=' + encodeURIComponent('Hola Don Coco, no me acuerdo la contraseña de Mi cuenta en la web. Me la pueden renovar?'), '_blank', 'noopener'); }); f.appendChild(o);
       enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir('/c/clave', { mail: m, clave: c }).then(function (r) { guardarClave(m, c); return adentro(r); }); });
@@ -114,7 +139,7 @@
   }
   function crear() {
     marco(function (f) {
-      f.appendChild(el('h2', null, 'Creá tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con tu correo.'));
+      f.appendChild(el('h2', null, 'Creá tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con tu correo.')); conGoogle(f);
       f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA».', NUM)); recordado(f, 'cod');
       f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); correoDe(f);
       f.appendChild(clave('Contraseña', 'new-password', 'Tocá el campo y aceptá la que te sugieren Google o tu celular: queda guardada y no hace falta anotarla.'));
