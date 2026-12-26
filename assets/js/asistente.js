@@ -18,7 +18,7 @@
   var HOY = (location.search.match(/[?&]previa=(\d{4}-\d{2}-\d{2})/) || [])[1] || new Date(Date.now() - 108e5).toISOString().slice(0, 10);
 
   // Hoy y mañana con su horario. En FIJOS van los días distintos (los mismos que en la hoja del servidor)
-  var FIJOS = { '2026-12-25': 0, '2026-12-31': [8.5, 14], '2027-01-01': 0 }, SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var FIJOS = { '2026-12-25': 0, '2026-12-31': [8.5, 13], '2027-01-01': 0 }, SEM = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   function abre(iso) { if (iso in FIJOS) return FIJOS[iso]; var w = new Date(iso + 'T12:00:00Z').getUTCDay(); return w === 0 ? 0 : w === 6 ? [8.5, 14] : [8.5, 18]; }
   function mas(iso, n) { return new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10); }
   function nomDia(iso) { return SEM[new Date(iso + 'T12:00:00Z').getUTCDay()] + ' ' + (+iso.slice(8)) + '/' + (+iso.slice(5, 7)); }
