@@ -16,7 +16,12 @@ with P() as p:
     b=p.chromium.launch()
     for w,h in ((390,844),(1440,900)):
         c=b.new_context(viewport={'width':w,'height':h},accept_downloads=True); g=c.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)))
-        g.add_init_script("window.DONCOCO_API='http://localhost:9'"); g.goto(B+'mi-cuenta.html?ejemplo'); g.wait_for_timeout(1200); g.locator('.ent__form button[type=submit]').click(); g.wait_for_timeout(2500)
+        g.add_init_script("window.DONCOCO_API='http://localhost:9'"); g.goto(B+'mi-cuenta.html?ejemplo'); g.wait_for_timeout(1200); g.locator('.ent__form button[type=submit]').click(); g.wait_for_timeout(900)
+        k=g.locator('.ent__form input[autocomplete=one-time-code]')
+        if k.count():
+            if not k.input_value(): k.fill('123456')
+            g.locator('.ent__form button[type=submit]').click()
+        g.wait_for_timeout(2500)
         t=g.locator('.tot__usd').inner_text(); v(f'{w} se ve en dólares','US$ 530' in t and 'dólar oficial' in t,t)
         R,a,u=baja(g,w,'todo'); v(f'{w} todo suma facturas menos notas',a==782700 and any(x[12]<0 for x in R),a)
         g.get_by_role('button',name='Crear una obra').click()
