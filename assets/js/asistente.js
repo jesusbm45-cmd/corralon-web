@@ -98,6 +98,7 @@
     if (m) return m.n; var C = CAR(); return C && C.zona && C.zona(t) ? t : null;
   }
   function envio(t) {
+    t = t && t.replace(/[?!.,;\s]+$/, '');
     var b = t ? barrioEn(t.replace(/^.*\b(barrio|a|hasta|para)\s+/i, '')) || barrioEn(t) : null, z = b && CAR() && CAR().zona(b);
     if (z) return dice('El envío a ' + b.charAt(0).toUpperCase() + b.slice(1) + ' sale ' + pesos(z.flete) + ' y va bonificado desde ' + pesos(z.gratis) + ' de compra. El día lo confirma el vendedor.');
     if (!CAR()) return dice('Poné tu barrio en la página de inicio y ves el costo.', ['Ver el costo', 'index.html#envio']);
@@ -121,7 +122,7 @@
 
   /* ---------- cuál conviene ---------- */
   // Junta artículos publicados que tengan que ver con la pregunta; la IA elige entre esos y no puede nombrar otros
-  var vistos = [], sumados = [];   // lo último que se mostró y lo que ya fue al carrito: con eso la charla no pierde el hilo
+  var vistos = [], sumados = [], mostrados = '';   // lo último que se mostró y lo que ya fue al carrito: con eso la charla no pierde el hilo
   var NADA = /\b(conviene\w*|recomend\w*|aconsej\w*|mejor\w*|diferencia\w*|sirv\w*|entre|para|uso|usar|usarl\w*|pongo|poner|hacer|hago|como|casa|cuando|sobre|puede|puedo|tengo|quiero|colocar?|coloca|preparo?|llevo|compro|se|mi|mis|o|si|no|mas|menos|barat\w*|economic\w*|marca|buen[oa]?|ese|esa|esos|eso|este|esta|esto|primer[oa]?|segund[oa]?|dale|agreg\w*|sum\w*|carrito|dos|tres|vez|veces|gastar|entiendo|nada|algo|cosas?|trabajos?|soy|cliente|ya|retir\w*|esperar|sin|hoy|mañana|garantia|trae\w*|aparte|tambien|compra\w*|tiene|son|fue|cada|bien|igual|necesit\w*|llev\w*|alcanza)\b/g;
   var POR_USO = [[/pintura|pintar/, ['latex', 'sintetico', 'esmalte']], [/goter|filtra|humedad/, ['membrana', 'hidrofugo']], [/agua (fria|caliente)/, ['fusion']], [/desague|cloaca/, ['pvc']], [/pegar (ceramic|porcel)|pegamento/, ['pegamento']], [/taladr|agujer|colgar|estante/, ['taladro', 'mecha', 'tarugo']], [/amolad|cortar/, ['amoladora', 'disco']], [/lijar|lijador/, ['lijadora', 'lija']], [/atornill/, ['atornillador']], [/regar|manguera/, ['manguera']]];
   function palabrasDe(n) {
@@ -148,7 +149,8 @@
   var QUE = [[/membrana/, 'membrana'], [/ladrill/, 'ladrillones'], [/bloque/, 'bloques'], [/vigueta|bovedilla|\blosa/, 'losa'], [/revoque|contrapiso|carpeta|plasticor|revocar/, 'mezcla'], [/durlock|yeso|tabique/, 'seco'], [/cielorraso|\bpvc/, 'pvc'], [/chapa|cumbrera/, 'techo'], [/adoquin/, 'adoquines'], [/ceramic|porcel|pastina|pegamento/, 'ceramicos'], [/pint|sintetico|revestimiento/, 'pintura'], [/hormigon|concreto|vereda|columna|\bviga\b|platea|cemento/, 'hormigon']];
   function traerCalc() { return window.DONCOCO_CALC ? Promise.resolve() : (window.DONCOCO_BUSCAR ? window.DONCOCO_BUSCAR.cargar() : Promise.reject()).then(function () { return window.DONCOCO_CHAPAS ? 0 : traer('script', 'assets/js/calculadora-chapas.js?' + VER); }).then(function () { return traer('script', 'assets/js/calculadora.js?' + VER); }); }
   function calcular(t) {
-    ocupado = true; var n = normal(t).replace(/,/g, '.'), id = (QUE.filter(function (x) { return x[0].test(n); })[0] || [])[1];
+    // las medidas y el trabajo pueden haber venido en mensajes anteriores
+    ocupado = true; var n = normal(turnos.filter(function (x) { return x.r === 'u'; }).slice(-6).map(function (x) { return x.t; }).join(' ')).replace(/,/g, '.'), id = (QUE.filter(function (x) { return x[0].test(normal(t)); })[0] || [])[1] || (QUE.filter(function (x) { return x[0].test(n); })[0] || [])[1];
     traerCalc().then(function () {
       ocupado = false; var T = window.DONCOCO_CALC.tipos, tp = T.filter(function (x) { return x.id === id; })[0]; if (tp) return cuentas(tp, n);
       dice('Qué vas a hacer?'); var c = crear('div', 'asis__ops'); T.forEach(function (x) { var b = crear('button', 'asis__op', x.corto || x.nombre); b.type = 'button'; b.addEventListener('click', function () { cuentas(x, n); }); c.appendChild(b); }); log.appendChild(c); bajar();
@@ -188,7 +190,8 @@
 
   /* ---------- preguntas ---------- */
   var RELLENO = /\b(hola|buenas|buen dia|tenes|tienen|tienes|tendran|hay|venden|vendes|trabajan|precios?|cuanto|cuesta|cuestan|sale|salen|vale|valen|stock|en|de|del|el|la|los|las|un|una|unos|unas|me|por|para|favor|quiero|quisiera|busco|necesito|estoy|buscando|que|y|a|es|esta|con|algun|alguna|decime|saber|comprar|cual|son)\b/g;
-  function recordar(l) { vistos = l.concat(vistos.filter(function (v) { return !l.some(function (e) { return e.p.codigo === v.p.codigo; }); })).slice(0, 7); turnos.push({ r: 'a', t: '[Se le mostró, en este orden: ' + l.map(function (e, i) { return (i + 1) + ') ' + e.nombre + ' ' + (e.p.detalle || '') + ' ' + e.m.nombre + ' [' + e.p.codigo + ']'; }).join('; ') + ']' }); }
+  function clave(l) { return l.map(function (e) { return e.p.codigo; }).sort().join(); }
+  function recordar(l) { mostrados = clave(l); vistos = l.concat(vistos.filter(function (v) { return !l.some(function (e) { return e.p.codigo === v.p.codigo; }); })).slice(0, 7); turnos.push({ r: 'a', t: '[Se le mostró, en este orden: ' + l.map(function (e, i) { return (i + 1) + ') ' + e.nombre + ' ' + (e.p.detalle || '') + ' ' + e.m.nombre + ' [' + e.p.codigo + ']'; }).join('; ') + ']' }); }
   function sumar(l) {   // l: [[artículo, cantidad]]
     var C = CAR(), CT = window.DONCOCO_CATALOGO, van = [], elegir = []; if (!C) return;
     l.forEach(function (x) { var e = x[0]; if (e.opciones > 1 && !e.p.detalle) { elegir.push(e); return; } var pr = CT.precioDe(e.p, e.m);
@@ -210,22 +213,22 @@
     log.appendChild(m); bajar(); recordar(x.r);
   }
   function rapidas(l) {   // respuestas para tocar, así el indeciso no tiene que escribir
-    if (!l || !l.length) return; var c = crear('div', 'asis__ops asis__ops--rap'); l.forEach(function (o) { var b = crear('button', 'asis__op', o); b.type = 'button'; b.addEventListener('click', function () { if (!ocupado) preguntar(o); }); c.appendChild(b); }); log.appendChild(c); bajar();
+    if (!l || !l.length) return; var c = crear('div', 'asis__ops asis__ops--rap'); l.forEach(function (o) { var b = crear('button', 'asis__op', o); b.type = 'button'; b.addEventListener('click', function () { if (ocupado) return; if (/^ver (el |mi )?carrito/i.test(o) && CAR()) return CAR().abrir(); if (/calcul/i.test(o)) return calcular(o); preguntar(o); }); c.appendChild(b); }); log.appendChild(c); bajar();
   }
   function stockDe(p) { return p.stock == null ? 'stock a confirmar' : p.stock <= 0 ? 'sin stock hoy' : p.stock <= 3 ? 'quedan pocas' : 'en stock'; }
   function servidor(t, arts) {
     var v = dice('Buscando…'); ocupado = true; arts = arts || [];
-    var ult = vistos.slice(0, 3).map(function (e) { return e.p.codigo; }).join();
+    var ult = mostrados;
     return pedirLista().then(function () { return fetch(window.DONCOCO_LISTA_PEDIDO.api + '/c/asistente', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ m: turnos.slice(-14), k: sumados.slice(-10), a: arts.map(function (e) { var f = (window.DONCOCO_FICHAS || {})[e.p.codigo] || {}; return { c: e.p.codigo, n: e.nombre, d: e.p.detalle || '', m: e.m.nombre, p: e.p.conf ? 0 : e.precio || 0, s: stockDe(e.p), o: e.opciones, f: (f.u || []).concat(f.c || []).slice(0, 9).join('; ') }; }) }) }); }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.ok || !j.t) throw 0; v.remove(); j.t = j.t.replace(/\s*[\[(][A-Z]{2,4}\d{1,4}[\])]/g, ''); turnos.push({ r: 'a', t: j.t }); charla = true;
       var IR = { envio: ['Ver el costo', 'index.html#envio'], promos: ['Ver las promos', 'index.html#tarjetas'], club: ['Conocé el Club', 'club.html'], cuenta: ['Entrar a Mi cuenta', 'mi-cuenta.html'], vendedor: ['WhatsApp'] };
       var de = function (c) { return arts.filter(function (e) { return e.p.codigo === c; })[0]; };
       var m = dice(j.t, IR[j.ir] || null, 'tengo una consulta: ' + t); if (j.ir === 'carrito' && CAR() && !(j.agregar || []).length) m.appendChild(botonCarrito());
-      if (j.ir === 'lista' && /lista|foto|varios|materiales/.test(normal(t))) lista(''); if (j.ir === 'calculadora') calcular(t);
+      if (j.ir === 'lista' && /lista|foto|varios|materiales/.test(normal(t))) lista(''); if (j.ir === 'calculadora' && !log.querySelector('.asis__calc')) { calcular(t); j.opc = []; }
       var ag = (j.agregar || []).map(function (x) { return [de(x.c), x.n]; }).filter(function (x) { return x[0]; }); if (ag.length) sumar(ag);
       var el = (j.arts || []).map(de).filter(function (e) { return e && !ag.some(function (x) { return x[0] === e; }); });
-      if (el.length && el.map(function (e) { return e.p.codigo; }).join() !== ult) articulos({ r: el, total: el.length, dice: el.length === 1 ? 'Es este:' : 'Son estos:' }, t);   // lo mismo dos veces seguidas no se repite
-      else if (!el.length && !ag.length && j.buscar && window.DONCOCO_BUSCAR) return window.DONCOCO_BUSCAR(j.buscar, 3).then(function (x) { if (x.r.length && x.r.map(function (e) { return e.p.codigo; }).join() !== ult) articulos(x, x.q); rapidas(j.opc); });
+      if (el.length && clave(el) !== ult) articulos({ r: el, total: el.length, dice: el.length === 1 ? 'Es este:' : 'Son estos:' }, t);   // lo mismo dos veces seguidas no se repite
+      else if (!el.length && !ag.length && j.buscar && window.DONCOCO_BUSCAR) return window.DONCOCO_BUSCAR(j.buscar, 3).then(function (x) { if (x.r.length && clave(x.r) !== ult) articulos(x, x.q); rapidas(j.opc); });
       rapidas(j.opc);
     }).catch(function () { v.remove(); if (arts.length && !vistos.length) articulos({ r: arts.slice(0, 3), total: 3 }, t); dice('Eso te lo contesta mejor un vendedor. Tu pregunta ya va escrita.', ['WhatsApp'], 'tengo una consulta: ' + t); }).then(function () { ocupado = false; });
   }
