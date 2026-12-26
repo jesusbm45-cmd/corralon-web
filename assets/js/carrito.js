@@ -335,11 +335,8 @@
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
       tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(deLista(it)) + ' c/u de lista' : 'precio a confirmar')));
       var cant = crear('div', 'carrito__cant');
-      var menos = boton2('carrito__mas-menos', '−', function () { cambiar(it.codigo, -1); }); menos.setAttribute('aria-label', 'Uno menos de ' + it.nombre);
-      var num = crear('span', 'carrito__num', String(it.cant));
-      var mas = boton2('carrito__mas-menos', '+', function () { cambiar(it.codigo, 1); }); mas.setAttribute('aria-label', 'Uno más de ' + it.nombre);
       var quitar = boton2('carrito__quitar', 'Quitar', function () { cambiar(it.codigo, -it.cant); }); quitar.setAttribute('aria-label', 'Quitar ' + it.nombre);
-      cant.appendChild(menos); cant.appendChild(num); cant.appendChild(mas); cant.appendChild(quitar);
+      cant.appendChild(pasos({ cod: function () { return it.codigo; }, nombre: function () { return it.nombre; } }, 'pasos--fila')); cant.appendChild(quitar);
       tx.appendChild(cant);
       li.appendChild(tx);
       li.appendChild(crear('p', 'carrito__sub', it.precio ? pesos(deLista(it) * it.cant) : 'A confirmar'));
@@ -494,30 +491,56 @@
     guardar(); if (panel.open) pintar();
     avisar('Agregaste ' + item.nombre + '.');
   }
-  // Botón «Agregar» para poner al lado de «Consultar»; dameItem() se llama al tocar (toma el precio y la presentación del momento)
+  // Deja la cantidad exacta de un artículo que ya está en el carrito; con 0 lo quita
+  function fijar(codigo, n) {
+    var it = buscar(codigo); if (!it) return;
+    cambiar(codigo, Math.max(0, Math.min(9999, Math.round(n) || 0)) - it.cant);
+  }
+  /* «− cantidad +» (Jesús, 26/12/2026: sumar y restar desde el artículo, sin abrir el carrito). La cantidad también se escribe.
+     Lo usan la tarjeta, el detalle y el carrito. o: { cod() → código, nombre() } */
+  function pasos(o, clase) {
+    var c = crear('div', 'pasos' + (clase ? ' ' + clase : '')), n = document.createElement('input'), dame = function () { return (buscar(o.cod()) || {}).cant || 0; };
+    c.setAttribute('role', 'group');
+    var menos = boton2('pasos__b', '−', function () { fijar(o.cod(), dame() - 1); }), mas = boton2('pasos__b pasos__b--mas', '+', function () { fijar(o.cod(), dame() + 1); });
+    n.type = 'number'; n.min = 0; n.max = 9999; n.inputMode = 'numeric'; n.className = 'pasos__n'; n.setAttribute('enterkeyhint', 'done');
+    n.addEventListener('focus', function () { n.select(); });
+    n.addEventListener('change', function () { if (n.value === '' || isNaN(+n.value)) n.value = dame(); else fijar(o.cod(), +n.value); });
+    n.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); n.blur(); } });
+    c.appendChild(menos); c.appendChild(n); c.appendChild(mas);
+    c.poner = function () { var k = dame(), nom = o.nombre(); n.value = k; c.setAttribute('aria-label', 'Cantidad en el carrito: ' + nom); n.setAttribute('aria-label', 'Cantidad de ' + nom); menos.setAttribute('aria-label', (k > 1 ? 'Uno menos de ' : 'Quitar del carrito: ') + nom); mas.setAttribute('aria-label', 'Uno más de ' + nom); };
+    c.mas = mas; c.poner(); return c;
+  }
+  // Botón «Agregar»: una vez en el carrito se cambia por «− cantidad +». dameItem() se llama al tocar (toma el precio y la presentación del momento)
   function boton(dameItem, clase) {
-    var b = crear('button', 'btn btn--chico btn--sin-flecha carrito-agregar' + (clase ? ' ' + clase : ''), 'Agregar');
+    var ya = dameItem() || {}, caja = crear('div', 'pone' + (clase ? ' pone--' + clase.split(' ').pop() : '')), b = crear('button', 'btn btn--chico btn--sin-flecha carrito-agregar' + (clase ? ' ' + clase : ''), 'Agregar'), p = null;
     b.type = 'button';
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
-      var it = dameItem();
-      if (!it) return;
-      agregar(it);
-      b.textContent = 'Agregado'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Agregar'; }, 1600);
+      var it = dameItem(); if (!it) return;
+      var teclado = document.activeElement === b; agregar(it); if (teclado && p) p.mas.focus({ preventScroll: true });
     });
-    return b;
+    caja.appendChild(b); caja.boton = b;
+    caja.ver = function () {
+      var it = dameItem() || ya, hay = !!buscar(it.codigo);
+      if (hay && !p) { p = pasos({ cod: function () { return (dameItem() || ya).codigo; }, nombre: function () { var x = dameItem() || ya; return x.nombre + (x.detalle ? ' ' + x.detalle : ''); } }); caja.appendChild(p); }
+      if (p) { if (!hay && p.contains(document.activeElement)) { b.hidden = false; b.focus({ preventScroll: true }); } p.hidden = !hay; if (hay) p.poner(); }
+      b.hidden = hay;
+    };
+    caja.ver(); return caja;
   }
+  // Todo lo que está a la vista sigue al carrito, se cambie desde donde se cambie
+  window.addEventListener('doncoco-carrito', function () { document.querySelectorAll('.pone').forEach(function (x) { if (x.ver) x.ver(); }); });
   // Junta «Consultar» y «Agregar» en una fila
   function acciones(consultar, dameItem) {
     var f = crear('div', 'carrito-acciones');
     f.appendChild(consultar);
     var b = boton(dameItem);
-    b.setAttribute('aria-label', 'Agregar al carrito: ' + (consultar.getAttribute('aria-label') || '').replace(/^Consultar por WhatsApp: /, ''));
+    b.boton.setAttribute('aria-label', 'Agregar al carrito: ' + (consultar.getAttribute('aria-label') || '').replace(/^Consultar por WhatsApp: /, ''));
     f.appendChild(b);
     return f;
   }
 
-  window.DONCOCO_CARRITO = { cuenta: cuentaDe, resumen: resumen, deLista: deLista, entrega: entrega, flete: flete, notaClub: notaClub, zona: zonaDe, barrios: barrios, cantidad: unidades, abrir: abrir, agregar: agregar, boton: boton, acciones: acciones };
+  window.DONCOCO_CARRITO = { cuenta: cuentaDe, resumen: resumen, deLista: deLista, entrega: entrega, flete: flete, notaClub: notaClub, zona: zonaDe, barrios: barrios, cantidad: unidades, abrir: abrir, agregar: agregar, boton: boton, pasos: pasos, tiene: function (c) { return (buscar(c) || {}).cant || 0; }, acciones: acciones };
   function listo() {
     ponerAlDia(); avisarMenu();
     if (/[?&]carrito\b/.test(location.search)) {   // enlace «Tu carrito» desde una página sin carrito

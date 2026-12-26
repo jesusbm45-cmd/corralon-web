@@ -121,7 +121,7 @@
     var CAR = window.DONCOCO_CARRITO, b;
     if (CAR) b = CAR.boton(function () { return item(dame(), m); }, 'btn--negro ' + clase);
     else { b = crear('a', 'btn btn--negro btn--chico btn--sin-flecha ' + clase, 'Consultar'); b.href = whatsapp(dame(), m); }
-    b.setAttribute('aria-label', 'Agregar al carrito: ' + nombreCompleto(dame()));
+    (b.boton || b).setAttribute('aria-label', 'Agregar al carrito: ' + nombreCompleto(dame()));
     return b;
   }
 

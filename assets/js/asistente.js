@@ -57,7 +57,13 @@
   bA.addEventListener('click', abrir);
   // Se corren al bajar y vuelven al subir (botones.css). El margen de 8 px evita que parpadeen con el dedo quieto
   var antesY = window.scrollY, pide = false;
-  window.addEventListener('scroll', function () { if (pide) return; pide = true; requestAnimationFrame(function () { pide = false; var y = Math.max(0, window.scrollY), dif = y - antesY; if (Math.abs(dif) < 8) return; flot.classList.toggle('flotan--baja', dif > 0 && y > 200); antesY = y; }); }, { passive: true });
+  window.addEventListener('scroll', function () { if (pide) return; pide = true; requestAnimationFrame(function () { pide = false; var y = Math.max(0, window.scrollY), dif = y - antesY; if (Math.abs(dif) < 8) return; flot.classList.toggle('flotan--baja', dif > 0 && y > 200); antesY = y; clearTimeout(tTapa); tTapa = setTimeout(tapa, 140); }); }, { passive: true });
+  // En el celular, si WhatsApp quedaría encima de «Agregar» o de «− cantidad +», se esconde (Jesús, 26/12/2026)
+  var tTapa; function tapa() {
+    var t = false, W = window.innerWidth, H = window.innerHeight; if (W <= 760) { var x = W - 82, y1 = H - 154, y2 = H - 72; document.querySelectorAll('.pone, a.tarj__btn, .calc__acciones .btn').forEach(function (e) { if (t) return; var r = e.getBoundingClientRect(); if (r.width && r.right > x && r.bottom > y1 && r.top < y2) t = true; }); }
+    flot.classList.toggle('flotan--tapa', t);
+  }
+  window.addEventListener('doncoco-carrito', function () { setTimeout(tapa, 60); }); setTimeout(tapa, 1500);
 
   /* ---------- panel ---------- */
   var d = null, log, caja, campo, zona, turnos = [], ocupado = false, charla = false;

@@ -47,5 +47,18 @@
 
 /* WhatsApp y asistente: se corren al bajar y vuelven al subir, para no tapar «Agregar» (Jesús, 25/12) */
 .flotan{transition:transform .25s ease,opacity .25s ease,visibility 0s}
-@media (max-width:1599px){.flotan--baja:not(:focus-within){transform:translateY(130%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}}
+@media (max-width:1599px){.flotan--baja:not(:focus-within),.flotan--tapa:not(:focus-within){transform:translateY(130%);opacity:0;visibility:hidden;transition:transform .25s ease,opacity .25s ease,visibility 0s .25s}}
 @media (prefers-reduced-motion:reduce){.flotan,.flotan--baja:not(:focus-within){transition:none}}
+
+/* «− cantidad +» en el artículo, el detalle y el carrito (26/12/2026): ocupa lo mismo que «Agregar» */
+.pone{min-width:0}.pone [hidden]{display:none!important}
+.pone--tarj__btn{width:100%;margin-top:4px}.pone--tarj__btn .tarj__btn{margin-top:0}
+.pone--reng__btn .pasos{width:148px}
+.pasos{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;min-height:44px;border:1.5px solid var(--negro);border-radius:999px;background:var(--blanco);overflow:hidden}
+.pasos__b{height:100%;min-height:42px;padding:0;border:0;background:var(--blanco);color:var(--negro);font:800 24px/1 var(--texto);cursor:pointer;touch-action:manipulation}
+.pasos__b--mas{background:var(--bt-negro);color:var(--blanco)}
+.pasos__n{width:100%;min-width:0;height:42px;padding:0;border:0;border-radius:0;background:none;color:var(--negro);text-align:center;font:800 22px/1 var(--display);-moz-appearance:textfield;appearance:textfield}
+.pasos__n::-webkit-inner-spin-button,.pasos__n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pasos__b:focus-visible,.pasos__n:focus-visible{outline:3px solid var(--rojo);outline-offset:-3px}
+.pasos--fila{width:156px}
+@media (hover:hover){.pasos__b:hover{background:var(--crema)}.pasos__b--mas:hover{background:var(--negro)}}

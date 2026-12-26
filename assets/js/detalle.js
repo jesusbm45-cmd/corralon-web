@@ -78,11 +78,15 @@
     var poner = function (n) { cant = Math.max(1, Math.min(9999, Math.round(n) || 1)); inp.value = cant; };
     men.addEventListener('click', function () { poner(cant - 1); }); ma.addEventListener('click', function () { poner(cant + 1); }); inp.addEventListener('change', function () { poner(+inp.value); });
     q.appendChild(men); q.appendChild(inp); q.appendChild(ma);
-    if (window.DONCOCO_CARRITO) {
-      c.appendChild(q);
-      var b = crear('button', 'btn btn--negro btn--sin-flecha det__agregar', 'Agregar al carrito'); b.type = 'button';
-      b.addEventListener('click', function () { poner(+inp.value); window.DONCOCO_CARRITO.agregar(TAR.item(p, m), cant); b.textContent = 'Agregado'; clearTimeout(b._t); b._t = setTimeout(function () { b.textContent = 'Agregar al carrito'; }, 1600); });
-      c.appendChild(b);
+    var CAR = window.DONCOCO_CARRITO;
+    if (CAR) {
+      // ya en el carrito: la cantidad se cambia acá mismo y el botón lleva a verlo
+      var cod = TAR.item(p, m).codigo, b = crear('button', 'btn btn--negro btn--sin-flecha det__agregar', 'Agregar al carrito'), ps = CAR.pasos({ cod: function () { return cod; }, nombre: function () { return p.nombre; } }, 'pasos--fila'), v = crear('button', 'btn btn--linea btn--sin-flecha det__agregar', 'Ver mi carrito');
+      b.type = v.type = 'button'; c.classList.add('pone');
+      b.addEventListener('click', function () { poner(+inp.value); CAR.agregar(TAR.item(p, m), cant); v.focus({ preventScroll: true }); });
+      v.addEventListener('click', function () { CAR.abrir(); });
+      c.appendChild(q); c.appendChild(b); c.appendChild(ps); c.appendChild(v);
+      c.ver = function () { var hay = CAR.tiene(cod) > 0; q.hidden = b.hidden = hay; ps.hidden = v.hidden = !hay; if (hay) ps.poner(); }; c.ver();
     }
     i.appendChild(c);
     var w = crear('a', 'btn btn--linea btn--sin-flecha det__wa', 'Consultar por WhatsApp'); w.href = TAR.whatsapp(p, m); w.target = '_blank'; w.rel = 'noopener'; i.appendChild(w);
