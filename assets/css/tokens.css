@@ -5,6 +5,7 @@
    ========================================================== */
 
 :root {
+  color-scheme: only light; /* el modo oscuro automático del navegador dejaba letra blanca sobre botón blanco (Jesús, 26/12) */
   /* Color de marca */
   --amarillo: #FFE500;        /* Pantone 102 C — insignia, precios, destacados */
   --amarillo-suave: #FFF4A3;  /* fondos de aviso, hover sobre blanco */

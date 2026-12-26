@@ -9,7 +9,7 @@
   --linea:var(--negro); --linea-osc:var(--blanco);
   --display:'Barlow Condensed',system-ui,sans-serif; --texto:'Montserrat',system-ui,sans-serif;
   --ancho:1280px; --gutter:clamp(16px,4vw,48px);
-  color-scheme:light;
+  color-scheme:only light;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}

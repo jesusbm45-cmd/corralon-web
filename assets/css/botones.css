@@ -2,7 +2,7 @@
    Va último en todas las páginas y manda sobre los estilos viejos: redondeado, con relieve suave. Un botón nuevo se suma a estas listas.
    Los campos para escribir y las tarjetas no son botones: siguen casi rectos. */
 :root{--relieve:inset 0 1px 0 rgba(255,255,255,.2),0 5px 14px rgba(20,20,20,.2);--relieve-alto:inset 0 1px 0 rgba(255,255,255,.2),0 9px 22px rgba(20,20,20,.3);
-  --bt-negro:linear-gradient(180deg,#3A3733,#141414);--bt-amarillo:linear-gradient(180deg,#FFF26B,#FFE500 55%);--bt-rojo:linear-gradient(180deg,#F0222F,#D3000E)}
+  --bt-negro:linear-gradient(180deg,#3A3733,#141414) #141414;--bt-amarillo:linear-gradient(180deg,#FFF26B,#FFE500 55%) #FFE500;--bt-rojo:linear-gradient(180deg,#F0222F,#D3000E) #D3000E}
 .btn,.menu-btn,.busca,.busca__ir,.busca__chip,.vidriera-rubros__tab,.lc-tab,.lc-card__btn,.asis__op,.puesto,.eje__op,.filtro__cortos .filtro__op,.cant,.carrito-flot,
 .cat__orden select,.tira-sel select,.eje__lista select,.filtros__sel{border-radius:999px}
 .btn,.menu-btn,.busca__ir,.lc-card__btn{transition:transform .16s ease,box-shadow .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
