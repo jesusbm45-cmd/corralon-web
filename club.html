@@ -26,13 +26,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Montserrat:wght@500;600;700;800;900&display=swap">
-  <link rel="stylesheet" href="assets/css/v3.css?v=20261226a">
-  <link rel="stylesheet" href="assets/css/navidad.css?v=20261226a">
-  <link rel="stylesheet" href="assets/css/tienda.css?v=20261226a">
-  <link rel="stylesheet" href="assets/css/club3.css?v=20261226a">
-  <link rel="stylesheet" href="assets/css/asistente.css?v=20261226a">
-  <link rel="stylesheet" href="assets/css/botones.css?v=20261226a">
-  <script src="assets/js/medicion.js?v=20261226a" defer></script>
+  <link rel="stylesheet" href="assets/css/v3.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/navidad.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/tienda.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/club3.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/asistente.css?v=20261226b">
+  <link rel="stylesheet" href="assets/css/botones.css?v=20261226b">
+  <script src="assets/js/medicion.js?v=20261226b" defer></script>
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -49,7 +49,7 @@
   <div class="contenedor header__fila">
     <a class="header__logo" href="./" aria-label="Don Coco, inicio"><img src="assets/img/logo/don-coco-logo-amarillo-blanco.svg" alt="Don Coco, corralón y ferretería" width="234" height="56"></a>
     <!-- Buscador predictivo (buscador.js): baja las listas de productos recién cuando se lo toca -->
-    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122521 assets/js/mostrador-productos.js?v=2026122521 assets/js/completo-productos.js?v=2026122521 assets/js/catalogo.js?v=20261226a">
+    <form class="busca" role="search" action="precios.html" method="get" data-busca data-fuentes="assets/js/black-coco-productos.js?v=2026122521 assets/js/mostrador-productos.js?v=2026122521 assets/js/completo-productos.js?v=2026122521 assets/js/catalogo.js?v=20261226b">
       <label class="visually-hidden" for="busca">Buscar artículos</label>
       <input class="busca__input" id="busca" name="q" type="search" placeholder="¿Qué necesitás?" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="busca-panel" aria-autocomplete="list">
       <button class="busca__borrar" type="button" data-busca-borrar aria-label="Borrar" hidden>×</button>
@@ -138,7 +138,7 @@
         <li class="nivel3 nivel3--club aparece">
           <p class="lab">Tarjeta completa + compra de $600.000</p>
           <h3 class="d nivel3__nombre">Cliente Club</h3>
-          <ul class="nivel3__lista"><li><b>Precio Club</b> en los materiales de obra</li><li><b>Descuentos especiales</b> pagando en efectivo</li><li><b>Envío prioritario:</b> tu pedido sale en 24 a 48 h</li><li><b>Tarjeta Club</b> para identificarte en caja</li><li>Se mantiene con una compra de $600.000 o más por trimestre</li></ul>
+          <ul class="nivel3__lista"><li><b>Precio Club</b> en los materiales de obra</li><li><b>Descuentos especiales</b> pagando en efectivo</li><li><b>Envío prioritario:</b> tu pedido sale en 24 a 48 h</li><li><b>Tarjeta Club</b> para identificarte en caja</li></ul>
         </li>
         <li class="nivel3 nivel3--negro aparece">
           <p class="lab">Compras de más de $5.000.000</p>
@@ -146,6 +146,10 @@
           <p class="nivel3__texto">Te devolvemos el <b>1% en nota de crédito</b> para tu próxima compra.</p>
         </li>
       </ol>
+      <div class="sigue3 aparece" id="seguir">
+        <div><h3 class="d">Cómo entrás al Club</h3><p>Completás una tarjeta de pases y hacés una compra de <b>$600.000 o más</b>.</p></div>
+        <div><h3 class="d">Cómo seguís adentro</h3><p>Con <b>una compra de $600.000 o más por trimestre</b>. Mientras la hagas, tenés todos los beneficios.</p></div>
+      </div>
     </div>
   </section>
 
@@ -438,7 +442,8 @@
         <details class="club3-q"><summary>¿Cómo consigo la tarjeta de pases?</summary><p>Pedila en caja cuando hagas una compra de $100.000 o más. Ahí mismo te marcamos el primer pase.</p></details>
         <details class="club3-q"><summary>¿En qué puedo usar el cupón?</summary><p>Es un 10% de descuento en pinturas, herramientas y terminaciones, con tope de $15.000. Podés juntar hasta 2 cupones por mes y usarlos juntos. Cada cupón vence a fin del mes siguiente; los pases no vencen.</p></details>
         <details class="club3-q"><summary>¿Cómo participo del sorteo?</summary><p>Completá una tarjeta dentro del mes, o pedí tu cupón gratis en caja o por WhatsApp. Sin obligación de compra. El sorteo se hace en vivo por Instagram el anteúltimo día hábil del mes, a las 11 h.</p></details>
-        <details class="club3-q"><summary>¿Cómo llego a cliente Club?</summary><p>Completá una tarjeta de pases y hacé una compra de $600.000 o más. Desde ahí tenés Precio Club en los materiales de obra (grueso, construcción en seco, chapas y perfiles), descuentos especiales pagando en efectivo, envío prioritario y tu Tarjeta Club. Se mantiene con una compra de $600.000 o más por trimestre. El envío se cobra según tu zona.</p></details>
+        <details class="club3-q"><summary>¿Cómo llego a cliente Club?</summary><p>Completá una tarjeta de pases y hacé una compra de $600.000 o más. Desde ahí tenés Precio Club en los materiales de obra (grueso, construcción en seco, chapas y perfiles), descuentos especiales pagando en efectivo, envío prioritario y tu Tarjeta Club. El envío se cobra según tu zona.</p></details>
+        <details class="club3-q"><summary>¿Cómo sigo siendo cliente Club?</summary><p>Con una compra de $600.000 o más por trimestre. Mientras la hagas, seguís con todos los beneficios.</p></details>
         <details class="club3-q"><summary>Soy profesional de la construcción, ¿cómo me sumo?</summary><p>Registrate en caja con tu DNI y tu celular. Cuando un cliente que recomendaste compre $600.000 o más, te damos $50.000 en nota de crédito (hasta 2 por mes). Además tenés envío prioritario y tus compras suman pases.</p></details>
         <details class="club3-q"><summary>¿El Club incluye el envío?</summary><p>No. El envío se cobra según tu zona, igual que para todos. Lo que te da el Club es la prioridad: tu pedido sale en 24 a 48 h.</p></details>
         <details class="club3-q"><summary>¿Qué es el bono inversor?</summary><p>Si hacés una compra de más de $5.000.000, te devolvemos el 1% en nota de crédito para la próxima.</p></details>
@@ -506,12 +511,12 @@
 
 <a class="wa" href="https://wa.me/5493874742440?text=Hola%20Don%20Coco%2C%20quiero%20la%20tarjeta%20de%20pases%20del%20Club">Pedí por <span>WhatsApp</span></a>
 
-<script src="assets/js/vigencia.js?v=20261226a" defer></script>
-<script src="assets/js/navidad.js?v=20261226a" defer></script>
-<script src="assets/js/club-lista.js?v=20261226a" defer></script>
-<script src="assets/js/v3.js?v=20261226a" defer></script>
-<script src="assets/js/buscador.js?v=20261226a" defer></script>
-<script src="assets/js/criterios.js?v=20261226a" defer></script>
-<script src="assets/js/asistente.js?v=20261226a" defer></script>
+<script src="assets/js/vigencia.js?v=20261226b" defer></script>
+<script src="assets/js/navidad.js?v=20261226b" defer></script>
+<script src="assets/js/club-lista.js?v=20261226b" defer></script>
+<script src="assets/js/v3.js?v=20261226b" defer></script>
+<script src="assets/js/buscador.js?v=20261226b" defer></script>
+<script src="assets/js/criterios.js?v=20261226b" defer></script>
+<script src="assets/js/asistente.js?v=20261226b" defer></script>
 </body>
 </html>

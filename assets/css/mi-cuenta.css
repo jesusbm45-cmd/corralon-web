@@ -194,6 +194,13 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 .sol__pap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:48px;padding:8px 0;border-bottom:1px solid #DDD6CA;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer}
 .sol__pap input{width:22px;height:22px;margin:0;accent-color:var(--negro)}
 .sol__pap small{display:block;font-weight:500;font-size:13px;color:#45413C}
+.rep{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #DDD6CA}
+.rep__a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;min-height:44px;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer}
+.rep__a input{width:22px;height:22px;margin:0;accent-color:var(--negro)}
+.rep__a small{display:block;font-weight:500;font-size:14px;color:#45413C}
+.rep__c{width:100%;height:46px;box-sizing:border-box;padding:0 8px;border:1px solid #8C877F;border-radius:4px;font:600 16px Montserrat,sans-serif;text-align:center;background:var(--blanco);color:var(--negro)}
+.sol__ir:disabled{opacity:.45;cursor:not-allowed}
+.res__rep{margin-right:18px}
 .sol__suma{font-weight:800;font-size:18px}
 .sol__suma:empty{display:none}
 .sol__borra{justify-self:start;color:#B8000F}
@@ -287,6 +294,8 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 .guia h2{margin:6px 0 8px;padding-right:60px;font:900 34px/.95 var(--display);text-transform:uppercase}
 .guia__t{font-size:16px;line-height:1.5}
 .guia__b{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.guia [hidden]{display:none!important}
+.guia__no{display:block;margin:12px 0 -8px auto;min-height:44px;background:none;border:0;font:600 14px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;color:#45413C;cursor:pointer}
 .guia__x{position:absolute;right:18px;top:12px;min-height:44px;background:none;border:0;font:700 15px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;color:var(--negro);cursor:pointer}
 .nove{background:var(--rojo);color:var(--blanco)}
 .nove__c{display:grid;gap:22px;padding-top:44px;padding-bottom:48px}

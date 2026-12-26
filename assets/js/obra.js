@@ -378,6 +378,36 @@
     d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal(); return d;
   }
 
+  /* ---------- repetir una compra: los mismos artículos, al precio de hoy (26/12) ---------- */
+  function delCatalogo(cod) { var r = null, B = window.DONCOCO_BLACKCOCO; if (cod) ((B && B.marcas) || []).some(function (m) { return (m.productos || []).some(function (p) { if (p.codigo === cod) { r = { p: p, m: m }; return true; } return false; }); }); return r; }
+  function repetir(fac) {
+    var d = el('dialog', 'sol'), f = el('form', 'sol__form'), x = el('button', 'sol__x', 'Cerrar'), h = el('h2', null, 'Repetir pedido'), c = D.compras.filter(function (y) { return y.n === fac; })[0], g = el('div'), L = [];
+    x.type = 'button'; x.addEventListener('click', function () { d.close(); }); h.id = 'rep-t'; d.setAttribute('aria-labelledby', 'rep-t'); g.setAttribute('aria-live', 'polite');
+    f.appendChild(x); f.appendChild(h); f.appendChild(el('p', 'ent__baj', 'Factura ' + fac + (c ? ' del ' + fecha(c.f) : '') + '. Elegí qué volver a pedir y cuánto. Los precios son los de hoy.')); g.appendChild(el('p', null, 'Leyendo la factura…')); f.appendChild(g);
+    var su = el('p', 'sol__suma'), b = el('button', 'btn btn--amarillo sol__ir', 'Sumar al carrito'), pie = el('p', 'sol__pie', 'Se suma a tu carrito. Ahí elegís entrega y pago antes de mandarlo.'); b.type = 'submit'; b.disabled = true; su.setAttribute('aria-live', 'polite'); f.appendChild(su); f.appendChild(b); f.appendChild(pie);
+    function van() { return L.filter(function (l) { return l.ck.checked && +l.ca.value > 0; }); }
+    function sumar() { var v = van(), t = 0, sin = 0; v.forEach(function (l) { if (l.pr) t += l.pr * Math.round(+l.ca.value); else sin++; }); su.textContent = !v.length ? '' : t ? 'Total de contado hoy: ' + pesos(t) + (sin ? ', más lo que te confirma el vendedor' : '') : 'El precio te lo confirma el vendedor'; b.disabled = !v.length; }
+    function mostrar() {
+      if (!d.isConnected) return; g.textContent = ''; var l = DETA && DETA[fac];
+      l = (l || []).filter(function (y) { return !/^SER/.test(y[0] || '') && rubroDe(y[0] || '', y[1]) !== 'Fletes' && y[2] > 0; });
+      if (!l.length) { g.appendChild(el('p', null, DETA && DETA[fac] ? 'Esta factura no tiene artículos para repetir.' : 'Ahora no pudimos leer esta factura. Probá en unos minutos o pedísela a tu vendedor.')); return; }
+      l.forEach(function (y) {
+        var e = delCatalogo(y[0]), CT = window.DONCOCO_CATALOGO, pr = e && CT ? CT.precioDe(e.p, e.m) : null, n = e && e.p.conf ? 0 : pr ? pr.n : 0, li = el('div', 'rep'), la = el('label', 'rep__a'), ck = el('input'), t = el('span'), ca = el('input', 'rep__c'), nom = e ? e.p.nombre + (e.p.detalle ? ' · ' + e.p.detalle : '') : lindo(y[1]);
+        ck.type = 'checkbox'; ck.checked = true; ca.type = 'number'; ca.min = '1'; ca.max = '9999'; ca.inputMode = 'numeric'; ca.value = Math.max(1, Math.ceil(y[2])); ca.setAttribute('aria-label', 'Cantidad de ' + nom);
+        t.appendChild(document.createTextNode(nom)); t.appendChild(el('small', null, n ? pesos(n) + ' de contado' + (e.p.stock === 0 ? '. Sin stock, consultá' : '') : 'Precio a confirmar'));
+        la.appendChild(ck); la.appendChild(t); li.appendChild(la); li.appendChild(ca); g.appendChild(li);
+        ck.addEventListener('change', sumar); ca.addEventListener('input', sumar); L.push({ y: y, e: e, pr: n, lista: n ? pr.lista : 0, nom: nom, ck: ck, ca: ca });
+      }); sumar();
+    }
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault(); var C = window.DONCOCO_CARRITO, CT = window.DONCOCO_CATALOGO; if (!C) return;
+      van().forEach(function (l) { var p = l.e && l.e.p; C.agregar(p ? { codigo: p.codigo, nombre: p.nombre, detalle: p.detalle, marca: CT.marcaVisible(l.e.m), precio: l.pr, lista: l.lista, club: l.pr ? p.club : 0, iva: CT.ivaDe(p), foto: p.foto ? 'assets/img/black-coco/' + (p.corte || p.foto) : '' } : { codigo: l.y[0] || nor(l.nom), nombre: l.nom, precio: 0 }, Math.round(+l.ca.value)); });
+      uso('repetir'); d.close(); setTimeout(C.abrir, 60);
+    });
+    d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal();
+    Promise.all([traerDetalle(), window.DONCOCO_BUSCAR ? window.DONCOCO_BUSCAR.cargar().catch(function () {}) : 0]).then(mostrar, mostrar); return d;
+  }
+
   /* ---------- pedido de envío de lo que falta retirar (Jesús, 25/12) ---------- */
   function envio(fac) {
     var F = window.DONCOCO_FLETES, U = window.DONCOCO_UBICACION, punto = null;
@@ -432,11 +462,16 @@
     ['#acopio', 'Tu acopio', 'Hasta qué fecha te guardamos el material de cada factura sin costo.'],
     ['#etapa', 'Lo que sigue', 'Elegí en qué etapa estás y te mostramos los materiales con su precio.'],
     ['.flota--asis, button.barra__op--wa', 'El asistente', 'Preguntale lo que quieras: «cuánto debo», «qué me falta retirar» o «total de mi obra».']];
-  function guia() {
-    var L = PASOS.filter(function (p) { var x = visible(p[0]); return !!x; }), i = 0, luz = el('div', 'guia__luz'), c = el('div', 'guia'), n = el('p', 'guia__n'), h = el('h2', null, ''), t = el('p', 'guia__t'), b = el('div', 'guia__b'), fin = false; if (!L.length || document.querySelector('.guia')) return; uso('guia_inicio'); vista_();
+  // Se abre sola las primeras 3 visitas de cada equipo (Jesús, 26/12). Se cuenta por equipo y no por IP: en el celular la comparten miles de personas.
+  function bienvenida() {
+    var K = 'doncoco-guia-veces', v = 0; try { if (sessionStorage.getItem(K)) return; v = +localStorage.getItem(K) || 0; if (v >= 3) return; localStorage.setItem(K, String(v + 1)); sessionStorage.setItem(K, '1'); } catch (e) { return; }
+    setTimeout(function () { if (T && !document.querySelector('dialog[open], .asis')) guia(true); }, 1200);
+  }
+  function guia(sola) {
+    var L = PASOS.filter(function (p) { var x = visible(p[0]); return !!x; }), i = 0, luz = el('div', 'guia__luz'), c = el('div', 'guia'), n = el('p', 'guia__n'), h = el('h2', null, ''), t = el('p', 'guia__t'), b = el('div', 'guia__b'), fin = false; if (!L.length || document.querySelector('.guia')) return; sola = sola === true; if (!sola) uso('guia_inicio'); vista_();
     c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Cómo se usa'); c.tabIndex = -1; t.setAttribute('aria-live', 'polite');
     var sa = boton('guia__x', 'Salir', cerrar), at = boton('btn btn--linea btn--chico btn--sin-flecha', 'Anterior', function () { i--; paso(); }), si = boton('btn btn--amarillo btn--chico btn--sin-flecha', 'Siguiente', function () { if (i === L.length - 1) { fin = true; uso('guia_fin'); return cerrar(); } i++; paso(); });
-    c.appendChild(sa); c.appendChild(n); c.appendChild(h); c.appendChild(t); b.appendChild(at); b.appendChild(si); c.appendChild(b); document.body.appendChild(luz); document.body.appendChild(c);
+    c.appendChild(sa); c.appendChild(n); c.appendChild(h); c.appendChild(t); b.appendChild(at); b.appendChild(si); c.appendChild(b); if (sola) c.appendChild(boton('guia__no', 'Ya la conozco, no mostrar más', function () { try { localStorage.setItem('doncoco-guia-veces', '3'); } catch (e) {} cerrar(); })); document.body.appendChild(luz); document.body.appendChild(c);
     function visible(q) { return Array.prototype.filter.call(document.querySelectorAll(q), function (x) { return x.getClientRects().length; })[0]; }
     function ubicar() { var x = visible(L[i][0]); if (!x) return; var r = x.getBoundingClientRect(); luz.style.cssText = 'left:' + (r.left - 6) + 'px;top:' + (r.top - 6) + 'px;width:' + (r.width + 12) + 'px;height:' + (r.height + 12) + 'px'; c.classList.toggle('guia--arriba', r.top > innerHeight * .5 && r.height < innerHeight * .5); }
     function paso() { var x = visible(L[i][0]); n.textContent = 'Paso ' + (i + 1) + ' de ' + L.length; h.textContent = L[i][1]; t.textContent = L[i][2]; at.hidden = !i; si.textContent = i === L.length - 1 ? 'Listo' : 'Siguiente'; if (x && getComputedStyle(x.closest('.flotan, .barra') || x).position !== 'fixed') { var y = x.getBoundingClientRect(); scrollTo({ top: scrollY + y.top - Math.max(130, Math.min(190, innerHeight * .2)), behavior: 'instant' }); }
@@ -551,5 +586,5 @@
     if (todo || /envio|entrega|remito|llevaron|retire/.test(n)) { var e = entregas(); partes.push(e.length ? 'Último retiro o entrega: ' + fecha(e[0].f) + ', ' + num(e[0].c) + ' ' + lindo(e[0].n) + ' (' + e[0].d + ').' : 'No veo retiros de lo que tenés pendiente. El día de un envío te lo dice tu vendedor.'); }
     return partes.length ? { t: partes.join('\n'), b: todo ? ['Bajar en Excel', excel] : null } : null;
   }
-  window.DONCOCO_OBRA = { rubros: function () { return RUB; }, montar: montar, responder: responder, excel: excel, libro: libro, cambio: cambio, envio: envio, acopios: acopios, selector: selector, editar: editar, repartir: repartir, conoce: conoce, guia: guia, hay: function () { return !!T; }, salir: function () { D = T = CAJA = DETA = PEDIDO = null; OB = { l: [], a: {}, ven: '', env: [] }; V = ''; } };
+  window.DONCOCO_OBRA = { rubros: function () { return RUB; }, montar: montar, responder: responder, excel: excel, libro: libro, cambio: cambio, repetir: repetir, envio: envio, acopios: acopios, selector: selector, editar: editar, repartir: repartir, conoce: conoce, guia: guia, bienvenida: bienvenida, hay: function () { return !!T; }, salir: function () { D = T = CAJA = DETA = PEDIDO = null; OB = { l: [], a: {}, ven: '', env: [] }; V = ''; } };
 })();

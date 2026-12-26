@@ -258,6 +258,8 @@
     if (window.DONCOCO_OBRA && window.DONCOCO_OBRA.hay() && window.DONCOCO_OBRA.conoce(t)) return cuentaMia(t, n);
     if (window.DONCOCO_OBRA && window.DONCOCO_OBRA.hay() && /(ped|solicit|quier|quer|necesit|coordin)\w* .{0,20}(envi|lleven|manden|traigan)|\bme (lo |la |los |las )?(traigan|lleven|manden|trae|mandan|llevan)\b/.test(n) && !/cuanto|costo|precio|vale/.test(n)) return cuentaMia(t, n);
     if (MIA.test(n) && !(que === 'interna' && /acopi/.test(n)) && !/(de|a) (otr|un vecino|mi vecin|la constructora)/.test(n)) return cuentaMia(t, n);
+    // Cómo se entra y cómo se sigue en el Club: va antes que «interna» (por «socio») y que la dirección (por «llego»)
+    if (/(manten|manteng|sigo|seguir|dejo de|pierd|perder|entro|entrar|llego|llegar|hago|hacerme|sumarme|\bser\b|soy)\w*.{0,40}\b(club|socio)|\b(club|socio)\b.{0,40}(manten|manteng|pierd|perder|entro|entrar)/.test(n)) return dice('Entrás al Club completando una tarjeta de pases y haciendo una compra de $600.000 o más. Seguís siendo cliente Club con una compra de $600.000 o más por trimestre.', ['Ver los beneficios', 'club.html#niveles']);
     if (que !== 'interna' && RESP[0][0].test(n) && !/(taladro|amoladora|soldadora|pistola|membrana|pegamento|producto|maquina|herramienta|articulo)/.test(n)) return dice(RESP[0][1], RESP[0][2]);
     if (que === 'interna') { turnos.pop(); return dice(K.NO); }   // ni siquiera queda en la charla que se manda
     if (que === 'vendedor') return dice('Eso lo ve un vendedor. Escribile y te contesta en horario de atención.', ['WhatsApp'], 'tengo una consulta: ' + t);
