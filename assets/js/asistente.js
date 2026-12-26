@@ -31,6 +31,7 @@
   }
 
   var RESP = [
+    [/como (se )?(usa|uso|funciona|compro|se compra|hago (un |el |mi )?(pedido|compra))\b.{0,25}$|\btutorial\b|\bguia\b (de|para)|como (hago|puedo) (para )?compr/, 'Es así de simple:\n1. Buscá el artículo o entrá por rubro y tocá «Agregar».\n2. Abrí «Tu carrito» y elegí envío o retiro.\n3. Poné tus datos y cómo querés pagar.\n4. Mandalo por WhatsApp: tu vendedor lo confirma.\nSi ya sos cliente, en Mi cuenta ves tus compras, obras y envíos. También te calculo materiales o te leo una lista.', ['Ver productos', 'precios.html']],
     [/\bpag\w+\b.*\b(retir|busc|lleg|entreg|recib)|\b(retir|busc)\w*\b.*\bpag/, 'El pago lo coordinás con el vendedor cuando te confirma el pedido. En el carrito elegís cómo: contado, transferencia o cuotas.'],   // [qué preguntan, qué se contesta, [botón, enlace]]
     [/\b(horario|hora|abren|abiert|cierran|cerrad|atienden|domingo|feriado|fiestas)/, function () { return proximo() + ' Lo habitual: lunes a viernes de 8:30 a 18 y sábados de 8:30 a 14.'; }],
     [/\b(donde (estan|queda|es)|direccion|ubicacion|como llego|local|sucursal)/, 'Estamos en Barrio 31 de Octubre, Manzana 1B, Lote 1, zona sur de Salta.', ['Cómo llegar', 'index.html#contacto']],
@@ -236,6 +237,7 @@
   /* ---------- Mi cuenta: cómo entrar y, si ya entró, sus números (obra.js; no pasan por la IA) ---------- */
   var MIA = /\bmis (obras|proyectos)\b|(total|gasto|facturas?|separ\w*|asign\w*) .{0,25}\b(por |cada |a una |a un |de una |de un )(obra|proyecto)|\bacopi|(ped|solicit|quier|quer|necesit)\w* .{0,20}(envi\w*|lleven|manden|traigan) .{0,20}(ya compre|que compre|que tengo|que me falta|pendiente|guardad)|\bmi(s)? (cuenta(?! corriente)|compras?|pendientes?|saldo|cocos|obra|facturas?|acopios?|entregas?|remitos?|retiros?|envios?|notas? de credito|deuda)\b|cuanto (gaste|llevo gastad|compre|debo)|(que|cuanto) me (falta|queda) (por )?(retirar|pagar)|(numero|nro|n) ?(o|°|º)?\.? de cliente|(cre[ao]r?|abr[io]r?|hacer|hago|tener|tengo)(me)? (una |la |mi )?cuenta(?! corriente)|registr(ar|arme|o)\b|iniciar sesion|entr(ar|o) a (mi|la) cuenta|(donde|como) .{0,20}(numero|nro) (de|de la) factura|\bdevol(ver|ucion)|(hacer|pedir|quiero|como es) (un |el )?cambio\b|cambiar (un|el|lo|algo) .{0,25}(compre|roto|rota|fallad)|(vino|llego) (rot|fallad|mal)|resumen de (mi|la) obra|exportar|a excel/;
   function cuentaMia(t, n) {
+    if (window.DONCOCO_USO) window.DONCOCO_USO('asistente');
     var O = window.DONCOCO_OBRA, r = O && O.hay() ? O.responder(t) : null;
     if (r) { turnos.pop(); var m = dice(r.t), bs = crear('div', 'asis__ops'); [r.b, r.c].forEach(function (x, i) { if (!x) return; var b = crear('button', 'btn btn--chico btn--sin-flecha ' + (i ? 'btn--linea' : 'btn--negro'), x[0]); b.type = 'button'; b.addEventListener('click', function () { if (/^Ver la obra$/.test(x[0])) d.close(); x[1](); }); bs.appendChild(b); }); if (bs.firstChild) m.appendChild(bs); bajar(); return; }
     var IR = ['Ir a Mi cuenta', 'mi-cuenta.html'];
@@ -256,6 +258,7 @@
     if (window.DONCOCO_OBRA && window.DONCOCO_OBRA.hay() && window.DONCOCO_OBRA.conoce(t)) return cuentaMia(t, n);
     if (window.DONCOCO_OBRA && window.DONCOCO_OBRA.hay() && /(ped|solicit|quier|quer|necesit|coordin)\w* .{0,20}(envi|lleven|manden|traigan)|\bme (lo |la |los |las )?(traigan|lleven|manden|trae|mandan|llevan)\b/.test(n) && !/cuanto|costo|precio|vale/.test(n)) return cuentaMia(t, n);
     if (MIA.test(n) && !(que === 'interna' && /acopi/.test(n)) && !/(de|a) (otr|un vecino|mi vecin|la constructora)/.test(n)) return cuentaMia(t, n);
+    if (que !== 'interna' && RESP[0][0].test(n) && !/(taladro|amoladora|soldadora|pistola|membrana|pegamento|producto|maquina|herramienta|articulo)/.test(n)) return dice(RESP[0][1], RESP[0][2]);
     if (que === 'interna') { turnos.pop(); return dice(K.NO); }   // ni siquiera queda en la charla que se manda
     if (que === 'vendedor') return dice('Eso lo ve un vendedor. Escribile y te contesta en horario de atención.', ['WhatsApp'], 'tengo una consulta: ' + t);
     if (/\b(foto|listado|lista) ?(de)?\b/.test(n) && /(material|foto|listado|tengo una lista|mi lista)/.test(n)) return lista('');

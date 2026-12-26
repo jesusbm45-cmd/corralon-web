@@ -48,10 +48,11 @@
   function copia() { return JSON.stringify(OB); }
   function guardarObras(antes, bien, mal) { GUARDA({ l: OB.l, a: OB.a, ven: OB.ven || '', env: OB.env || [] }).then(function (r) { if (r && r.obras) OB = r.obras; redibujar(); if (bien) bien(); }, function (e) { OB = JSON.parse(antes); redibujar(); if (mal) mal((e && e.message) || 'No se pudo guardar. Probá de nuevo.'); }); }
   function redibujar() { if (!T) return; if (V && !obra(V)) V = ''; D = vista(V); dibujar(); document.dispatchEvent(new Event('doncoco-obras')); }
-  function elegir(id) { V = id; redibujar(); if (CAJA) CAJA.scrollIntoView({ block: 'start' }); }
+  function elegir(id) { if (id) uso('obra_ver'); V = id; redibujar(); if (CAJA) CAJA.scrollIntoView({ block: 'start' }); }
   function capa(id, tit, baj) { var d = el('dialog', 'sol'), f = el('form', 'sol__form'), x = el('button', 'sol__x', 'Cerrar'), h = el('h2', null, tit); x.type = 'button'; x.addEventListener('click', function () { d.close(); }); h.id = id; d.setAttribute('aria-labelledby', id); f.appendChild(x); f.appendChild(h); f.appendChild(el('p', 'ent__baj', baj)); d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); return { d: d, f: f }; }
   function mostrar(d) { document.body.appendChild(d); if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal(); }
-  function elegirVendedor(n, mal) { var an = copia(); OB.ven = n; recordar(n); guardarObras(an, null, mal); }
+  function uso(e) { if (window.DONCOCO_USO) window.DONCOCO_USO(e); }
+  function elegirVendedor(n, mal) { uso('vendedor'); var an = copia(); OB.ven = n; recordar(n); guardarObras(an, null, mal); }
 
   /* ---------- envíos: las solicitudes hechas desde acá y lo que PalJet ya muestra como entregado ----------
      PalJet no informa los despachos por su web service: «confirmado», «en camino» y el mapa van como próximos (Jesús, 25/12). */
@@ -61,7 +62,7 @@
     e.arts.forEach(function (a) { var l = remitos(a.n), q = l === null ? a.c : suma(l.filter(function (m) { return m.f >= e.f && (e.r || []).indexOf(m.d) < 0; }).map(function (m) { return { c: -m.c }; }), 'c'); if (q >= a.c) ok++; if (q > 0) algo++; });
     return e.arts.length && ok === e.arts.length ? ['Entregado', 'si'] : algo ? ['Entregado en parte', 'ojo'] : ['Solicitado', 'espera'];
   }
-  function anotar(S, dia) { var an = copia(), f = hoy(), r = []; S.forEach(function (y) { (remitos(y[0].n) || []).forEach(function (m) { if (m.f >= f && r.indexOf(m.d) < 0) r.push(m.d); }); }); OB.env = [{ id: 'e' + Date.now().toString(36), f: f, dia: dia || '', o: V || '', r: r, arts: S.map(function (y) { return { n: y[0].n, c: +y[2].value }; }) }].concat(OB.env || []).slice(0, 30); guardarObras(an); }
+  function anotar(S, dia) { uso('envio'); var an = copia(), f = hoy(), r = []; S.forEach(function (y) { (remitos(y[0].n) || []).forEach(function (m) { if (m.f >= f && r.indexOf(m.d) < 0) r.push(m.d); }); }); OB.env = [{ id: 'e' + Date.now().toString(36), f: f, dia: dia || '', o: V || '', r: r, arts: S.map(function (y) { return { n: y[0].n, c: +y[2].value }; }) }].concat(OB.env || []).slice(0, 30); guardarObras(an); }
   function solicitudes() { return (OB.env || []).filter(function (e) { return !V || e.o === V; }); }
 
   /* ---------- artículos para la etapa que sigue: salen del catálogo publicado, con su precio ---------- */
@@ -86,20 +87,35 @@
   function viernes(f) { var d = new Date(f + 'T00:00:00Z'), n = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - n + 11); return d.toISOString().slice(0, 10); }
   function impagas() { return papeles(T).filter(function (p) { return p.debe > 0; }).map(function (p) { p.v = viernes(p.f); return p; }).sort(function (a, b) { return a.v < b.v ? -1 : 1; }); }
   function vencido() { return suma(impagas().filter(function (p) { return dias(p.v) < 0; }), 'debe'); }
+  /* Calificación: la regla del manual (atrasos en 3 meses). Atraso = una nota de débito o algo vencido hoy.
+     No usa el BCRA ni la clase que pone gerencia: son datos internos y no se muestran. */
+  function pagador() {
+    var d = desdeHace(3), nd = notas().filter(function (x) { return x.t === 'ND' && x.f >= d; }).length, v = impagas().filter(function (p) { return dias(p.v) < 0; }), peor = v.length ? -dias(v[0].v) : 0, a = nd + (v.length ? 1 : 0);
+    if (T.nca === null) return null;
+    return a >= 2 || peor > 30 ? { n: 1, t: 'Para regularizar', x: 'Poné al día lo vencido y tu calificación vuelve a subir.' } : a === 1 ? { n: 3, t: 'Buen pagador', x: v.length ? 'Pagá lo vencido para volver a las cinco casas.' : 'Tuviste un atraso en los últimos 3 meses.' } : { n: 5, t: 'Excelente pagador', x: 'Sin atrasos en los últimos 3 meses. Gracias por cumplir.' };
+  }
+  function tarjetaCuenta(I, ve, prox) {
+    var c = el('div', 'cred'), t = el('div', 'cred__izq'), L = T.cc.lim || 0, disp = Math.max(0, L - Math.max(0, T.cc.saldo)), q = pagador(), im = el('img', 'cred__logo'); im.src = 'assets/img/club/club-don-coco-horizontal-oscuro.svg'; im.alt = 'Club Don Coco'; im.width = 190; im.height = 62;
+    t.appendChild(im); t.appendChild(el('p', 'cred__rot', ve ? 'Cuenta en pausa' : 'Tenés disponible')); t.appendChild(el('p', 'cred__n', ve ? pesos(ve) : pesos(disp))); t.appendChild(el('p', 'cred__baj', ve ? 'Es lo vencido. Al pagarlo volvés a comprar a cuenta.' : 'para comprar a cuenta'));
+    if (L) { var b = el('div', 'cred__barra'), i = el('i'); i.style.setProperty('--w', Math.min(100, Math.max(0, T.cc.saldo) / L * 100).toFixed(1) + '%'); b.appendChild(i); t.appendChild(b); }
+    var dl = el('dl', 'cred__d'); [['Límite', L ? pesos(L) : 'Consultá'], ['Usado', pesos(Math.max(0, T.cc.saldo))]].concat(T.cc.saldo < 0 ? [['A tu favor', pesos(-T.cc.saldo)]] : [], ve ? [['Disponible al pagar', pesos(Math.min(L, disp + ve))]] : [], [['Próximo vencimiento', prox ? fecha(prox.v) : 'Ninguno']]).forEach(function (x) { var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); dl.appendChild(d); }); t.appendChild(dl); c.appendChild(t);
+    if (q) { var p = el('div', 'cred__cal'); p.appendChild(el('h4', null, 'Tu calificación')); var h = el('div', 'casas'); h.setAttribute('role', 'img'); h.setAttribute('aria-label', q.n + ' de 5 casas'); for (var k = 1; k < 6; k++) h.appendChild(el('span', 'casa' + (k <= q.n ? ' casa--si' : ''), String(k))); p.appendChild(h); p.appendChild(el('p', 'cred__t', q.t)); p.appendChild(el('p', null, q.x)); c.appendChild(p); }
+    return c;
+  }
   function crs() { return (T.cr || []).filter(function (x) { return x.est !== 'pago' && (!V || OB.a[x.n] === V); }); }
-  function pagoAviso() { window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent('Hola Don Coco, quiero avisar un pago de mi cuenta.\n\nCliente: ' + T.nom + ' (N.º ' + T.cod + ')\nImporte: \nForma de pago: \n\nAhora te mando el comprobante.'), '_blank', 'noopener'); }
+  function pagoAviso() { uso('pago_aviso'); window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent('Hola Don Coco, quiero avisar un pago de mi cuenta.\n\nCliente: ' + T.nom + ' (N.º ' + T.cod + ')\nImporte: \nForma de pago: \n\nAhora te mando el comprobante.'), '_blank', 'noopener'); }
   function verCuenta() {
     var R = crs(); if ((!T.cc || V) && !R.length) return null; var s = el('section', 'aco'), w, t, tb; s.id = 'cuenta';
     function pill(q) { return el('i', 'aco__p aco__p--' + q[1], q[0]); }
     if (T.cc && !V) {
       var I = impagas(), ve = vencido(), su = suma(I, 'debe'), prox = I.filter(function (p) { return dias(p.v) >= 0; })[0]; s.appendChild(el('h3', 'obra__h3', 'Cuenta corriente'));
-      var g = el('dl', 'obra__n obra__n--3'); [['Saldo', pesos(T.cc.saldo), T.cc.saldo > 0 ? 'por pagar' : T.cc.saldo < 0 ? 'a tu favor' : 'estás al día', T.cc.saldo > 0 ? 'compra' : 'favor'], ['Vencido', pesos(ve), ve ? 'pagalo para seguir comprando a cuenta' : 'no tenés nada vencido', ve ? 'debe' : 'nada'], ['Próximo vencimiento', prox ? fecha(prox.v).slice(0, 5) : '—', prox ? pesos(suma(I.filter(function (p) { return p.v === prox.v; }), 'debe')) : 'sin vencimientos', 'retira']].forEach(function (x) { var q = el('div', 'obra__k obra__k--' + x[3]); q.appendChild(el('dt', null, x[0])); var v = el('dd'); v.appendChild(el('b', null, x[1])); v.appendChild(el('small', null, x[2])); q.appendChild(v); g.appendChild(q); }); s.appendChild(g);
+      s.appendChild(tarjetaCuenta(I, ve, prox));
       if (I.length) {
         w = el('div', 'pap__w'); t = el('table', 'pap'); var h = el('tr'), th = el('thead'); ['Comprobante', 'Vence', 'Falta pagar'].forEach(function (x, i) { var c = el('th', i === 2 ? 'mov__n' : i ? 'pap__v' : '', x); c.scope = 'col'; h.appendChild(c); }); th.appendChild(h); t.appendChild(th); tb = el('tbody');
         I.forEach(function (p) { var r = el('tr'), c = el('th', null, rotulo(p)), z = el('td', 'pap__v', fecha(p.v)); c.scope = 'row'; c.appendChild(el('small', null, 'Del ' + fecha(p.f))); z.appendChild(pill(plazo(p.v))); r.appendChild(c); r.appendChild(z); r.appendChild(el('td', 'mov__n', pesos(p.debe))); tb.appendChild(r); }); t.appendChild(tb); w.appendChild(t); s.appendChild(w);
       }
       if (Math.abs(T.cc.saldo - su) >= 100) s.appendChild(el('p', 'aco__baj', 'El saldo y las facturas de acá no suman igual: puede haber compras anteriores o pagos sin aplicar. Consultalo con tu vendedor.'));
-      s.appendChild(el('p', 'aco__baj', 'Cada compra se paga el viernes de la semana siguiente. Con saldo vencido no se cargan compras nuevas a la cuenta.')); s.appendChild(boton('btn btn--negro btn--sin-flecha res__env', 'Avisar un pago', pagoAviso));
+      s.appendChild(el('p', 'aco__baj', 'Cada compra se paga el viernes de la semana siguiente. Con saldo vencido no se cargan compras nuevas a la cuenta. Los cheques que todavía no se cobraron también ocupan tu límite.')); s.appendChild(boton('btn btn--negro btn--sin-flecha res__env', 'Avisar un pago', pagoAviso));
     }
     if (R.length) {
       s.appendChild(el('h3', 'obra__h3', 'Boletas a contrarreembolso (CR)')); w = el('div', 'pap__w'); t = el('table', 'pap'); tb = el('tbody');
@@ -111,13 +127,13 @@
   function verEtapa() {
     var s = el('section', 'aco eta'), ch = el('div', 'obra__chips'), g = el('div', 'eta__l'), act = etapa(); s.id = 'etapa'; s.appendChild(el('h3', 'obra__h3', 'Para tu siguiente etapa')); s.appendChild(el('p', 'aco__baj', act ? 'Lo pensamos por lo que tenés comprado. Si vas por otra etapa, elegila.' : 'Decinos qué etapa sigue y te mostramos qué suele hacer falta.'));
     ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Etapa de la obra'); g.setAttribute('aria-live', 'polite');
-    ETAPAS.forEach(function (e) { var b = boton('obra__chip', e[1], function () { if (V) { var an = copia(); OB.l = OB.l.map(function (o) { if (o.id !== V) return o; var z = {}; for (var k in o) z[k] = o[k]; z.eta = e[0]; return z; }); GUARDA({ l: OB.l, a: OB.a, ven: OB.ven || '', env: OB.env || [] }).then(function (r) { if (r && r.obras) OB = r.obras; }, function () { OB = JSON.parse(an); }); } else ETA = e[0]; marcar(e[0]); }); b.dataset.e = e[0]; ch.appendChild(b); }); s.appendChild(ch); s.appendChild(g);
+    ETAPAS.forEach(function (e) { var b = boton('obra__chip', e[1], function () { uso('etapa'); if (V) { var an = copia(); OB.l = OB.l.map(function (o) { if (o.id !== V) return o; var z = {}; for (var k in o) z[k] = o[k]; z.eta = e[0]; return z; }); GUARDA({ l: OB.l, a: OB.a, ven: OB.ven || '', env: OB.env || [] }).then(function (r) { if (r && r.obras) OB = r.obras; }, function () { OB = JSON.parse(an); }); } else ETA = e[0]; marcar(e[0]); }); b.dataset.e = e[0]; ch.appendChild(b); }); s.appendChild(ch); s.appendChild(g);
     function marcar(id) { act = id; Array.prototype.forEach.call(ch.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.e === id)); }); if (id) llenar(id); }
     function llenar(id) {
       g.textContent = ''; g.appendChild(el('p', 'aco__baj', 'Buscando…'));
       buscarEtapa(id).then(function (l) {
         if (act !== id) return; g.textContent = ''; if (!l.length) { g.appendChild(el('p', 'aco__baj', 'Preguntale a tu vendedor qué te conviene para esta etapa.')); return; }
-        l.forEach(function (x) { var a = el('a', 'eta__a'), f = el('span', 'eta__f'); a.href = x.url; if (x.p.foto) { var im = el('img'); im.src = 'assets/img/black-coco/' + (x.p.corte || x.p.foto); im.alt = ''; im.width = im.height = 160; im.loading = 'lazy'; f.appendChild(im); } else f.appendChild(el('span', 'eta__s', x.nombre.split(' ').slice(0, 2).join(' '))); a.appendChild(f); a.appendChild(el('span', 'eta__t', x.nombre)); if (x.p.detalle) a.appendChild(el('small', null, x.p.detalle)); a.appendChild(el('b', null, pesos(x.precio))); g.appendChild(a); });
+        l.forEach(function (x) { var a = el('a', 'eta__a'), f = el('span', 'eta__f'); a.href = x.url; a.addEventListener('click', function () { uso('etapa_articulo'); }); if (x.p.foto) { var im = el('img'); im.src = 'assets/img/black-coco/' + (x.p.corte || x.p.foto); im.alt = ''; im.width = im.height = 160; im.loading = 'lazy'; f.appendChild(im); } else f.appendChild(el('span', 'eta__s', x.nombre.split(' ').slice(0, 2).join(' '))); a.appendChild(f); a.appendChild(el('span', 'eta__t', x.nombre)); if (x.p.detalle) a.appendChild(el('small', null, x.p.detalle)); a.appendChild(el('b', null, pesos(x.precio))); g.appendChild(a); });
       }).catch(function () { g.textContent = ''; g.appendChild(el('p', 'aco__baj', 'No pudimos traer los artículos. Probá en unos minutos.')); });
     }
     marcar(''); if (act = etapa()) { var id = act; marcar(''); act = id; Array.prototype.forEach.call(ch.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.e === id)); });
@@ -151,11 +167,11 @@
     P.forEach(function (p) { var l = el('label', 'sol__pap'), k = el('input'), t = el('span', null, rotulo(p)), de = obraDe(p.x); k.type = 'checkbox'; k.checked = !!o && de === o.id; t.appendChild(el('small', null, fecha(p.f) + (de && !k.checked ? ' · hoy en ' + nomObra(p.x) : ''))); l.appendChild(k); l.appendChild(t); l.appendChild(el('b', null, pesos(p.m))); fs.appendChild(l); L.push([p, k]); k.addEventListener('change', sumar); });
     var su = el('p', 'sol__suma'); su.setAttribute('role', 'status'); function sumar() { var s = 0, n = 0; L.forEach(function (y) { if (!y[1].checked) return; n++; s += y[0].m; notas().forEach(function (z) { if (z.o === y[0].n) s += z.t === 'NC' ? -z.m : z.m; }); }); su.textContent = n ? 'Total de la obra: ' + pesos(s) : ''; } f.appendChild(fs); f.appendChild(su); sumar();
     var av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', o ? 'Guardar' : 'Crear obra'); av.hidden = true; av.setAttribute('role', 'alert'); b.type = 'submit'; f.appendChild(av); f.appendChild(b);
-    if (o) { var q = el('button', 'res__cam sol__borra', 'Borrar esta obra'), seg = false; q.type = 'button'; q.addEventListener('click', function () { if (!seg) { seg = true; q.textContent = 'Tocá de nuevo para borrarla. Tus facturas quedan.'; return; } var an = copia(); OB.l = OB.l.filter(function (y) { return y.id !== o.id; }); for (var n in OB.a) if (OB.a[n] === o.id) delete OB.a[n]; mandar(an, ''); }); f.appendChild(q); }
+    if (o) { var q = el('button', 'res__cam sol__borra', 'Borrar esta obra'), seg = false; q.type = 'button'; q.addEventListener('click', function () { if (!seg) { seg = true; q.textContent = 'Tocá de nuevo para borrarla. Tus facturas quedan.'; return; } uso('obra_borrar'); var an = copia(); OB.l = OB.l.filter(function (y) { return y.id !== o.id; }); for (var n in OB.a) if (OB.a[n] === o.id) delete OB.a[n]; mandar(an, ''); }); f.appendChild(q); }
     function mandar(an, va) { b.disabled = true; V = va; guardarObras(an, function () { c.d.close(); }, function (m) { b.disabled = false; av.hidden = false; av.textContent = m; }); }
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var n = iN.value.trim(); if (!n) return; if (OB.l.some(function (y) { return nor(y.nom) === nor(n) && (!o || y.id !== o.id); })) { av.hidden = false; av.textContent = 'Ya tenés una obra con ese nombre.'; return; }
-      var an = copia(), z = { id: o ? o.id : 'o' + Date.now().toString(36), eta: (o && o.eta) || '', nom: n, dir: iD.value.trim(), bar: iB.value.trim() }; OB.l = o ? OB.l.map(function (y) { return y.id === o.id ? z : y; }) : OB.l.concat(z);
+      var an = copia(), z = { id: o ? o.id : 'o' + Date.now().toString(36), eta: (o && o.eta) || '', nom: n, dir: iD.value.trim(), bar: iB.value.trim() }; uso(o ? 'obra_asignar' : 'obra_crear'); OB.l = o ? OB.l.map(function (y) { return y.id === o.id ? z : y; }) : OB.l.concat(z);
       L.forEach(function (y) { if (y[1].checked) asignar(y[0].n, z.id); else if (obraDe(y[0].x) === z.id) asignar(y[0].n, ''); }); mandar(an, z.id);
     });
     mostrar(c.d); return c.d;
@@ -164,14 +180,14 @@
   function repartir() {
     if (!OB.l.length) return editar(); var P = sueltos(), L = [], c = capa('rep-t', 'Asignar facturas', P.length ? 'Elegí a qué obra va cada una.' : 'Todas tus facturas ya tienen obra.'), f = c.f;
     P.forEach(function (p) { var s = opciones(el('select'), [['', 'Sin obra']].concat(OB.l.map(function (o) { return [o.id, o.nom]; }))); f.appendChild(caja(rotulo(p) + ' · ' + fecha(p.f) + ' · ' + pesos(p.m), s)); L.push([p, s]); });
-    if (P.length) { var av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', 'Guardar'); av.hidden = true; av.setAttribute('role', 'alert'); b.type = 'submit'; f.appendChild(av); f.appendChild(b); f.addEventListener('submit', function (e) { e.preventDefault(); var an = copia(); L.forEach(function (y) { if (y[1].value) asignar(y[0].n, y[1].value); }); b.disabled = true; guardarObras(an, function () { c.d.close(); }, function (m) { b.disabled = false; av.hidden = false; av.textContent = m; }); }); }
+    if (P.length) { var av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', 'Guardar'); av.hidden = true; av.setAttribute('role', 'alert'); b.type = 'submit'; f.appendChild(av); f.appendChild(b); f.addEventListener('submit', function (e) { e.preventDefault(); uso('obra_asignar'); var an = copia(); L.forEach(function (y) { if (y[1].value) asignar(y[0].n, y[1].value); }); b.disabled = true; guardarObras(an, function () { c.d.close(); }, function (m) { b.disabled = false; av.hidden = false; av.textContent = m; }); }); }
     mostrar(c.d); return c.d;
   }
   // El selector de cada factura en «Tus compras»
   function selector(n) {
     var l = el('label', 'obra__asig'), s = el('select'); l.appendChild(el('span', null, 'Obra')); l.appendChild(s); s.setAttribute('aria-label', 'Obra de la factura ' + n);
     function llenar() { s.textContent = ''; opciones(s, [['', 'Sin obra']].concat(OB.l.map(function (o) { return [o.id, o.nom]; }), [['+', 'Nueva obra…']])); s.value = OB.a[n] || ''; } llenar(); document.addEventListener('doncoco-obras', llenar);
-    s.addEventListener('change', function () { if (s.value === '+') { llenar(); var d = editar(); Array.prototype.forEach.call(d.querySelectorAll('.sol__pap'), function (p) { if (p.textContent.indexOf(n) >= 0) p.querySelector('input').click(); }); return; } var an = copia(); asignar(n, s.value); guardarObras(an, null, function (m) { l.appendChild(el('small', 'res__debe', m)); }); }); return l;
+    s.addEventListener('change', function () { if (s.value === '+') { llenar(); var d = editar(); Array.prototype.forEach.call(d.querySelectorAll('.sol__pap'), function (p) { if (p.textContent.indexOf(n) >= 0) p.querySelector('input').click(); }); return; } uso('obra_asignar'); var an = copia(); asignar(n, s.value); guardarObras(an, null, function (m) { l.appendChild(el('small', 'res__debe', m)); }); }); return l;
   }
 
   /* ---------- acopio: vence por factura, según la boleta (manual del equipo, 04/12) ----------
@@ -264,7 +280,7 @@
     H.push(['Resumen', hoja(R, { anchos: [44, 30], altos: al, unir: ['A1:B1', 'A2:B2', 'A' + R.length + ':B' + R.length], barras: ks.length ? 'B' + m0 + ':B' + m1 : '', color: 'FFE500', primera: 1 })]);
     if (haob) H.push(['Obras', tabla('Total por obra', [['Obra', 36, 'txt'], ['Comprobantes', 15, 'num'], ['Facturas', 17, 'pesos', 1], ['Notas de débito', 17, 'pesos', 1], ['Notas de crédito', 17, 'pesos', 1], ['Total', 18, 'pesos', 1], ['Falta pagar', 17, 'debe', 1]], porObra().map(function (y) { return [y.nom, y.q.nf + y.q.nn, y.q.f, y.q.d, -y.q.c, y.q.t, y.q.debe]; }), '', 'E30613')]);
     H.push(['Compras', tabla(V ? 'Comprobantes de la obra' : 'Tus compras', [['Fecha', 14, 'fecha'], ['Comprobante', 24, 'txt'], ['Tipo', 20, 'txt'], ['Obra', 28, 'txt'], ['Importe', 18, 'pesos', 1], ['Falta pagar', 18, 'debe', 1]], C.map(function (p) { return [{ f: p.f }, p.n, p.t, nomObra(p.x) || 'Sin obra', p.m, p.debe]; }), 'No hay comprobantes.', '141414')]);
-    if (T.cc && !V) H.push(['Cuenta corriente', tabla('Cuenta corriente', [['Comprobante', 24, 'txt'], ['Tipo', 20, 'txt'], ['Fecha', 14, 'fecha'], ['Vence', 14, 'fecha'], ['Estado', 20, 'txt'], ['Falta pagar', 18, 'debe', 1]], impagas().map(function (p) { return [p.n, p.t, { f: p.f }, { f: p.v }, plazo(p.v)[0], p.debe]; }), 'No tenés facturas sin pagar.', 'E30613')]);
+    if (T.cc && !V) H.push(['Cuenta corriente', tabla('Cuenta corriente' + (T.cc.lim ? ' · límite ' + pesos(T.cc.lim) : ''), [['Comprobante', 24, 'txt'], ['Tipo', 20, 'txt'], ['Fecha', 14, 'fecha'], ['Vence', 14, 'fecha'], ['Estado', 20, 'txt'], ['Falta pagar', 18, 'debe', 1]], impagas().map(function (p) { return [p.n, p.t, { f: p.f }, { f: p.v }, plazo(p.v)[0], p.debe]; }), 'No tenés facturas sin pagar.', 'E30613')]);
     if (crs().length) H.push(['Contrarreembolsos', tabla('Boletas a contrarreembolso', [['Factura', 24, 'txt'], ['Fecha', 14, 'fecha'], ['N.º de CR', 14, 'txt'], ['Estado', 26, 'txt'], ['Importe', 18, 'pesos', 1]], crs().map(function (x) { return [x.n, { f: x.f }, x.vale || '', x.est === 'debe' ? 'Falta pagar' : 'A confirmar con tu vendedor', x.m]; }), '', '141414')]);
     H.push(['Por retirar', tabla('Lo que te falta retirar', [['Artículo', 48, 'txt'], ['Cantidad', 14, 'num'], ['Unidad', 12, 'txt'], ['Factura', 24, 'txt'], ['Fecha', 14, 'fecha']], origenes().map(function (x) { return [lindo(x.n), x.s == null ? 'Consultá' : x.s, String(x.u || '').toLowerCase(), x.d || '', x.f ? { f: x.f } : '']; }), D.pend === null ? 'Ahora no se pudo consultar.' : 'No tenés nada por retirar.', '141414')]);
     H.push(['Acopio', tabla('Vencimiento de tu acopio', [['Factura', 22, 'txt'], ['Fecha', 13, 'fecha'], ['Material', 44, 'txt'], ['Principal: sin costo hasta', 17, 'fecha'], ['Principal: plazo máximo', 17, 'fecha'], ['Secundario: sin costo hasta', 17, 'fecha'], ['Secundario: plazo máximo', 17, 'fecha']], A.map(function (x) { return [x.d, { f: x.f }, x.arts.join('; '), { f: x.p }, { f: x.pm }, { f: x.s }, { f: x.sm }]; }), 'No tenés material en acopio.', 'E30613')]);
@@ -283,7 +299,7 @@
       .concat(H.map(function (h, i) { return ['xl/worksheets/sheet' + (i + 1) + '.xml', h[1]]; })));
   }
   function porObra() { var l = OB.l.map(function (o) { return { id: o.id, nom: o.nom, q: tot(vista(o.id)) }; }), v = { compras: T.compras.filter(function (x) { return !obraDe(x); }), nca: notas().filter(function (x) { return !obraDe(x); }) }; if (v.compras.length + v.nca.length) l.push({ id: '', nom: 'Sin obra', q: tot(v) }); return l; }
-  function excel() { var u = URL.createObjectURL(libro()), a = el('a'); a.href = u; a.download = (V ? obra(V).nom.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ .-]/g, '').trim() || 'Obra' : 'Mis compras') + ' - Don Coco - ' + hoy() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); if (window.dataLayer && window.gtag) window.gtag('event', 'excel_obra'); }
+  function excel() { var u = URL.createObjectURL(libro()), a = el('a'); a.href = u; a.download = (V ? obra(V).nom.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ .-]/g, '').trim() || 'Obra' : 'Mis compras') + ' - Don Coco - ' + hoy() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); uso('excel'); }
 
   /* ---------- pedido de cambio o devolución ---------- */
   var SIN = /\bhierro|\badn\b|\bcemento\b|ladrillon|malla/;   // decidido por Jesús (13/11): hierro, cemento y ladrillón no tienen devolución
@@ -306,7 +322,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var c = D.compras.filter(function (y) { return y.n === sF.value; })[0];
       var t = ['Hola Don Coco, quiero pedir un cambio o una devolución.', '', 'Cliente: ' + D.nom + ' (N.º ' + D.cod + ')', 'Factura: ' + (c ? c.n + ' del ' + fecha(c.f) + (nomObra(c) ? ' (obra ' + nomObra(c) + ')' : '') : 'de una compra anterior'), 'Artículo: ' + iA.value.trim(), 'Cantidad: ' + iC.value, 'Qué pasó: ' + sM.value, 'Prefiero: ' + sQ.value.charAt(0).toLowerCase() + sQ.value.slice(1)].concat(tD.value.trim() ? ['Detalle: ' + tD.value.trim()] : [], ['', 'Te mando fotos por acá si hacen falta. Pedido hecho desde Mi cuenta.']).join('\n');
-      window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent(t), '_blank', 'noopener'); d.close();
+      uso('cambio'); window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent(t), '_blank', 'noopener'); d.close();
     });
     d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal(); return d;
   }
@@ -353,6 +369,33 @@
     d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal(); return d;
   }
 
+  /* ---------- guía: cómo se usa, paso a paso (Jesús, 25/12) ---------- */
+  var PASOS = [
+    ['.obra__ini, .obra__chips', 'Tus obras', 'Creá una obra, ponele nombre y marcá sus facturas. Tocando cada nombre ves solo esa obra.'],
+    ['.obra__n', 'Tus números', 'Cuánto compraste, cuánto falta pagar, qué te queda por retirar y tus notas de crédito.'],
+    ['.obra__bot', 'Pedí y descargá', 'Desde acá pedís un envío, bajás todo en Excel o pedís un cambio.'],
+    ['.cred', 'Tu cuenta corriente', 'Lo que tenés disponible, lo que vence y tu calificación: cinco casas es la mejor.'],
+    ['.env__sol', 'Solicitud de despacho', 'Elegí a tu vendedor y completá la solicitud. Le llega armada por WhatsApp.'],
+    ['.env__est', 'Estado de mis envíos', 'Tus solicitudes y los últimos retiros, con el número de remito.'],
+    ['#acopio', 'Tu acopio', 'Hasta qué fecha te guardamos el material de cada factura sin costo.'],
+    ['#etapa', 'Lo que sigue', 'Elegí en qué etapa estás y te mostramos los materiales con su precio.'],
+    ['.flota--asis, button.barra__op--wa', 'El asistente', 'Preguntale lo que quieras: «cuánto debo», «qué me falta retirar» o «total de mi obra».']];
+  function guia() {
+    var L = PASOS.filter(function (p) { var x = visible(p[0]); return !!x; }), i = 0, luz = el('div', 'guia__luz'), c = el('div', 'guia'), n = el('p', 'guia__n'), h = el('h2', null, ''), t = el('p', 'guia__t'), b = el('div', 'guia__b'), fin = false; if (!L.length || document.querySelector('.guia')) return; uso('guia_inicio'); vista_();
+    c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Cómo se usa'); c.tabIndex = -1; t.setAttribute('aria-live', 'polite');
+    var sa = boton('guia__x', 'Salir', cerrar), at = boton('btn btn--linea btn--chico btn--sin-flecha', 'Anterior', function () { i--; paso(); }), si = boton('btn btn--amarillo btn--chico btn--sin-flecha', 'Siguiente', function () { if (i === L.length - 1) { fin = true; uso('guia_fin'); return cerrar(); } i++; paso(); });
+    c.appendChild(sa); c.appendChild(n); c.appendChild(h); c.appendChild(t); b.appendChild(at); b.appendChild(si); c.appendChild(b); document.body.appendChild(luz); document.body.appendChild(c);
+    function visible(q) { return Array.prototype.filter.call(document.querySelectorAll(q), function (x) { return x.getClientRects().length; })[0]; }
+    function ubicar() { var x = visible(L[i][0]); if (!x) return; var r = x.getBoundingClientRect(); luz.style.cssText = 'left:' + (r.left - 6) + 'px;top:' + (r.top - 6) + 'px;width:' + (r.width + 12) + 'px;height:' + (r.height + 12) + 'px'; c.classList.toggle('guia--arriba', r.top > innerHeight * .5 && r.height < innerHeight * .5); }
+    function paso() { var x = visible(L[i][0]); n.textContent = 'Paso ' + (i + 1) + ' de ' + L.length; h.textContent = L[i][1]; t.textContent = L[i][2]; at.hidden = !i; si.textContent = i === L.length - 1 ? 'Listo' : 'Siguiente'; if (x && getComputedStyle(x.closest('.flotan, .barra') || x).position !== 'fixed') { var y = x.getBoundingClientRect(); scrollTo({ top: scrollY + y.top - Math.max(130, Math.min(190, innerHeight * .2)), behavior: 'instant' }); }
+      else if (x) { scrollTo({ top: 0, behavior: 'instant' }); setTimeout(ubicar, 350); } ubicar(); si.focus({ preventScroll: true }); }
+    function tecla(e) { if (e.key === 'Escape') cerrar(); }
+    function cerrar() { luz.remove(); c.remove(); removeEventListener('scroll', ubicar); removeEventListener('resize', ubicar); document.removeEventListener('keydown', tecla); if (fin) scrollTo({ top: 0, behavior: 'instant' }); }
+    addEventListener('scroll', ubicar, { passive: true }); addEventListener('resize', ubicar); document.addEventListener('keydown', tecla); paso();
+  }
+  function vista_() { try { localStorage.setItem('doncoco-guia', '1'); } catch (e) {} }
+  function esNuevo() { try { return !localStorage.getItem('doncoco-guia'); } catch (e) { return false; } }
+
   /* ---------- lo que se ve en la página ---------- */
   function verAcopios() {
     var A = acopios(); if (!A.length) return null; var s = el('section', 'aco'), g = el('div', 'aco__l'); s.id = 'acopio'; s.appendChild(el('h3', 'obra__h3', 'Hasta cuándo te lo guardamos'));
@@ -378,7 +421,7 @@
   }
   function dibujar() {
     if (!CAJA) return; CAJA.textContent = ''; var o = obra(V), k = el('div', 'contenedor'), h = el('div', 'obra__cab'), sel = opciones(el('select', 'obra__per'), [['12', 'Últimos 12 meses'], ['6', 'Últimos 6 meses'], ['3', 'Últimos 3 meses'], ['1', 'Último mes']]); sel.setAttribute('aria-label', 'Período'); sel.value = PER;
-    h.appendChild(el('h2', null, 'Tus obras')); k.appendChild(h);
+    h.appendChild(el('h2', null, 'Tus obras')); h.appendChild(boton('btn ' + (esNuevo() ? 'btn--amarillo' : 'btn--linea') + ' btn--sin-flecha', 'Cómo se usa', guia)); k.appendChild(h);
     if (OB.l.length) { var ch = el('div', 'obra__chips'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Elegí una obra'); [{ id: '', nom: 'Todas' }].concat(OB.l).forEach(function (y) { var c = boton('obra__chip', y.nom, function () { elegir(y.id); }); c.setAttribute('aria-pressed', String(y.id === V)); ch.appendChild(c); }); ch.appendChild(boton('obra__chip obra__chip--mas', '+ Nueva obra', function () { editar(); })); k.appendChild(ch); }
     else { var ini = el('div', 'obra__ini'), tx = el('div'); tx.appendChild(el('h3', null, 'Separá tus compras por obra')); tx.appendChild(el('p', null, 'Creá una obra, elegí sus facturas y ves el total de cada una, con sus notas de crédito, lo que falta pagar y lo que falta retirar.')); ini.appendChild(tx); ini.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Crear una obra', function () { editar(); })); k.appendChild(ini); }
     var sub = el('div', 'obra__cab obra__cab--sub'), st = el('div'); st.appendChild(el('h3', 'obra__tit', o ? o.nom : 'Todas tus compras')); if (o && (o.dir || o.bar)) st.appendChild(el('p', 'aco__baj', [o.dir, o.bar].filter(Boolean).join(', '))); sub.appendChild(st); sub.appendChild(o ? boton('btn btn--linea btn--chico btn--sin-flecha', 'Editar obra', function () { editar(V); }) : sel); k.appendChild(sub);
@@ -402,7 +445,7 @@
   var OBR = /\bobras?\b|proyecto/;
   function nombrada(n) { return OB.l.filter(function (o) { return n.indexOf(nor(o.nom)) >= 0; }).sort(function (a, b) { return b.nom.length - a.nom.length; })[0] || OB.l.filter(function (o) { var p = nor(o.nom).split(/\s+/).filter(function (w) { return w.length > 3 && !/^(casa|obra|depto|edificio|lote|local|barrio)$/.test(w); }); return p.length && p.some(function (w) { return new RegExp('\\b' + w.replace(/[^a-z0-9ñ]/g, '') + '\\b').test(n); }) && OB.l.filter(function (q) { return p.some(function (w) { return nor(q.nom).indexOf(w) >= 0; }); }).length === 1; })[0] || null; }
   function irA(id) { var x = document.getElementById(id), d = document.querySelector('.asis[open]'); if (d) d.close(); if (x) setTimeout(function () { x.scrollIntoView({ block: 'start' }); }, 60); }
-  function conoce(t) { var n = nor(t); return !!T && (OB.l.some(function (o) { return n.indexOf(nor(o.nom)) >= 0; }) || (OBR.test(n) && !!nombrada(n)) || /(mis|cada|por|una|nueva|otra|esta|la|mi) (obras?|proyectos?)\b.{0,40}(total|gast|deb|pag|retir|factur|excel|cre|asign|cuant)|(total|gast|deb|pag|retir|factur|excel|cre[ao]|asign|abr[io]|arm|separ|cuant)\w* .{0,40}\b(obras?|proyectos?)\b|asign\w* .{0,20}factura|(estado|donde (esta|viene|anda)|seguim|segui\w*|rastre\w*|cuando (llega|viene|sale)) .{0,25}(envi|pedido|entrega|camion|despacho)|(siguiente|proxima) etapa|(mi|cambi\w*|prefier\w*|elegi\w*|quier\w*) .{0,20}(vendedor|dante|luisa)|solicitud de despacho|cuenta corriente|cta\.? ?cte|contra ?r+e+mbolso|\bcr\b|(vence|vencid|vencimiento)\w*(?!.*acopi)|avisar .{0,8}pago|no me (cierra|coincide|cuadra|da el total)|no (aparece|veo|encuentro|esta|figura) .{0,20}(factura|compra|nota|remito|retiro)|falta (una|la) (factura|compra|nota)|(total|numero|importe|monto|saldo) .{0,20}(esta mal|no coincide|no cierra)/.test(n)); }
+  function conoce(t) { var n = nor(t); return !!T && (OB.l.some(function (o) { return n.indexOf(nor(o.nom)) >= 0; }) || (OBR.test(n) && !!nombrada(n)) || /(mis|cada|por|una|nueva|otra|esta|la|mi) (obras?|proyectos?)\b.{0,40}(total|gast|deb|pag|retir|factur|excel|cre|asign|cuant)|(total|gast|deb|pag|retir|factur|excel|cre[ao]|asign|abr[io]|arm|separ|cuant)\w* .{0,40}\b(obras?|proyectos?)\b|asign\w* .{0,20}factura|(estado|donde (esta|viene|anda)|seguim|segui\w*|rastre\w*|cuando (llega|viene|sale)) .{0,25}(envi|pedido|entrega|camion|despacho)|(siguiente|proxima) etapa|(mi|cambi\w*|prefier\w*|elegi\w*|quier\w*) .{0,20}(vendedor|dante|luisa)|solicitud de despacho|cuenta corriente|cta\.? ?cte|contra ?r+e+mbolso|\bcr\b|(vence|vencid|vencimiento)\w*(?!.*acopi)|avisar .{0,8}pago|(mi|que) (limite|calificacion)|cuanto .{0,15}(limite|credito tengo|disponible)|como pagador|como (se )?(usa|uso|funciona|anda|manej)|tutorial|\bguia\b|ensename|explicame (la|esta) pagina|no me (cierra|coincide|cuadra|da el total)|no (aparece|veo|encuentro|esta|figura) .{0,20}(factura|compra|nota|remito|retiro)|falta (una|la) (factura|compra|nota)|(total|numero|importe|monto|saldo) .{0,20}(esta mal|no coincide|no cierra)/.test(n)); }
   function deObra(o) { return con(o.id, function () { var Q = tot(D), l = [o.nom + ': ' + pesos(Q.t) + ' en total.', Q.nf + (Q.nf === 1 ? ' factura' : ' facturas') + ' por ' + pesos(Q.f) + (Q.d ? ', más ' + pesos(Q.d) + ' de notas de débito' : '') + (Q.c ? ', menos ' + pesos(Q.c) + ' de notas de crédito' : '') + '.', Q.debe ? 'Falta pagar ' + pesos(Q.debe) + '.' : 'No tiene facturas sin pagar.']; if (D.pend) l.push(D.pend.length ? 'Por retirar: ' + D.pend.slice(0, 6).map(function (x) { return (x.cant == null ? '' : num(x.cant) + ' ') + lindo(x.n); }).join('; ') + '.' : 'No queda nada por retirar.'); if (D.cocos) l.push('A favor: ' + pesos(D.cocos) + '.'); return l.join('\n'); }); }
   function responder(t) {
     if (!T) return null; var n = nor(t), o = nombrada(n) || (V && /esta obra|la obra|este proyecto/.test(n) ? obra(V) : null);
@@ -410,10 +453,11 @@
       var S = sueltos(), sn = notas().filter(function (x) { return !x.o && !OB.a[x.n]; }), li = ['Lo reviso con lo que tengo de tu cuenta:']; li.push('Mostramos compras desde el ' + fecha(T.desde) + '. Las anteriores las ve tu vendedor.'); if (OB.l.length) li.push(S.length ? (S.length === 1 ? 'Hay 1 comprobante sin obra' : 'Hay ' + S.length + ' comprobantes sin obra') + ', y no suman en ninguna: ' + S.slice(0, 4).map(function (p) { return p.n + ' (' + pesos(p.m) + ')'; }).join(', ') + '.' : 'Todos los comprobantes tienen obra asignada.'); if (sn.length && OB.l.length) li.push('Hay notas que no traen su factura: asignalas a mano.'); if (T.nca === null) li.push('Ahora no puedo ver las notas de crédito y débito, así que los totales pueden cambiar.'); li.push('Si es otra cosa, escribile a tu vendedor con el número de factura.');
       return { t: li.join('\n'), b: S.length && OB.l.length ? ['Asignar', function () { repartir(); }] : ['Escribir a mi vendedor', function () { window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent('Hola Don Coco, soy ' + T.nom + ' (cliente N.º ' + T.cod + '). Quiero revisar algo de mi cuenta: ' + t), '_blank', 'noopener'); }] };
     }
+    if (/como (se )?(usa|uso|funciona|anda|manej)|tutorial|\bguia\b|ensename|explicame (la|esta) pagina/.test(n)) return { t: 'Te muestro la página paso a paso. Son ' + PASOS.length + ' pasos cortos y podés salir cuando quieras.', b: ['Empezar la guía', function () { irA(''); setTimeout(guia, 80); }] };
     if (/contra ?r+e+mbolso|\bcr\b/.test(n)) { var RR = con('', crs); return { t: RR.length ? RR.map(function (x) { return 'Factura ' + x.n + ' del ' + fecha(x.f) + ': contrarreembolso de ' + pesos(x.m) + (x.est === 'debe' ? ', falta pagar.' : '.'); }).join('\n') + '\nSe paga dentro de las 48 horas y el material sale cuando está todo pago. Si ya lo pagaste, confirmalo con tu vendedor.' : 'No veo boletas a contrarreembolso de los últimos 90 días.', b: RR.length ? ['Avisar un pago', pagoAviso] : null }; }
-    if (!/acopi/.test(n) && !o && /cuenta corriente|cta\.? ?cte|vence|vencid|vencimiento|avisar .{0,8}pago/.test(n)) {
-      if (!T.cc) { if (/cuenta corriente|cta/.test(n)) return { t: 'No tenés cuenta corriente habilitada. Para consultarlo, hablá con tu vendedor.', b: ['Escribir a mi vendedor', function () { window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent('Hola Don Coco, soy ' + T.nom + ' (cliente N.º ' + T.cod + '). Tengo una consulta por mi cuenta.'), '_blank', 'noopener'); }] }; }
-      else { var II = impagas(), vv = vencido(); return { t: 'Tu cuenta corriente: saldo ' + pesos(T.cc.saldo) + '.\n' + (vv ? 'Vencido: ' + pesos(vv) + '.' : 'No tenés nada vencido.') + (II.length ? '\n' + II.slice(0, 5).map(function (p) { return rotulo(p) + ': ' + pesos(p.debe) + ', vence el ' + fecha(p.v) + '.'; }).join('\n') : '') + '\nCada compra se paga el viernes de la semana siguiente.', b: ['Avisar un pago', pagoAviso], c: ['Ver mi cuenta corriente', function () { irA('cuenta'); }] }; }
+    if (!/acopi/.test(n) && !o && /cuenta corriente|cta\.? ?cte|vence|vencid|vencimiento|avisar .{0,8}pago|limite|calificacion|pagador|disponible|credito tengo/.test(n)) {
+      if (!T.cc) { if (/cuenta corriente|cta|limite|calificacion|pagador/.test(n)) return { t: 'No tenés cuenta corriente habilitada. Para consultarlo, hablá con tu vendedor.', b: ['Escribir a mi vendedor', function () { window.open('https://wa.me/' + linea() + '?text=' + encodeURIComponent('Hola Don Coco, soy ' + T.nom + ' (cliente N.º ' + T.cod + '). Tengo una consulta por mi cuenta.'), '_blank', 'noopener'); }] }; }
+      else { var II = impagas(), vv = vencido(); return { t: 'Tu cuenta corriente: usaste ' + pesos(Math.max(0, T.cc.saldo)) + (T.cc.lim ? ' de un límite de ' + pesos(T.cc.lim) : '') + '.\n' + (pagador() ? 'Tu calificación: ' + pagador().t.toLowerCase() + ' (' + pagador().n + ' de 5).\n' : '') + (vv ? 'Vencido: ' + pesos(vv) + '.' : 'No tenés nada vencido.') + (II.length ? '\n' + II.slice(0, 5).map(function (p) { return rotulo(p) + ': ' + pesos(p.debe) + ', vence el ' + fecha(p.v) + '.'; }).join('\n') : '') + '\nCada compra se paga el viernes de la semana siguiente.', b: ['Avisar un pago', pagoAviso], c: ['Ver mi cuenta corriente', function () { irA('cuenta'); }] }; }
     }
     var vd = VEND.filter(function (x) { return new RegExp('\\b' + nor(x[1]) + '\\b').test(n); })[0];
     if (vd) return { t: OB.ven === vd[0] ? 'Ya tenés a ' + vd[1] + ' como tu vendedor.' : 'Dejo a ' + vd[1] + ' como tu vendedor? Todos tus mensajes de la web van a ir a su WhatsApp.', b: OB.ven === vd[0] ? null : ['Sí, elegir a ' + vd[1], function () { elegirVendedor(vd[0]); }] };
@@ -444,5 +488,5 @@
     if (todo || /envio|entrega|remito|llevaron|retire/.test(n)) { var e = entregas(); partes.push(e.length ? 'Último retiro o entrega: ' + fecha(e[0].f) + ', ' + num(e[0].c) + ' ' + lindo(e[0].n) + ' (' + e[0].d + ').' : 'No veo retiros de lo que tenés pendiente. El día de un envío te lo dice tu vendedor.'); }
     return partes.length ? { t: partes.join('\n'), b: todo ? ['Bajar en Excel', excel] : null } : null;
   }
-  window.DONCOCO_OBRA = { montar: montar, responder: responder, excel: excel, libro: libro, cambio: cambio, envio: envio, acopios: acopios, selector: selector, editar: editar, repartir: repartir, conoce: conoce, hay: function () { return !!T; }, salir: function () { D = T = CAJA = null; OB = { l: [], a: {}, ven: '', env: [] }; V = ''; } };
+  window.DONCOCO_OBRA = { montar: montar, responder: responder, excel: excel, libro: libro, cambio: cambio, envio: envio, acopios: acopios, selector: selector, editar: editar, repartir: repartir, conoce: conoce, guia: guia, hay: function () { return !!T; }, salir: function () { D = T = CAJA = null; OB = { l: [], a: {}, ven: '', env: [] }; V = ''; } };
 })();

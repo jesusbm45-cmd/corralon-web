@@ -17,13 +17,15 @@
     return fetch(API + ruta, { method: cuerpo ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (token() || '') }, body: cuerpo ? JSON.stringify(cuerpo) : undefined })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.err || 'No pudimos conectarnos.'); e.c = r.status; throw e; } return j; }); }, function () { throw new Error('No pudimos conectarnos. Revisá tu conexión y probá de nuevo.'); });
   }
+  // Métricas: qué función se usa, sin datos del cliente. A Analytics va solo el nombre de la función.
+  window.DONCOCO_USO = function (e) { if (window.gtag) window.gtag('event', 'cuenta_' + e); if (!EJ && token()) pedir('/c/uso', { e: e }).catch(function () {}); };
   function ejemplo(ruta) {
     var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
       compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
-      nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, cc: { saldo: 86900 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
+      nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, cc: { saldo: 86900, lim: 1500000 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
       pend: [{ n: 'LADRILLO HUECO 12 X 18 X 33', cant: 200, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000012', f: '2026-10-27', c: 600, s: 600 }, { q: 'Retiro o entrega', d: 'R 0001-00000031', f: '2026-11-04', c: -250, s: 350 }, { q: 'Retiro o entrega', d: 'R 0001-00000044', f: '2026-12-02', c: -150, s: 200 }] },
         { n: 'CEMENTO BOLSA X 50 KG', cant: 6, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000014', f: '2026-12-18', c: 10, s: 10 }, { q: 'Retiro o entrega', d: 'R 0001-00000052', f: '2026-12-19', c: -4, s: 6 }] }] };
-    return Promise.resolve(ruta === '/c/yo' ? { ok: true, nov: false, d: d } : { ok: true, t: 'ejemplo' });
+    return Promise.resolve(ruta === '/c/yo' ? { ok: true, contacto: null, d: d } : { ok: true, t: 'ejemplo' });
   }
   function limpiar() { raiz.textContent = ''; if (EJ) { var a = el('div', 'cta__ej'), b = el('p', 'contenedor', 'Vista de ejemplo: los datos son inventados.'); a.appendChild(b); raiz.appendChild(a); } }
 
@@ -126,6 +128,17 @@
     });
     return s;
   }
+  // Correo para novedades: opcional, con permiso y se borra cuando quiera
+  function correoNov(c) {
+    var s = el('section', 'nove'), k = caja('nove__c'), t = el('div'), f = el('form', 'nove__f'); s.appendChild(k); k.appendChild(t); k.appendChild(f); s.setAttribute('aria-label', 'Novedades por correo');
+    function pintar() {
+      t.textContent = ''; f.textContent = ''; t.appendChild(el('h2', null, c ? 'Ya te sumaste' : 'Enterate primero')); t.appendChild(el('p', null, c ? 'Las novedades van a ' + c.mail + '.' : 'Dejanos tu correo y te avisamos de promos, sorteos del Club y precios para tu obra.')); var er = el('p', 'nove__e'); er.setAttribute('role', 'alert');
+      if (c) { var q = el('button', 'btn btn--negro btn--sin-flecha', 'No quiero recibir más'); q.type = 'button'; q.addEventListener('click', function () { pedir('/c/correo', { mail: '' }).then(function () { c = null; pintar(); }, function (e) { er.textContent = e.message; }); }); f.appendChild(q); f.appendChild(er); f.onsubmit = null; return; }
+      var i = el('input'), a = acepto('Acepto recibir novedades y promociones por correo. Me puedo dar de baja cuando quiera.'), b = el('button', 'btn btn--amarillo btn--sin-flecha', 'Sumarme'); i.type = 'email'; i.required = true; i.maxLength = 120; i.autocomplete = 'email'; i.placeholder = 'tu@correo.com'; i.setAttribute('aria-label', 'Tu correo'); a.querySelector('input').required = true; b.type = 'submit';
+      var fi = el('div', 'nove__i'); fi.appendChild(i); fi.appendChild(b); f.appendChild(fi); f.appendChild(a); f.appendChild(er);
+      f.onsubmit = function (e) { e.preventDefault(); b.disabled = true; var m = i.value.trim(); pedir('/c/correo', { mail: m, nov: true }).then(function () { c = { mail: m }; pintar(); }, function (x) { b.disabled = false; er.textContent = x.message; }); };
+    } pintar(); return s;
+  }
   function panel() {
     return pedir('/c/yo').then(function (r) {
       var d = r.d; limpiar(); if (!EJ) { var c0 = cliente(); cliente({ mail: c0.mail || '', cod: d.cod, nom: d.nom }); }
@@ -146,7 +159,8 @@
       var su = seccion('Cómo sumar más');
       [['50.000 cocos', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1%', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 
-      var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor.'));
+      if (r.nov === undefined) raiz.appendChild(correoNov(r.contacto));
+      var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));
       if (r.nov !== undefined) { var l = acepto('Recibir novedades y promociones por correo'), ck = l.querySelector('input'); ck.checked = r.nov; ck.addEventListener('change', function () { pedir('/c/nov', { nov: ck.checked }).catch(function () { ck.checked = !ck.checked; }); }); pie.appendChild(l); }
       var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) cliente(null); entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
       window.scrollTo(0, 0);
