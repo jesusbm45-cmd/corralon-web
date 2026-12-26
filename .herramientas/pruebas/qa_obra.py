@@ -9,7 +9,7 @@ with sync_playwright() as p:
     for w,h in ((1440,900),(390,844)):
         c=b.new_context(viewport={'width':w,'height':h},accept_downloads=True); g=c.new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)))
         g.add_init_script("window.DONCOCO_API='http://localhost:9';window.open=function(u){window.__u=u}"); g.goto(B+'mi-cuenta.html?ejemplo'); g.wait_for_timeout(1200)
-        g.screenshot(path=f'/tmp/ob{w}-0.png'); g.locator('.ent__form button[type=submit]').click(); g.wait_for_timeout(500); g.locator('.ent__form button[type=submit]').click(); g.wait_for_timeout(900)
+        g.screenshot(path=f'/tmp/ob{w}-0.png'); g.locator('.ent__form button[type=submit]').click(); g.wait_for_timeout(900)
         v(f'{w} los números',all(x in g.locator('.obra__n').first.inner_text() for x in ('$831.200','$86.900','$48.500')),g.locator('.obra__n').first.inner_text())
         g.locator('.obra').scroll_into_view_if_needed(); g.screenshot(path=f'/tmp/ob{w}-1.png',full_page=True)
         g.locator('#consumos').scroll_into_view_if_needed(); g.wait_for_timeout(2500)

@@ -40,6 +40,10 @@
 .ent__form .btn{min-height:54px;justify-content:center}
 .ent__acepto{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14px;line-height:1.45;cursor:pointer}
 .ent__acepto input{width:20px;height:20px;margin:0;accent-color:var(--negro)}
+.ent__clave{position:relative;display:block}
+.ent__clave input{padding-right:92px}
+.ent__ver{position:absolute;right:4px;top:4px;height:44px;min-width:76px;border:0;background:none;font:700 14px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;color:var(--negro);cursor:pointer}
+.ent__form .ent__nota{margin:-8px 0 4px!important;font-size:15px}
 .ent__err{border-left:3px solid var(--rojo);padding:4px 0 4px 14px;color:#B8000F;font-weight:600;font-size:15px;line-height:1.45}
 .ent__cambio{font-size:15px;color:#45413C}
 .ent__link{background:none;border:0;padding:10px 0;min-height:44px;font:700 15px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--negro)}

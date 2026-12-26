@@ -5,7 +5,7 @@
   'use strict';
   var API = 'https://lively-daisy-196886.hostingersite.com';
   var raiz = document.querySelector('[data-cuenta] .cta__caja'); if (!raiz) return;
-  var EJ = /[?&]ejemplo/.test(location.search) || !API, K = 'doncoco-cuenta';
+  var EJ = /[?&]ejemplo/.test(location.search) || !API, K = 'doncoco-cuenta', EJN = /[?&]nuevo/.test(location.search);
   function token(v) { try { if (v === undefined) return localStorage.getItem(K); if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} return null; }
   // Cliente recordado en este dispositivo: completa la entrada y va en el pedido del carrito. «Cerrar sesión» lo borra.
   function cliente(v) { var C = 'doncoco-cliente'; try { if (v === undefined) return JSON.parse(localStorage.getItem(C) || 'null') || {}; if (v) localStorage.setItem(C, JSON.stringify(v)); else localStorage.removeItem(C); } catch (e) {} return {}; }
@@ -68,7 +68,47 @@
   }
   function adentro(r) { if (!EJ) token(r.t); return panel(); }
   function recordado(f, n) { var i = f.querySelector('[name=' + n + ']'), v = EJ ? '' : cliente()[n]; if (i && v) i.value = v; }
-  function entrar() { if (EJ) return ingreso(); return pedir('/c/modo').then(function (r) { if (r.correo) ingreso(); else directo(); }, directo); }
+  function entrar() { if (EJ) return EJN ? crear() : conClave(); return pedir('/c/modo').then(function (r) { if (r.clave) { if (cliente().mail) conClave(); else primera(); } else if (r.correo) ingreso(); else directo(); }, directo); }
+  // 26/12/2026 (Jesús): se registra una vez con N.º de cliente, DNI o CUIT, correo y contraseña; después, correo y contraseña.
+  // El navegador sugiere la contraseña (autocomplete="new-password"), la guarda en la cuenta de Google o de Apple y después la completa solo.
+  function clave(lab, ac, ayuda) {
+    var l = campo(lab, 'clave', ayuda, { type: 'password', autocomplete: ac, minlength: 8, id: 'ent-clave' }), i = l.querySelector('input'), c = el('div', 'ent__clave'), v = el('button', 'ent__ver', 'Ver');
+    v.type = 'button'; v.setAttribute('aria-label', 'Ver la contraseña'); v.setAttribute('aria-pressed', 'false'); l.insertBefore(c, i); c.appendChild(i); c.appendChild(v);
+    v.addEventListener('click', function () { var ve = i.type === 'password'; i.type = ve ? 'text' : 'password'; v.textContent = ve ? 'Ocultar' : 'Ver'; v.setAttribute('aria-pressed', ve ? 'true' : 'false'); });
+    return l;
+  }
+  function correoDe(f) { f.appendChild(campo('Correo', 'mail', '', { type: 'email', inputmode: 'email', autocomplete: 'username', id: 'ent-mail', autocapitalize: 'none' })); }
+  function guardarClave(m, c) {   // Chrome ofrece guardarla; en los demás navegadores la guarda el propio formulario
+    if (!EJ) { var k = cliente(); k.mail = m; cliente(k); }
+    try { if (!EJ && window.PasswordCredential) navigator.credentials.store(new PasswordCredential({ id: m, password: c, name: 'Don Coco' })).catch(function () {}); } catch (e) {}
+  }
+  function primera() {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Entrá a tu cuenta'));
+      var a = el('button', 'btn btn--rojo', 'Es mi primera vez'), b = el('button', 'btn btn--linea', 'Ya tengo cuenta'); a.type = b.type = 'button';
+      a.addEventListener('click', crear); b.addEventListener('click', conClave);
+      f.appendChild(a); f.appendChild(el('p', 'ent__baj ent__nota', 'Te registrás una sola vez, con tu N.º de cliente.')); f.appendChild(b);
+    });
+  }
+  function conClave() {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Entrá a tu cuenta')); correoDe(f); recordado(f, 'mail'); f.appendChild(clave('Contraseña', 'current-password', ''));
+      var b = boton('Entrar'); f.appendChild(b); f.appendChild(cambio('¿Es tu primera vez?', 'Creá tu cuenta', crear));
+      var o = cambio('¿No te acordás la contraseña?', 'Pedile una nueva a tu vendedor', function () { window.open('https://wa.me/5493874742440?text=' + encodeURIComponent('Hola Don Coco, no me acuerdo la contraseña de Mi cuenta en la web. Me la pueden renovar?'), '_blank', 'noopener'); }); f.appendChild(o);
+      enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir('/c/clave', { mail: m, clave: c }).then(function (r) { guardarClave(m, c); return adentro(r); }); });
+    });
+  }
+  function crear() {
+    marco(function (f) {
+      f.appendChild(el('h2', null, 'Creá tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con tu correo.'));
+      f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA».', NUM)); recordado(f, 'cod');
+      f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); correoDe(f);
+      f.appendChild(clave('Contraseña', 'new-password', 'Tocá el campo y aceptá la que te sugieren Google o tu celular: queda guardada y no hace falta anotarla.'));
+      f.appendChild(acepto('Quiero recibir novedades y promociones por correo. Es opcional y me puedo dar de baja cuando quiera.'));
+      var b = boton('Crear mi cuenta'); f.appendChild(b); f.appendChild(cambio('¿Ya tenés cuenta?', 'Entrá', conClave));
+      enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir('/c/crear', { cod: d.get('cod'), doc: d.get('doc'), mail: m, clave: c, nov: !!d.get('nov') }).then(function (r) { guardarClave(m, c); return adentro(r); }); });
+    });
+  }
   function directo() {
     marco(function (f) {
       f.appendChild(el('h2', null, 'Entrá a tu cuenta')); datosCliente(f); recordado(f, 'cod');
