@@ -28,7 +28,7 @@ assets/js/   (en este orden, todos con defer)
   tarjeta.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
   calculadora-chapas.js · calculadora.js · elegidos.js · v3.js (inicio, menú, carrusel, envío) · buscador.js · medicion.js (Analytics y píxel)
 assets/lib/leaflet-1.9.4/   mapa para marcar la ubicación (se carga recién al abrirlo)
-assets/img/  black-coco (artículos) · luz · obra · calc · rubros · marcas · pagos · fotos · navidad · club · cuenta · jadever
+assets/img/  black-coco (artículos) · articulos (fotos sumadas el 26/12, nombre = primer código) · luz · obra · calc · rubros · marcas · pagos · fotos · navidad · club · cuenta · jadever
 .herramientas/   generadores y pruebas (no se publican)
 ```
 
@@ -36,7 +36,7 @@ assets/img/  black-coco (artículos) · luz · obra · calc · rubros · marcas 
 
 - **No cambiar la identidad**: se mejora la web que hay, tomando lo mejor de Mercado Libre; no se reemplaza por otra estética. Todo intuitivo y poco cargado.
 - **Colores**: negro y gris oscuro para la estructura (barras, bandas, botones, placas); rojo solo en la franja del logo, los chips y el ahorro; **amarillo solo en el precio y en el botón principal**; crema y blanco de fondo. «Sin tanto amarillo chillón».
-- **Fotos enteras, sin recortar**, en portada y campañas. Fotos reales (marca, catálogo o propias); nada de productos inventados, ni imágenes de otro corralón, ni la marca de otro en un artículo. Sin íconos dibujados en la calculadora.
+- **Fotos enteras, sin recortar**, en portada y campañas. Fotos reales (marca, catálogo o propias); nada de productos inventados, ni imágenes de otro corralón, ni la marca de otro en un artículo. Sin íconos dibujados en la calculadora. Si el artículo tiene marca, la foto es de esa marca y de la misma pieza y color; si no hay, queda «Foto en camino».
 - No inventar artículos, precios, plazos ni características. No nombrar a la competencia ni mostrar sus precios.
 - Nunca «envío gratis»: «bonificado desde $X». Nunca «cuotas sin interés» ni «hasta 12 cuotas» sueltas. En diciembre no decir «descuento», «oferta», «feria» ni «no te lo pierdas»: «23% menos», «Precio de Navidad».
 - Nunca mostrar el precio Club por artículo ni el porcentaje extra por efectivo. Losa y estructura: siempre «lo define el profesional».
