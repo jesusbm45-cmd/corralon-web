@@ -809,3 +809,4 @@ ul,ol{padding:0;list-style:none}
   .calcu .btn{width:100%}
 }
 .calcu-precios{margin-top:18px}
+.footer__legal a{color:inherit;display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:3px}

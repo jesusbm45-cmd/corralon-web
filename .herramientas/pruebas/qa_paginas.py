@@ -2,7 +2,7 @@
 import sys,re,json,time
 from playwright.sync_api import sync_playwright
 B=sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8811/'; PV=sys.argv[2] if len(sys.argv)>2 else ''
-PAG='index precios navidad jadever club calculadora lista mi-cuenta obra-gruesa hierros chapas-y-techos construccion-en-seco pinturas sanitarios-y-griferias 404'.split()
+PAG='index precios navidad jadever club calculadora lista privacidad mi-cuenta obra-gruesa hierros chapas-y-techos construccion-en-seco pinturas sanitarios-y-griferias 404'.split()
 JS='''()=>{const o=[];const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'};
  if(document.documentElement.scrollWidth>innerWidth+1){const w=[...document.querySelectorAll('body *')].filter(e=>vis(e)&&e.getBoundingClientRect().right>innerWidth+1&&!e.closest('.vidriera-rubros,.laminas,.cinta,.elige,.mini-tarjs,.regla,[data-regla]')).slice(0,3).map(e=>e.className||e.tagName);o.push('DESBORDA '+document.documentElement.scrollWidth+' '+w)}
  [...document.images].forEach(i=>{if(i.complete&&i.naturalWidth===0&&i.getAttribute('src'))o.push('IMAGEN ROTA '+i.getAttribute('src'))});
