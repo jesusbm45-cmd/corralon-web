@@ -92,7 +92,7 @@
   function pagador() {
     var d = desdeHace(3), nd = notas().filter(function (x) { return x.t === 'ND' && x.f >= d; }).length, v = impagas().filter(function (p) { return dias(p.v) < 0; }), peor = v.length ? -dias(v[0].v) : 0, a = nd + (v.length ? 1 : 0);
     if (T.nca === null) return null;
-    return a >= 2 || peor > 30 ? { n: 1, t: 'Para regularizar', x: 'Poné al día lo vencido y tu calificación vuelve a subir.' } : a === 1 ? { n: 3, t: 'Buen pagador', x: v.length ? 'Pagá lo vencido para volver a las cinco casas.' : 'Tuviste un atraso en los últimos 3 meses.' } : { n: 5, t: 'Excelente pagador', x: 'Sin atrasos en los últimos 3 meses. Gracias por cumplir.' };
+    return a >= 2 || peor > 30 ? { n: 1, t: 'Cuenta para poner al día', x: 'Poné al día lo vencido y tu calificación vuelve a subir.' } : a === 1 ? { n: 3, t: 'Cuenta en marcha', x: v.length ? 'Pagá lo vencido para volver a las cinco casas.' : 'Tuviste un atraso en los últimos 3 meses.' } : { n: 5, t: 'Cuenta impecable', x: 'Sin atrasos en los últimos 3 meses. Gracias por cumplir.' };
   }
   function tarjetaCuenta(I, ve, prox) {
     var c = el('div', 'cred'), t = el('div', 'cred__izq'), L = T.cc.lim || 0, disp = Math.max(0, L - Math.max(0, T.cc.saldo)), q = pagador(), im = el('img', 'cred__logo'); im.src = 'assets/img/club/club-don-coco-horizontal-oscuro.svg'; im.alt = 'Club Don Coco'; im.width = 190; im.height = 62;
