@@ -90,7 +90,7 @@
     }
     i.appendChild(c);
     var w = crear('a', 'btn btn--linea btn--sin-flecha det__wa', 'Consultar por WhatsApp'); w.href = TAR.whatsapp(p, m); w.target = '_blank'; w.rel = 'noopener'; i.appendChild(w);
-    i.appendChild(crear('p', 'det__nota', p.stock === 0 && !p.pedido ? 'Hoy no nos queda. Consultanos cuándo entra o qué opción parecida tenemos.' : p.pedido ? 'Lo traemos a pedido: tu asesor te confirma el plazo.' : 'Retirás en el corralón o te lo llevamos a la obra. Tu asesor te confirma stock y envío antes de cobrarte.'));
+    i.appendChild(crear('p', 'det__nota', CAT.arido(p) ? 'Va solo con envío, ya incluido en el precio, para ' + (CAT.arido(p) === 'norte' ? 'zona norte' : 'zona sur y alrededores') + '. La descarga es en la vereda. Puede demorar de 48 a 72 h desde que sale la orden y, si llueve, se reprograma.' : p.stock === 0 && !p.pedido ? 'Hoy no nos queda. Consultanos cuándo entra o qué opción parecida tenemos.' : p.pedido ? 'Lo traemos a pedido: tu asesor te confirma el plazo.' : 'Retirás en el corralón o te lo llevamos a la obra. Tu asesor te confirma stock y envío antes de cobrarte.'));
     return i;
   }
 

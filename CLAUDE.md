@@ -49,9 +49,10 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 
 ## Artículos y precios
 
-- **Archivos**: `black-coco-productos.js` (con foto y marca), `mostrador-productos.js` (lo más vendido y obra gruesa) y `completo-productos.js` (plomería, electricidad y gas, y desde el 26/12 el resto con stock; áridos sin precio). Unos 5.200 códigos que `agrupar()` junta con sus medidas y colores.
+- **Archivos**: `black-coco-productos.js` (con foto y marca), `mostrador-productos.js` (lo más vendido y obra gruesa) y `completo-productos.js` (plomería, electricidad y gas, y desde el 26/12 el resto con stock). Unos 5.200 códigos que `agrupar()` junta con sus medidas y colores.
 - **Campos**: `lista`, `contado` y `contado_normal` (lista × 0,8265), `oportunidad` (lista × 0,75), `club`, `stock`, `iva` (solo si no es 21), `conf` (precio viejo: «Precio a confirmar»), `pedido` (a pedido), `detalle` (medida, color), `med` (el detalle original), `grupo` y `sub` (familia), `v` (0–9, qué tan pedido es), `top` (el más pedido de su familia), `corte` (foto recortada), `escena`, `video`.
 - **Un solo lugar decide el precio**: `DONCOCO_CATALOGO.precioDe(p, marca)`. Orden: Oportunidad (con stock) → Precio de Navidad (lista × 0,77, del 14 al 26/12, marcas de `navidad.js`) → liquidación → contado. Cuotas Mercado Pago sobre la lista: 3 = × 0,9006, 6 = × 0,948, para arriba. «Lista $X» siempre a la vista.
+- **Áridos** (Jesús, 26/12: «solo con envío por m³», «tienen que incluir el envío, aunque estén sectorizadas»): por m³ y por viaje de 6 m³, con el envío ya incluido en el precio de su zona (el detalle: «zona sur y alrededores» o «zona norte»). `arido()` en `catalogo.js` los reconoce; el carrito no les suma flete, no deja retirarlos, no los cuenta para bonificar el flete del resto y avisa si el barrio es de otra zona (`ZONAS_AR`). Las bolsas van como cualquier artículo. Probar con `qa_aridos.py`.
 - **IVA** (24/12): `sync_precios.py` lee la alícuota de PalJet; recién cuando el archivo lleva `"iva": 21` el carrito discrimina neto e IVA y el detalle muestra «Precio sin impuestos nacionales». Hasta entonces dice «Los precios incluyen IVA».
 - **Stock a la vista**: «En stock», «Quedan pocas» (3 o menos), «Sin stock · consultá»; nunca la cantidad. Obra gruesa no lleva `stock`.
 - **PalJet, solo GET** por el servidor de WhatsApp. `sync_precios.py CONF.json --seco` compara sin escribir. Para probarlo sin servidor: `.herramientas/pruebas/falso_paljet.py`.
@@ -116,6 +117,8 @@ Jesús: «para atención primaria», «que no tenga información sensible». `as
 Analytics G-90PMZXSB0F y píxel de Meta 1644897283133710 en `medicion.js` (no miden en local ni con `?previa`). Eventos: `whatsapp` en cada toque a wa.me y `pedido_web` al mandar el carrito (total, cantidad de artículos y entrega; nunca datos personales). No borrar la verificación de Meta del `<head>` ni el TXT de Search Console. Opiniones de Google: actualizar el número a mano una vez por mes. `precios`, `black-coco` y `jadever` llevan la lista de artículos como HTML fijo para Google, entre `<!--SEO-LISTA-->`.
 
 ## Código
+
+`color-scheme: only light` y `darkreader-lock` en cada página: el modo oscuro automático dejaba letra blanca sobre botón blanco (26/12).
 
 Clases en español `bloque__elemento--variante`, sin estilos inline. Un `h1`, botones reales, `alt`, contraste 4.5:1, toques de 44 px, campos de 16 px. Fotos en WebP (hasta 1600 px y ~250 KB) con `width`, `height` y `loading="lazy"`. Enlaces de pedido: `https://wa.me/<número>?text=…`; `v3.js` reparte entre Luisa (5493874742440) y Dante (5493874452416), salvo `data-wa-fijo`.
 

@@ -92,6 +92,7 @@
       var an = crear('p', 'px__antes', 'Antes '); an.appendChild(crear('del', null, pesos(x.antes))); caja.appendChild(an);
     }
     var num = crear('p', 'd px__num', pesos(x.n)); if (p.unidad) num.appendChild(crear('span', 'px__uni', ' ' + p.unidad)); caja.appendChild(num);
+    if (CAT.arido(p)) caja.appendChild(crear('p', 'px__env', 'Envío incluido'));
     if (x.antes > x.n) caja.appendChild(crear('p', 'px__ahorro', 'Ahorrás ' + pesos(Math.round(x.antes) - Math.round(x.n))));
     if (x.lista) {
       var c = crear('div', 'px__cuotas'), i = document.createElement('img');
@@ -259,7 +260,7 @@
       if (ejes.length) t.appendChild(eje(ejes[0], vs, p, function (q, que) { a.p = q; pintar(que); }, false, 6));
       el.appendChild(t);
       var pr = crear('div', 'reng__precio');
-      if (x.n) { pr.appendChild(crear('p', 'd reng__num', pesos(x.n))); pr.appendChild(crear('p', 'reng__lista', 'Lista ' + pesos(x.lista))); }
+      if (x.n) { pr.appendChild(crear('p', 'd reng__num', pesos(x.n))); pr.appendChild(crear('p', 'reng__lista', 'Lista ' + pesos(x.lista))); if (CAT.arido(p)) pr.appendChild(crear('p', 'px__env', 'Envío incluido')); }
       else pr.appendChild(crear('p', 'reng__conf', 'Precio a confirmar'));
       var pie = crear('div', 'reng__pie'); pie.appendChild(pr); pie.appendChild(agregar(function () { return a.p; }, m, 'reng__btn')); el.appendChild(pie);
       if (foco) { var f = el.querySelector(foco === 'lista' ? '.eje select' : '.eje__op[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true }); }

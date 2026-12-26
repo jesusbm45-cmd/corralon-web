@@ -317,3 +317,4 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
   .footer__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;width:100%}
   .footer__col a{font-size:14px;min-height:36px;display:flex;align-items:center}
 }
+.px__env{font-weight:800;font-size:14px}

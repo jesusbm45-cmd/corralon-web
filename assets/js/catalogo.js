@@ -335,6 +335,9 @@
      contado contado o transferencia (lista × 0,8265)
      El «23% menos» y el «25% menos» son sobre el precio de lista; «antes» es el contado de siempre. Por eso la lista va siempre a la vista. */
   var CUOTAS = [[3, 0.9006], [6, 0.948]];   // Mercado Pago, sobre el precio de lista
+  // Áridos por m³ y por viaje (Jesús, 26/12/2026: «tienen que incluir el envío, aunque estén sectorizadas»): se venden solo con envío,
+  // ya incluido en el precio de su zona. Devuelve 'sur', 'norte' o ''. Las bolsas no entran acá.
+  function arido(p) { return /^ARI/.test(p.codigo || '') && /m³/.test(p.nombre || '') ? (/norte/i.test((p.nombre || '') + ' ' + (p.detalle || '')) ? 'norte' : 'sur') : ''; }
   function precioDe(p, m) {
     var base_ = p.contado_normal || p.contado || 0, N = window.DONCOCO_NAVIDAD;
     if (!base_) return { tipo: 'conf', n: 0, antes: 0, lista: 0, chip: '', rotulo: 'Precio a confirmar' };
@@ -357,7 +360,7 @@
   /* ---------- Un artículo con sus variantes ----------
      Junta lo que es el mismo artículo en distinto color, medida o apertura. Cada parte del detalle («0,70 m · apertura derecha»)
      es un eje que se elige por separado. Devuelve [{ nombre, valores: [...], de: function (p) → valor }] solo con lo que cambia. */
-  var NOMBRE_EJE = [[/^apertura/i, 'Apertura'], [/^grano/i, 'Grano'], [/^N°/, 'Número'], [/^\d+([.,]\d+)?\s*(l|cc|ml|lts?)$/i, 'Presentación'], [/^\d+([.,]\d+)?\s*(kg|g|gr)$/i, 'Presentación'], [/^\d+([.,]\d+)?\s*W$/, 'Potencia'], [/^\d.*A$/, 'Corriente'], [/^(para tubo|\d(.*(mm|cm|m|"|\d))?$)/i, 'Medida'], [/^(blanc|negr|gris|roble|nogal|cromad|celeste|rojo|verde|marr|azul|amarill)/i, 'Color']];
+  var NOMBRE_EJE = [[/^apertura/i, 'Apertura'], [/^zona /i, 'Zona de entrega'], [/^grano/i, 'Grano'], [/^N°/, 'Número'], [/^\d+([.,]\d+)?\s*(l|cc|ml|lts?)$/i, 'Presentación'], [/^\d+([.,]\d+)?\s*(kg|g|gr)$/i, 'Presentación'], [/^\d+([.,]\d+)?\s*W$/, 'Potencia'], [/^\d.*A$/, 'Corriente'], [/^(para tubo|\d(.*(mm|cm|m|"|\d))?$)/i, 'Medida'], [/^(blanc|negr|gris|roble|nogal|cromad|celeste|rojo|verde|marr|azul|amarill)/i, 'Color']];
   function partes(p) {
     var c = colorDe(p), d = c && c.enDetalle ? c.resto : (p.detalle || '');
     return d ? d.split(' · ') : [];
@@ -417,5 +420,5 @@
     return salen;
   }
 
-  window.DONCOCO_CATALOGO = { agrupar: agrupar, precioDe: precioDe, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
+  window.DONCOCO_CATALOGO = { agrupar: agrupar, precioDe: precioDe, arido: arido, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();

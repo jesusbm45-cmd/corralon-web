@@ -1015,5 +1015,33 @@
  },
  "ARI003": {
   "detalle": "10 kg"
+ },
+ "ARI001": {
+  "nombre": "Arena media común por m³",
+  "detalle": "zona sur y alrededores"
+ },
+ "ARI002": {
+  "nombre": "Ripiosa por m³",
+  "detalle": "zona sur y alrededores"
+ },
+ "ARI006": {
+  "nombre": "Viaje de arena media común de 6 m³",
+  "detalle": "zona sur y alrededores"
+ },
+ "ARI007": {
+  "nombre": "Viaje de ripiosa de 6 m³",
+  "detalle": "zona sur y alrededores"
+ },
+ "ARI008": {
+  "nombre": "Viaje de arena lavada de 6 m³",
+  "detalle": "zona sur y alrededores"
+ },
+ "ARI012": {
+  "nombre": "Viaje de arena mediana de 6 m³",
+  "detalle": "zona norte"
+ },
+ "ARI015": {
+  "nombre": "Viaje de ripiosa de 6 m³",
+  "detalle": "zona norte"
  }
 }

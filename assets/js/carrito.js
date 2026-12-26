@@ -81,11 +81,25 @@
     if (!z) return null;
     return FLT.zonas.filter(function (x) { return x.id === z; })[0] || null;
   }
-  // Flete según el total de la compra: desde el monto de la zona, bonificado
-  function flete(base) {
+  // Áridos por m³ o por viaje: van siempre con envío y ya lo tienen en el precio (catalogo.js, arido()). No suman para el flete del resto
+  var ZONAS_AR = { sur: ['col', 'sur', 'sud'], norte: ['cen'] };
+  function esArido(it) { var C = window.DONCOCO_CATALOGO; return C && C.arido ? C.arido(it) : ''; }
+  function aridos() { return items.filter(esArido); }
+  function soloAridos() { return items.length > 0 && aridos().length === items.length; }
+  function vaEnvio() { return envio.modo === 'envio' || aridos().length > 0; }
+  // Los que tienen precio de otra zona que la del barrio
+  function otraZona() { var z = zonaDe(envio.lugar); return z ? aridos().filter(function (it) { return ZONAS_AR[esArido(it)].indexOf(z.id) < 0; }) : []; }
+  function avisoZona() {
+    var l = otraZona(); if (!l.length) return '';
+    return l.map(function (it) { return it.nombre; }).join(', ') + ': el precio es para ' + (esArido(l[0]) === 'norte' ? 'zona norte' : 'zona sur y alrededores') + '. Para tu barrio te lo confirma tu asesor.';
+  }
+  // Flete según el total de la compra: desde el monto de la zona, bonificado. delCarrito: descuenta los áridos, que ya lo incluyen
+  function flete(base, delCarrito) {
+    var z = zonaDe(envio.lugar), ar = delCarrito ? aridos() : [];
+    if (ar.length && soloAridos()) return { z: z, monto: 0, inc: true };
     if (envio.modo !== 'envio') return null;
-    var z = zonaDe(envio.lugar);
     if (!z) return { z: null, monto: 0 };
+    if (ar.length) { var t = sumaContado(items); if (t) base = base * (t - sumaContado(ar)) / t; }
     return { z: z, monto: base >= z.gratis ? 0 : z.flete, falta: Math.max(0, z.gratis - base) };
   }
   // Lista Club (24/12, Jesús): desde este monto de contado, el pedido pasa solo a precio Lista Club (regla del manual)
@@ -100,7 +114,7 @@
   // Los artículos se muestran a precio de lista y lo que se resta va abajo (Jesús, 24/12)
   function deLista(it) { return it.precio ? Math.max(it.lista || 0, it.precio) : 0; }
   // Renglones del total. cuotas: { n, total } si paga con Mercado Pago; f: lo que devuelve flete()
-  function resumen(c, cuotas, f, faltan) {
+  function resumen(c, cuotas, f, faltan, l) {
     var dl = crear('dl', 'cuenta');
     function fila(a, b, cl) { var d = crear('div', cl || ''); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, b)); dl.appendChild(d); }
     var env = f && f.monto ? f.monto : 0, tot = cuotas ? cuotas.total : c.total;
@@ -110,7 +124,9 @@
       if (c.lista > c.contado) fila('Pagando de contado o transferencia', '−' + pesos(c.lista - c.contado));
       if (c.club) fila('Lista Club, por comprar desde ' + pesos(CLUB_DESDE), '−' + pesos(c.ahorro));
     }
-    if (f && f.z) fila('Envío · ' + f.z.n, f.monto ? pesos(f.monto) : 'Bonificado');
+    var hayAr = l && l.some(esArido);
+    if (hayAr) fila('Envío de los áridos', 'Incluido');
+    if (f && f.z && !f.inc) fila((hayAr ? 'Envío del resto · ' : 'Envío · ') + f.z.n, f.monto ? pesos(f.monto) : 'Bonificado');
     fila('Total' + (faltan ? ' de lo que tiene precio' : ''), pesos(tot + env), 'cuenta__total');
     return dl;
   }
@@ -138,20 +154,26 @@
     var fe = crear('fieldset', 'carrito__pago carrito__envio'), labs = [], sub = crear('div', 'entrega');
     fe.appendChild(crear('legend', 'carrito__pago-tit', 'Entrega'));
     var OPS = [['retiro', 'Retiro en el corralón', completa ? 'Sin cargo · Barrio 31 de Octubre, Mza.\u00a01B Lote\u00a01' : 'Sin cargo'], ['envio', 'Envío a tu obra o a tu casa', 'El costo depende del barrio y del total']];
+    // con áridos la dirección hace falta siempre; si solo hay áridos, no se puede retirar
+    var ar = completa && aridos().length, solo = ar && soloAridos(), modo = function () { return solo ? 'envio' : envio.modo; };
+    if (solo) OPS = [['envio', 'Envío a tu obra o a tu casa', 'Los áridos van solo con envío: ya está incluido en el precio']];
+    else if (ar) { OPS[0][1] = 'Retiro el resto en el corralón'; OPS[1][1] = 'Envío de todo a tu obra o a tu casa'; fe.appendChild(crear('p', 'carrito__flete', 'Los áridos van a tu obra, con el envío incluido en el precio.')); }
     OPS.forEach(function (o) {
       var lab = crear('label', 'carrito__op'), r = document.createElement('input'), tx = crear('span', 'carrito__op-tx');
-      r.type = 'radio'; r.name = donde + '-envio'; r.value = o[0]; r.checked = envio.modo === o[0];
+      r.type = 'radio'; r.name = donde + '-envio'; r.value = o[0]; r.checked = modo() === o[0];
       r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); marcar(); zona(true); alCambiar(); });
       tx.appendChild(crear('span', 'carrito__op-nom', o[1])); tx.appendChild(crear('span', 'carrito__op-det', o[2]));
       lab.appendChild(r); lab.appendChild(tx); labs.push(lab); fe.appendChild(lab);
     });
-    function marcar() { OPS.forEach(function (o, i) { labs[i].classList.toggle('carrito__op--activa', envio.modo === o[0]); }); sub.hidden = envio.modo !== 'envio' || !FLT; }
+    function marcar() { OPS.forEach(function (o, i) { labs[i].classList.toggle('carrito__op--activa', modo() === o[0]); }); sub.hidden = !(completa ? vaEnvio() : envio.modo === 'envio') || !FLT; }
     var nota = crear('div', 'entrega__nota'); nota.setAttribute('aria-live', 'polite');
     // firme: ya salió del campo; mientras escribe solo se muestra el flete si el barrio está en la lista
     function zona(firme) {
-      var f = envio.lugar.trim() ? flete(typeof base === 'function' ? base() : base) : null;
+      var f = envio.lugar.trim() ? flete(typeof base === 'function' ? base() : base, completa) : null, az = completa && envio.lugar.trim() ? avisoZona() : '';
       nota.textContent = '';
-      if (f && f.z) {
+      if (az) nota.appendChild(crear('p', 'carrito__flete carrito__flete--aviso', az));
+      if (f && f.inc && f.z) { if (!az) nota.appendChild(crear('p', 'carrito__flete carrito__flete--zona', 'Zona ' + f.z.num + ' · ' + f.z.n + ': envío incluido')); }
+      else if (f && f.z) {
         nota.appendChild(crear('p', 'carrito__flete carrito__flete--zona', 'Zona ' + f.z.num + ' · ' + f.z.n + ': ' + (f.monto ? 'flete ' + pesos(f.monto) : 'flete bonificado')));
         nota.appendChild(crear('p', 'carrito__flete', f.monto
           ? 'Te faltan ' + pesos(f.falta) + ' para el flete bonificado (compras desde ' + pesos(f.z.gratis) + ' en esta zona).'
@@ -162,7 +184,7 @@
     }
     cBarrio = DAT.campo({ id: donde + '-barrio', lab: 'Barrio, loteo o localidad', val: envio.lugar, ph: 'Ej.: Santa Ana, Limache, Cerrillos', al: function (v) { envio.lugar = v; guardarEnvio(); zona(false); alCambiar(); } });
     cBarrio.inp.classList.add('carrito__barrio'); cBarrio.inp.setAttribute('list', 'carrito-barrios'); barrios();
-    cBarrio.inp.addEventListener('change', function () { envio.lugar = cBarrio.inp.value.trim(); guardarEnvio(); zona(true); alCambiar(); });
+    cBarrio.inp.addEventListener('change', function () { envio.lugar = cBarrio.inp.value.trim(); guardarEnvio(); zona(true); });   // sin alCambiar(): el total ya se puso al día al escribir, y rehacer la barra acá le comía el toque a «Continuar»
     var campos = crear('div', 'entrega__campos'), lista = crear('div', 'entrega__dirs'); sub.appendChild(lista); sub.appendChild(campos);
     campos.appendChild(cBarrio.el); campos.appendChild(nota);
     if (completa) {
@@ -229,14 +251,14 @@
   // Al pasar al pago: la dirección con nombre y el teléfono quedan en la cuenta. Si falla, el pedido sigue igual
   function guardarDireccion() {
     if (!DAT.conCuenta()) return;
-    var b = {}, t = DAT.telSolo(DAT.d.tel), v = envio.modo === 'envio' && envio.nom.trim() && envio.lugar.trim() && (envio.dir.trim() || envio.punto), n = { id: /^d/.test(envio.id) ? envio.id : '', nom: envio.nom.trim(), lugar: envio.lugar.trim(), dir: envio.dir.trim(), ref: envio.ref.trim(), punto: envio.punto };
+    var b = {}, t = DAT.telSolo(DAT.d.tel), v = vaEnvio() && envio.nom.trim() && envio.lugar.trim() && (envio.dir.trim() || envio.punto), n = { id: /^d/.test(envio.id) ? envio.id : '', nom: envio.nom.trim(), lugar: envio.lugar.trim(), dir: envio.dir.trim(), ref: envio.ref.trim(), punto: envio.punto };
     if (t.length === 10) b.tel = t; if (v) b.dir = n; if (!b.tel && !b.dir) return;
     DAT.guardarDir(b).then(function (l) { if (!v) return; var x = l.filter(function (y) { return y.nom.toLowerCase() === n.nom.toLowerCase(); })[0]; if (x) { envio.id = x.id; guardarEnvio(); } }, function () {});
   }
   // Lo que falta de la entrega: [[qué, campo], …]
   function faltaEntrega(mostrar) {
     var l = [];
-    if (envio.modo !== 'envio') return l;
+    if (!vaEnvio()) return l;
     var b = envio.lugar.trim() ? '' : 'Poné el barrio, el loteo o la localidad.', d = envio.dir.trim().length > 2 || envio.punto ? '' : 'Poné la dirección, o marcá la ubicación acá abajo.';
     if (b) l.push(['barrio', cBarrio]); if (d) l.push(['dirección o ubicación', cDir]);
     if (mostrar) { if (cBarrio) cBarrio.error(b); if (cDir) cDir.error(d); }
@@ -377,7 +399,7 @@
     });
     cuerpo.appendChild(lista);
     var pie = crear('div', 'carrito__pie'), cta = cuentaDe(items), faltan = sinPrecio();
-    if (faltan < items.length) pie.appendChild(resumen(cta, null, null, faltan));
+    if (faltan < items.length) pie.appendChild(resumen(cta, null, null, faltan, items));
     var nc = notaClub(cta); if (nc) pie.appendChild(nc);
     if (faltan) pie.appendChild(crear('p', 'carrito__cuotas', faltan === items.length ? 'Tu asesor te pasa el precio de todo el pedido.' : 'Más ' + faltan + (faltan === 1 ? ' artículo' : ' artículos') + ' con precio a confirmar: te lo pasa tu asesor.'));
     pie.appendChild(boton2('carrito__vaciar', 'Vaciar el carrito', function () { items = []; guardar(); pintar(); panel.close(); }));
@@ -410,8 +432,8 @@
         lab.appendChild(r); lab.appendChild(tx); grupo.appendChild(lab);
       });
       pie.appendChild(grupo);
-      var fl = flete(forma.total);
-      pie.appendChild(resumen(cta, forma.cuotas > 1 ? { n: forma.cuotas, total: forma.total } : null, fl, faltan));
+      var fl = flete(forma.total, true);
+      pie.appendChild(resumen(cta, forma.cuotas > 1 ? { n: forma.cuotas, total: forma.total } : null, fl, faltan, items));
       var iv = faltan ? null : ivaDe(forma, fl && fl.monto), A = !DAT.cuenta().cod && DAT.factura().letra === 'A';
       if (iv) {
         var di = crear('dl', 'cuenta cuenta--iva'), fila = function (a, b) { var d = crear('div'); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, pesos(b))); di.appendChild(d); };
@@ -431,8 +453,8 @@
     cuerpo.appendChild(pie);
   }
   function entregaTexto() {
-    if (envio.modo !== 'envio') return ['Retiro en el corralón'];
-    var l = ['Envío a ' + (envio.lugar.trim() || 'mi obra')];
+    if (!vaEnvio()) return ['Retiro en el corralón'];
+    var l = [(envio.modo !== 'envio' && !soloAridos() ? 'Retiro el resto en el corralón. Áridos a ' : 'Envío a ') + (envio.lugar.trim() || 'mi obra')];
     if (envio.dir.trim()) l.push(envio.dir.trim());
     if (envio.ref.trim()) l.push(envio.ref.trim());
     if (envio.punto) l.push('Con la ubicación en el mapa');
@@ -451,7 +473,7 @@
       ac.appendChild(boton2('enlace', 'Ya lo mandé, vaciar el carrito', function () { items = []; guardar(); pintar(); panel.close(); })); ok.appendChild(ac);
       barra.appendChild(ok); return;
     }
-    var forma = elegida(), fl = paso ? flete(forma.total) : null, faltan = sinPrecio(), t = crear('div', 'carrito__barra-tot');
+    var forma = elegida(), fl = paso ? flete(forma.total, true) : null, faltan = sinPrecio(), t = crear('div', 'carrito__barra-tot');
     if (faltan < items.length) {
       t.appendChild(crear('span', 'carrito__barra-lab', (forma.cuotas > 1 ? 'Total en ' + forma.cuotas + ' cuotas' : 'Total contado') + (fl && fl.monto ? ' + flete' : '')));
       t.appendChild(crear('strong', 'd', pesos(forma.total + (fl && fl.monto ? fl.monto : 0))));
@@ -467,7 +489,7 @@
     a.href = 'https://wa.me/' + numeroWA() + '?text=' + t;
     a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-wa-fijo', ''); a.textContent = 'Enviar pedido'; a.hidden = true;
     panel.appendChild(a); a.click(); a.remove();
-    try { if (window.gtag) window.gtag('event', 'pedido_web', { value: elegida().total, currency: 'ARS', articulos: items.length, entrega: envio.modo, pago: pago }); } catch (e) {}
+    try { if (window.gtag) window.gtag('event', 'pedido_web', { value: elegida().total, currency: 'ARS', articulos: items.length, entrega: vaEnvio() ? 'envio' : 'retiro', pago: pago }); } catch (e) {}
     enviado = true; pintarBarra();
   }
 
@@ -486,19 +508,21 @@
       if (c.club) l.push('Con precio Lista Club (compra desde ' + pesos(CLUB_DESDE) + '): ' + pesos(c.total) + '.');
       if (forma.id === 'efectivo') l.push('Quiero consultar un precio mejor pagando en efectivo.');
     }
-    var f = flete(forma.total);
+    var f = flete(forma.total, true);
     if (hay && f && f.monto && forma.cuotas === 1) l.push('Total con flete: ' + pesos(forma.total + f.monto) + '.');
     var dl = DAT.lineas(), fd = DAT.faltan().map(function (x) { return x[0]; });
     l.push('', '*Datos del cliente*'); l = l.concat(dl);
     if (fd.length) l.push('Falta que pase: ' + fd.join(', ') + '.');
     l.push('', '*Entrega*');
-    if (envio.modo !== 'envio') l.push('Retiro en el corralón.');
+    if (!vaEnvio()) l.push('Retiro en el corralón.');
     else {
-      l.push('Envío a: ' + (envio.lugar.trim() || '[barrio a confirmar]'));
+      var ret = envio.modo !== 'envio' && !soloAridos(); if (ret) l.push('El resto lo retiro en el corralón.');
+      l.push((ret ? 'Áridos a: ' : 'Envío a: ') + (envio.lugar.trim() || '[barrio a confirmar]'));
       if (envio.dir.trim()) l.push('Dirección: ' + envio.dir.trim());
       if (envio.ref.trim()) l.push('Referencia: ' + envio.ref.trim());
       if (envio.punto) { l.push('Ubicación: ' + UBI.enlace(envio.punto)); if (UBI.coordenadas(envio.punto)) l.push('Lat y long: ' + UBI.coordenadas(envio.punto)); }
-      l.push(f && f.z ? 'Flete: ' + (f.monto ? pesos(f.monto) : 'bonificado') + ' (zona ' + f.z.num + ', ' + f.z.n + ')' : 'Flete: el barrio no está en la lista, me lo confirman.');
+      if (aridos().length) l.push('Áridos: envío incluido en el precio.'); if (avisoZona()) l.push('Ojo, ' + avisoZona().replace('Para tu barrio te lo confirma tu asesor', 'Me confirman el precio para mi barrio'));
+      if (f && !f.inc) l.push(f.z ? 'Flete: ' + (f.monto ? pesos(f.monto) : 'bonificado') + ' (zona ' + f.z.num + ', ' + f.z.n + ')' : 'Flete: el barrio no está en la lista, me lo confirman.');
     }
     l.push('', sinPrecio() ? 'Me pasan el precio que falta, y me confirman stock y entrega. Gracias.' : 'Me confirman stock y entrega, gracias.');
     return l.join('\n');
