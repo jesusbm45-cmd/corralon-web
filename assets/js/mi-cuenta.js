@@ -22,7 +22,7 @@
   function ejemplo(ruta) {
     var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
       compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
-      nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, cc: { saldo: 86900, lim: 1500000 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
+      nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, cc: { saldo: 86900, lim: 1500000, ch: 0, cal: 3 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
       pend: [{ n: 'LADRILLO HUECO 12 X 18 X 33', cant: 200, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000012', f: '2026-10-27', c: 600, s: 600 }, { q: 'Retiro o entrega', d: 'R 0001-00000031', f: '2026-11-04', c: -250, s: 350 }, { q: 'Retiro o entrega', d: 'R 0001-00000044', f: '2026-12-02', c: -150, s: 200 }] },
         { n: 'CEMENTO BOLSA X 50 KG', cant: 6, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000014', f: '2026-12-18', c: 10, s: 10 }, { q: 'Retiro o entrega', d: 'R 0001-00000052', f: '2026-12-19', c: -4, s: 6 }] }] };
     if (ruta === '/c/detalle') return Promise.resolve({ ok: true, faltan: 0, mal: 0, det: {
@@ -154,12 +154,12 @@
 
       if (window.DONCOCO_OBRA) raiz.appendChild(window.DONCOCO_OBRA.montar(d, { guardar: function (o) { return pedir('/c/obras', o); }, detalle: function () { return pedir('/c/detalle'); } }));
       var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
-      var LP = pendientes(d.pend); if (window.DONCOCO_OBRA && d.pend && d.pend.length) { var be = el('button', 'btn btn--negro btn--sin-flecha res__env', 'Pedir el envío'); be.type = 'button'; be.addEventListener('click', function () { window.DONCOCO_OBRA.envio(); }); LP.appendChild(be); } izq.appendChild(LP);
+      var LP = pendientes(d.pend); if (window.DONCOCO_OBRA && d.pend && d.pend.length) { var be = el('button', 'btn btn--negro btn--sin-flecha res__env', 'Pedir el envío'); be.type = 'button'; be.addEventListener('click', function () { window.DONCOCO_OBRA.envio(); }); LP.appendChild(be); } LP.id = 'retirar'; izq.appendChild(LP);
       var VIG = d.compras.filter(function (x) { return !x.arch; }), LC = lista(seccion('Tus compras'), VIG.map(function (x) { return [fecha(x.f), '$' + mil(x.m), 'Factura ' + x.n, x.debe ? 'Falta pagar $' + mil(x.debe) : '']; }), 'No encontramos compras en los últimos 12 meses.');
       if (window.DONCOCO_OBRA) Array.prototype.forEach.call(LC.querySelectorAll('.res__filas li'), function (li, i) { var b = el('button', 'res__cam', 'Pedir un cambio'); b.type = 'button'; b.setAttribute('aria-label', 'Pedir un cambio de la factura ' + VIG[i].n); b.addEventListener('click', function () { window.DONCOCO_OBRA.cambio(VIG[i].n); }); li.firstChild.appendChild(b); li.firstChild.appendChild(window.DONCOCO_OBRA.selector(VIG[i].n)); if (i >= 12) li.hidden = true; });
       if (window.DONCOCO_OBRA && VIG.length > 12) { var mas = el('button', 'ent__link', 'Ver las ' + VIG.length + ' compras'); mas.type = 'button'; mas.addEventListener('click', function () { Array.prototype.forEach.call(LC.querySelectorAll('li[hidden]'), function (x) { x.hidden = false; }); mas.remove(); }); LC.appendChild(mas); }
-      izq.appendChild(LC);
-      der.appendChild(lista(seccion('De dónde salen tus cocos'), d.nc.map(function (x) { return [fecha(x.f), mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
+      LC.id = 'compras'; izq.appendChild(LC);
+      der.id = 'cocos'; der.appendChild(lista(seccion('De dónde salen tus cocos'), d.nc.map(function (x) { return [fecha(x.f), mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
       var su = seccion('Cómo sumar más');
       [['50.000 cocos', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1%', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 

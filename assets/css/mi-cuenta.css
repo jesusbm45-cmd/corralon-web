@@ -321,3 +321,20 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 .con__r:focus-visible,.con__f:focus-visible{outline:3px solid var(--negro);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.con__r .obra__barra i{transition:none}}
 @media (min-width:900px){.con__r{grid-template-columns:240px minmax(0,1fr) 150px;align-items:center;gap:4px 20px}.con__r .obra__barra{grid-column:2;grid-row:1}.con__r b{grid-column:3;grid-row:1;text-align:right}.con__r small{grid-column:2;grid-row:2}}
+
+/* resumen: un número grande y tres renglones que se tocan (26/12, Jesús: las cuatro cajas no lo convencían) */
+.obra .tot{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:20px;background:var(--negro);color:var(--blanco);border-radius:4px;overflow:hidden}
+.tot p{margin:0}.tot__izq{padding:26px 22px}
+.tot__rot{font:800 22px/1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.tot .tot__n{margin-top:8px;font:900 clamp(64px,9vw,124px)/.86 var(--display);color:var(--amarillo);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tot .tot__baj{margin-top:12px;font-size:16px;font-weight:600}
+.tot__barra{height:14px;margin-top:22px;border:2px solid var(--blanco);border-radius:999px;overflow:hidden}
+.tot__barra i{display:block;height:100%;width:var(--w);background:var(--amarillo)}
+.tot .tot__pg{margin-top:8px;font-size:15px}
+.tot__der{display:grid;padding:0 22px 10px}
+.tot__f{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:78px;padding:12px 0;border:0;border-top:2px solid rgba(255,255,255,.28);background:none;color:inherit;font:600 17px/1.25 Montserrat,sans-serif;text-align:left;box-sizing:border-box}
+button.tot__f{cursor:pointer}.tot__q{display:block}
+.obra .tot__f b{font:900 clamp(30px,3.4vw,42px)/1 var(--display);white-space:nowrap;font-variant-numeric:tabular-nums}
+.obra .tot__f small{display:block;margin:4px 0 0;font-size:14px;font-weight:600;color:var(--amarillo);text-decoration:underline;text-underline-offset:3px}
+.tot__f:focus-visible{outline:3px solid var(--amarillo);outline-offset:-1px}
+@media (min-width:900px){.obra .tot{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.tot__izq{padding:38px 36px}.tot__der{align-content:center;padding:18px 36px}.tot__f:first-child{border-top:0}}

@@ -87,18 +87,15 @@
   function viernes(f) { var d = new Date(f + 'T00:00:00Z'), n = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - n + 11); return d.toISOString().slice(0, 10); }
   function impagas() { return papeles(T).filter(function (p) { return p.debe > 0; }).map(function (p) { p.v = viernes(p.f); return p; }).sort(function (a, b) { return a.v < b.v ? -1 : 1; }); }
   function vencido() { return suma(impagas().filter(function (p) { return dias(p.v) < 0; }), 'debe'); }
-  /* Calificación: la regla del manual (atrasos en 3 meses). Atraso = una nota de débito o algo vencido hoy.
-     No usa el BCRA ni la clase que pone gerencia: son datos internos y no se muestran. */
+  /* Calificación: la misma del tablero (A, B o C de gerencia), en casas: 5, 3 o 1. Llega ya convertida y sin motivos (Jesús, 26/12). */
   function pagador() {
-    var d = desdeHace(3), nd = notas().filter(function (x) { return x.t === 'ND' && x.f >= d; }).length, v = impagas().filter(function (p) { return dias(p.v) < 0; }), peor = v.length ? -dias(v[0].v) : 0, a = nd + (v.length ? 1 : 0);
-    if (T.nca === null) return null;
-    return a >= 2 || peor > 30 ? { n: 1, t: 'Cuenta para poner al día', x: 'Poné al día lo vencido y tu calificación vuelve a subir.' } : a === 1 ? { n: 3, t: 'Cuenta en marcha', x: v.length ? 'Pagá lo vencido para volver a las cinco casas.' : 'Tuviste un atraso en los últimos 3 meses.' } : { n: 5, t: 'Cuenta impecable', x: 'Sin atrasos en los últimos 3 meses. Gracias por cumplir.' };
+    var n = T.cc && T.cc.cal, v = vencido(); return n === 5 ? { n: 5, t: 'Cuenta impecable', x: v ? 'Pagá lo vencido para mantenerla así.' : 'Gracias por cumplir.' } : n === 3 ? { n: 3, t: 'Cuenta en marcha', x: v ? 'Pagá lo vencido para seguir sumando casas.' : 'Con tus pagos al día podés llegar a las cinco casas.' } : n === 1 ? { n: 1, t: 'Cuenta para poner al día', x: 'Por ahora comprás de contado. Hablá con tu vendedor y vemos cómo seguir.' } : null;
   }
   function tarjetaCuenta(I, ve, prox) {
-    var c = el('div', 'cred'), t = el('div', 'cred__izq'), L = T.cc.lim || 0, disp = Math.max(0, L - Math.max(0, T.cc.saldo)), q = pagador(), im = el('img', 'cred__logo'); im.src = 'assets/img/club/club-don-coco-horizontal-oscuro.svg'; im.alt = 'Club Don Coco'; im.width = 190; im.height = 62;
-    t.appendChild(im); t.appendChild(el('p', 'cred__rot', ve ? 'Cuenta en pausa' : 'Tenés disponible')); t.appendChild(el('p', 'cred__n', ve ? pesos(ve) : pesos(disp))); t.appendChild(el('p', 'cred__baj', ve ? 'Es lo vencido. Al pagarlo volvés a comprar a cuenta.' : 'para comprar a cuenta'));
-    if (L) { var b = el('div', 'cred__barra'), i = el('i'); i.style.setProperty('--w', Math.min(100, Math.max(0, T.cc.saldo) / L * 100).toFixed(1) + '%'); b.appendChild(i); t.appendChild(b); }
-    var dl = el('dl', 'cred__d'); [['Límite', L ? pesos(L) : 'Consultá'], ['Usado', pesos(Math.max(0, T.cc.saldo))]].concat(T.cc.saldo < 0 ? [['A tu favor', pesos(-T.cc.saldo)]] : [], ve ? [['Disponible al pagar', pesos(Math.min(L, disp + ve))]] : [], [['Próximo vencimiento', prox ? fecha(prox.v) : 'Ninguno']]).forEach(function (x) { var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); dl.appendChild(d); }); t.appendChild(dl); c.appendChild(t);
+    var c = el('div', 'cred'), t = el('div', 'cred__izq'), L = T.cc.lim || 0, disp = Math.max(0, L - Math.max(0, T.cc.saldo) - (T.cc.ch || 0)), q = pagador(), im = el('img', 'cred__logo'); im.src = 'assets/img/club/club-don-coco-horizontal-oscuro.svg'; im.alt = 'Club Don Coco'; im.width = 190; im.height = 62;
+    t.appendChild(im); t.appendChild(el('p', 'cred__rot', ve ? 'Cuenta en pausa' : L ? 'Tenés disponible' : 'Saldo por pagar')); t.appendChild(el('p', 'cred__n', ve ? pesos(ve) : pesos(L ? disp : Math.max(0, T.cc.saldo)))); t.appendChild(el('p', 'cred__baj', ve ? (L ? 'Es lo vencido. Al pagarlo volvés a comprar a cuenta.' : 'Es lo vencido.') : L ? 'para comprar a cuenta' : 'de tu cuenta corriente'));
+    if (L) { var b = el('div', 'cred__barra'), i = el('i'); i.style.setProperty('--w', Math.min(100, (Math.max(0, T.cc.saldo) + (T.cc.ch || 0)) / L * 100).toFixed(1) + '%'); b.appendChild(i); t.appendChild(b); }
+    var dl = el('dl', 'cred__d'); (L ? [['Límite', pesos(L)]] : []).concat([['Usado', pesos(Math.max(0, T.cc.saldo))]], T.cc.ch ? [['Cheques por cobrar', pesos(T.cc.ch)]] : []).concat(T.cc.saldo < 0 ? [['A tu favor', pesos(-T.cc.saldo)]] : [], ve && L ? [['Disponible al pagar', pesos(Math.min(L, disp + ve))]] : [], [['Próximo vencimiento', prox ? fecha(prox.v) : 'Ninguno']]).forEach(function (x) { var d = el('div'); d.appendChild(el('dt', null, x[0])); d.appendChild(el('dd', null, x[1])); dl.appendChild(d); }); t.appendChild(dl); c.appendChild(t);
     if (q) { var p = el('div', 'cred__cal'); p.appendChild(el('h4', null, 'Tu calificación')); var h = el('div', 'casas'); h.setAttribute('role', 'img'); h.setAttribute('aria-label', q.n + ' de 5 casas'); for (var k = 1; k < 6; k++) h.appendChild(el('span', 'casa' + (k <= q.n ? ' casa--si' : ''), String(k))); p.appendChild(h); p.appendChild(el('p', 'cred__t', q.t)); p.appendChild(el('p', null, q.x)); c.appendChild(p); }
     return c;
   }
@@ -115,7 +112,7 @@
         I.forEach(function (p) { var r = el('tr'), c = el('th', null, rotulo(p)), z = el('td', 'pap__v', fecha(p.v)); c.scope = 'row'; c.appendChild(el('small', null, 'Del ' + fecha(p.f))); z.appendChild(pill(plazo(p.v))); r.appendChild(c); r.appendChild(z); r.appendChild(el('td', 'mov__n', pesos(p.debe))); tb.appendChild(r); }); t.appendChild(tb); w.appendChild(t); s.appendChild(w);
       }
       if (Math.abs(T.cc.saldo - su) >= 100) s.appendChild(el('p', 'aco__baj', 'El saldo y las facturas de acá no suman igual: puede haber compras anteriores o pagos sin aplicar. Consultalo con tu vendedor.'));
-      s.appendChild(el('p', 'aco__baj', 'Cada compra se paga el viernes de la semana siguiente. Con saldo vencido no se cargan compras nuevas a la cuenta. Los cheques que todavía no se cobraron también ocupan tu límite.')); s.appendChild(boton('btn btn--negro btn--sin-flecha res__env', 'Avisar un pago', pagoAviso));
+      s.appendChild(el('p', 'aco__baj', 'Cada compra se paga el viernes de la semana siguiente. Con saldo vencido no se cargan compras nuevas a la cuenta. Los cheques sin cobrar también ocupan tu límite.')); s.appendChild(boton('btn btn--negro btn--sin-flecha res__env', 'Avisar un pago', pagoAviso));
     }
     if (R.length) {
       s.appendChild(el('h3', 'obra__h3', 'Boletas a contrarreembolso (CR)')); w = el('div', 'pap__w'); t = el('table', 'pap'); tb = el('tbody');
@@ -463,7 +460,7 @@
   }
   function boton(c, t, fn) { var b = el('button', c, t); b.type = 'button'; b.addEventListener('click', fn); return b; }
   function verPapeles() {
-    var P = papeles(D), s = el('section', 'aco'), w = el('div', 'pap__w'), t = el('table', 'pap'), h = el('tr'), th = el('thead'), tb = el('tbody'), tf = el('tfoot'), Q = tot(D); s.appendChild(el('h3', 'obra__h3', 'Comprobantes'));
+    var P = papeles(D), s = el('section', 'aco'), w = el('div', 'pap__w'), t = el('table', 'pap'), h = el('tr'), th = el('thead'), tb = el('tbody'), tf = el('tfoot'), Q = tot(D); s.id = 'papeles'; s.appendChild(el('h3', 'obra__h3', 'Comprobantes'));
     if (!P.length) { s.appendChild(el('p', 'aco__baj', 'Esta obra todavía no tiene facturas.')); s.appendChild(boton('btn btn--negro btn--sin-flecha res__env', 'Elegir facturas', function () { editar(V); })); return s; }
     ['Comprobante', 'Importe', 'Falta pagar'].forEach(function (x, i) { var c = el('th', i ? 'mov__n' : '', x); c.scope = 'col'; h.appendChild(c); }); th.appendChild(h); t.appendChild(th);
     P.forEach(function (p) { var r = el('tr', p.hija ? 'pap__h' : ''), c = el('th', null, rotulo(p)); c.scope = 'row'; c.appendChild(el('small', null, fecha(p.f))); r.appendChild(c); r.appendChild(el('td', 'mov__n' + (p.m < 0 ? ' pap__nc' : ''), (p.m < 0 ? '−' : '') + pesos(Math.abs(p.m)))); r.appendChild(el('td', 'mov__n' + (p.debe ? ' pap__debe' : ''), p.x.arch ? 'Consultá' : p.debe ? pesos(p.debe) : '—')); tb.appendChild(r); });
@@ -480,12 +477,17 @@
     if (OB.l.length) { var ch = el('div', 'obra__chips'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Elegí una obra'); [{ id: '', nom: 'Todas' }].concat(OB.l).forEach(function (y) { var c = boton('obra__chip', y.nom, function () { elegir(y.id); }); c.setAttribute('aria-pressed', String(y.id === V)); ch.appendChild(c); }); ch.appendChild(boton('obra__chip obra__chip--mas', '+ Nueva obra', function () { editar(); })); k.appendChild(ch); }
     else { var ini = el('div', 'obra__ini'), tx = el('div'); tx.appendChild(el('h3', null, 'Separá tus compras por obra')); tx.appendChild(el('p', null, 'Creá una obra, elegí sus facturas y ves el total de cada una, con sus notas de crédito, lo que falta pagar y lo que falta retirar.')); ini.appendChild(tx); ini.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Crear una obra', function () { editar(); })); k.appendChild(ini); }
     var sub = el('div', 'obra__cab obra__cab--sub'), st = el('div'); st.appendChild(el('h3', 'obra__tit', o ? o.nom : 'Todas tus compras')); if (o && (o.dir || o.bar)) st.appendChild(el('p', 'aco__baj', [o.dir, o.bar].filter(Boolean).join(', '))); sub.appendChild(st); sub.appendChild(o ? boton('btn btn--linea btn--chico btn--sin-flecha', 'Editar obra', function () { editar(V); }) : sel); k.appendChild(sub);
-    var g = el('dl', 'obra__n'), m = el('div'); k.appendChild(g);
+    var g = el('div', 'obra__n tot'), m = el('div'); k.appendChild(g);
     var SL = !o && OB.l.length ? sueltos() : []; if (SL.length) { var av = el('p', 'obra__falta', (SL.length === 1 ? 'Hay 1 comprobante sin obra. ' : 'Hay ' + SL.length + ' comprobantes sin obra. ')); av.appendChild(boton('res__cam', 'Asignar', function () { repartir(); })); k.appendChild(av); }
     if (o) k.appendChild(verPapeles()); k.appendChild(m);
     function pintar() {
       var a = o ? '0' : desdeHace(+sel.value), l = entre(a), P = {}, Q = tot(D); PER = sel.value; g.textContent = ''; m.textContent = '';
-      [[o ? 'Total de la obra' : 'Compraste', pesos(o ? Q.t : suma(l, 'm')), l.length + (l.length === 1 ? ' factura' : ' facturas') + (o && Q.nn ? ' y ' + Q.nn + (Q.nn === 1 ? ' nota' : ' notas') : ''), 'compra'], ['Falta pagar', pesos(Q.debe), o ? 'de esta obra' : 'de todas tus compras', Q.debe ? 'debe' : 'nada'], ['Por retirar', D.pend === null ? '—' : String(D.pend.length), D.pend && D.pend.length === 1 ? 'artículo' : 'artículos', 'retira'], ['A favor', pesos(D.cocos), 'en notas de crédito', 'favor']].forEach(function (x) { var q = el('div', 'obra__k obra__k--' + x[3]); q.appendChild(el('dt', null, x[0])); var v = el('dd'); v.appendChild(el('b', null, x[1])); v.appendChild(el('small', null, x[2])); q.appendChild(v); g.appendChild(q); });
+      var iz = el('div', 'tot__izq'), de = el('div', 'tot__der'), total = o ? Q.t : suma(l, 'm'), base = suma(D.compras, 'm') + Q.d, pg = base ? Math.max(0, Math.min(100, Math.round((base - Q.debe) / base * 100))) : 0;
+      iz.appendChild(el('p', 'tot__rot', o ? 'Total de la obra' : 'Compraste')); iz.appendChild(el('p', 'tot__n', pesos(total))); iz.appendChild(el('p', 'tot__baj', l.length + (l.length === 1 ? ' factura' : ' facturas') + (o && Q.nn ? ' y ' + Q.nn + (Q.nn === 1 ? ' nota' : ' notas') : '')));
+      if (base) { var bp = el('div', 'tot__barra'), bi = el('i'); bi.style.setProperty('--w', pg + '%'); bp.appendChild(bi); iz.appendChild(bp); iz.appendChild(el('p', 'tot__pg', Q.debe ? 'Pagaste el ' + pg + '% de lo facturado' : 'Todo pagado')); }
+      var np = D.pend ? D.pend.length : 0;
+      [['Falta pagar', pesos(Q.debe), Q.debe ? 'Ver facturas' : '', T.cc && !o ? 'cuenta' : o ? 'papeles' : 'compras'], ['Te falta retirar', D.pend === null ? '—' : np + (np === 1 ? ' artículo' : ' artículos'), np ? 'Ver cuáles' : '', o ? 'acopio' : 'retirar'], ['Tenés a favor', pesos(D.cocos), D.cocos ? 'Ver de dónde sale' : '', o ? 'papeles' : 'cocos']].forEach(function (x) { var q = x[2] ? boton('tot__f', null, function () { irA(x[3]); }) : el('div', 'tot__f'), t = el('span'); t.appendChild(el('span', 'tot__q', x[0])); if (x[2]) t.appendChild(el('small', null, x[2])); q.appendChild(t); q.appendChild(el('b', null, x[1])); de.appendChild(q); });
+      g.appendChild(iz); g.appendChild(de);
       m.textContent = ''; m.appendChild(verConsumos(o ? '' : a));
     }
     sel.addEventListener('change', pintar); pintar();
