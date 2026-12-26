@@ -26,7 +26,7 @@ with P() as p:
         R,a,u=baja(g,w,'todo'); v(f'{w} todo suma facturas menos notas',a==782700 and any(x[12]<0 for x in R),a)
         g.get_by_role('button',name='Crear una obra').click()
         for i,x in enumerate(('Casa Santa Ana','Santa Ana I','Mza 5 lote 3')): g.locator('.sol input').nth(i).fill(x)
-        for x in ('00000012','00000013'): g.locator('.sol__pap',has_text=x).locator('input').check()
+        for x in ('Factura 12','Factura 13'): g.locator('.sol__pap',has_text=x).locator('input').check()
         g.locator('.sol__ir').click(); g.wait_for_timeout(500); g.locator('.tot').screenshot(path=f'/tmp/dol-obra{w}.png')
         n0=g.locator('.tot__n').inner_text(); R,a,u=baja(g,w,'obra'); v(f'{w} la obra da lo mismo que la pantalla',f'${a:,}'.replace(',','.')==n0 and f'US$ {u}' in g.locator('.tot__usd').inner_text(),(a,u,n0,g.locator('.tot__usd').inner_text()))
         v(f'{w} con nombre y dirección de la obra',all(x[4]=='Casa Santa Ana' and 'Mza 5' in x[5] for x in R),R[0]); v(f'{w} sin errores',not er,er); c.close()

@@ -9,7 +9,9 @@
   function token(v) { try { if (v === undefined) return localStorage.getItem(K); if (v) localStorage.setItem(K, v); else localStorage.removeItem(K); } catch (e) {} return null; }
   // Cliente recordado en este dispositivo: completa la entrada y va en el pedido del carrito. «Cerrar sesión» lo borra.
   function cliente(v) { var C = 'doncoco-cliente'; try { if (v === undefined) return JSON.parse(localStorage.getItem(C) || 'null') || {}; if (v) localStorage.setItem(C, JSON.stringify(v)); else localStorage.removeItem(C); } catch (e) {} return {}; }
-  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  // Los comprobantes se muestran solo con sus últimos números (Jesús, 26/12: «basta con el nro»): ni la letra ni el punto de venta. Adentro se sigue usando el número entero.
+  function corto(t) { return typeof t === 'string' ? t.replace(/(?:\b[A-Z] )?\b\d{4,5}-(?=\d{8}\b)0*(\d+)\b/g, '$1') : t; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = corto(x); return e; }
   function mil(n) { return Math.round(n).toLocaleString('es-AR'); }
   function fecha(s) { var p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
   function pedir(ruta, cuerpo) {
@@ -64,7 +66,7 @@
   function datosCliente(f) {
     f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu presupuesto, a la izquierda, donde dice «Nº CTA». Si no lo tenés a mano, te lo pasa tu vendedor.', NUM));
     f.appendChild(campo('DNI o CUIT', 'doc', '', NUM));
-    f.appendChild(campo('Número de una factura tuya', 'fac', 'Está arriba a la derecha de la factura, al lado de la letra A o B: 0005-00001234. Poné los últimos números. Sirve una de los últimos 24 meses.', NUM));
+    f.appendChild(campo('Número de una factura tuya', 'fac', 'Está arriba a la derecha de la factura. Poné los últimos números, sin los ceros. Sirve una de los últimos 24 meses.', NUM));
   }
   // Si vino desde el carrito (?volver), al entrar vuelve al pedido
   function adentro(r) { if (!EJ) token(r.t); return panel().then(function (x) { if (!EJ && /[?&]volver\b/.test(location.search) && window.DONCOCO_CARRITO && window.DONCOCO_CARRITO.cantidad()) window.DONCOCO_CARRITO.abrir(); return x; }); }
@@ -234,7 +236,7 @@
       var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
       var LP = pendientes(d.pend); if (window.DONCOCO_OBRA && d.pend && d.pend.length) { var be = el('button', 'btn btn--negro btn--sin-flecha res__env', 'Pedir el envío'); be.type = 'button'; be.addEventListener('click', function () { window.DONCOCO_OBRA.envio(); }); LP.appendChild(be); } LP.id = 'retirar'; izq.appendChild(LP);
       var VIG = d.compras.filter(function (x) { return !x.arch; }), LC = lista(seccion('Tus compras'), VIG.map(function (x) { return [fecha(x.f), '$' + mil(x.m), 'Factura ' + x.n, x.debe ? 'Falta pagar $' + mil(x.debe) : '']; }), 'No encontramos compras en los últimos 12 meses.');
-      if (window.DONCOCO_OBRA) Array.prototype.forEach.call(LC.querySelectorAll('.res__filas li'), function (li, i) { var b = el('button', 'res__cam', 'Pedir un cambio'); b.type = 'button'; b.setAttribute('aria-label', 'Pedir un cambio de la factura ' + VIG[i].n); b.addEventListener('click', function () { window.DONCOCO_OBRA.cambio(VIG[i].n); }); var re = el('button', 'res__cam res__rep', 'Repetir pedido'); re.type = 'button'; re.setAttribute('aria-label', 'Repetir el pedido de la factura ' + VIG[i].n); re.addEventListener('click', function () { window.DONCOCO_OBRA.repetir(VIG[i].n); }); li.firstChild.appendChild(re); li.firstChild.appendChild(b); li.firstChild.appendChild(window.DONCOCO_OBRA.selector(VIG[i].n)); if (i >= 12) li.hidden = true; });
+      if (window.DONCOCO_OBRA) Array.prototype.forEach.call(LC.querySelectorAll('.res__filas li'), function (li, i) { var b = el('button', 'res__cam', 'Pedir un cambio'); b.type = 'button'; b.setAttribute('aria-label', 'Pedir un cambio de la factura ' + corto(VIG[i].n)); b.addEventListener('click', function () { window.DONCOCO_OBRA.cambio(VIG[i].n); }); var re = el('button', 'res__cam res__rep', 'Repetir pedido'); re.type = 'button'; re.setAttribute('aria-label', 'Repetir el pedido de la factura ' + corto(VIG[i].n)); re.addEventListener('click', function () { window.DONCOCO_OBRA.repetir(VIG[i].n); }); li.firstChild.appendChild(re); li.firstChild.appendChild(b); li.firstChild.appendChild(window.DONCOCO_OBRA.selector(VIG[i].n)); if (i >= 12) li.hidden = true; });
       if (window.DONCOCO_OBRA && VIG.length > 12) { var mas = el('button', 'ent__link', 'Ver las ' + VIG.length + ' compras'); mas.type = 'button'; mas.addEventListener('click', function () { Array.prototype.forEach.call(LC.querySelectorAll('li[hidden]'), function (x) { x.hidden = false; }); mas.remove(); }); LC.appendChild(mas); }
       LC.id = 'compras'; izq.appendChild(LC);
       der.id = 'favor'; der.appendChild(lista(seccion('Tu saldo a favor'), d.nc.map(function (x) { return [fecha(x.f), '$' + mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
