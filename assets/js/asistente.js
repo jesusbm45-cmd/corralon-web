@@ -124,7 +124,7 @@
   // Junta artículos publicados que tengan que ver con la pregunta; la IA elige entre esos y no puede nombrar otros
   var vistos = [], sumados = [], mostrados = '';   // lo último que se mostró y lo que ya fue al carrito: con eso la charla no pierde el hilo
   var NADA = /\b(conviene\w*|recomend\w*|aconsej\w*|mejor\w*|diferencia\w*|sirv\w*|entre|para|uso|usar|usarl\w*|pongo|poner|hacer|hago|como|casa|cuando|sobre|puede|puedo|tengo|quiero|colocar?|coloca|preparo?|llevo|compro|se|mi|mis|o|si|no|mas|menos|barat\w*|economic\w*|marca|buen[oa]?|ese|esa|esos|eso|este|esta|esto|primer[oa]?|segund[oa]?|dale|agreg\w*|sum\w*|carrito|dos|tres|vez|veces|gastar|entiendo|nada|algo|cosas?|trabajos?|soy|cliente|ya|retir\w*|esperar|sin|hoy|mañana|garantia|trae\w*|aparte|tambien|compra\w*|tiene|son|fue|cada|bien|igual|necesit\w*|llev\w*|alcanza)\b/g;
-  var POR_USO = [[/pintura|pintar/, ['latex', 'sintetico', 'esmalte']], [/goter|filtra|humedad/, ['membrana', 'hidrofugo']], [/agua (fria|caliente)/, ['fusion']], [/desague|cloaca/, ['pvc']], [/pegar (ceramic|porcel)|pegamento/, ['pegamento']], [/taladr|agujer|colgar|estante/, ['taladro', 'mecha', 'tarugo']], [/amolad|cortar/, ['amoladora', 'disco']], [/lijar|lijador/, ['lijadora', 'lija']], [/atornill/, ['atornillador']], [/regar|manguera/, ['manguera']]];
+  var POR_USO = [[/pintura|pintar/, ['latex', 'sintetico', 'esmalte']], [/goter|filtra|humedad/, ['membrana', 'hidrofugo']], [/agua (fria|caliente)/, ['fusion']], [/desague|cloaca/, ['pvc']], [/pegar (ceramic|porcel)|pegamento/, ['pegamento']], [/taladr|agujer|colgar|estante/, ['taladro', 'mecha', 'tarugo']], [/amolad|cortar/, ['amoladora', 'disco']], [/lijar|lijador/, ['lijadora', 'lija']], [/atornill/, ['atornillador']], [/regar|manguera/, ['manguera']], [/regal/, ['amoladora', 'lijadora', 'atornillador', 'llaves', 'pinza', 'linterna']]];
   function palabrasDe(n) {
     var ws = n.replace(RELLENO, ' ').replace(NADA, ' ').replace(/[^a-z0-9ñ.,/\s]/g, ' ').split(/\s+/).filter(function (w) { return w.length > 2; }).slice(0, 5);
     POR_USO.forEach(function (x) { if (x[0].test(n)) x[1].forEach(function (w) { if (ws.indexOf(w) < 0) ws.push(w); }); }); return ws;
@@ -243,7 +243,7 @@
     if (eb && barrioEn(t)) return envio(t);
     // Con la charla empezada (ya se mostró algo o la IA preguntó), lo que sigue va con todo el contexto; salvo que pida otro artículo por su nombre
     var hilo = vistos.length > 0 || charla, pal = n.split(/\s+/).length, pide = /^(tenes|tienen|hay|precio|cuanto (sale|cuesta|vale)|busco|venden)\b/.test(n);
-    if (CUANTO.test(n) && !/(cuant[oa]s? (cuesta|sale|vale)|personas|litros)/.test(n)) return calcular(t);
+    if (CUANTO.test(n) && !/(cuant[oa]s? (cuesta|sale|vale)|personas|tanque)/.test(n)) return calcular(t);
     if (CONSEJO.test(n) && pal > 3 && !/\b(club|sorteo|pase|cuota|tarjeta|hora|horario)\b/.test(n)) return consejo(t, n);
     if (!hilo && pal > 6 && /\b(quiero|necesito|busco|comprar|ando buscando)\b/.test(n)) return consejo(t, n);
     if (pal <= 9 || !hilo) for (var i = 0; i < RESP.length; i++) if (RESP[i][0].test(n) && !(hilo && i >= RESP.length - 2)) { dice(fija(RESP[i]), RESP[i][2], RESP[i][2] && !RESP[i][2][1] && n !== 'hablar con un vendedor' ? 'tengo una consulta: ' + t : ''); if (n === 'horarios y direccion') dice(RESP[2][1], RESP[2][2]); turnos.push({ r: 'a', t: fija(RESP[i]) }); return; }
