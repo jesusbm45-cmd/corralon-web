@@ -164,7 +164,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "FCJ002",
@@ -335,7 +335,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5192.61,
      "contado_normal": 5573.62,
      "foto": "ADH081.webp",
-     "stock": 25,
+     "stock": 24,
      "sub": "Adhesivos y selladores",
      "v": 5
     },
@@ -349,7 +349,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 8,
      "foto": "HXM001.webp",
      "contado_normal": 269527.07,
-     "stock": 1
+     "stock": 1,
+     "iva": 10.5
     },
     {
      "codigo": "HXM002",
@@ -360,7 +361,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 334372.04,
      "contado_normal": 358907.14,
      "foto": "HXM002.webp",
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "HAJ001",
@@ -513,7 +515,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 55645.63,
      "foto": "HIJ002.webp",
      "stock": 12,
-     "v": 4
+     "v": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HKJ001",
@@ -538,7 +541,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "HRJ002.webp",
      "contado_normal": 169386.62,
      "stock": 4,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "HRJ003",
@@ -550,7 +554,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 183688.51,
      "foto": "HRJ003.webp",
      "stock": 1,
-     "v": 6
+     "v": 6,
+     "iva": 10.5
     },
     {
      "codigo": "HRJ004",
@@ -563,7 +568,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "HRJ004.webp",
      "contado_normal": 221767.78,
      "stock": 4,
-     "v": 4
+     "v": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HRJ005",
@@ -574,7 +580,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 325420.32,
      "contado_normal": 349298.56,
      "foto": "HRJ005.webp",
-     "stock": 3
+     "stock": 3,
+     "iva": 10.5
     },
     {
      "codigo": "HRJ001",
@@ -585,7 +592,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 136353.91,
      "contado_normal": 146359.1,
      "foto": "HRJ001.webp",
-     "stock": 3
+     "stock": 3,
+     "iva": 10.5
     },
     {
      "codigo": "HNJ001",
@@ -596,7 +604,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 348385.18,
      "contado_normal": 373948.51,
      "foto": "HNJ001.webp",
-     "stock": 4
+     "stock": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HNJ002",
@@ -607,7 +616,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 247342.3,
      "contado_normal": 265491.44,
      "foto": "HNJ002.webp",
-     "stock": 4
+     "stock": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HOJ002",
@@ -619,7 +629,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 4,
      "foto": "HOJ002.webp",
      "contado_normal": 311340.41,
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "HJE001",
@@ -735,7 +746,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 191964.24,
      "foto": "IXJ001.webp",
      "stock": 2,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "IKJ001",
@@ -838,7 +850,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 7,
      "foto": "NNJ001.webp",
      "contado_normal": 111838.25,
-     "stock": 3
+     "stock": 3,
+     "iva": 10.5
     },
     {
      "codigo": "NRJ001",
@@ -849,7 +862,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 230664.83,
      "contado_normal": 247590.25,
      "foto": "NRJ001.webp",
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "NRJ002",
@@ -861,7 +875,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 1,
      "foto": "NRJ002.webp",
      "contado_normal": 241509.55,
-     "stock": 4
+     "stock": 4,
+     "iva": 10.5
     },
     {
      "codigo": "SAH001",
@@ -1023,7 +1038,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 72486.13,
      "foto": "HCB002.webp",
      "stock": 5,
-     "v": 4
+     "v": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HRH003",
@@ -1118,7 +1134,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 5088.75,
      "contado_normal": 5462.14,
      "foto": "FDA005.webp",
-     "stock": 52,
+     "stock": 50,
      "club": 4779.07,
      "med": "",
      "v": 9
@@ -1132,7 +1148,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 13634.3,
      "contado_normal": 14634.74,
      "foto": "FDA006.webp",
-     "stock": 21,
+     "stock": 20,
      "club": 12804.56,
      "med": "",
      "v": 8
@@ -1351,7 +1367,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 228356.69,
      "contado_normal": 245112.73,
      "foto": "HOJ001.webp",
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "HOJ003",
@@ -1363,7 +1380,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 374803.77,
      "foto": "HOJ003.webp",
      "stock": 3,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "ITJ002",
@@ -1762,7 +1780,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 198716.71,
      "contado_normal": 213297.87,
      "foto": "HOJ004.webp",
-     "stock": 8
+     "stock": 8,
+     "iva": 10.5
     },
     {
      "codigo": "HSH006",
@@ -1810,7 +1829,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9868.43,
      "contado_normal": 10592.54,
      "foto": "HTK002.webp",
-     "stock": 10,
+     "stock": 9,
      "v": 4
     },
     {
@@ -1870,7 +1889,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CCE001",
@@ -2000,7 +2019,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 39866.85,
      "foto": "HPQ001.webp",
      "stock": 4,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "HPQ003",
@@ -2012,7 +2032,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61729.31,
      "foto": "HPQ003.webp",
      "stock": 2,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "MOT009",
@@ -2024,7 +2045,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 30864.66,
      "foto": "MOT009.webp",
      "stock": 3,
-     "v": 4
+     "v": 4,
+     "iva": 10.5
     },
     {
      "codigo": "MOT010",
@@ -2118,7 +2140,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 47924.55,
      "contado_normal": 51441.1,
      "foto": "SRI001.webp",
-     "stock": 1
+     "stock": 1,
+     "iva": 10.5
     },
     {
      "codigo": "BCQ001",
@@ -2189,7 +2212,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 20576.43,
      "foto": "SPR005.webp",
      "stock": 14,
-     "v": 6
+     "v": 6,
+     "iva": 10.5
     },
     {
      "codigo": "FDA008",
@@ -2240,7 +2264,8 @@ window.DONCOCO_BLACKCOCO = {
      "destacado": 5,
      "foto": "ABQ001.webp",
      "contado_normal": 102912.56,
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "ABQ002",
@@ -2251,7 +2276,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 131831.41,
      "contado_normal": 141504.75,
      "foto": "ABQ002.webp",
-     "stock": 3
+     "stock": 3,
+     "iva": 10.5
     },
     {
      "codigo": "ALQ001",
@@ -2309,7 +2335,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 154323.28,
      "foto": "HHL001.webp",
      "stock": 2,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "XXC003",
@@ -2322,7 +2349,8 @@ window.DONCOCO_BLACKCOCO = {
      "foto": "XXC003.webp",
      "contado_normal": 142110.75,
      "stock": 0,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "HBF001",
@@ -2366,7 +2394,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 83990.33,
      "contado_normal": 90153.26,
      "foto": "SCQ001.webp",
-     "stock": 4
+     "stock": 3
     },
     {
      "codigo": "SCQ002",
@@ -2393,7 +2421,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 270145.45,
      "stock": 1,
      "oportunidad": 245141.06,
-     "oportunidad_orden": 175
+     "oportunidad_orden": 175,
+     "iva": 10.5
     },
     {
      "codigo": "SIL003",
@@ -2405,7 +2434,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 283009.52,
      "foto": "SIL003.webp",
      "stock": 1,
-     "v": 3
+     "v": 3,
+     "iva": 10.5
     },
     {
      "codigo": "TAQ001",
@@ -2452,7 +2482,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 61729.31,
      "foto": "CTQ001.webp",
      "stock": 5,
-     "v": 4
+     "v": 4,
+     "iva": 10.5
     },
     {
      "codigo": "CAS003",
@@ -2474,7 +2505,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 51347.74,
      "contado_normal": 55115.47,
      "foto": "FCQ001.webp",
-     "stock": 0
+     "stock": 0,
+     "iva": 10.5
     },
     {
      "codigo": "FCC007",
@@ -2497,7 +2529,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 38580.82,
      "foto": "HPQ002.webp",
      "stock": 1,
-     "v": 4
+     "v": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HEL002",
@@ -2542,7 +2575,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "23",
    "chip": "23% OFF",
    "rotulo": "Contado o transf. · 23% OFF",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "GMZ001",
@@ -2801,7 +2834,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 66747.72,
      "contado_normal": 71645.44,
      "foto": "GMZ031.webp",
-     "stock": 2
+     "stock": 1
     },
     {
      "codigo": "GMZ032",
@@ -3712,7 +3745,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "IHT002",
@@ -3794,7 +3827,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 220113.41,
      "contado_normal": 220113.41,
      "foto": "ETO001.webp",
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "ETT001",
@@ -3913,7 +3947,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 111242.53,
      "contado_normal": 111242.53,
      "foto": "ILT001.webp",
-     "stock": 2
+     "stock": 2,
+     "iva": 10.5
     },
     {
      "codigo": "IST001",
@@ -4030,7 +4065,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "GFV002",
@@ -4252,7 +4287,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -4927,7 +4962,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 18474.19,
      "contado_normal": 18474.19,
      "foto": "PSP038.webp",
-     "stock": 4,
+     "stock": 3,
      "club": 16163.87,
      "v": 9,
      "top": 1
@@ -5336,7 +5371,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 148080.58,
      "contado_normal": 148080.58,
      "foto": "PLP004.webp",
-     "stock": 10,
+     "stock": 12,
      "club": 138199.55,
      "color": "Blanco",
      "v": 7
@@ -6216,7 +6251,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6457,7 +6492,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 9023.17,
      "contado_normal": 9023.17,
      "foto": "PMT005.webp",
-     "stock": 47,
+     "stock": 46,
      "oportunidad": 8187.99,
      "oportunidad_orden": 70,
      "club": 7937.05,
@@ -6556,7 +6591,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6595,7 +6630,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 98835.76,
      "foto": "CMM006.webp",
      "destacado": 3,
-     "stock": 0
+     "stock": 0,
+     "iva": null
     },
     {
      "codigo": "PAM001",
@@ -6659,7 +6695,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -6962,7 +6998,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BIM001",
@@ -7014,7 +7050,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -7096,7 +7132,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 93361.07,
      "contado_normal": 93361.07,
      "foto": "GPR011.webp",
-     "stock": 1,
+     "stock": 0,
      "v": 3
     },
     {
@@ -7652,7 +7688,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -7745,7 +7781,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "desde": "2026-11-29",
    "productos": [
     {
@@ -8245,7 +8281,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CCF010",
@@ -8417,7 +8453,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "SIC001",
@@ -8714,7 +8750,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "FER001",
@@ -8967,7 +9003,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CAP004",
@@ -9083,7 +9119,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BAM001",
@@ -9164,7 +9200,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 44164.18,
      "foto": "BAM008.webp",
      "destacado": 10,
-     "stock": 2,
+     "stock": 1,
      "oportunidad": 40076.39,
      "oportunidad_orden": 132,
      "v": 3
@@ -9276,7 +9312,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "ACC043",
@@ -9405,7 +9441,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CNX024",
@@ -9488,7 +9524,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "DTP002",
@@ -9512,7 +9548,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "IPS022",
@@ -9606,7 +9642,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "RPS072",
@@ -9642,7 +9678,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "SFW001",
@@ -9795,7 +9831,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "SNL006",
@@ -9818,7 +9854,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "SRJ010",
@@ -9857,7 +9893,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "SBP001",
@@ -9880,7 +9916,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "SDE001",
@@ -9905,7 +9941,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "contado",
    "chip": "Contado",
    "rotulo": "Contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BLO003",
@@ -10031,7 +10067,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BAA003",
@@ -10053,7 +10089,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "HEE001",
@@ -10076,7 +10112,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "HOH001",
@@ -10495,7 +10531,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 47833.0,
      "contado_normal": 47833.0,
      "foto": "HPH002.webp",
-     "stock": 4
+     "stock": 4,
+     "iva": 10.5
     },
     {
      "codigo": "HDH003",
@@ -10600,7 +10637,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "BAJ004",
@@ -10622,7 +10659,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "HTQ001",
@@ -10656,7 +10693,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "CHS001",
@@ -10691,7 +10728,7 @@ window.DONCOCO_BLACKCOCO = {
    "tipo": "liq",
    "chip": "Liquidación",
    "rotulo": "Liquidación · contado o transf.",
-   "pres": "Lista consumidor final de PalJet al 24/12/2026 (web service)",
+   "pres": "Lista consumidor final de PalJet al 26/12/2026 (web service)",
    "productos": [
     {
      "codigo": "PMP014",
@@ -10721,5 +10758,6 @@ window.DONCOCO_BLACKCOCO = {
     }
    ]
   }
- ]
+ ],
+ "iva": 21
 };
