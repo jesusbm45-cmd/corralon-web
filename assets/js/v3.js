@@ -30,6 +30,8 @@
   // Reparto de pedidos entre Luisa y Dante (uno al azar por visita). Los data-wa-fijo no se tocan.
   var WA_LUISA = '5493874742440', WA_DANTE = '5493874452416', asesor = null;
   try { asesor = sessionStorage.getItem('doncoco-wa'); } catch (e) {}
+  // Quien eligió vendedor en Mi cuenta va siempre con el mismo (Jesús, 25/12)
+  try { var pref = localStorage.getItem('doncoco-vendedor'); if (pref === WA_LUISA || pref === WA_DANTE) { asesor = pref; sessionStorage.setItem('doncoco-wa', pref); } } catch (e) {}
   if (asesor !== WA_LUISA && asesor !== WA_DANTE) {
     asesor = Math.random() < 0.5 ? WA_LUISA : WA_DANTE;
     try { sessionStorage.setItem('doncoco-wa', asesor); } catch (e) {}
