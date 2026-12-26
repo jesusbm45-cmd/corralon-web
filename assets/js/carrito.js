@@ -251,8 +251,8 @@
   function mostrar(n) { paso = n; enviado = false; pintar(); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
 
   var tAviso;
-  function avisar(t) {
-    aviso.textContent = ''; aviso.appendChild(crear('span', null, t));
+  function avisar(t, no) {
+    aviso.textContent = ''; aviso.appendChild(crear('span', no ? null : 'ya', t));
     aviso.appendChild(boton2(null, 'Ver carrito', function () { aviso.hidden = true; abrir(); }));
     // con el detalle abierto (capa superior), el aviso va adentro: si no, queda tapado
     var capa = document.querySelector('dialog[open]'); (capa && capa !== panel ? capa : document.body).appendChild(aviso);
@@ -489,12 +489,16 @@
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
       precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, iva: item.iva, foto: item.foto || '', cant: cant });
     guardar(); if (panel.open) pintar();
-    avisar('Agregaste ' + item.nombre + '.');
+    avisar('Agregado a tu carrito: ' + item.nombre + (item.detalle ? ' ' + item.detalle : ''));
   }
   // Deja la cantidad exacta de un artículo que ya está en el carrito; con 0 lo quita
+  // y lo confirma (Jesús, 26/12: «es como que no se sabe y tuve que chequear en el carrito»)
   function fijar(codigo, n) {
     var it = buscar(codigo); if (!it) return;
-    cambiar(codigo, Math.max(0, Math.min(9999, Math.round(n) || 0)) - it.cant);
+    n = Math.max(0, Math.min(9999, Math.round(n) || 0)); if (n === it.cant) return;
+    armar(); cambiar(codigo, n - it.cant); if (panel.open) return;
+    var q = it.nombre + (it.detalle ? ' ' + it.detalle : '');
+    if (n) avisar('En tu carrito: ' + n.toLocaleString('es-AR') + ' × ' + q); else avisar('Sacaste ' + q + ' del carrito.', 1);
   }
   /* «− cantidad +» (Jesús, 26/12/2026: sumar y restar desde el artículo, sin abrir el carrito). La cantidad también se escribe.
      Lo usan la tarjeta, el detalle y el carrito. o: { cod() → código, nombre() } */
@@ -512,7 +516,7 @@
   }
   // Botón «Agregar»: una vez en el carrito se cambia por «− cantidad +». dameItem() se llama al tocar (toma el precio y la presentación del momento)
   function boton(dameItem, clase) {
-    var ya = dameItem() || {}, caja = crear('div', 'pone' + (clase ? ' pone--' + clase.split(' ').pop() : '')), b = crear('button', 'btn btn--chico btn--sin-flecha carrito-agregar' + (clase ? ' ' + clase : ''), 'Agregar'), p = null;
+    var ya = dameItem() || {}, ok = null, caja = crear('div', 'pone' + (clase ? ' pone--' + clase.split(' ').pop() : '')), b = crear('button', 'btn btn--chico btn--sin-flecha carrito-agregar' + (clase ? ' ' + clase : ''), 'Agregar'), p = null;
     b.type = 'button';
     b.addEventListener('click', function (e) {
       e.preventDefault(); e.stopPropagation();
@@ -522,8 +526,8 @@
     caja.appendChild(b); caja.boton = b;
     caja.ver = function () {
       var it = dameItem() || ya, hay = !!buscar(it.codigo);
-      if (hay && !p) { p = pasos({ cod: function () { return (dameItem() || ya).codigo; }, nombre: function () { var x = dameItem() || ya; return x.nombre + (x.detalle ? ' ' + x.detalle : ''); } }); caja.appendChild(p); }
-      if (p) { if (!hay && p.contains(document.activeElement)) { b.hidden = false; b.focus({ preventScroll: true }); } p.hidden = !hay; if (hay) p.poner(); }
+      if (hay && !p) { p = pasos({ cod: function () { return (dameItem() || ya).codigo; }, nombre: function () { var x = dameItem() || ya; return x.nombre + (x.detalle ? ' ' + x.detalle : ''); } }); caja.appendChild(p); ok = boton2('pone__ya ya', 'En tu carrito', function (e) { e.preventDefault(); e.stopPropagation(); abrir(); }); caja.appendChild(ok); }
+      if (p) { if (!hay && p.contains(document.activeElement)) { b.hidden = false; b.focus({ preventScroll: true }); } p.hidden = ok.hidden = !hay; if (hay) { p.poner(); ok.setAttribute('aria-label', 'En tu carrito: ' + p.querySelector('input').value + '. Ver carrito'); } }
       b.hidden = hay;
     };
     caja.ver(); return caja;

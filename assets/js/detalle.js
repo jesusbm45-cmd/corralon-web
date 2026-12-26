@@ -81,12 +81,12 @@
     var CAR = window.DONCOCO_CARRITO;
     if (CAR) {
       // ya en el carrito: la cantidad se cambia acá mismo y el botón lleva a verlo
-      var cod = TAR.item(p, m).codigo, b = crear('button', 'btn btn--negro btn--sin-flecha det__agregar', 'Agregar al carrito'), ps = CAR.pasos({ cod: function () { return cod; }, nombre: function () { return p.nombre; } }, 'pasos--fila'), v = crear('button', 'btn btn--linea btn--sin-flecha det__agregar', 'Ver mi carrito');
+      var cod = TAR.item(p, m).codigo, b = crear('button', 'btn btn--negro btn--sin-flecha det__agregar', 'Agregar al carrito'), ps = CAR.pasos({ cod: function () { return cod; }, nombre: function () { return p.nombre; } }, 'pasos--fila'), v = crear('button', 'btn btn--linea btn--sin-flecha det__agregar', 'Ver mi carrito'), ok = crear('p', 'det__ya ya', 'Ya está en tu carrito');
       b.type = v.type = 'button'; c.classList.add('pone');
       b.addEventListener('click', function () { poner(+inp.value); CAR.agregar(TAR.item(p, m), cant); v.focus({ preventScroll: true }); });
       v.addEventListener('click', function () { CAR.abrir(); });
-      c.appendChild(q); c.appendChild(b); c.appendChild(ps); c.appendChild(v);
-      c.ver = function () { var hay = CAR.tiene(cod) > 0; q.hidden = b.hidden = hay; ps.hidden = v.hidden = !hay; if (hay) ps.poner(); }; c.ver();
+      c.appendChild(q); c.appendChild(b); c.appendChild(ps); c.appendChild(v); c.appendChild(ok);
+      c.ver = function () { var hay = CAR.tiene(cod) > 0; q.hidden = b.hidden = hay; ps.hidden = v.hidden = ok.hidden = !hay; if (hay) ps.poner(); }; c.ver();
     }
     i.appendChild(c);
     var w = crear('a', 'btn btn--linea btn--sin-flecha det__wa', 'Consultar por WhatsApp'); w.href = TAR.whatsapp(p, m); w.target = '_blank'; w.rel = 'noopener'; i.appendChild(w);

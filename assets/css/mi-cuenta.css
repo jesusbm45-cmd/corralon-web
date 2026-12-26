@@ -333,6 +333,8 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 .tot__rot{font:800 22px/1 var(--display);letter-spacing:.05em;text-transform:uppercase}
 .tot .tot__n{margin-top:8px;font:900 clamp(64px,9vw,124px)/.86 var(--display);color:var(--amarillo);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .tot .tot__baj{margin-top:12px;font-size:16px;font-weight:600}
+.tot .tot__usd{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-top:14px;font-size:15px}.tot__usd b{font:900 clamp(28px,3.4vw,40px)/1 var(--display);font-variant-numeric:tabular-nums}
+.ia__p{margin:0;list-style:decimal;padding-left:22px;display:grid;gap:6px;font-size:16px;line-height:1.45}.ia__t{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #8C877F;border-radius:4px;font:500 16px/1.45 Montserrat,sans-serif;resize:vertical;background:var(--crema)}
 .tot__barra{height:14px;margin-top:22px;border:2px solid var(--blanco);border-radius:999px;overflow:hidden}
 .tot__barra i{display:block;height:100%;width:var(--w);background:var(--amarillo)}
 .tot .tot__pg{margin-top:8px;font-size:15px}

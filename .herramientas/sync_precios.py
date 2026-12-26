@@ -155,3 +155,6 @@ for f in os.listdir(RAIZ):
         h = open(os.path.join(RAIZ, f)).read()
         h2 = re.sub(r'(black-coco|mostrador|completo)-productos\.js\?v=[0-9a-z]+', r'\1-productos.js?v=' + v, h)
         if h2 != h: open(os.path.join(RAIZ, f), 'w').write(h2)
+try:   # dólar oficial del día, para Mi cuenta (26/12/2026); si falla, queda el de ayer
+    import subprocess; print(subprocess.run([sys.executable, os.path.join(RAIZ, '.herramientas/dolar.py')], capture_output=True, text=True, timeout=120).stdout.strip() or 'dólar: no se pudo leer')
+except Exception as e: print('dólar:', e)
