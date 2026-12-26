@@ -77,7 +77,7 @@ Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido, 
 3. **Pago**: contado o transferencia, 3 o 6 cuotas y, desde $600.000, «Quiero un precio mejor pagando en efectivo», que va al asesor. **Acá se suma el cobro con Mercado Pago** cuando esté.
 
 - El WhatsApp sale con pago, datos del cliente y entrega; la ubicación va como `maps.google.com/?q=lat,lng` (el formato de WhatsApp) y como latitud y longitud, para cargarlas en el domicilio de PalJet.
-- Lo personal queda en la sesión; en el equipo solo si el cliente tilda «Recordar mis datos». Nada va a un servidor nuestro.
+- Sin cuenta, lo personal queda en la sesión y, si tilda «Recordar mis datos», en el equipo; nada va a un servidor nuestro. **Con la cuenta abierta** (Jesús, 26/12: «que tenga memoria y registre sus direcciones»), el teléfono y las direcciones con nombre se guardan en el servidor (`/c/dir`, hasta 12, más las de «Tus obras») y se eligen con un toque; se borran en Mi cuenta. Probar con `qa_direcciones.py`.
 - Mapa y búsqueda de calles: OpenStreetMap (con su atribución; Nominatim solo al tocar «Buscar» o al abrir el mapa con el barrio escrito, nunca mientras se escribe).
 
 ## Calculadora

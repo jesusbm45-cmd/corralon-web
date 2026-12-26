@@ -8,7 +8,7 @@
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
 module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null, asistente = null, calif = async () => null, origen = ['https://cdoncoco.com'], ahora = () => Date.now() }) {
   const ARCH = path.join(DATA, 'cuentas.json');
-  let S = { cuentas: {}, claves: {}, novedades: {}, ses: {}, obras: {}, contactos: {}, act: {}, uso: {} };
+  let S = { cuentas: {}, claves: {}, dirs: {}, novedades: {}, ses: {}, obras: {}, contactos: {}, act: {}, uso: {} };
   try { S = Object.assign(S, JSON.parse(fs.readFileSync(ARCH, 'utf8'))); } catch {}
   const guardar = () => { fs.writeFileSync(ARCH + '.tmp', JSON.stringify(S), { mode: 0o600 }); fs.renameSync(ARCH + '.tmp', ARCH); };
   /* Uso de Mi cuenta (25/12, Jesús: «métricas de uso de esta sección»): cuántas veces por día se usa cada función, sin decir quién.
@@ -146,6 +146,23 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
     const env = (Array.isArray(b.env) ? b.env.slice(0, 30) : []).filter(x => x && /^[a-z0-9]{4,16}$/.test(x.id || '') && DIA.test(x.f || '')).map(x => ({ id: x.id, f: x.f, dia: DIA.test(x.dia || '') ? x.dia : '', o: ids.has(x.o) ? x.o : '', r: (Array.isArray(x.r) ? x.r.slice(0, 20) : []).filter(y => NUMC.test(y)), arts: (Array.isArray(x.arts) ? x.arts.slice(0, 40) : []).map(y => ({ n: txt(y && y.n, 120), c: Math.max(0, Math.min(1e6, +(y && y.c) || 0)) })).filter(y => y.n && y.c) }));
     S.obras[cta.cliId] = { l, a: { ...a }, doc, ven, env }; guardar(); return { l, a: { ...a }, ven, env };
   }
+  /* Direcciones y teléfono del cliente (26/12/2026, Jesús: «que tenga memoria y registre sus direcciones»). Las guarda él, acá y no en PalJet; hasta 12.
+     También ofrece las de sus obras. No consulta PalJet: anda aunque el corralón esté sin conexión. */
+  const punto = p => { if (!p || typeof p !== 'object') return null; const la = +p.lat, lo = +p.lng; if (p.lat != null && Number.isFinite(la) && Number.isFinite(lo) && Math.abs(la) <= 90 && Math.abs(lo) <= 180) return { lat: Math.round(la * 1e6) / 1e6, lng: Math.round(lo * 1e6) / 1e6 };
+    return /^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]{2,8}\/maps|maps\.google\.[a-z.]{2,8})[\/?][^\s<>"']{0,300}$/.test(String(p.link || '')) ? { link: String(p.link) } : null; };
+  const misDirs = cta => { const D = S.dirs[cta.cliId] || { l: [], tel: '' }, ya = new Set(D.l.map(x => x.nom.toLowerCase()));
+    return { l: D.l.concat((((S.obras[cta.cliId] || {}).l) || []).filter(o => (o.dir || o.bar) && !ya.has(o.nom.toLowerCase())).map(o => ({ id: 'obra' + o.id, nom: o.nom, lugar: o.bar || '', dir: o.dir || '', ref: '', punto: null, obra: true }))), tel: D.tel || '' }; };
+  function grabarDir(cta, b) {
+    const D = S.dirs[cta.cliId] || (S.dirs[cta.cliId] = { l: [], tel: '' });
+    if (b.tel !== undefined) { const t = dig(b.tel); D.tel = t.length === 10 ? t : ''; }
+    if (b.quitar) D.l = D.l.filter(x => x.id !== String(b.quitar));
+    if (b.dir && typeof b.dir === 'object') {
+      const x = b.dir, nom = txt(x.nom, 40), lugar = txt(x.lugar, 80), dir = txt(x.dir, 120), pt = punto(x.punto); if (!nom || !lugar || (!dir && !pt)) throw error(400, 'Faltan datos de la dirección.');
+      const id = /^d[a-z0-9]{5,14}$/.test(x.id || '') ? x.id : 'd' + crypto.randomBytes(5).toString('hex'), y = { id, nom, lugar, dir, ref: txt(x.ref, 120), punto: pt };
+      D.l = [y, ...D.l.filter(z => z.id !== id && z.nom.toLowerCase() !== nom.toLowerCase())].slice(0, 12);   // la última usada, primera
+    }
+    guardar(); return misDirs(cta);
+  }
   async function datos(cta) {
     const g = CACHE.get(cta.cliId); if (g && ahora() - g.t < 6e5) return g.d;
     const r = rango(), des = iso(r.d);
@@ -227,7 +244,7 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
         for (const x in S.ses) if (S.ses[x].v < ahora()) delete S.ses[x];
         guardar(); return sale(200, { ok: true, t });
       }
-      if (!correo() && !['/c/yo', '/c/salir', '/c/obras', '/c/correo', '/c/uso', '/c/detalle'].includes(u.pathname)) return sale(404, { ok: false });
+      if (!correo() && !['/c/yo', '/c/salir', '/c/obras', '/c/correo', '/c/uso', '/c/detalle', '/c/dir'].includes(u.pathname)) return sale(404, { ok: false });
       if (u.pathname === '/c/alta' && req.method === 'POST') {
         freno('cod:' + dig(b.cod).replace(/^0+/, ''), 6, 864e5);
         const c = await validar(b.cod, b.doc, b.fac);
@@ -265,6 +282,7 @@ module.exports = function ({ DATA, pjJ, mail, correo = () => false, foto = null,
         if (!esMail(x)) throw error(400, 'Revisá el correo.'); if (b.nov !== true) throw error(400, 'Marcá que querés recibir novedades.');
         const f = new Date(ahora()).toISOString(); S.contactos[cta.cliId] = { mail: x, f, baja: H(x + f + Math.random()).slice(0, 24) }; contar('correo_si'); guardar(); return sale(200, { ok: true, contacto: { mail: x } });
       }
+      if (u.pathname === '/c/dir') { if (req.method === 'POST') { freno('dir:' + cta.cliId, 100, 36e5); return sale(200, { ok: true, ...grabarDir(cta, b) }); } return sale(200, { ok: true, cod: cta.cod, nom: cta.nom, ...misDirs(cta) }); }
       if (u.pathname === '/c/yo') visito(cta.cliId);
       if (u.pathname === '/c/yo') return sale(200, { ok: true, contacto: S.contactos[cta.cliId] ? { mail: S.contactos[cta.cliId].mail } : null, ...(correo() && cta.mail ? { nov: !!S.novedades[cta.mail] } : {}), d: conObras(cta, await datos(cta)) });
       if (u.pathname === '/c/obras' && req.method === 'POST') { freno('obras:' + cta.cliId, 200, 36e5); return sale(200, { ok: true, obras: grabarObras(cta, b, await datos(cta)) }); }

@@ -24,6 +24,12 @@ r=await P('/c/clave',{mail:'uno@gmail.com',clave:'mala'});const a=r.err;V('clave
 r=await P('/c/clave',{mail:'nadie@gmail.com',clave:'mala'});V('correo inexistente: misma respuesta',r.c===400&&r.err===a,r);
 for(let i=0;i<9;i++)r=await P('/c/clave',{mail:'uno@gmail.com',clave:'z'+i});V('freno por intentos',r.c===429,r);
 ip=3;for(let i=0;i<8;i++){ip++;r=await P('/c/crear',{...B,cod:String(2000+i),doc:'28999888',mail:'q@q.com'})}V('freno al probar números con un documento ajeno',r.c===429,r);
+ip=40;r=await P('/c/dir',{dir:{nom:'Casa',lugar:'San Silvestre',dir:'Mza 3 <b>lote</b> 4',punto:{lat:-24.8,lng:-65.4}},tel:'387 474-2440'},t1);V('guarda dirección y teléfono',r.c===200&&r.l.length===1&&r.tel==='3874742440'&&r.l[0].punto.lat===-24.8&&!r.l[0].dir.includes('<'),r);
+r=await P('/c/dir',{dir:{nom:'casa',lugar:'Limache',dir:'otra'}},t1);V('mismo nombre la reemplaza',r.l.length===1&&r.l[0].lugar==='Limache',r);
+r=await P('/c/dir',{dir:{nom:'X',lugar:'Y',punto:{link:'https://malo.com/maps'}}},t1);V('link ajeno no entra',r.c===400,r);
+r=await P('/c/dir',{dir:{nom:'Galpón',lugar:'Y',punto:{link:'https://maps.app.goo.gl/abc123'}}},t1);V('link de Google sí',r.c===200&&r.l[0].punto.link,r);
+r=await P('/c/obras',{l:[{id:'ob01',nom:'Obra Pérez',dir:'Belgrano 100',bar:'Centro'}],a:{}},t1);r=await P('/c/dir',null,t1);V('suma las obras',r.l.some(x=>x.obra&&x.lugar==='Centro'),r);
+r=await P('/c/dir',{quitar:r.l[0].id},t1);V('quita',r.l.length===2,r);r=await P('/c/dir');V('sin sesión no',r.c===401,r);
 const g=fs.readFileSync(DATA+'/cuentas.json','utf8');V('no guarda la clave ni el documento',!g.includes(B.clave)&&!g.includes('30111222'),'');
 V('panel borra la clave',h.blanquear('01520')==='PRUEBA UNO'&&h.blanquear('')===null&&(await P('/c/yo',null,t1)).c===401);
 T+=2*864e5;ip=50;r=await P('/c/crear',{...B,clave:'nueva-Clave-55'});V('se registra de nuevo',r.c===200,r);

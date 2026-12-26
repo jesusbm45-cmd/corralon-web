@@ -66,7 +66,21 @@
     f.appendChild(campo('DNI o CUIT', 'doc', '', NUM));
     f.appendChild(campo('Número de una factura tuya', 'fac', 'Está arriba a la derecha de la factura, al lado de la letra A o B: 0005-00001234. Poné los últimos números. Sirve una de los últimos 24 meses.', NUM));
   }
-  function adentro(r) { if (!EJ) token(r.t); return panel(); }
+  // Si vino desde el carrito (?volver), al entrar vuelve al pedido
+  function adentro(r) { if (!EJ) token(r.t); return panel().then(function (x) { if (!EJ && /[?&]volver\b/.test(location.search) && window.DONCOCO_CARRITO && window.DONCOCO_CARRITO.cantidad()) window.DONCOCO_CARRITO.abrir(); return x; }); }
+  // Direcciones guardadas: se cargan al armar un pedido; acá se ven y se borran
+  function direcciones() {
+    var D = window.DONCOCO_DATOS, s = seccion('Tus direcciones', 'Las elegís al armar un pedido, sin volver a cargarlas.'), z = el('div'); s.appendChild(z); s.id = 'direcciones';
+    function pintar(l) {
+      z.textContent = ''; if (!l.length) { z.appendChild(el('p', 'res__vacio', 'Todavía no guardaste ninguna. En tu próximo pedido con envío, ponele un nombre y queda acá.')); return; }
+      var ul = el('ul', 'res__filas'); l.forEach(function (x) {
+        var li = el('li'), t = el('div'); t.appendChild(el('b', null, x.nom)); t.appendChild(el('small', null, [x.lugar, x.dir, x.ref].filter(Boolean).join(' · ') + (x.punto ? ' · con ubicación' : ''))); li.appendChild(t);
+        if (x.obra) li.appendChild(el('small', null, 'De tus obras')); else { var b = el('button', 'res__cam', 'Borrar'); b.type = 'button'; b.setAttribute('aria-label', 'Borrar la dirección ' + x.nom); b.addEventListener('click', function () { b.disabled = true; if (EJ) return pintar(l.filter(function (y) { return y !== x; })); D.guardarDir({ quitar: x.id }).then(pintar, function () { b.disabled = false; b.textContent = 'No se pudo. Probá de nuevo'; }); }); li.appendChild(b); }
+        ul.appendChild(li); }); z.appendChild(ul);
+    }
+    if (EJ) pintar([{ id: 'd1', nom: 'Casa', lugar: 'San Silvestre', dir: 'Manzana 3, lote 4', punto: {} }, { id: 'd2', nom: 'Obra Limache', lugar: 'Limache Sector 1', dir: 'Calle de ejemplo 100', obra: true }]); else if (D) { pintar(D.dirs()); D.traerDirs().then(pintar); }
+    return s;
+  }
   function recordado(f, n) { var i = f.querySelector('[name=' + n + ']'), v = EJ ? '' : cliente()[n]; if (i && v) i.value = v; }
   function entrar() { if (EJ) return EJN ? crear() : conClave(); return pedir('/c/modo').then(function (r) { if (r.clave) { if (cliente().mail) conClave(); else primera(); } else if (r.correo) ingreso(); else directo(); }, directo); }
   // 26/12/2026 (Jesús): se registra una vez con N.º de cliente, DNI o CUIT, correo y contraseña; después, correo y contraseña.
@@ -202,10 +216,11 @@
       var su = seccion('Cómo sumar más');
       [['$50.000 a favor', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1% a favor', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 
+      izq.appendChild(direcciones());
       if (r.nov === undefined) raiz.appendChild(correoNov(r.contacto));
       var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));
       if (r.nov !== undefined) { var l = acepto('Recibir novedades y promociones por correo'), ck = l.querySelector('input'); ck.checked = r.nov; ck.addEventListener('change', function () { pedir('/c/nov', { nov: ck.checked }).catch(function () { ck.checked = !ck.checked; }); }); pie.appendChild(l); }
-      var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) cliente(null); entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
+      var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) { cliente(null); try { ['doncoco-dirs', 'doncoco-datos', 'doncoco-carrito-obra', 'doncoco-carrito-envio'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch (e) {} } entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
       window.scrollTo(0, 0); if (window.DONCOCO_OBRA && (!EJ || /[?&]guia\b/.test(location.search))) window.DONCOCO_OBRA.bienvenida();
     }).catch(function (e) { if (e.c === 401) { token(''); entrar(); return; } if (token() && !raiz.querySelector('form')) { limpiar(); var k = caja('pan'); k.appendChild(el('p', 'ent__err', e.message)); var z = el('button', 'btn btn--rojo', 'Probar de nuevo'); z.type = 'button'; z.addEventListener('click', panel); k.appendChild(z); raiz.appendChild(k); return; } throw e; });
   }

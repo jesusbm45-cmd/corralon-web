@@ -57,12 +57,12 @@
   // Envío (19/12): retiro o envío a un barrio; el flete sale de fletes-zonas.js (zonas del tablero)
   var FLT = window.DONCOCO_FLETES || null;
   // Modo y barrio quedan en el navegador; dirección, referencia y punto son datos del cliente (pedido-datos.js › guardar)
-  var envio = { modo: 'retiro', lugar: '', dir: '', ref: '', punto: null };
+  var envio = { modo: 'retiro', lugar: '', dir: '', ref: '', punto: null, id: '', nom: '' };   // id y nom: la dirección guardada en la cuenta
   try { var ev = JSON.parse(localStorage.getItem(CLAVE + '-envio') || 'null'); if (ev && ev.modo) { envio.modo = ev.modo; envio.lugar = ev.lugar || ''; } } catch (e) {}
-  if (DAT) { var eo = DAT.traer(CLAVE + '-obra'); if (eo) { envio.dir = eo.dir || ''; envio.ref = eo.ref || ''; envio.punto = eo.punto || null; } }
+  if (DAT) { var eo = DAT.traer(CLAVE + '-obra'); if (eo) { envio.dir = eo.dir || ''; envio.ref = eo.ref || ''; envio.punto = eo.punto || null; envio.id = eo.id || ''; envio.nom = eo.nom || ''; } }
   function guardarEnvio() {
     try { localStorage.setItem(CLAVE + '-envio', JSON.stringify({ modo: envio.modo, lugar: envio.lugar })); } catch (e) {}
-    if (DAT) DAT.guardar(CLAVE + '-obra', { dir: envio.dir, ref: envio.ref, punto: envio.punto });
+    if (DAT) DAT.guardar(CLAVE + '-obra', { dir: envio.dir, ref: envio.ref, punto: envio.punto, id: envio.id, nom: envio.nom });
   }
   function normal(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
   function zonaDe(lugar) {
@@ -141,7 +141,7 @@
     OPS.forEach(function (o) {
       var lab = crear('label', 'carrito__op'), r = document.createElement('input'), tx = crear('span', 'carrito__op-tx');
       r.type = 'radio'; r.name = donde + '-envio'; r.value = o[0]; r.checked = envio.modo === o[0];
-      r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); marcar(); alCambiar(); });
+      r.addEventListener('change', function () { envio.modo = o[0]; guardarEnvio(); marcar(); zona(true); alCambiar(); });
       tx.appendChild(crear('span', 'carrito__op-nom', o[1])); tx.appendChild(crear('span', 'carrito__op-det', o[2]));
       lab.appendChild(r); lab.appendChild(tx); labs.push(lab); fe.appendChild(lab);
     });
@@ -163,12 +163,38 @@
     cBarrio = DAT.campo({ id: donde + '-barrio', lab: 'Barrio, loteo o localidad', val: envio.lugar, ph: 'Ej.: Santa Ana, Limache, Cerrillos', al: function (v) { envio.lugar = v; guardarEnvio(); zona(false); alCambiar(); } });
     cBarrio.inp.classList.add('carrito__barrio'); cBarrio.inp.setAttribute('list', 'carrito-barrios'); barrios();
     cBarrio.inp.addEventListener('change', function () { envio.lugar = cBarrio.inp.value.trim(); guardarEnvio(); zona(true); alCambiar(); });
-    sub.appendChild(cBarrio.el); sub.appendChild(nota);
+    var campos = crear('div', 'entrega__campos'), lista = crear('div', 'entrega__dirs'); sub.appendChild(lista); sub.appendChild(campos);
+    campos.appendChild(cBarrio.el); campos.appendChild(nota);
     if (completa) {
       cDir = DAT.campo({ id: 'dir', lab: 'Dirección', val: envio.dir, ph: 'Calle y número, o manzana y lote', auto: 'street-address', al: function (v) { envio.dir = v; guardarEnvio(); } });
       var cRef = DAT.campo({ id: 'ref', lab: 'Referencia y quién recibe', opcional: true, val: envio.ref, ph: 'Ej.: portón verde. Recibe Juan', al: function (v) { envio.ref = v; guardarEnvio(); } });
       cUbi = crear('div', 'ubi'); pintarUbi();
-      sub.appendChild(cDir.el); sub.appendChild(cRef.el); sub.appendChild(cUbi);
+      campos.appendChild(cDir.el); campos.appendChild(cRef.el); campos.appendChild(cUbi);
+      // Con la cuenta abierta: elige una de sus direcciones y no carga nada más. La nueva se guarda al seguir (guardarDireccion)
+      var cNomD = DAT.campo({ id: 'dirnom', lab: 'Guardala con un nombre', val: envio.nom, ph: 'Ej.: Casa, Obra Limache', max: 40, al: function (v) { envio.nom = v; guardarEnvio(); } });
+      cNomD.el.appendChild(crear('p', 'campo__ayuda', 'Queda en tu cuenta: la próxima vez la elegís y listo. Si no querés guardarla, dejalo vacío.'));
+      var llenar = function () { cBarrio.inp.value = envio.lugar; cDir.inp.value = envio.dir; cRef.inp.value = envio.ref; cNomD.inp.value = envio.nom; cBarrio.error(''); cDir.error(''); pintarUbi(); };
+      var usar = function (x) { envio.id = x.id; envio.nom = x.nom; envio.lugar = x.lugar || ''; envio.dir = x.dir || ''; envio.ref = x.ref || ''; envio.punto = x.punto || null; guardarEnvio(); llenar(); };
+      var dibujar = function (editar) {
+        var D = DAT.dirs(), con = DAT.conCuenta(), sel = D.filter(function (x) { return x.id === envio.id; })[0];
+        if (D.length && !sel && envio.id !== 'otra' && !envio.dir.trim() && !envio.punto) { usar(D[0]); sel = D[0]; alCambiar(); }
+        if (sel && !(sel.lugar && (sel.dir || sel.punto))) editar = true;
+        lista.textContent = ''; lista.hidden = !D.length; cNomD.el.hidden = !con;
+        if (D.length) {
+          lista.setAttribute('role', 'radiogroup'); lista.setAttribute('aria-label', 'A qué dirección');
+          D.concat([{ id: 'otra', nom: 'Otra dirección' }]).forEach(function (x) {
+            var act = sel ? x === sel : x.id === 'otra', lab = crear('label', 'carrito__op' + (act ? ' carrito__op--activa' : '')), r = document.createElement('input'), tx = crear('span', 'carrito__op-tx');
+            r.type = 'radio'; r.name = donde + '-dir'; r.checked = act;
+            r.addEventListener('change', function () { usar(x.id === 'otra' ? { id: 'otra', nom: '' } : x); dibujar(); zona(true); alCambiar(); var f = lista.querySelector('input:checked'); if (f) f.focus({ preventScroll: true }); });
+            tx.appendChild(crear('span', 'carrito__op-nom', x.nom)); var de = [x.lugar, x.dir, x.ref].filter(Boolean).join(' · '); if (de) tx.appendChild(crear('span', 'carrito__op-det', de));
+            lab.appendChild(r); lab.appendChild(tx); lista.appendChild(lab);
+          });
+        }
+        var corto = !!sel && !editar; [cBarrio.el, cDir.el, cRef.el, cUbi, cNomD.el].forEach(function (e) { e.hidden = corto || (e === cNomD.el && !con); });
+        if (corto) { var ed = boton2('enlace entrega__ed', 'Cambiar algo de esta dirección', function () { dibujar(true); cDir.inp.focus(); }); lista.appendChild(ed); }
+      };
+      campos.appendChild(cNomD.el); dibujar();
+      var antes = JSON.stringify(DAT.dirs()); DAT.traerDirs().then(function (l) { if (fe.isConnected && JSON.stringify(l) !== antes) { dibujar(); zona(true); } });
     }
     fe.appendChild(sub); marcar(); zona(true);
     return fe;
@@ -199,6 +225,13 @@
       cUbi.appendChild(crear('p', 'campo__ayuda', 'Si estás en la obra, usá tu ubicación. Si no, marcala en el mapa o pegá ahí el link de Google Maps.'));
     }
     if (aviso) { var av = crear('p', 'carrito__flete carrito__flete--aviso', aviso); av.setAttribute('role', 'status'); cUbi.appendChild(av); }
+  }
+  // Al pasar al pago: la dirección con nombre y el teléfono quedan en la cuenta. Si falla, el pedido sigue igual
+  function guardarDireccion() {
+    if (!DAT.conCuenta()) return;
+    var b = {}, t = DAT.telSolo(DAT.d.tel), v = envio.modo === 'envio' && envio.nom.trim() && envio.lugar.trim() && (envio.dir.trim() || envio.punto), n = { id: /^d/.test(envio.id) ? envio.id : '', nom: envio.nom.trim(), lugar: envio.lugar.trim(), dir: envio.dir.trim(), ref: envio.ref.trim(), punto: envio.punto };
+    if (t.length === 10) b.tel = t; if (v) b.dir = n; if (!b.tel && !b.dir) return;
+    DAT.guardarDir(b).then(function (l) { if (!v) return; var x = l.filter(function (y) { return y.nom.toLowerCase() === n.nom.toLowerCase(); })[0]; if (x) { envio.id = x.id; guardarEnvio(); } }, function () {});
   }
   // Lo que falta de la entrega: [[qué, campo], …]
   function faltaEntrega(mostrar) {
@@ -248,7 +281,7 @@
     mostrar(n);
   }
   function atras() { mostrar(Math.max(0, paso - 1)); }
-  function mostrar(n) { paso = n; enviado = false; pintar(); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
+  function mostrar(n) { if (n === 2 && paso < 2) guardarDireccion(); paso = n; enviado = false; pintar(); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
 
   var tAviso;
   function avisar(t) {

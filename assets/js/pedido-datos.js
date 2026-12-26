@@ -2,7 +2,7 @@
    Don Coco — datos del cliente para la nota de pedido (24/12/2026).
    Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido»: teléfono, CUIT y qué factura necesita.
    Es el paso previo al pago del carrito. Va antes de carrito.js.
-   Los datos van en el mensaje de WhatsApp: la web no los guarda en ningún servidor. Quedan mientras la página está
+   Los datos van en el mensaje de WhatsApp: sin cuenta, la web no los guarda en ningún servidor. Quedan mientras la página está
    abierta y, solo si el cliente lo tilda, en su equipo para la próxima compra.
    Qué factura corresponde (ARCA, «Clases de comprobantes a emitir»): Don Coco es responsable inscripto, así que hace
    A a responsables inscriptos y monotributistas, y B a consumidores finales y exentos. La C la emiten los monotributistas.
@@ -40,6 +40,21 @@ window.DONCOCO_DATOS = (function () {
   function factura() { return FACTURAS.filter(function (f) { return f.id === d.fac; })[0]; }
   // Si entró por «Mi cuenta», el asesor ya tiene sus datos con el N.º de cliente
   function cuenta() { try { return JSON.parse(localStorage.getItem('doncoco-cliente') || 'null') || {}; } catch (e) { return {}; } }
+
+  /* ---------- Direcciones y teléfono de la cuenta (Jesús, 26/12/2026: «que tenga memoria») ----------
+     Con la sesión de Mi cuenta abierta se guardan en el servidor (/c/dir) y sirven en cualquier equipo; acá queda una copia para que aparezcan al toque.
+     «Cerrar sesión» borra la copia. Un punto con link corto va sin coordenadas. */
+  var API = window.DONCOCO_API || 'https://lively-daisy-196886.hostingersite.com', KD = 'doncoco-dirs', pedidas = null;
+  function llave() { try { return localStorage.getItem('doncoco-cuenta') || ''; } catch (e) { return ''; } }
+  function conCuenta() { return !!(llave() && cuenta().cod); }
+  function copia(v) { try { if (v) localStorage.setItem(KD, JSON.stringify(v)); else if (v === null) localStorage.removeItem(KD); return JSON.parse(localStorage.getItem(KD) || 'null'); } catch (e) { return null; } }
+  function dirs() { var c = conCuenta() && copia(); return c && c.cod === cuenta().cod && Array.isArray(c.l) ? c.l : []; }
+  function tomar(r) { copia({ cod: cuenta().cod, l: r.l || [], tel: r.tel || '' }); if (r.tel && !telSolo(d.tel)) { d.tel = telLindo(r.tel); if (cTel && !cTel.inp.value) cTel.inp.value = d.tel; } return dirs(); }
+  function hablar(b) { return fetch(API + '/c/dir', { method: b ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + llave() }, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.err || ''); return tomar(j); }); }); }
+  // una sola vez por página; si no hay conexión queda la copia
+  function traerDirs() { if (!conCuenta()) return Promise.resolve([]); return pedidas || (pedidas = hablar().catch(function () { pedidas = null; return dirs(); })); }
+  function guardarDir(b) { return conCuenta() ? hablar(b) : Promise.reject(new Error('')); }
+  (function () { var c = conCuenta() && copia(); if (c && c.tel && !d.tel) d.tel = telLindo(c.tel); })();
 
   /* ---------- Revisar y dejar prolijo ---------- */
   function solo(t) { return String(t || '').replace(/\D/g, ''); }
@@ -102,6 +117,7 @@ window.DONCOCO_DATOS = (function () {
     cNom = cDoc = null;
     if (cl.cod) f1.appendChild(crear('p', 'carrito__flete', 'Entraste como ' + cl.nom + ', cliente N.º ' + cl.cod + '. Ya tenemos tus datos de facturación.'));
     else {
+      var ya = crear('p', 'pdatos__ya', '¿Ya sos cliente? '), en = crear('a', 'enlace', 'Entrá a tu cuenta y no los cargues más'); en.href = 'mi-cuenta.html?volver'; ya.appendChild(en); f1.appendChild(ya);
       var ops = crear('div', 'pdatos__fac'); ops.setAttribute('role', 'radiogroup'); ops.setAttribute('aria-label', 'Qué factura necesitás');
       f1.appendChild(crear('p', 'campo__lab', 'Qué factura necesitás')); f1.appendChild(ops);
       var labs = FACTURAS.map(function (f) {
@@ -124,7 +140,8 @@ window.DONCOCO_DATOS = (function () {
     }
     cTel = campo({ id: 'tel', lab: 'Teléfono', val: d.tel, tipo: 'tel', auto: 'tel', ph: '387 474 2440', max: 24, al: function (v) { d.tel = v; guardarDatos(); }, prolijo: telLindo });
     var fila = crear('div', 'pdatos__fila'); if (cDoc) fila.appendChild(cDoc.el); fila.appendChild(cTel.el); f1.appendChild(fila);
-    f1.appendChild(crear('p', 'campo__ayuda', 'Van en tu pedido para hacerte la factura y avisarte de la entrega. La web no los guarda.'));
+    f1.appendChild(crear('p', 'campo__ayuda', conCuenta() ? 'Queda guardado en tu cuenta para la próxima compra.' : 'Van en tu pedido para hacerte la factura y avisarte de la entrega. La web no los guarda.'));
+    if (conCuenta()) { caja.appendChild(f1); return caja; }
     var rec = crear('label', 'pdatos__recordar'), ch = document.createElement('input'); ch.type = 'checkbox'; ch.checked = d.recordar;
     ch.addEventListener('change', function () { d.recordar = ch.checked; guardarDatos(); caja.dispatchEvent(new CustomEvent('recordar')); });
     rec.appendChild(ch); rec.appendChild(crear('span', null, 'Recordar mis datos en este equipo')); f1.appendChild(rec);
@@ -163,5 +180,5 @@ window.DONCOCO_DATOS = (function () {
     return l;
   }
 
-  return { d: d, crear: crear, campo: campo, form: form, faltan: faltan, resumen: resumen, lineas: lineas, factura: factura, cuenta: cuenta, guardar: guardar, traer: traer, cuitBien: cuitBien, docLindo: docLindo, telSolo: telSolo, telLindo: telLindo };
+  return { d: d, crear: crear, campo: campo, form: form, faltan: faltan, resumen: resumen, lineas: lineas, factura: factura, cuenta: cuenta, guardar: guardar, traer: traer, conCuenta: conCuenta, dirs: dirs, traerDirs: traerDirs, guardarDir: guardarDir, cuitBien: cuitBien, docLindo: docLindo, telSolo: telSolo, telLindo: telLindo };
 })();
