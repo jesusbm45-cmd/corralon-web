@@ -61,4 +61,10 @@
 .pasos__n::-webkit-inner-spin-button,.pasos__n::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .pasos__b:focus-visible,.pasos__n:focus-visible{outline:3px solid var(--rojo);outline-offset:-3px}
 .pasos--fila{width:156px}
+/* confirmación: queda a la vista mientras el artículo está en el carrito */
+.ya::before{content:"";display:inline-block;flex:none;width:7px;height:13px;margin:0 10px 3px 4px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);vertical-align:middle}
+.pone__ya{display:block;width:100%;min-height:44px;padding:6px 0 0;border:0;background:none;color:var(--negro);font:800 15px/1.2 var(--texto);text-align:center;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.pone__ya:focus-visible{outline:3px solid var(--rojo);outline-offset:-3px}
+.det__ya{grid-column:1/-1;margin:0;font-weight:800;font-size:16px}
+.carrito-aviso .ya::before{border-color:var(--amarillo)}
 @media (hover:hover){.pasos__b:hover{background:var(--crema)}.pasos__b--mas:hover{background:var(--negro)}}

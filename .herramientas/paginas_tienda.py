@@ -1,6 +1,6 @@
 # 24/12 noche: encabezado, estilos y scripts nuevos en todas las páginas v3 (se puede correr más de una vez)
 import re,glob,os
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261226d'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261226e'
 CARR='<a class="nav__carrito" href="precios.html?carrito" data-carrito>Tu carrito <span class="nav__n" data-carrito-n hidden></span></a>'
 for f in sorted(glob.glob(R+'*.html')):
     n=os.path.basename(f); s=open(f).read()

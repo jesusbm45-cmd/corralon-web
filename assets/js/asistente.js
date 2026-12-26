@@ -254,7 +254,7 @@
     else if (/cliente/.test(n)) dice('El N.º de cliente está en tu presupuesto, a la izquierda, debajo del teléfono, donde dice «Nº CTA». Si no lo tenés a mano, te lo pasa tu vendedor. Si todavía no compraste, te lo damos con tu primera compra.', ['WhatsApp'], 'necesito mi número de cliente para entrar a Mi cuenta.');
     else if (/cambi|devol|rot|fallad|mal/.test(n)) dice('El cambio se pide desde Mi cuenta: entrás, tocás «Pedir un cambio», elegís la factura y contás qué pasó. Le llega armado a tu vendedor y él te lo confirma. Se pide dentro de las 72 horas de recibido. El hierro, el cemento y el ladrillón no tienen devolución. Guardá la factura y el envase.', IR);
     else if (/cre[ao]|abr[io]|hac?go?|hacer|ten[eg]|registr|sesion|entr[ao]/.test(n)) { dice('Es una sola vez:\n1. Entrá a Mi cuenta y tocá «Es mi primera vez».\n2. Poné tu N.º de cliente (en tu presupuesto dice «Nº CTA»), tu DNI o CUIT, tu correo y una contraseña.\nDespués entrás con tu correo. Si no te acordás la contraseña, tu vendedor te la renueva.', IR); }
-    else dice('Eso lo ves en Mi cuenta: lo que gastaste, lo que falta pagar o retirar y tus notas de crédito. También lo bajás en Excel. La primera vez te registrás con tu N.º de cliente y tu DNI o CUIT; después entrás con tu correo.', IR);
+    else dice('Eso lo ves en Mi cuenta: lo que gastaste, lo que falta pagar o retirar y tus notas de crédito. También lo bajás en Excel, en pesos y en dólares, con una planilla lista para tu arquitecto. La primera vez te registrás con tu N.º de cliente y tu DNI o CUIT; después entrás con tu correo.', IR);
     turnos.push({ r: 'a', t: 'Le expliqué cómo se usa Mi cuenta.' });
   }
   function preguntar(t) {
