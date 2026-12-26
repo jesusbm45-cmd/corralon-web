@@ -380,3 +380,18 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 
 .aco__c p.aco__f{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:14px 0}
 .aco__c .aco__f .aco__p{margin-left:4px}
+
+/* solapas (26/12): la cuenta ordenada en cinco partes */
+.cta [data-sec][hidden],[data-sec][hidden],[data-junta][hidden],.aco__c[hidden],.obra__asig[hidden]{display:none!important}
+.solapas{display:flex;flex-wrap:wrap;gap:0;margin-top:22px;border-bottom:3px solid var(--negro)}
+.solapa{min-height:50px;padding:10px 22px;border:0;border-radius:4px 4px 0 0;background:none;color:var(--negro);font:800 20px/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}
+.solapa:hover{background:#EAE4D8}
+.solapa[aria-current="true"]{background:var(--negro);color:var(--blanco)}
+.solapa:focus-visible{outline:3px solid var(--rojo);outline-offset:-3px}
+@media (max-width:640px){.solapas{display:grid;grid-template-columns:1fr 1fr;gap:6px;border:0}.solapa{padding:8px 10px;border:2px solid var(--negro);border-radius:4px;background:var(--blanco);font-size:18px}.solapa:first-child{grid-column:1/-1}}
+.tot .tot__n--l{font-size:clamp(54px,7.4vw,108px);overflow-wrap:normal;white-space:nowrap}
+.sal__caja{padding-top:26px;padding-bottom:28px}.sal__p{margin-top:10px!important}
+.obra__ini{margin-top:28px}
+.aco__l{display:block;border:2px solid var(--negro);border-radius:4px;background:var(--blanco);padding:0 18px}
+.aco__c{border:0;border-bottom:1px solid #DDD6CA;border-radius:0;padding:14px 0;background:none}.aco__c:last-child{border-bottom:0}
+@media (min-width:900px){.sal__caja{padding-top:30px;padding-bottom:32px}.aco__c{display:grid;grid-template-columns:130px minmax(0,1fr) 340px auto;gap:6px 24px;align-items:center}.aco__c h4,.aco__c .aco__m,.aco__c p.aco__f{margin:0}}

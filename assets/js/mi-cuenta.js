@@ -200,10 +200,10 @@
   function cant(n) { return Number(n).toLocaleString('es-AR', { maximumFractionDigits: 3 }); }
   // Cada artículo con sus movimientos: compra, retiros con fecha y cómo va quedando el saldo
   function pendientes(l) {
-    var s = seccion('Te falta retirar');
+    var s = seccion(l && l.length ? 'Movimientos de cada artículo' : 'Te falta retirar');
     if (!l || !l.length) return lista(s, [], l === null ? 'No pudimos consultarlo ahora. Probá en unos minutos o preguntale a tu vendedor.' : 'No tenés nada pendiente de los últimos 12 meses.');
     l.forEach(function (x) {
-      var d = el('details', 'mov'), t = el('summary'); d.open = l.length <= 4; t.appendChild(el('b', null, lindo(x.n)));
+      var d = el('details', 'mov'), t = el('summary'); d.open = l.length <= 2; t.appendChild(el('b', null, lindo(x.n)));
       t.appendChild(el('span', 'res__m', x.cant == null ? 'Consultá' : cant(x.cant) + ' ' + unidad(x.u, x.cant))); d.appendChild(t);
       if (x.mov) { var tb = el('table'), h = el('thead'), r0 = el('tr'), b = el('tbody'); [['Fecha'], ['Movimiento'], ['Cantidad', 1], ['Saldo', 1]].forEach(function (c) { var th = el('th', c[1] ? 'mov__n' : '', c[0]); th.scope = 'col'; r0.appendChild(th); }); h.appendChild(r0); tb.appendChild(h);
         x.mov.forEach(function (m) { var r = el('tr'); r.appendChild(el('td', null, fecha(m.f))); var q = el('td', null, m.q); q.appendChild(el('small', null, m.d)); r.appendChild(q); r.appendChild(el('td', 'mov__n', (m.c < 0 ? '−' : '+') + cant(Math.abs(m.c)))); r.appendChild(el('td', 'mov__n', cant(m.s))); b.appendChild(r); });
@@ -229,26 +229,26 @@
       var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tu saldo a favor');
       i.appendChild(el('h1', null, d.nom)); i.appendChild(el('p', 'sal__cli', 'Cliente N.º ' + d.cod));
       if (d.cocos) { i.appendChild(el('p', 'sal__rot', 'Saldo a favor')); i.appendChild(el('p', 'sal__n', '$' + mil(d.cocos))); }
-      i.appendChild(el('p', 'sal__p', d.cocos ? 'Pedí que te lo descuenten en tu próxima compra.' : 'Hoy no tenés saldo a favor. Abajo te contamos cómo sumar.'));
+      i.appendChild(el('p', 'sal__p', d.cocos ? 'Pedí que te lo descuenten en tu próxima compra.' : 'Hoy no tenés saldo a favor. Mirá cómo sumar en «Compras y pagos».'));
       c.appendChild(i); s.appendChild(c); raiz.appendChild(s);
 
       if (window.DONCOCO_OBRA) raiz.appendChild(window.DONCOCO_OBRA.montar(d, { guardar: function (o) { return pedir('/c/obras', o); }, detalle: function () { return pedir('/c/detalle'); } }));
       var p = caja('pan'), izq = el('div', 'pan__izq'), der = el('aside', 'pan__der'); p.appendChild(izq); p.appendChild(der); raiz.appendChild(p);
-      var LP = pendientes(d.pend); if (window.DONCOCO_OBRA && d.pend && d.pend.length) { var be = el('button', 'btn btn--negro btn--sin-flecha res__env', 'Pedir el envío'); be.type = 'button'; be.addEventListener('click', function () { window.DONCOCO_OBRA.envio(); }); LP.appendChild(be); } LP.id = 'retirar'; izq.appendChild(LP);
+      var LP = pendientes(d.pend); LP.id = 'retirar'; LP.dataset.sec = 'env'; LP.dataset.todas = '1'; izq.appendChild(LP); p.dataset.junta = '1';
       var VIG = d.compras.filter(function (x) { return !x.arch; }), LC = lista(seccion('Tus compras'), VIG.map(function (x) { return [fecha(x.f), '$' + mil(x.m), 'Factura ' + x.n, x.debe ? 'Falta pagar $' + mil(x.debe) : '']; }), 'No encontramos compras en los últimos 12 meses.');
       if (window.DONCOCO_OBRA) Array.prototype.forEach.call(LC.querySelectorAll('.res__filas li'), function (li, i) { var b = el('button', 'res__cam', 'Pedir un cambio'); b.type = 'button'; b.setAttribute('aria-label', 'Pedir un cambio de la factura ' + corto(VIG[i].n)); b.addEventListener('click', function () { window.DONCOCO_OBRA.cambio(VIG[i].n); }); var re = el('button', 'res__cam res__rep', 'Repetir pedido'); re.type = 'button'; re.setAttribute('aria-label', 'Repetir el pedido de la factura ' + corto(VIG[i].n)); re.addEventListener('click', function () { window.DONCOCO_OBRA.repetir(VIG[i].n); }); li.firstChild.appendChild(re); li.firstChild.appendChild(b); li.firstChild.appendChild(window.DONCOCO_OBRA.selector(VIG[i].n)); if (i >= 12) li.hidden = true; });
       if (window.DONCOCO_OBRA && VIG.length > 12) { var mas = el('button', 'ent__link', 'Ver las ' + VIG.length + ' compras'); mas.type = 'button'; mas.addEventListener('click', function () { Array.prototype.forEach.call(LC.querySelectorAll('li[hidden]'), function (x) { x.hidden = false; }); mas.remove(); }); LC.appendChild(mas); }
-      LC.id = 'compras'; izq.appendChild(LC);
-      der.id = 'favor'; der.appendChild(lista(seccion('Tu saldo a favor'), d.nc.map(function (x) { return [fecha(x.f), '$' + mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
+      LC.id = 'compras'; LC.dataset.sec = 'com'; LC.dataset.todas = '1'; izq.appendChild(LC);
+      der.id = 'favor'; der.dataset.sec = 'com'; der.appendChild(lista(seccion('Tu saldo a favor'), d.nc.map(function (x) { return [fecha(x.f), '$' + mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
       var su = seccion('Cómo sumar más');
       [['$50.000 a favor', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1% a favor', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 
-      izq.appendChild(direcciones());
-      if (r.nov === undefined) raiz.appendChild(correoNov(r.contacto));
-      var pie = el('div', 'pan__pie'); pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));
+      var di = direcciones(); di.dataset.sec = 'dat'; izq.appendChild(di);
+      if (r.nov === undefined) { var cn = correoNov(r.contacto); cn.dataset.sec = 'dat'; raiz.appendChild(cn); }
+      var pie = el('div', 'pan__pie'); pie.dataset.sec = 'dat'; pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));
       if (r.nov !== undefined) { var l = acepto('Recibir novedades y promociones por correo'), ck = l.querySelector('input'); ck.checked = r.nov; ck.addEventListener('change', function () { pedir('/c/nov', { nov: ck.checked }).catch(function () { ck.checked = !ck.checked; }); }); pie.appendChild(l); }
       var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) { cliente(null); try { ['doncoco-dirs', 'doncoco-datos', 'doncoco-carrito-obra', 'doncoco-carrito-envio'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch (e) {} } entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); p.appendChild(pie);
-      window.scrollTo(0, 0); if (window.DONCOCO_OBRA && (!EJ || /[?&]guia\b/.test(location.search))) window.DONCOCO_OBRA.bienvenida();
+      if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.solapas(); window.scrollTo(0, 0); if (window.DONCOCO_OBRA && (!EJ || /[?&]guia\b/.test(location.search))) window.DONCOCO_OBRA.bienvenida();
     }).catch(function (e) { if (e.c === 401) { token(''); entrar(); return; } if (token() && !raiz.querySelector('form')) { limpiar(); var k = caja('pan'); k.appendChild(el('p', 'ent__err', e.message)); var z = el('button', 'btn btn--rojo', 'Probar de nuevo'); z.type = 'button'; z.addEventListener('click', panel); k.appendChild(z); raiz.appendChild(k); return; } throw e; });
   }
   if (token() && !EJ) { limpiar(); raiz.appendChild(el('p', 'contenedor pan', 'Buscando tu cuenta…')); panel(); } else entrar();
