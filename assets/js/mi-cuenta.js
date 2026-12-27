@@ -59,6 +59,7 @@
     var s = el('div', 'ent'), t = el('div', 'ent__lado'), x = el('div', 'ent__txt');
     x.appendChild(el('h1', null, 'Tu cuenta en el corralón'));
     x.appendChild(el('p', null, 'Mirá tus compras, lo que te falta retirar y el saldo que tenés a favor.'));
+    var vb = el('button', 'mira'), vi = el('img'), vt = el('span'); vb.type = 'button'; vb.setAttribute('data-video', 'mi-cuenta'); vi.src = 'assets/video/mi-cuenta.webp'; vi.alt = ''; vi.width = 720; vi.height = 1280; vt.appendChild(el('strong', null, 'Mirá para qué sirve')); vt.appendChild(el('small', null, 'Video de 49 segundos')); vb.appendChild(vi); vb.appendChild(vt); x.appendChild(vb);
     t.appendChild(logoClub()); t.appendChild(x); s.appendChild(t);
     var d = el('div', 'ent__der'), f = el('form', 'ent__form'); hacerForm(f); d.appendChild(f); s.appendChild(d); raiz.appendChild(s);
   }

@@ -346,6 +346,19 @@
     window.addEventListener('resize', medir);
   }
 
+  // Videos cortos (27/12): cualquier botón con data-video="archivo" lo abre en una capa. Se baja recién al tocarlo y nunca arranca solo con la página
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-video]'); if (!b) return;
+    var n = b.getAttribute('data-video'), t = b.querySelector('strong'), d = crear('dialog', 'video'), v = crear('video'), x = crear('button', 'video__x', 'Cerrar');
+    x.type = 'button'; d.setAttribute('aria-label', t ? t.textContent : 'Video'); v.controls = true; v.preload = 'none'; v.setAttribute('playsinline', ''); v.width = 720; v.height = 1280; v.poster = 'assets/video/' + n + '.webp'; v.src = 'assets/video/' + n + '.mp4';
+    d.appendChild(x); d.appendChild(v); document.body.appendChild(d);
+    x.addEventListener('click', function () { d.close(); }); d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+    d.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); d.remove(); b.focus(); });
+    if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal();
+    var q = v.play(); if (q && q.catch) q.catch(function () {});
+    if (window.gtag) window.gtag('event', 'video', { video: n });
+  });
+
   // Aparición suave al entrar en pantalla
   var items = document.querySelectorAll('.aparece');
   if ('IntersectionObserver' in window) {
