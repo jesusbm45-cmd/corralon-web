@@ -161,6 +161,25 @@
     g.appendChild(c); var p = el('div', 'env__prox'); p.appendChild(el('span', null, 'Próximamente')); p.appendChild(el('b', null, 'Seguimiento en tiempo real')); p.appendChild(el('p', null, 'Vas a poder ver el camión en el mapa y recibir un aviso cuando esté por llegar.')); g.appendChild(p); return s;
   }
   function rotulo(p) { return p.t + ' ' + p.n; }
+  // Qué tiene una factura, sin salir de la lista: se abre abajo del renglón (Jesús, 26/12)
+  function verDetalle(p) {
+    var d = el('details', 'pap__ver'), s = el('summary', null, 'Ver qué tiene'), g = el('div'), k = (p.x && p.x.t ? p.x.t + ' ' : '') + p.n, listo = false; g.setAttribute('aria-live', 'polite'); s.setAttribute('aria-label', 'Ver qué tiene ' + corto(rotulo(p))); d.appendChild(s); d.appendChild(g);
+    function pinta() {
+      if (!d.isConnected) return document.removeEventListener('doncoco-detalle', pinta); if (listo || !d.open) return; var l = DETA && DETA[k]; g.textContent = '';
+      if (!l && DEST === 'carga') { g.appendChild(el('p', null, 'Leyendo la factura…')); return; }
+      if (!l || !l.length) { g.appendChild(el('p', null, 'Ahora no pudimos leer el detalle. Probá en unos minutos o pedíselo a tu vendedor.')); return; }
+      listo = true; var u = el('ul'); l.forEach(function (y) { var li = el('li'); li.appendChild(el('span', null, num(y[2]) + ' × ' + lindo(y[1]))); li.appendChild(el('b', null, pesos(y[4]))); u.appendChild(li); }); g.appendChild(u);
+    }
+    d.addEventListener('toggle', function () { if (!d.open) return; uso('factura_ver'); if (!DETA || !DETA[k]) traerDetalle(); pinta(); }); document.addEventListener('doncoco-detalle', pinta); return d;
+  }
+  // Renglones para tildar: fecha, importe y detalle. «marcada» dice cuáles vienen tildadas; «libre», cuáles alcanza el filtro por fecha
+  function filas(fs, P, L, marcada, libre, sumar) {
+    if (P.length > 5) {   // muchas facturas: se marcan por fecha (26/12)
+      var fe = el('div', 'sol__fe'), d1 = el('input'), d2 = el('input'), mk = function (si) { L.forEach(function (y) { var q = y[0].f; if (!si) y[1].checked = false; else if ((!d1.value || q >= d1.value) && (!d2.value || q <= d2.value) && libre(y[0])) y[1].checked = true; }); sumar(); }; d1.type = d2.type = 'date'; d1.min = d2.min = P[P.length - 1].f; d1.max = d2.max = P[0].f;
+      fe.appendChild(caja('Desde', d1)); fe.appendChild(caja('Hasta', d2)); fe.appendChild(boton('btn btn--negro btn--chico btn--sin-flecha', 'Marcar esas fechas', function () { mk(true); })); fe.appendChild(boton('res__cam', 'Quitar todas las marcas', function () { mk(false); })); fs.appendChild(fe);
+    }
+    P.forEach(function (p) { var r = el('div', 'pap__fila'), l = el('label', 'sol__pap'), k = el('input'), t = el('span', null, rotulo(p)), de = obraDe(p.x); l.dataset.n = p.n; k.type = 'checkbox'; k.checked = marcada(p); t.appendChild(el('small', null, fecha(p.f) + (de && !k.checked ? ' · hoy en ' + nomObra(p.x) : ''))); l.appendChild(k); l.appendChild(t); l.appendChild(el('b', null, pesos(p.m))); r.appendChild(l); r.appendChild(verDetalle(p)); fs.appendChild(r); L.push([p, k]); k.addEventListener('change', sumar); });
+  }
   // Crear o editar una obra
   function editar(id) {
     var o = obra(id), c = capa('obr-t', o ? 'Editar obra' : 'Nueva obra', 'Ponele un nombre y marcá qué comprobantes van en esta obra. Las notas de crédito de una factura se suman solas.'), f = c.f;
@@ -169,11 +188,7 @@
     f.appendChild(caja('Nombre de la obra', iN)); f.appendChild(caja('Barrio (opcional)', iB)); f.appendChild(caja('Dirección (opcional)', iD, 'La usamos para completar el pedido de envío.'));
     var P = papeles(T).filter(function (p) { return !p.hija; }), L = [], fs = el('fieldset', 'sol__arts'); fs.appendChild(el('legend', null, 'Comprobantes de esta obra'));
     if (!P.length) fs.appendChild(el('p', 'aco__baj', 'Todavía no hay comprobantes para asignar.'));
-    if (P.length > 5) {   // muchas facturas: se marcan por fecha (26/12)
-      var fe = el('div', 'sol__fe'), d1 = el('input'), d2 = el('input'), mk = function (si) { L.forEach(function (y) { var q = y[0].f; if (!si) y[1].checked = false; else if ((!d1.value || q >= d1.value) && (!d2.value || q <= d2.value) && (!obraDe(y[0].x) || (o && obraDe(y[0].x) === o.id))) y[1].checked = true; }); sumar(); }; d1.type = d2.type = 'date'; d1.min = d2.min = P[P.length - 1].f; d1.max = d2.max = P[0].f;
-      fe.appendChild(caja('Desde', d1)); fe.appendChild(caja('Hasta', d2)); fe.appendChild(boton('btn btn--negro btn--chico btn--sin-flecha', 'Marcar esas fechas', function () { mk(true); })); fe.appendChild(boton('res__cam', 'Quitar todas las marcas', function () { mk(false); })); fs.appendChild(fe);
-    }
-    P.forEach(function (p) { var l = el('label', 'sol__pap'), k = el('input'), t = el('span', null, rotulo(p)), de = obraDe(p.x); l.dataset.n = p.n; k.type = 'checkbox'; k.checked = !!o && de === o.id; t.appendChild(el('small', null, fecha(p.f) + (de && !k.checked ? ' · hoy en ' + nomObra(p.x) : ''))); l.appendChild(k); l.appendChild(t); l.appendChild(el('b', null, pesos(p.m))); fs.appendChild(l); L.push([p, k]); k.addEventListener('change', sumar); });
+    filas(fs, P, L, function (p) { return !!o && obraDe(p.x) === o.id; }, function (p) { return !obraDe(p.x) || (o && obraDe(p.x) === o.id); }, function () { sumar(); });
     var su = el('p', 'sol__suma'); su.setAttribute('role', 'status'); function sumar() { var s = 0, n = 0; L.forEach(function (y) { if (!y[1].checked) return; n++; s += y[0].m; notas().forEach(function (z) { if (z.o === y[0].n) s += z.t === 'NC' ? -z.m : z.m; }); }); su.textContent = n ? 'Total de la obra: ' + pesos(s) + (n > 5 ? ', en ' + n + ' comprobantes' : '') : ''; } f.appendChild(fs); f.appendChild(su); sumar();
     var av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', o ? 'Guardar' : 'Crear obra'); av.hidden = true; av.setAttribute('role', 'alert'); b.type = 'submit'; f.appendChild(av); f.appendChild(b);
     if (o) { var q = el('button', 'res__cam sol__borra', 'Borrar esta obra'), seg = false; q.type = 'button'; q.addEventListener('click', function () { if (!seg) { seg = true; q.textContent = 'Tocá de nuevo para borrarla. Tus facturas quedan.'; return; } uso('obra_borrar'); var an = copia(); OB.l = OB.l.filter(function (y) { return y.id !== o.id; }); for (var n in OB.a) if (OB.a[n] === o.id) delete OB.a[n]; mandar(an, ''); }); f.appendChild(q); }
@@ -185,12 +200,25 @@
     });
     mostrar(c.d); return c.d;
   }
-  // Repartir de una vez todo lo que no tiene obra
+  // Repartir lo que no tiene obra: se tildan varias, se elige la obra y pasan juntas; la lista queda abierta con las que faltan (Jesús, 26/12)
   function repartir() {
-    if (!OB.l.length) return editar(); var P = sueltos(), L = [], c = capa('rep-t', 'Asignar facturas', P.length ? 'Elegí a qué obra va cada una.' : 'Todas tus facturas ya tienen obra.'), f = c.f;
-    P.forEach(function (p) { var s = opciones(el('select'), [['', 'Sin obra']].concat(OB.l.map(function (o) { return [o.id, o.nom]; }))); f.appendChild(caja(rotulo(p) + ' · ' + fecha(p.f) + ' · ' + pesos(p.m), s)); L.push([p, s]); });
-    if (P.length) { var av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', 'Guardar'); av.hidden = true; av.setAttribute('role', 'alert'); b.type = 'submit'; f.appendChild(av); f.appendChild(b); f.addEventListener('submit', function (e) { e.preventDefault(); uso('obra_asignar'); var an = copia(); L.forEach(function (y) { if (y[1].value) asignar(y[0].n, y[1].value); }); b.disabled = true; guardarObras(an, function () { c.d.close(); }, function (m) { b.disabled = false; av.hidden = false; av.textContent = m; }); }); }
-    mostrar(c.d); return c.d;
+    if (!OB.l.length) return editar(); var c = capa('rep-t', 'Asignar facturas', 'Tildá las facturas, elegí la obra y pasalas todas juntas. Las notas de crédito siguen a su factura.'), f = c.f, z = el('div', 'rep-z'), av = el('p', 'sol__aviso'), ult = V || OB.l[0].id; av.setAttribute('role', 'status'); av.hidden = true; f.appendChild(av); f.appendChild(z);
+    function decir(t, mal) { av.hidden = !t; av.textContent = t || ''; av.classList.toggle('sol__aviso--ok', !mal); }
+    function pinta() {
+      var P = sueltos(), L = []; z.textContent = ''; if (!P.length) { z.appendChild(el('p', 'aco__baj', 'Todas tus facturas ya tienen obra.')); z.appendChild(boton('btn btn--negro sol__ir', 'Listo', function () { c.d.close(); })); return; }
+      var fs = el('fieldset', 'sol__arts'), s = opciones(el('select'), OB.l.map(function (o) { return [o.id, o.nom]; }).concat([['+', 'Nueva obra…']])), su = el('p', 'sol__suma'), b = el('button', 'btn btn--negro sol__ir'), pie = el('div', 'rep-pie'); b.type = 'submit'; su.setAttribute('role', 'status'); if (obra(ult)) s.value = ult;
+      function van() { return L.filter(function (y) { return y[1].checked; }).map(function (y) { return y[0]; }); }
+      function sumar() { var v = van(), t = 0; v.forEach(function (p) { t += p.m; }); su.textContent = v.length ? (v.length === 1 ? '1 marcada: ' : v.length + ' marcadas: ') + pesos(t) : 'Todavía no marcaste ninguna.'; b.disabled = !v.length; b.textContent = s.value === '+' ? 'Crear la obra con estas' : 'Pasar a ' + obra(s.value).nom; }
+      fs.appendChild(el('legend', null, P.length === 1 ? '1 comprobante sin obra' : P.length + ' comprobantes sin obra')); filas(fs, P, L, function () { return false; }, function () { return true; }, function () { decir(''); sumar(); }); z.appendChild(fs);
+      pie.appendChild(caja('Obra', s)); pie.appendChild(su); pie.appendChild(b); z.appendChild(pie); s.addEventListener('change', function () { ult = s.value; sumar(); }); sumar();
+      f.onsubmit = function (e) {
+        e.preventDefault(); var v = van(), id = s.value; if (!v.length) return;
+        if (id === '+') { c.d.close(); setTimeout(function () { var d = editar(); Array.prototype.forEach.call(d.querySelectorAll('.sol__pap'), function (l) { if (v.some(function (p) { return p.n === l.dataset.n; })) l.querySelector('input').click(); }); }, 60); return; }
+        uso('obra_asignar'); var an = copia(); v.forEach(function (p) { asignar(p.n, id); }); b.disabled = true;
+        guardarObras(an, function () { pinta(); decir((v.length === 1 ? 'Pasó 1 comprobante a ' : 'Pasaron ' + v.length + ' comprobantes a ') + obra(id).nom + '.'); c.d.scrollTop = 0; }, function (m) { b.disabled = false; decir(m, true); });
+      };
+    }
+    pinta(); mostrar(c.d); return c.d;
   }
   // El selector de cada factura en «Tus compras»
   function selector(n) {
