@@ -9430,6 +9430,7 @@ window.DONCOCO_BLACKCOCO = {
      "contado": 24784.19,
      "contado_normal": 24784.19,
      "stock": 3,
+     "foto": "../articulos/tcm001.webp",
      "v": 3
     }
    ]
