@@ -278,7 +278,7 @@
     lista.textContent = '';
     if (!visibles.length) {
       var no = crear('div', 'cat__nada'); no.appendChild(crear('p', 'd', hayFiltros() ? 'No hay artículos con esos filtros' : 'No lo encontramos en la web'));
-      no.appendChild(crear('p', null, hayFiltros() ? 'Quitá alguno para ver más.' : 'Puede estar en el corralón igual. Preguntanos por WhatsApp y te contestamos.'));
+      no.appendChild(crear('p', null, hayFiltros() ? 'Quitá alguno para ver más.' : 'Consultá disponibilidad por WhatsApp.'));
       if (hayFiltros()) { var qb = crear('button', 'btn btn--negro btn--chico btn--sin-flecha', 'Quitar los filtros'); qb.type = 'button'; qb.addEventListener('click', function () { S.f = {}; pintar(); }); no.appendChild(qb); }
       else { var w = crear('a', 'btn btn--negro btn--chico', 'Preguntar por WhatsApp'), n_ = null; try { n_ = sessionStorage.getItem('doncoco-wa'); } catch (e) {} w.href = 'https://wa.me/' + (n_ || '5493874742440') + '?text=' + encodeURIComponent('Hola Don Coco, ¿tienen ' + S.q + '?'); no.appendChild(w); }
       lista.appendChild(no); mas.hidden = true; return;

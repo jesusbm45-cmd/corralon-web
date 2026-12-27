@@ -3,12 +3,12 @@ import re
 import os
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; V='20261227b'
 P={
-'obra-gruesa':('cem lad bloq',[('Ver los precios','precios.html#obra-gruesa')],'Todo lo de la base de la obra en un solo corralón: cemento, cal, áridos, ladrillos y losas. Elegí acá con precio o mandanos la lista. Retirás en el corralón o te lo llevamos a la obra.',[]),
-'hierros':('hie',[('Ver los precios','precios.html#hierros')],'Para la estructura de la obra y para herrería: hierro para hormigón, mallas, perfiles y caños. Elegí la medida y la cantidad acá, o mandanos tu lista.',[('Soldadoras y amoladoras Jadever','jadever.html')]),
-'chapas-y-techos':('chap',[('Ver las chapas','precios.html?fam=Chapas#hierros')],'Para techos, galpones, quinchos y cierres: chapas acanaladas, trapezoidales y tipo teja, con todo lo que va arriba y abajo del techo. Elegí la chapa y el largo, o decinos qué necesitás.',[('Membranas en rollo','precios.html?fam=Membranas%20en%20rollo#pinturas'),('Canaletas','precios.html?fam=Canaletas#plomeria')]),
-'construccion-en-seco':('seco cielo',[('Ver los precios','precios.html#en-seco')],'Para tabiques, cielorrasos, revestimientos y ampliaciones en seco. Placas, perfiles, masillas y cintas con precio, o decinos los metros y te armamos el pedido.',[('Cielorraso de PVC Cielofácil','precios.html#cielofacil')]),
-'pinturas':('pint imp pin',[('Ver los precios','precios.html#pinturas')],'Para interior, frente, aberturas, maderas, techos y pisos. Elegí la pintura, el color y la presentación con el precio a la vista.',[('Polacrin','precios.html#polacrin'),('Talento','precios.html#talento'),('Casablanca','precios.html#casablanca'),('Megaflex','precios.html#megaflex')]),
-'sanitarios-y-griferias':('san coc lav duc bach tan bio',[('Ver sanitarios','precios.html#sanitarios'),('Ver griferías','precios.html#griferias')],'Todo el baño, la cocina y la instalación de agua en un solo lugar, con el precio a la vista.',[('Roca','precios.html#roca'),('Ferrum','precios.html#ferrum'),('Peirano','precios.html#peirano'),('Mozart','precios.html#mozart'),('FV','precios.html#fv'),('Tinacos','precios.html#tinacos'),('Biodigestores M&amp;M','precios.html#mym'),('Bachas Mi Pileta','precios.html#mipileta')]),
+'obra-gruesa':('cem lad bloq',[('Ver los precios','precios.html#obra-gruesa')],'Cemento, cal, áridos, ladrillos y losas. Retiro en el local o envío a obra.',[]),
+'hierros':('hie',[('Ver los precios','precios.html#hierros')],'Hierro para hormigón, mallas, perfiles, caños y ángulos para estructura y herrería.',[('Soldadoras y amoladoras Jadever','jadever.html')]),
+'chapas-y-techos':('chap',[('Ver las chapas','precios.html?fam=Chapas#hierros')],'Chapas acanaladas, trapezoidales y tipo teja para techos, galpones y cierres. Cumbreras, aislantes, perfiles y fijaciones.',[('Membranas en rollo','precios.html?fam=Membranas%20en%20rollo#pinturas'),('Canaletas','precios.html?fam=Canaletas#plomeria')]),
+'construccion-en-seco':('seco cielo',[('Ver los precios','precios.html#en-seco')],'Placas, perfiles, masillas y cintas para tabiques, cielorrasos, revestimientos y ampliaciones.',[('Cielorraso de PVC Cielofácil','precios.html#cielofacil')]),
+'pinturas':('pint imp pin',[('Ver los precios','precios.html#pinturas')],'Látex, esmaltes, barnices, membranas y revestimientos para interior, exterior, maderas, techos y pisos.',[('Polacrin','precios.html#polacrin'),('Talento','precios.html#talento'),('Casablanca','precios.html#casablanca'),('Megaflex','precios.html#megaflex')]),
+'sanitarios-y-griferias':('san coc lav duc bach tan bio',[('Ver sanitarios','precios.html#sanitarios'),('Ver griferías','precios.html#griferias')],'Sanitarios, griferías, bachas y accesorios para baño y cocina. Caños, tanques y bombas de agua.',[('Roca','precios.html#roca'),('Ferrum','precios.html#ferrum'),('Peirano','precios.html#peirano'),('Mozart','precios.html#mozart'),('FV','precios.html#fv'),('Tinacos','precios.html#tinacos'),('Biodigestores M&amp;M','precios.html#mym'),('Bachas Mi Pileta','precios.html#mipileta')]),
 }
 for n,(g,ver,baj,marcas) in P.items():
     f=R+n+'.html'; s=open(f).read()
@@ -32,7 +32,7 @@ for n,(g,ver,baj,marcas) in P.items():
   <!-- Los más pedidos del rubro, con precio: los arma v3.js con los archivos *-productos.js (data-grupos = grupos del catálogo) -->
   <section class="ini" aria-labelledby="titulo-pedidos">
     <div class="contenedor">
-      <div class="ini__cabeza"><h2 class="d ini__titulo" id="titulo-pedidos">Lo más pedido</h2><p class="ini__links">{links}<a class="ini__link" href="{ver[0][1]}">Ver todos con precio</a></p></div>
+      <div class="ini__cabeza"><h2 class="d ini__titulo" id="titulo-pedidos">Lo más pedido</h2><p class="ini__links">{links}<a class="ini__link" href="{ver[0][1]}">Ver todos</a></p></div>
       <div class="tarjs" data-vidriera data-grupos="{g}"></div>
       <noscript><p><a href="{ver[0][1]}">Ver los precios</a></p></noscript>
     </div>

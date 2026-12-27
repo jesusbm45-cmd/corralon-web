@@ -1,16 +1,14 @@
-# Total en dólares y planilla para el arquitecto o la IA. Uso: qa_dolar.py [web]. Necesita openpyxl.
+# Total en dólares y planilla con la hoja «Datos». Uso: qa_dolar.py [web]. Necesita openpyxl.
 import sys, re, json, openpyxl
 from playwright.sync_api import sync_playwright as P
 B=(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:8811').rstrip('/')+'/'; mal=0
 def v(n,ok,x=''):
     global mal; mal+=not ok; print('ok ' if ok else 'MAL',n,'' if ok else x)
 def baja(g,w,k):
-    g.get_by_text('Planilla para tu arquitecto o IA').click(); g.locator('.ia__t').wait_for(timeout=8000)
-    msg=g.locator('.ia__t').input_value(); v(f'{w} {k} no se corta',g.evaluate("(d=>d.scrollWidth<=d.clientWidth+1)(document.querySelector('dialog[open]'))"))
-    with g.expect_download() as dl: g.get_by_role('button',name='Bajar la planilla').click()
-    f=f'/tmp/dolar-{k}.xlsx'; dl.value.save_as(f); g.locator('.sol__x').click(); g.wait_for_timeout(200)
-    s=openpyxl.load_workbook(f); R=list(s['Datos'].iter_rows(values_only=True)); v(f'{w} {k} títulos en la fila 1',R[0][0]=='fecha' and R[0][-1]=='importe_usd' and not s['Datos'].merged_cells.ranges,R[0])
-    a=round(sum(x[12] for x in R[1:])); u=round(sum(x[14] for x in R[1:])); v(f'{w} {k} el mensaje dice el total',f'${a:,}'.replace(',','.') in msg and f'US$ {u}' in msg,(a,u,msg[-120:]))
+    with g.expect_download() as dl: g.get_by_role('button',name='Descargar planilla').click()
+    f=f'/tmp/dolar-{k}.xlsx'; dl.value.save_as(f); g.wait_for_timeout(200)
+    s=openpyxl.load_workbook(f); R=list(s['Datos'].iter_rows(values_only=True)); v(f'{w} {k} títulos en la fila 1',R[0][0]=='Fecha' and R[0][-1]=='Importe en US$' and not s['Datos'].merged_cells.ranges,R[0])
+    a=round(sum(x[12] for x in R[1:])); u=round(sum(x[14] for x in R[1:])); v(f'{w} {k} un solo botón y sin nombrar la IA',g.get_by_role('button',name='Descargar planilla').count()==1 and ' IA' not in g.locator('.obra').inner_text())
     v(f'{w} {k} cada renglón a su dólar',all(abs(x[12]/x[13]-x[14])<.01 for x in R[1:])); return R[1:],a,u
 with P() as p:
     b=p.chromium.launch()

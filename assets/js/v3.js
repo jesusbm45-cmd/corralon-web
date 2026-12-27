@@ -214,7 +214,7 @@
     // Loteo o barrio que no está en la lista (Jesús, 24/12): marca la ubicación y la consulta sale con el punto en el mapa
     var fueraDeLista = function (t) {
       var U = window.DONCOCO_UBICACION, pedir = function (p) {
-        zr.textContent = ''; zr.appendChild(document.createTextNode(p ? 'Listo, ya tenemos el punto en el mapa. ' : 'Ese barrio no está en la lista. Marcá el punto y te pasamos el costo. '));
+        zr.textContent = ''; zr.appendChild(document.createTextNode(p ? 'Listo, ya tenemos el punto en el mapa. ' : 'El barrio no está en la lista. Marcá la ubicación y consultá el costo. '));
         if (!p && U) { var b = crear('button', 'enlace', 'Marcar la ubicación en el mapa'); b.type = 'button'; b.addEventListener('click', function () { U.mapa({ barrio: t }, pedir); }); zr.appendChild(b); zr.appendChild(document.createTextNode(' ')); }
         var a = crear('a', 'enlace', 'Preguntar el costo por WhatsApp'); a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-wa-fijo', '');
         a.href = 'https://wa.me/' + asesor + '?text=' + encodeURIComponent('Hola Don Coco, quiero saber cuánto sale el envío a ' + t + '.' + (p ? '\nUbicación: ' + U.enlace(p) + (U.coordenadas(p) ? '\nLat y long: ' + U.coordenadas(p) : '') : ''));
@@ -223,7 +223,7 @@
       pedir();
     };
     var verZona = function () {
-      var t = zi.value.trim(); if (!t) { zr.textContent = 'Escribí tu barrio y te decimos el costo y desde qué compra va bonificado.'; return; }
+      var t = zi.value.trim(); if (!t) { zr.textContent = 'Ingresá tu barrio para ver el costo y desde qué monto va bonificado.'; return; }
       var z = CARR.zona(t); zr.textContent = '';
       if (!z) { fueraDeLista(t); return; }
       zr.appendChild(crear('strong', null, plata(z.flete))); zr.appendChild(document.createTextNode(' a ' + t + ' (' + z.n + ').'));

@@ -444,7 +444,7 @@
     if (r.sup) res.appendChild(crear('p', 'calc__m2', 'Superficie: ' + num(r.sup, 2) + ' m²'));
     if (r.aviso) { res.appendChild(crear('p', 'calc__aviso', r.aviso)); return; }
     var lineas = r.lineas || [];
-    if (!lineas.length) { res.appendChild(crear('p', 'calc__nota', 'Poné las medidas para ver cuánto necesitás.')); return; }
+    if (!lineas.length) { res.appendChild(crear('p', 'calc__nota', 'Ingresá las medidas para ver el resultado.')); return; }
     res.appendChild(crear('p', 'calc__cant', r.cant));
     res.appendChild(crear('p', 'calc__nota', r.nota));
     var tabla = crear('ul', 'calc__lista'), total = 0, faltan = 0;
@@ -488,7 +488,7 @@
       ac.insertBefore(b, ac.firstChild);
     }
     res.appendChild(ac);
-    res.appendChild(crear('p', 'calc__nota', 'Es una estimación. Antes de comprar, tu asesor revisa las medidas y el stock con vos.' + (r.fuente ? ' Datos: ' + r.fuente + '.' : '')));
+    res.appendChild(crear('p', 'calc__nota', 'Cantidades estimadas. Verificá las medidas antes de comprar.' + (r.fuente ? ' Datos: ' + r.fuente + '.' : '')));
   }
 
   function deHash() { var h = location.hash.slice(1); return TIPOS.filter(function (t) { return t.id === h; })[0]; }

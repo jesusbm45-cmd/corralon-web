@@ -4,7 +4,7 @@
 
    SUBS: dentro de cada grupo de black-coco-productos.js, subcategorías por palabras del nombre.
          [id, nombre que se ve, expresión]. Gana la primera que coincide; si ninguna, "Otros".
-   VAN_CON: para cada subcategoría, las subcategorías de otros artículos que la complementan
+   VAN_CON: para cada subcategoría, las que la complementan («familia» o «familia:palabras»); las lee vaCon()
             (en orden de importancia). Se buscan en todas las marcas visibles en la página.
    Solo se sugieren artículos reales de la lista (con foto, precio y stock). No inventar.
    ========================================================== */
@@ -146,25 +146,85 @@
   };
 
   var VAN_CON = {
+    // Jesús, 27/12/2026: «al toque sugerirle más artículos que vayan con ese». «familia:palabras» busca adentro de la familia, así una soldadora lleva a la máscara y a los electrodos.
+    'soldador-estano': ['sold-electrodos-y-estano:estano'],
+    'soldadora': ['proteccion:mascara|careta', 'sold-electrodos-y-estano:electrodo', 'proteccion:guante|delantal|polaina', 'morsa:escuadra|prensa', 'cepillo', 'amoladora'],
+    'sold-electrodos-y-estano': ['proteccion:mascara|careta', 'soldadora:inverter', 'cepillo', 'proteccion:guante'],
+    'amoladora': ['disco:corte|desbaste|flap|diamant', 'proteccion:anteojo|protector|facial', 'cepillo', 'proteccion:guante'],
+    'taladro': ['cons-mechas-y-brocas', 'fer-tornillos-y-fijaciones:tarugo', 'proteccion:anteojo', 'medicion:cinta|nivel', 'caja'],
+    'cons-mechas-y-brocas': ['fer-tornillos-y-fijaciones:tarugo', 'taladro', 'proteccion:anteojo', 'medicion:cinta'],
+    'cons-lijas': ['prep', 'pin-pinceles', 'lijadora', 'esmalte'],
+    'cem-cemento-cal-y-mezclas': ['cem-hidrofugos-y-aditivos:hidrofugo', 'hie-mallas', 'albanil:cuchara|fratacho|balde', 'lad-ladrillos-y-ladrillones', 'medicion:nivel'],
+    'cem-hidrofugos-y-aditivos': ['cem-cemento-cal-y-mezclas:^cemento (?!blanco)|plasticor|^cal ', 'albanil:cuchara|fratacho|balde', 'memb-asf'],
+    'cem-aridos': ['cem-cemento-cal-y-mezclas:^cemento (?!blanco)|plasticor|^cal ', 'hie-mallas', 'cem-hidrofugos-y-aditivos:hidrofugo'],
+    'cem-pegamentos-y-pastinas': ['cem-pegamentos-y-pastinas:pastina', 'albanil:cuna|separador|llana', 'cem-guardacantos', 'corte-man:ceramic', 'medicion:nivel'],
+    'cem-guardacantos': ['cem-pegamentos-y-pastinas:pegamento', 'cem-pegamentos-y-pastinas:pastina', 'albanil:cuna|separador|llana'],
+    'piso-ceramicos': ['cem-pegamentos-y-pastinas:pegamento', 'cem-pegamentos-y-pastinas:pastina', 'albanil:cuna|separador|llana', 'cem-guardacantos'],
+    'piso-porcellanatos': ['cem-pegamentos-y-pastinas:porcel', 'cem-pegamentos-y-pastinas:pastina', 'albanil:cuna|separador|llana', 'cem-guardacantos'],
+    'piso-zocalos-y-molduras': ['fer-adhesivos-y-selladores:montaje|telgopor|clavos|moldura', 'fijacion:silicona', 'pin-cintas-de-enmascarar'],
+    'lad-ladrillos-y-ladrillones': ['cem-cemento-cal-y-mezclas:^cemento (?!blanco)|plasticor|^cal ', 'cem-hidrofugos-y-aditivos:hidrofugo', 'hie-hierro-adn', 'albanil:cuchara|balde'],
+    'lad-viguetas-y-bovedillas': ['hie-mallas', 'cem-cemento-cal-y-mezclas:^cemento (?!blanco)', 'hie-hierro-adn', 'hie-clavos-y-alambres:alambre'],
+    'lad-refractarios': ['cem-pegamentos-y-pastinas:refractario', 'albanil:cuchara'],
+    'bloque': ['cem-cemento-cal-y-mezclas:^cemento (?!blanco)|plasticor|^cal ', 'hie-hierro-adn', 'cem-hidrofugos-y-aditivos:hidrofugo'],
+    'adoquin': ['cem-cemento-cal-y-mezclas:^cemento (?!blanco)', 'golpe:maza', 'medicion:nivel'],
+    'hie-hierro-adn': ['hie-clavos-y-alambres:alambre', 'llaves:tenaza', 'hie-mallas', 'disco:^(?!.*(madera|diamant|flap))', 'cem-cemento-cal-y-mezclas:^cemento (?!blanco)'],
+    'hie-mallas': ['hie-clavos-y-alambres:alambre', 'llaves:tenaza', 'cem-cemento-cal-y-mezclas:^cemento (?!blanco)', 'hie-hierro-adn'],
+    'hie-canos-estructurales': ['disco:^(?!.*(madera|diamant|flap))', 'sold-electrodos-y-estano:electrodo', 'esmalte', 'proteccion:mascara', 'soldadora:inverter'],
+    'hie-angulos-y-planchuelas': ['disco:^(?!.*(madera|diamant|flap))', 'sold-electrodos-y-estano:electrodo', 'esmalte', 'proteccion:mascara'],
+    'hie-hierro-liso': ['disco:^(?!.*(madera|diamant|flap))', 'sold-electrodos-y-estano:electrodo', 'esmalte'],
+    'hie-perfiles-c': ['fer-tornillos-y-fijaciones:autoperforante', 'imp-aislantes-para-techo', 'esmalte', 'sold-electrodos-y-estano:electrodo', 'disco:^(?!.*(madera|diamant|flap))'],
+    'hie-metal-desplegado': ['disco:^(?!.*(madera|diamant|flap))', 'sold-electrodos-y-estano:electrodo', 'esmalte'],
+    'hie-clavos-y-alambres': ['golpe:martillo', 'llaves:tenaza', 'corte-man:serrucho'],
+    'hie-cercos': ['hie-clavos-y-alambres:alambre', 'llaves:tenaza', 'cem-cemento-cal-y-mezclas:^cemento (?!blanco)'],
+    'chap-chapas': ['imp-aislantes-para-techo', 'fer-tornillos-y-fijaciones:autoperforante', 'hie-perfiles-c', 'canaleta:^canaleta', 'fer-adhesivos-y-selladores:sellador|silicona'],
+    'chap-cumbreras': ['fer-tornillos-y-fijaciones:autoperforante', 'imp-aislantes-para-techo', 'fer-adhesivos-y-selladores:sellador|silicona'],
+    'chap-tejas': ['imp-aislantes-para-techo', 'fer-tornillos-y-fijaciones:autoperforante'],
+    'imp-aislantes-para-techo': ['fer-tornillos-y-fijaciones:autoperforante', 'hie-perfiles-c', 'chap-chapas:cincalum'],
+    'canaleta': ['fer-adhesivos-y-selladores:sellador|silicona', 'fer-tornillos-y-fijaciones:autoperforante', 'escalera'],
+    'seco-placas-de-yeso': ['seco-perfiles', 'fer-tornillos-y-fijaciones:tornillo t', 'seco-masillas-y-cintas', 'masilla', 'albanil:espatula|llana'],
+    'seco-perfiles': ['seco-placas-de-yeso', 'fer-tornillos-y-fijaciones:tornillo t', 'fer-tornillos-y-fijaciones:tarugo', 'corte-man:tijera'],
+    'seco-masillas-y-cintas': ['masilla', 'seco-placas-de-yeso', 'albanil:espatula|llana', 'cons-lijas'],
+    'luz-cables': ['luz-cablecanal-y-canos', 'luz-llaves-tomas-y-modulos', 'luz-cajas-y-tapas', 'luz-fichas-zapatillas-y-cintas:cinta', 'luz-termicas-disyuntores-y-jabalinas'],
+    'luz-cablecanal-y-canos': ['luz-cables', 'luz-cajas-y-tapas', 'fer-tornillos-y-fijaciones:tarugo'],
+    'luz-termicas-disyuntores-y-jabalinas': ['luz-cajas-y-tapas', 'luz-cables', 'luz-termicas-disyuntores-y-jabalinas:disyuntor|termica'],
+    'luz-llaves-tomas-y-modulos': ['luz-llaves-tomas-y-modulos:bastidor|tapa ', 'luz-cajas-y-tapas', 'luz-cables', 'destorn'],
+    'luz-cajas-y-tapas': ['luz-llaves-tomas-y-modulos', 'luz-cablecanal-y-canos', 'luz-cables'],
+    'luz-portalamparas-spots-y-accesorios': ['luz-lamparas-y-tubos-led', 'luz-cables', 'luz-fichas-zapatillas-y-cintas:cinta'],
+    'luz-lamparas-y-tubos-led': ['luz-portalamparas-spots-y-accesorios', 'luz-plafones-y-apliques'],
+    'luz-plafones-y-apliques': ['fer-tornillos-y-fijaciones:tarugo', 'luz-cables', 'luz-llaves-tomas-y-modulos'],
+    'luz-tortugas-y-proyectores': ['luz-lamparas-y-tubos-led', 'luz-cables', 'fer-tornillos-y-fijaciones:tarugo'],
+    'fus-tubofusion': ['fus-tubofusion', 'termo', 'corte-man:cano|pvc', 'fus-valv', 'fus-adhesivos-teflon-y-canamo:teflon'],
+    'fus-fusion-h3': ['fus-fusion-h3', 'termo', 'corte-man:cano|pvc', 'fus-valv'],
+    'fus-roscado-ips': ['fus-roscado-ips', 'fus-adhesivos-teflon-y-canamo:teflon|sellador', 'fus-valv', 'llaves:cano|stillson'],
+    'fus-flexibles': ['fus-adhesivos-teflon-y-canamo:teflon', 'canilla', 'llaves:ajustable'],
+    'fus-espigas': ['fus-roscado-y-polietileno', 'fus-adhesivos-teflon-y-canamo:teflon'],
+    'des-desague-tipo-awaduct': ['des-desague-tipo-awaduct', 'des-reja', 'corte-man:cano|pvc'],
+    'des-desague-pvc-blanco': ['des-desague-pvc-blanco', 'fus-adhesivos-teflon-y-canamo:adhesivo|pegamento', 'des-reja'],
+    'canilla': ['fus-adhesivos-teflon-y-canamo:teflon', 'fus-flexibles', 'llaves:ajustable'],
+    'gas-flexibles-llaves-y-reguladores': ['gas-selladores', 'llaves:ajustable', 'gas-ventilacion-y-gabinetes'],
+    'term': ['fus-flexibles', 'gas-flexibles-llaves-y-reguladores:flexible', 'gas-ventilacion-y-gabinetes', 'fus-adhesivos-teflon-y-canamo:teflon'],
+    'pint-aerosoles': ['cons-lijas', 'pint-antioxidos-y-convertidores', 'pin-cintas-de-enmascarar'],
+    'pint-barnices-e-impregnantes': ['pin-pinceles', 'cons-lijas', 'pin-diluyentes-y-removedores'],
+    'pin-rodillos': ['latex', 'pin-cintas-de-enmascarar', 'pin-pinceles'],
+    'puerta-pino': ['fer-herrajes:cerradura', 'fer-herrajes:^bisagra(?!.*(cazoleta|codo|soldar))', 'fer-adhesivos-y-selladores:espuma', 'pint-barnices-e-impregnantes'],
+    'puerta-chapa': ['fer-adhesivos-y-selladores:espuma', 'fer-herrajes:cerradura', 'esmalte'],
     'cielo-placa': ['cielo-perfil', 'escalera', 'medicion', 'corte-man'],
     'cielo-perfil': ['cielo-placa', 'corte-man', 'medicion'],
     'biodigestor': ['tanque', 'cisterna', 'bomba'],
-    'latex-color': ['prep', 'latex', 'masilla', 'pintar', 'escalera'],
-    'latex': ['prep', 'masilla', 'latex-color', 'pintar', 'escalera'],
-    'esmalte': ['lijadora', 'pintar', 'cepillo', 'prep'],
+    'latex-color': ['prep:fijador|enduido', 'pin-rodillos', 'pin-cintas-de-enmascarar', 'pin-pinceles', 'escalera'],
+    'latex': ['prep:fijador|enduido', 'pin-rodillos', 'pin-cintas-de-enmascarar', 'pin-pinceles', 'escalera'],
+    'esmalte': ['cons-lijas', 'pin-pinceles', 'pin-diluyentes-y-removedores', 'pint-antioxidos-y-convertidores', 'pintar'],
     'revest': ['prep', 'albanil', 'latex', 'escalera'],
     'prep': ['latex', 'latex-color', 'revest', 'albanil'],
     'masilla': ['albanil', 'prep', 'latex', 'lijadora'],
-    'memb-liq': ['prep', 'hidro', 'escalera', 'asf'],
-    'memb-asf': ['asf', 'memb-liq', 'escalera'],
+    'memb-liq': ['memb-liq:venda', 'pin-rodillos', 'escalera', 'pin-pinceles'],
+    'memb-asf': ['asf', 'camping:garrafa|soplete', 'albanil:cuchara', 'memb-liq'],
     'asf': ['memb-asf', 'memb-liq', 'escalera'],
-    'taladro': ['bateria', 'llaves', 'destorn', 'caja', 'medicion'],
-    'amoladora': ['disco', 'cepillo', 'proteccion', 'caja'],
     'sierra': ['medicion', 'morsa', 'corte-man', 'caja'],
     'lijadora': ['esmalte', 'latex', 'masilla', 'taller'],
     'pintar': ['esmalte', 'latex-color', 'latex', 'escalera'],
     'calor': ['consum', 'fijacion', 'esmalte', 'medicion'],
-    'termo': ['corte-man', 'tanque', 'llaves', 'bomba'],
+    'termo': ['fus-tubofusion', 'corte-man:cano|pvc', 'fus-valv', 'fus-fusion-h3'],
     'taller': ['caja', 'consum', 'llaves'],
     'jar-inal': ['bateria', 'jar-mano', 'riego'],
     'bateria': ['taladro', 'amoladora', 'sierra', 'jar-inal'],
@@ -182,15 +242,14 @@
     'soplador': ['jar-corte', 'jar-mano'],
     'bomba': ['tanque', 'cisterna', 'termo', 'llaves'],
     'hidro': ['bomba', 'tanque', 'escalera'],
-    'soldadora': ['proteccion', 'amoladora', 'disco', 'morsa'],
-    'proteccion': ['soldadora', 'amoladora'],
+    'proteccion': ['amoladora', 'soldadora:inverter', 'disco'],
     'disco': ['amoladora', 'proteccion'],
     'cepillo': ['amoladora', 'taladro', 'esmalte'],
     'consum': ['fijacion', 'taladro'],
-    'coc-mesada': ['bomba', 'tanque', 'lavatorio', 'llaves'],
+    'coc-mesada': ['fus-flexibles', 'fus-adhesivos-teflon-y-canamo:teflon', 'bacha-coc', 'llaves:ajustable'],
     'coc-pared': ['coc-mesada', 'bomba', 'llaves'],
     'bidet': ['inodoro', 'lavatorio', 'acc-bano', 'duc-grif'],
-    'lavatorio': ['duc-grif', 'bidet', 'acc-bano', 'rejilla'],
+    'lavatorio': ['fus-flexibles', 'duc-grif', 'bidet', 'acc-bano', 'des-sifones-y-sopapas'],
     'duc-grif': ['flor', 'brazo', 'lavatorio', 'rejilla'],
     'flor': ['brazo', 'duc-grif', 'rejilla'],
     'brazo': ['flor', 'duc-grif'],
@@ -198,7 +257,7 @@
     'hormigonera': ['albanil', 'golpe', 'medicion'],
     'rejilla': ['duc-grif', 'acc-bano', 'inodoro'],
     'acc-bano': ['lavatorio', 'duc-grif', 'rejilla'],
-    'inodoro': ['valvula', 'bidet', 'lavatorio', 'acc-bano'],
+    'inodoro': ['asiento', 'fus-flexibles', 'des-fuelles-y-bases-de-inodoro', 'fus-grampas-y-bulones:inodoro', 'acc-bano'],
     'valvula': ['inodoro', 'bidet'],
     'asiento': ['inodoro', 'acc-bano'],
     'lav-loza': ['lavatorio', 'inodoro', 'acc-bano'],
@@ -209,14 +268,13 @@
     'des-reja': ['des-acc', 'rejilla'],
     'des-acc': ['des-reja'],
     'rep-dep': ['inodoro', 'asiento'],
-    'canilla': ['fus-acc', 'fus-valv'],
     'bacha-bano': ['lavatorio', 'acc-bano'],
     'tanque': ['bomba', 'cisterna', 'termo'],
     'cisterna': ['bomba', 'tanque', 'termo'],
     'tanque-agro': ['bomba', 'tanque'],
     'septica': ['inodoro', 'tanque', 'termo'],
-    'puerta-tek': ['taladro', 'medicion', 'morsa', 'latex'],
-    'puerta': ['taladro', 'medicion', 'morsa', 'esmalte'],
+    'puerta-tek': ['fer-herrajes:cerradura', 'fer-herrajes:^bisagra(?!.*(cazoleta|codo|soldar))', 'fer-adhesivos-y-selladores:espuma', 'medicion:nivel'],
+    'puerta': ['fer-herrajes:cerradura', 'fer-herrajes:^bisagra(?!.*(cazoleta|codo|soldar))', 'fer-adhesivos-y-selladores:espuma', 'medicion:nivel'],
     'caja': ['llaves', 'destorn', 'medicion'],
     'candado': ['caja', 'corte-man'],
     'escalera': ['latex', 'memb-liq', 'luz'],
@@ -421,5 +479,26 @@
     return salen;
   }
 
-  window.DONCOCO_CATALOGO = { agrupar: agrupar, precioDe: precioDe, arido: arido, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
+  /* Artículos que acompañan a uno (27/12/2026): los reales de VAN_CON, con stock y precio; primero los más pedidos.
+     Los usan el detalle y el aviso de «Agregado». no: códigos que no van (lo que ya está en el carrito). */
+  var TODOS = null;
+  function todos() {
+    if (!TODOS) { TODOS = []; ((window.DONCOCO_BLACKCOCO || {}).marcas || []).forEach(function (m) { if (window.DONCOCO_VIGENTE && !window.DONCOCO_VIGENTE(m.desde || null, m.hasta || null)) return; agrupar(m).forEach(function (a) { TODOS.push(a); }); }); }
+    return TODOS;
+  }
+  function porCodigo(c) { return todos().filter(function (a) { return a.vars.some(function (q) { return q.codigo === c; }); })[0]; }
+  function vaCon(p, m, n, no) {
+    var suyo = /soldador (electrico )?(tipo lapiz|recto|estano)|estano/.test(normal(p.nombre)) ? 'soldador-estano' : subDe(p).id, reglas = VAN_CON[suyo] || [], usados = {}, sale = [], yo = porCodigo(p.codigo); no = no || {};
+    var colas = reglas.filter(function (r) { return r !== 'bateria' || p.grupo !== 'elec'; }).map(function (r) {   // a una herramienta con cable no se le ofrece batería
+      var c = r.split(':'), re = c[1] ? new RegExp(c[1]) : null;
+      return todos().filter(function (a) {
+        if (a === yo || a.sub.id !== c[0] || (c[0] === 'bateria' && a.m !== m)) return false;
+        var q = a.p; if (q.stock === 0 || q.pedido || q.conf || (!q.foto && !re) || no[q.codigo] || !precioDe(q, a.m).n) return false;
+        return !re || re.test(normal(q.nombre) + ' ');
+      }).sort(function (x, y) { return (y.p.foto ? 1 : 0) - (x.p.foto ? 1 : 0) || (y.p.v || 0) - (x.p.v || 0) || (x.m === m ? 0 : 1) - (y.m === m ? 0 : 1) || precioDe(x.p, x.m).n - precioDe(y.p, y.m).n; });
+    });
+    for (var k = 0; k < 3 && sale.length < n; k++) colas.forEach(function (c) { while (c.length && usados[c[0].p.codigo]) c.shift(); if (c.length && sale.length < n) { usados[c[0].p.codigo] = 1; sale.push(c.shift()); } });
+    return sale;
+  }
+  window.DONCOCO_CATALOGO = { agrupar: agrupar, todos: todos, porCodigo: porCodigo, vaCon: vaCon, precioDe: precioDe, arido: arido, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();

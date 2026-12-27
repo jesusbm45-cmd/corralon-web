@@ -58,7 +58,7 @@
     limpiar();
     var s = el('div', 'ent'), t = el('div', 'ent__lado'), x = el('div', 'ent__txt');
     x.appendChild(el('h1', null, 'Tu cuenta en el corralón'));
-    x.appendChild(el('p', null, 'Mirá tus compras, lo que te falta retirar y el saldo que tenés a favor.'));
+    x.appendChild(el('p', null, 'Consultá tus compras, entregas pendientes y saldo a favor.'));
     var vb = el('button', 'mira'), vi = el('img'), vt = el('span'); vb.type = 'button'; vb.setAttribute('data-video', 'mi-cuenta'); vi.src = 'assets/video/mi-cuenta.webp'; vi.alt = ''; vi.width = 720; vi.height = 1280; vt.appendChild(el('strong', null, 'Mirá para qué sirve')); vt.appendChild(el('small', null, 'Video de 49 segundos')); vb.appendChild(vi); vb.appendChild(vt); x.appendChild(vb);
     t.appendChild(logoClub()); t.appendChild(x); s.appendChild(t);
     var d = el('div', 'ent__der'), f = el('form', 'ent__form'); hacerForm(f); d.appendChild(f); s.appendChild(d); raiz.appendChild(s);
@@ -73,9 +73,9 @@
   function adentro(r) { if (!EJ) token(r.t); return panel().then(function (x) { if (!EJ && /[?&]volver\b/.test(location.search) && window.DONCOCO_CARRITO && window.DONCOCO_CARRITO.cantidad()) window.DONCOCO_CARRITO.abrir(); return x; }); }
   // Direcciones guardadas: se cargan al armar un pedido; acá se ven y se borran
   function direcciones() {
-    var D = window.DONCOCO_DATOS, s = seccion('Tus direcciones', 'Las elegís al armar un pedido, sin volver a cargarlas.'), z = el('div'); s.appendChild(z); s.id = 'direcciones';
+    var D = window.DONCOCO_DATOS, s = seccion('Tus direcciones', 'Disponibles al hacer un pedido.'), z = el('div'); s.appendChild(z); s.id = 'direcciones';
     function pintar(l) {
-      z.textContent = ''; if (!l.length) { z.appendChild(el('p', 'res__vacio', 'Todavía no guardaste ninguna. En tu próximo pedido con envío, ponele un nombre y queda acá.')); return; }
+      z.textContent = ''; if (!l.length) { z.appendChild(el('p', 'res__vacio', 'No tenés direcciones guardadas.')); return; }
       var ul = el('ul', 'res__filas'); l.forEach(function (x) {
         var li = el('li'), t = el('div'); t.appendChild(el('b', null, x.nom)); t.appendChild(el('small', null, [x.lugar, x.dir, x.ref].filter(Boolean).join(' · ') + (x.punto ? ' · con ubicación' : ''))); li.appendChild(t);
         if (x.obra) li.appendChild(el('small', null, 'De tus obras')); else { var b = el('button', 'res__cam', 'Borrar'); b.type = 'button'; b.setAttribute('aria-label', 'Borrar la dirección ' + x.nom); b.addEventListener('click', function () { b.disabled = true; if (EJ) return pintar(l.filter(function (y) { return y !== x; })); D.guardarDir({ quitar: x.id }).then(pintar, function () { b.disabled = false; b.textContent = 'No se pudo. Probá de nuevo'; }); }); li.appendChild(b); }
@@ -145,7 +145,7 @@
       f.appendChild(el('h2', null, 'Creá tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con tu correo.')); conGoogle(f);
       f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA».', NUM)); recordado(f, 'cod');
       f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); correoDe(f);
-      f.appendChild(clave('Contraseña', 'new-password', 'Tocá el campo y aceptá la que te sugieren Google o tu celular: queda guardada y no hace falta anotarla.'));
+      f.appendChild(clave('Contraseña', 'new-password', 'Mínimo 8 caracteres. Podés usar la que sugiere tu navegador.'));
       f.appendChild(acepto('Quiero recibir novedades y promociones por correo. Es opcional y me puedo dar de baja cuando quiera.'));
       var b = boton('Crear mi cuenta'); f.appendChild(b); f.appendChild(cambio('¿Ya tenés cuenta?', 'Entrá', conClave));
       enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir('/c/crear', { cod: d.get('cod'), doc: d.get('doc'), mail: m, clave: c, nov: !!d.get('nov') }).then(function (r) { guardarClave(m, c); return adentro(r); }); });
@@ -217,7 +217,7 @@
   function correoNov(c) {
     var s = el('section', 'nove'), k = caja('nove__c'), t = el('div'), f = el('form', 'nove__f'); s.appendChild(k); k.appendChild(t); k.appendChild(f); s.setAttribute('aria-label', 'Novedades por correo');
     function pintar() {
-      t.textContent = ''; f.textContent = ''; t.appendChild(el('h2', null, c ? 'Ya te sumaste' : 'Enterate primero')); t.appendChild(el('p', null, c ? 'Las novedades van a ' + c.mail + '.' : 'Dejanos tu correo y te avisamos de promos, sorteos del Club y precios para tu obra.')); var er = el('p', 'nove__e'); er.setAttribute('role', 'alert');
+      t.textContent = ''; f.textContent = ''; t.appendChild(el('h2', null, c ? 'Ya te sumaste' : 'Enterate primero')); t.appendChild(el('p', null, c ? 'Las novedades van a ' + c.mail + '.' : 'Recibí promociones, sorteos del Club y novedades por correo.')); var er = el('p', 'nove__e'); er.setAttribute('role', 'alert');
       if (c) { var q = el('button', 'btn btn--negro btn--sin-flecha', 'No quiero recibir más'); q.type = 'button'; q.addEventListener('click', function () { pedir('/c/correo', { mail: '' }).then(function () { c = null; pintar(); }, function (e) { er.textContent = e.message; }); }); f.appendChild(q); f.appendChild(er); f.onsubmit = null; return; }
       var i = el('input'), a = acepto('Acepto recibir novedades y promociones por correo. Me puedo dar de baja cuando quiera.'), b = el('button', 'btn btn--amarillo btn--sin-flecha', 'Sumarme'); i.type = 'email'; i.required = true; i.maxLength = 120; i.autocomplete = 'email'; i.placeholder = 'tu@correo.com'; i.setAttribute('aria-label', 'Tu correo'); a.querySelector('input').required = true; b.type = 'submit';
       var fi = el('div', 'nove__i'); fi.appendChild(i); fi.appendChild(b); f.appendChild(fi); f.appendChild(a); f.appendChild(er);
@@ -240,7 +240,7 @@
       if (window.DONCOCO_OBRA) Array.prototype.forEach.call(LC.querySelectorAll('.res__filas li'), function (li, i) { var b = el('button', 'res__cam', 'Pedir un cambio'); b.type = 'button'; b.setAttribute('aria-label', 'Pedir un cambio de la factura ' + corto(VIG[i].n)); b.addEventListener('click', function () { window.DONCOCO_OBRA.cambio(VIG[i].n); }); var re = el('button', 'res__cam res__rep', 'Repetir pedido'); re.type = 'button'; re.setAttribute('aria-label', 'Repetir el pedido de la factura ' + corto(VIG[i].n)); re.addEventListener('click', function () { window.DONCOCO_OBRA.repetir(VIG[i].n); }); li.firstChild.appendChild(re); li.firstChild.appendChild(b); li.firstChild.appendChild(window.DONCOCO_OBRA.selector(VIG[i].n)); if (i >= 12) li.hidden = true; });
       if (window.DONCOCO_OBRA && VIG.length > 12) { var mas = el('button', 'ent__link', 'Ver las ' + VIG.length + ' compras'); mas.type = 'button'; mas.addEventListener('click', function () { Array.prototype.forEach.call(LC.querySelectorAll('li[hidden]'), function (x) { x.hidden = false; }); mas.remove(); }); LC.appendChild(mas); }
       LC.id = 'compras'; LC.dataset.sec = 'com'; LC.dataset.todas = '1'; izq.appendChild(LC);
-      der.id = 'favor'; der.dataset.sec = 'com'; der.appendChild(lista(seccion('Tu saldo a favor'), d.nc.map(function (x) { return [fecha(x.f), '$' + mil(x.s), 'Nota de crédito ' + x.n]; }), 'Cuando tengas una nota de crédito a favor, la vas a ver acá.'));
+      der.id = 'favor'; der.dataset.sec = 'com'; der.appendChild(lista(seccion('Tu saldo a favor'), d.nc.map(function (x) { return [fecha(x.f), '$' + mil(x.s), 'Nota de crédito ' + x.n]; }), 'No tenés notas de crédito a favor.'));
       var su = seccion('Cómo sumar más');
       [['$50.000 a favor', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1% a favor', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 

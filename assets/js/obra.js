@@ -149,7 +149,7 @@
     return s;
   }
   function verEtapa() {
-    var s = el('section', 'aco eta'), ch = el('div', 'obra__chips'), g = el('div', 'eta__l'), act = etapa(); s.id = 'etapa'; s.appendChild(el('h3', 'obra__h3', 'Para tu siguiente etapa')); s.appendChild(el('p', 'aco__baj', act ? 'Lo pensamos por lo que tenés comprado. Si vas por otra etapa, elegila.' : 'Decinos qué etapa sigue y te mostramos qué suele hacer falta.'));
+    var s = el('section', 'aco eta'), ch = el('div', 'obra__chips'), g = el('div', 'eta__l'), act = etapa(); s.id = 'etapa'; s.appendChild(el('h3', 'obra__h3', 'Para tu siguiente etapa')); s.appendChild(el('p', 'aco__baj', act ? 'Según tus compras. Podés elegir otra etapa.' : 'Elegí la etapa para ver los materiales recomendados.'));
     ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Etapa de la obra'); g.setAttribute('aria-live', 'polite');
     ETAPAS.forEach(function (e) { var b = boton('obra__chip', e[1], function () { uso('etapa'); if (V) { var an = copia(); OB.l = OB.l.map(function (o) { if (o.id !== V) return o; var z = {}; for (var k in o) z[k] = o[k]; z.eta = e[0]; return z; }); GUARDA({ l: OB.l, a: OB.a, ven: OB.ven || '', env: OB.env || [] }).then(function (r) { if (r && r.obras) OB = r.obras; }, function () { OB = JSON.parse(an); }); } else ETA = e[0]; marcar(e[0]); }); b.dataset.e = e[0]; ch.appendChild(b); }); s.appendChild(ch); s.appendChild(g);
     function marcar(id) { act = id; Array.prototype.forEach.call(ch.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.e === id)); }); if (id) llenar(id); }
@@ -166,16 +166,16 @@
   }
   function verEnvios() {
     var s = el('section', 'aco'), g = el('div', 'env'), a = el('div', 'env__sol'), v = vendedor(); s.id = 'envios'; s.appendChild(el('h3', 'obra__h3', 'Envíos')); s.appendChild(g);
-    a.appendChild(el('h4', null, 'Solicitud de despacho')); a.appendChild(el('p', null, 'Marcás la mercadería, la dirección y el día. Le llega armada a tu vendedor por WhatsApp.'));
+    a.appendChild(el('h4', null, 'Solicitud de despacho')); a.appendChild(el('p', null, 'Elegí los materiales, la dirección y el día. La solicitud se envía por WhatsApp.'));
     var fs = el('div', 'env__ven'), er = el('p', 'res__debe'); fs.setAttribute('role', 'group'); fs.setAttribute('aria-label', 'Tu vendedor'); fs.appendChild(el('span', null, 'Tu vendedor')); VEND.forEach(function (x) { var b = boton('obra__chip', x[1], function () { elegirVendedor(x[0], function (m) { er.textContent = m; }); }); b.setAttribute('aria-pressed', String(OB.ven === x[0])); fs.appendChild(b); }); a.appendChild(fs);
-    a.appendChild(el('p', 'env__nota', OB.ven ? 'Todos tus mensajes de la web van a ' + v[1] + '.' : 'Elegí con quién preferís hablar y te mandamos siempre ahí.')); a.appendChild(er); a.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Completar solicitud', function () { envio(); })); g.appendChild(a);
+    a.appendChild(el('p', 'env__nota', OB.ven ? 'Todos tus mensajes de la web van a ' + v[1] + '.' : 'Tus consultas se envían al vendedor elegido.')); a.appendChild(er); a.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Completar solicitud', function () { envio(); })); g.appendChild(a);
     var c = el('div', 'env__est'), L = solicitudes(), E = entregas().slice(0, 4); c.appendChild(el('h4', null, 'Estado de mis envíos'));
     L.slice(0, 6).forEach(function (e) {
       var q = estado(e), k = el('article', 'env__c'), h = el('div', 'env__h'); h.appendChild(el('b', null, 'Solicitud del ' + fecha(e.f))); h.appendChild(el('i', 'aco__p aco__p--' + q[1], q[0])); k.appendChild(h); k.appendChild(el('p', null, e.arts.map(function (y) { return num(y.c) + ' ' + lindo(y.n); }).join('; ') + (e.dia ? '. Preferís el ' + fecha(e.dia) : '') + '.'));
       var ol = el('ol', 'env__p'); [['Solicitado', 1], ['Confirmado', 0], ['En camino', 0], ['Entregado', q[1] === 'si' ? 1 : -1]].forEach(function (y) { var li = el('li', y[1] === 1 ? 'env__ok' : ''); li.appendChild(el('span', null, y[0])); if (y[1] === 0) li.appendChild(el('small', null, 'Próximamente')); ol.appendChild(li); }); k.appendChild(ol);
       if (q[1] !== 'si') k.appendChild(boton('res__cam', 'Quitar de la lista', function () { var an = copia(); OB.env = OB.env.filter(function (y) { return y.id !== e.id; }); guardarObras(an); })); c.appendChild(k);
     });
-    if (!L.length) c.appendChild(el('p', null, 'Cuando hagas una solicitud, la vas a ver acá.')); else c.appendChild(el('p', 'env__nota', 'El día te lo confirma tu vendedor por WhatsApp. Si no llegaste a mandar el mensaje, hacé la solicitud de nuevo.'));
+    if (!L.length) c.appendChild(el('p', null, 'No hay solicitudes.')); else c.appendChild(el('p', 'env__nota', 'El día te lo confirma tu vendedor por WhatsApp. Si no llegaste a mandar el mensaje, hacé la solicitud de nuevo.'));
     if (E.length) { c.appendChild(el('h5', null, 'Últimos retiros y entregas')); var u = el('ul', 'env__u'); E.forEach(function (x) { var li = el('li'); li.appendChild(el('b', null, fecha(x.f))); li.appendChild(el('span', null, num(x.c) + ' ' + lindo(x.n))); li.appendChild(el('small', null, 'Remito ' + x.d)); u.appendChild(li); }); c.appendChild(u); }
     g.appendChild(c); var p = el('div', 'env__prox'); p.appendChild(el('span', null, 'Próximamente')); p.appendChild(el('b', null, 'Seguimiento en tiempo real')); p.appendChild(el('p', null, 'Vas a poder ver el camión en el mapa y recibir un aviso cuando esté por llegar.')); g.appendChild(p); return s;
   }
@@ -257,7 +257,7 @@
   var LUGNO = 'doncoco-lugar-no', LUGT = false;
   function verLugares() {
     var G = lugares(), no = []; try { no = JSON.parse(localStorage.getItem(LUGNO) || '[]'); } catch (e) {} G = G.filter(function (g) { return no.indexOf(partes(g.l).join(' ')) < 0; }); if (!G.length) return null;
-    var s = el('section', 'lug'), u = el('ul'); s.appendChild(el('h3', null, 'Ordená tus compras por lugar de entrega')); s.appendChild(el('p', null, 'Los remitos dicen a dónde fue cada compra. Revisalas y pasalas a su obra.'));
+    var s = el('section', 'lug'), u = el('ul'); s.appendChild(el('h3', null, 'Ordená tus compras por lugar de entrega')); s.appendChild(el('p', null, 'Según el domicilio de tus remitos. Revisá y asigná cada compra a su obra.'));
     G.forEach(function (g, i) {
       var li = el('li'), t = el('div'), a = el('div', 'lug__a'), m = 0, b = boton('btn btn--negro btn--chico btn--sin-flecha', 'Revisar', function () { porLugar(g); }), x = boton('res__cam', 'No es una obra', function () { no.push(partes(g.l).join(' ')); try { localStorage.setItem(LUGNO, JSON.stringify(no.slice(-60))); } catch (e) {} redibujar(); });
       g.p.forEach(function (p) { m += conNotas(p); }); t.appendChild(el('b', null, dirLinda(g.l))); t.appendChild(el('small', null, (g.p.length === 1 ? '1 factura' : g.p.length + ' facturas') + ', ' + pesos(m) + (g.obra ? '. Va con ' + obra(g.obra).nom : ''))); b.setAttribute('aria-label', 'Revisar las compras de ' + dirLinda(g.l)); x.setAttribute('aria-label', dirLinda(g.l) + ' no es una obra'); a.appendChild(b); a.appendChild(x); li.appendChild(t); li.appendChild(a); u.appendChild(li); li.hidden = i > 4 && !LUGT;
@@ -512,6 +512,7 @@
     var M = []; (D.pend || []).forEach(function (x) { (x.mov || []).forEach(function (m) { M.push([{ f: m.f }, lindo(x.n), m.q, m.d, m.c, m.s]); }); });
     H.push(['Retiros y entregas', tabla('Retiros y entregas', [['Fecha', 14, 'fecha'], ['Artículo', 46, 'txt'], ['Movimiento', 20, 'txt'], ['Comprobante', 24, 'txt'], ['Cantidad', 13, 'num'], ['Queda', 13, 'num']], M, 'No hay movimientos para mostrar.', '141414')]);
     H.push(['Notas de crédito', tabla('Notas de crédito a tu favor', [['Fecha', 14, 'fecha'], ['Nota de crédito', 26, 'txt'], ['Saldo a favor', 20, 'favor', 1]], D.nc.map(function (x) { return [{ f: x.f }, x.n, x.s]; }), 'No tenés notas de crédito con saldo.', '1F7A3A')]);
+    var F = renglonesPlanilla(); if (F.length) H.push(['Datos', hojaDatos(F)]);
     return empaquetar(H);
   }
   function empaquetar(H) {
@@ -528,11 +529,11 @@
   }
   function consumoExcel() { var G = {}, l = []; renglones('').forEach(function (x) { if (!x.articulo) return; var k = x.rubro + '|' + x.articulo + '|' + x.u, g = G[k]; if (!g) l.push(g = G[k] = { x: x, c: 0, p: 0, F: {} }); g.c += x.c; g.p += x.p; g.F[x.f] = 1; }); return l.sort(function (a, b) { return b.p - a.p; }).map(function (g) { return [g.x.rubro, g.x.articulo, Math.round(g.c * 1000) / 1000, g.x.u, Object.keys(g.F).length, g.p]; }); }
   function porObra() { var l = OB.l.map(function (o) { return { id: o.id, nom: o.nom, q: tot(vista(o.id)) }; }), v = { compras: T.compras.filter(function (x) { return !obraDe(x); }), nca: notas().filter(function (x) { return !obraDe(x); }) }; if (v.compras.length + v.nca.length) l.push({ id: '', nom: 'Sin obra', q: tot(v) }); return l; }
-  /* ---------- planilla para el arquitecto o para una IA (Jesús, 26/12/2026) ----------
-     Una tabla plana: los títulos en la fila 1, un renglón por artículo, sin totales ni celdas combinadas. Al lado, las instrucciones. No lleva el nombre ni el N.º del cliente. */
-  var COLIA = [['fecha', 13, 'fecha', 'Fecha del comprobante'], ['comprobante', 24, 'txt', 'Número de la factura o nota'], ['tipo', 18, 'txt', 'Factura, Nota de crédito o Nota de débito'], ['factura_original', 24, 'txt', 'En las notas: la factura que corrigen'], ['obra', 26, 'txt', 'Obra a la que se asignó'], ['direccion_obra', 30, 'txt', 'Dirección y barrio de la obra'],
-    ['codigo', 12, 'txt', 'Código del artículo en Don Coco'], ['rubro', 24, 'txt', 'Rubro del material'], ['articulo', 46, 'txt', 'Descripción del artículo'], ['cantidad', 12, 'num', 'Cantidad comprada'], ['unidad', 12, 'txt', 'Unidad de la cantidad'], ['precio_unitario_ars', 19, 'dec', 'Precio por unidad en pesos, con IVA y descuentos'], ['importe_ars', 17, 'dec', 'Importe del renglón en pesos, con IVA. Las notas de crédito van en negativo'], ['dolar_oficial', 14, 'dec', 'Dólar oficial del Banco Central del día de la compra'], ['importe_usd', 15, 'dec', 'importe_ars dividido dolar_oficial']];
-  function datosIA() {
+  /* ---------- hoja «Datos» de la planilla ----------
+     Una tabla plana: los títulos en la fila 1, un renglón por artículo, sin totales ni celdas combinadas. No lleva el nombre ni el N.º del cliente. */
+  var COLUMNAS = [['Fecha', 13, 'fecha', 'Fecha del comprobante'], ['Comprobante', 24, 'txt', 'Número de la factura o nota'], ['Tipo', 18, 'txt', 'Factura, Nota de crédito o Nota de débito'], ['Factura original', 24, 'txt', 'En las notas: la factura que corrigen'], ['Obra', 26, 'txt', 'Obra a la que se asignó'], ['Dirección de la obra', 30, 'txt', 'Dirección y barrio de la obra'],
+    ['Código', 12, 'txt', 'Código del artículo en Don Coco'], ['Rubro', 24, 'txt', 'Rubro del material'], ['Artículo', 46, 'txt', 'Descripción del artículo'], ['Cantidad', 12, 'num', 'Cantidad comprada'], ['Unidad', 12, 'txt', 'Unidad de la cantidad'], ['Precio unitario', 19, 'dec', 'Precio por unidad en pesos, con IVA y descuentos'], ['Importe', 17, 'dec', 'Importe del renglón en pesos, con IVA. Las notas de crédito van en negativo'], ['Dólar oficial', 14, 'dec', 'Dólar oficial del Banco Central del día de la compra'], ['Importe en US$', 15, 'dec', 'importe_ars dividido dolar_oficial']];
+  function renglonesPlanilla() {
     var o = [], por = {}; renglones('').forEach(function (x) { (por[x.f] = por[x.f] || []).push(x); }); function r2(n) { return Math.round(n * 100) / 100; }
     papeles(D).forEach(function (p) {
       var ob = obra(obraDe(p.x)), q = dolarDe(p), base = [{ f: p.f }, p.n, p.t, (p.x && p.x.o) || '', ob ? ob.nom : '', ob ? [ob.dir, ob.bar].filter(Boolean).join(', ') : ''];
@@ -540,31 +541,12 @@
       L.forEach(function (x) { o.push(base.concat([x.cod, x.rubro, x.articulo, x.c === '' ? '' : Math.round(x.c * 1000) / 1000, x.u, x.c ? r2(x.p / x.c) : '', r2(x.p), q || '', q ? r2(x.p / q) : ''])); });
     }); return o;
   }
-  function instruccion(F) {
-    var a = F.reduce(function (s, f) { return s + f[12]; }, 0), u = F.every(function (f) { return f[14] !== ''; }) ? F.reduce(function (s, f) { return s + f[14]; }, 0) : 0;
-    return 'Te paso dos archivos: la planilla de compras de materiales de Don Coco (corralón, Salta) y mi planilla general de costos de obra. Completá mi planilla con esas compras.\n\n' +
-      '1. Leé la hoja «Datos»: la fila 1 tiene los títulos y cada fila es un artículo de una factura. En «Instrucciones» está qué es cada columna.\n2. Ubicá cada artículo en el ítem de mi planilla que corresponda, por «rubro» y «articulo». Si hay varias obras, usá solo la que te diga.\n3. Sumá las notas de crédito, que ya vienen en negativo.\n4. Los importes tienen IVA incluido. «importe_usd» está al dólar oficial del Banco Central del día de cada compra: no lo recalcules con el dólar de hoy.\n5. No inventes datos ni cambies mis fórmulas. Lo que no sepas dónde va, dejalo en una lista aparte.\n6. Al final mostrame el control: el total tiene que dar $' + Math.round(a).toLocaleString('es-AR') + (u ? ' y US$ ' + Math.round(u).toLocaleString('es-AR') : '') + ', en ' + F.length + (F.length === 1 ? ' renglón.' : ' renglones.');
+  function hojaDatos(F) {
+    var A = [COLUMNAS.map(function (c) { return [c[0], 'cabtxt']; })].concat(F.map(function (f) { return f.map(function (v, i) { return [v, v === '' ? 'txt0' : COLUMNAS[i][2] === 'dec' ? 'dec0' : COLUMNAS[i][2] + '0']; }); }));
+    return hoja(A, { anchos: COLUMNAS.map(function (c) { return c[1]; }), fija: 1, filtro: 'A1:' + col(COLUMNAS.length - 1) + (F.length + 1), color: '141414', ancha: 1 });
   }
-  function libroIA(F) {
-    var u = col(COLIA.length - 1), A = [COLIA.map(function (c) { return [c[0], 'cabtxt']; })].concat(F.map(function (f) { return f.map(function (v, i) { return [v, v === '' ? 'txt0' : COLIA[i][2] === 'dec' ? 'dec0' : COLIA[i][2] + '0']; }); }));
-    var B = [[['Instrucciones para la IA', 'tit'], ['', 'tit']], [], [['Mensaje para pegar', 'cabtxt'], ['', 'cabtxt']]], al = { 1: 34 };
-    instruccion(F).split('\n').filter(Boolean).forEach(function (t) { B.push([[t, 'nota'], ['', 'nota']]); al[B.length] = Math.ceil(t.length / 105) * 15 + 8; }); var un = ['A1:B1'].concat(B.slice(3).map(function (x, i) { return 'A' + (i + 4) + ':B' + (i + 4); }));
-    B.push([], [['Columna de «Datos»', 'cabtxt'], ['Qué es', 'cabtxt']]); COLIA.forEach(function (c) { B.push([[c[0], 'txt0'], [c[3], 'txt0']]); });
-    return empaquetar([['Datos', hoja(A, { anchos: COLIA.map(function (c) { return c[1]; }), fija: 1, filtro: 'A1:' + u + (F.length + 1), color: 'FFE500', primera: 1, ancha: 1 })], ['Instrucciones', hoja(B, { anchos: [30, 80], altos: al, unir: un, color: '141414' })]]);
-  }
-  function bajarIA() { var u = URL.createObjectURL(libroIA(datosIA())), a = el('a'); a.href = u; a.download = (V ? obra(V).nom.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ .-]/g, '').trim() || 'Obra' : 'Mis compras') + ' - datos para planilla de costos - ' + hoy() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); uso('excel_ia'); }
-  function paraIA() {
-    var d = el('dialog', 'sol'), f = el('div', 'sol__form'), x = boton('sol__x', 'Cerrar', function () { d.close(); }), h = el('h2', null, 'Planilla para tu arquitecto o tu IA'), e = el('p', 'ent__baj', 'Leyendo el detalle de tus facturas…'); h.id = 'ia-t'; d.setAttribute('aria-labelledby', 'ia-t'); e.setAttribute('role', 'status');
-    f.appendChild(x); f.appendChild(h); f.appendChild(e); d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); document.body.appendChild(d); d.showModal();
-    traerDetalle().then(function () {
-      if (!d.isConnected) return; var F = datosIA(), falta = F.some(function (y) { return y[7] === 'Sin detalle'; }); if (!F.length) { e.textContent = 'Todavía no hay compras para bajar.'; return; }
-      e.textContent = 'Cada artículo en un renglón, con su obra, el importe y el valor en dólares del día. Sirve para pasarla a mano o para que una IA complete la planilla general de costos.' + (falta ? ' Hay facturas que ahora no pudimos leer por artículo: van con su total.' : '');
-      var ol = el('ol', 'ia__p'), t = el('textarea', 'ia__t'), c = boton('btn btn--linea btn--sin-flecha', 'Copiar el mensaje', function () { function listo() { c.textContent = 'Copiado'; setTimeout(function () { c.textContent = 'Copiar el mensaje'; }, 2000); } function mano() { t.focus(); t.select(); try { if (document.execCommand('copy')) listo(); } catch (z) {} } if (navigator.clipboard) navigator.clipboard.writeText(t.value).then(listo, mano); else mano(); });
-      ['Bajá la planilla.', 'Subila a la IA que uses, por ejemplo ChatGPT, Gemini o Claude, junto con tu planilla de costos.', 'Pegá este mensaje.'].forEach(function (y) { ol.appendChild(el('li', null, y)); });
-      t.value = instruccion(F); t.readOnly = true; t.rows = 7; t.setAttribute('aria-label', 'Mensaje para la IA');
-      f.appendChild(boton('btn btn--rojo btn--sin-flecha', 'Bajar la planilla', bajarIA)); f.appendChild(ol); f.appendChild(t); f.appendChild(c); f.appendChild(el('p', 'ent__baj', 'No lleva tu nombre ni tu N.º de cliente. Revisá siempre el resultado: el total tiene que coincidir.'));
-    });
-  }
+  // Jesús, 27/12: un solo botón, «Descargar planilla». Si el detalle todavía se está leyendo, lo espera.
+  function planilla(e) { var b = e && e.currentTarget, x = b && b.textContent; if (b) { b.disabled = true; b.textContent = 'Preparando…'; } function fin() { excel(); if (b) { b.disabled = false; b.textContent = x; } } traerDetalle().then(fin, fin); }
   function excel() { var u = URL.createObjectURL(libro()), a = el('a'); a.href = u; a.download = (V ? obra(V).nom.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ .-]/g, '').trim() || 'Obra' : 'Mis compras') + ' - Don Coco - ' + hoy() + '.xlsx'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); uso('excel'); }
 
   /* ---------- pedido de cambio o devolución ---------- */
@@ -675,7 +657,7 @@
   var PASOS = [
     ['.solapas', 'Todo en cinco solapas', 'Resumen, compras y pagos, materiales, retiros y envíos, y tus datos. Tocá una para verla.'],
     ['.obra__n', 'Tus números', 'Cuánto compraste, cuánto falta pagar, qué te queda por retirar y tus notas de crédito.'],
-    ['.obra__bot', 'Pedí y descargá', 'Desde acá pedís un envío, bajás todo en Excel, sacás la planilla de costos para tu arquitecto o pedís un cambio.'],
+    ['.obra__bot', 'Pedí y descargá', 'Desde acá pedís un envío, descargás la planilla con tus compras o pedís un cambio.'],
     ['.obra__ini, .contenedor > .obra__chips', 'Tus obras', 'Creá una obra, ponele nombre y marcá sus facturas. Tocando cada nombre ves solo esa obra.'],
     ['#etapa', 'Lo que sigue', 'Elegí en qué etapa estás y te mostramos los materiales con su precio.'],
     ['.cred', 'Tu cuenta corriente', 'Lo que tenés disponible, lo que vence y tu calificación: cinco casas es la mejor.'],
@@ -764,7 +746,7 @@
       if (D.compras.length) m.appendChild(verComparar());
     }
     sel.addEventListener('change', pintar); pintar();
-    var b = el('div', 'obra__bot'); b.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Pedir un envío', function () { envio(); })); b.appendChild(boton('btn btn--negro btn--sin-flecha', o ? 'Excel de esta obra' : 'Bajar en Excel', excel)); if (D.compras.length) b.appendChild(boton('btn btn--linea btn--sin-flecha', 'Planilla para tu arquitecto o IA', paraIA)); b.appendChild(boton('btn btn--linea btn--sin-flecha', 'Pedir un cambio', function () { cambio(); })); k.appendChild(en('res', b)); if (ini) k.appendChild(en('res', ini)); var vc = verCuenta(); if (vc) k.appendChild(en('com', vc)); var va = verAcopios(); if (va) k.appendChild(en('env', va)); k.appendChild(en('env', verEnvios())); k.appendChild(en('res', verEtapa()));
+    var b = el('div', 'obra__bot'); b.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Pedir un envío', function () { envio(); })); b.appendChild(boton('btn btn--negro btn--sin-flecha', 'Descargar planilla', planilla)); b.appendChild(boton('btn btn--linea btn--sin-flecha', 'Pedir un cambio', function () { cambio(); })); k.appendChild(en('res', b)); if (ini) k.appendChild(en('res', ini)); var vc = verCuenta(); if (vc) k.appendChild(en('com', vc)); var va = verAcopios(); if (va) k.appendChild(en('env', va)); k.appendChild(en('env', verEnvios())); k.appendChild(en('res', verEtapa()));
     var sg = sugerencias(); if (sg.length) { var u = el('ul', 'obra__sug'); sg.forEach(function (x) { var li = el('li', null, x[0] + ' '); if (x[1]) { var a = el('a', null, x[1]); a.href = x[2]; li.appendChild(a); } u.appendChild(li); }); var sx = el('section'); sx.appendChild(el('h3', 'obra__h3', 'Te sugerimos')); sx.appendChild(u); k.appendChild(en('res', sx)); }
     CAJA.appendChild(k); solapas();
   }
@@ -812,7 +794,7 @@
     var a = desdeHace(12), b = null, cuando = 'en los últimos 12 meses', h = hoy();
     MES.forEach(function (m, i) { if (n.indexOf(m) >= 0) { var an = +h.slice(0, 4) - (i + 1 > +h.slice(5, 7) ? 1 : 0); a = an + '-' + ('0' + (i + 1)).slice(-2) + '-01'; b = i === 11 ? an + 1 + '-01-01' : an + '-' + ('0' + (i + 2)).slice(-2) + '-01'; cuando = 'en ' + m; } });
     if (/este mes/.test(n)) { a = h.slice(0, 7) + '-01'; b = null; cuando = 'este mes'; }
-    if (/excel|exporta|planilla|descarg|bajar/.test(n)) return { t: 'Te armo un Excel con tus compras, lo que falta retirar, los retiros y las notas de crédito.', b: ['Bajar en Excel', excel] };
+    if (/excel|exporta|planilla|descarg|bajar/.test(n)) return { t: 'La planilla tiene tus compras, lo que falta retirar, los retiros y las notas de crédito.', b: ['Descargar planilla', planilla] };
     if (/(ped|solicit|quier|quer|necesit|coordin|program|mand|hac)\w* .{0,30}(envi|entreg|llev|traig|traer|manden)|mandame|(me|nos) (lo |la |los |las )?(llev|mand|traig|trae|envi)|me (traigan|lleven|manden)/.test(n)) return { t: 'Te abro el pedido de envío: marcás qué te llevamos, ponés la dirección y le llega armado a tu vendedor. Él te confirma el día.', b: ['Pedir un envío', function () { envio(); }] };
     if (/venc|plazo|guard|hasta cuando|acopi/.test(n)) { var A = acopios(); return { t: A.length ? 'Te lo guardamos sin costo por lo menos hasta estas fechas. Tu boleta puede darte más plazo:\n' + A.slice(0, 6).map(function (x) { return 'Factura ' + x.d + ' (' + x.arts.join('; ') + '): ' + fecha(x.s) + '.'; }).join('\n') + '\nDespués puede haber un recargo al retirar.' : D.pend === null ? 'Ahora no puedo ver tu acopio. Probá en unos minutos o preguntale a tu vendedor.' : 'No tenés material en acopio.', b: A.length ? ['Pedir un envío', function () { envio(); }] : null }; }
     if (/cambi|devol|devuel|fallad|\brot[oa]|no funciona|reclam/.test(n)) return { t: 'Te abro el pedido de cambio: elegís la factura, ponés el artículo y qué pasó, y le llega armado a tu vendedor. Él te confirma el cambio.', b: ['Pedir un cambio', function () { cambio(); }] };
@@ -823,7 +805,7 @@
     if (todo || /pendient|retirar|acopio|falta (llevar|entregar)/.test(n)) partes.push(D.pend === null ? 'Ahora no puedo ver lo que falta retirar.' : D.pend.length ? 'Por retirar: ' + D.pend.slice(0, 6).map(function (x) { return (x.cant == null ? '' : num(x.cant) + ' ') + lindo(x.n); }).join('; ') + '.' : 'No tenés nada por retirar.');
     if (todo || /nota|credito|coco|a favor/.test(n)) partes.push(D.cocos ? 'Tenés ' + pesos(D.cocos) + ' a favor en notas de crédito.' : 'No tenés notas de crédito con saldo.');
     if (todo || /envio|entrega|remito|llevaron|retire/.test(n)) { var e = entregas(); partes.push(e.length ? 'Último retiro o entrega: ' + fecha(e[0].f) + ', ' + num(e[0].c) + ' ' + lindo(e[0].n) + ' (' + e[0].d + ').' : 'No veo retiros de lo que tenés pendiente. El día de un envío te lo dice tu vendedor.'); }
-    return partes.length ? { t: partes.join('\n'), b: todo ? ['Bajar en Excel', excel] : null } : null;
+    return partes.length ? { t: partes.join('\n'), b: todo ? ['Descargar planilla', planilla] : null } : null;
   }
-  window.DONCOCO_OBRA = { solapas: solapas, rubros: function () { return RUB; }, montar: montar, responder: responder, excel: excel, libro: libro, libroIA: function () { return libroIA(datosIA()); }, datosIA: datosIA, cambio: cambio, repetir: repetir, envio: envio, acopios: acopios, selector: selector, editar: editar, repartir: repartir, conoce: conoce, guia: guia, bienvenida: bienvenida, hay: function () { return !!T; }, salir: function () { D = T = CAJA = DETA = PEDIDO = null; OB = { l: [], a: {}, ven: '', env: [] }; V = ''; } };
+  window.DONCOCO_OBRA = { solapas: solapas, rubros: function () { return RUB; }, montar: montar, responder: responder, excel: excel, libro: libro, renglonesPlanilla: renglonesPlanilla, cambio: cambio, repetir: repetir, envio: envio, acopios: acopios, selector: selector, editar: editar, repartir: repartir, conoce: conoce, guia: guia, bienvenida: bienvenida, hay: function () { return !!T; }, salir: function () { D = T = CAJA = DETA = PEDIDO = null; OB = { l: [], a: {}, ven: '', env: [] }; V = ''; } };
 })();

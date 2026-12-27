@@ -25,7 +25,7 @@ assets/js/   (en este orden, todos con defer)
   catalogo.js            RUBROS, familias (SUBS), sinónimos (IGUALES), colores, agrupar(), precioDe(), ivaDe(). Lo usa todo lo demás
   fletes-zonas.js        barrio → zona y flete
   pedido-datos.js · ubicacion.js · carrito.js     carrito en tres pasos
-  tarjeta.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
+  tarjeta.js · opiniones.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
   calculadora-chapas.js · calculadora.js · elegidos.js · v3.js (inicio, menú, carrusel, envío) · buscador.js · medicion.js (Analytics y píxel)
 assets/lib/leaflet-1.9.4/   mapa para marcar la ubicación (se carga recién al abrirlo)
 assets/img/  black-coco (artículos) · articulos (fotos sumadas el 26/12, nombre = primer código) · luz · obra · calc · rubros · marcas · pagos · fotos · navidad · club · cuenta · jadever
@@ -41,7 +41,7 @@ assets/img/  black-coco (artículos) · articulos (fotos sumadas el 26/12, nombr
 - Nunca «envío gratis»: «bonificado desde $X». Nunca «cuotas sin interés» ni «hasta 12 cuotas» sueltas. En diciembre no decir «descuento», «oferta», «feria» ni «no te lo pierdas»: «23% menos», «Precio de Navidad».
 - Nunca mostrar el precio Club por artículo ni el porcentaje extra por efectivo. Losa y estructura: siempre «lo define el profesional».
 - No volver a ofrecer los combos de obra, Marcos Paz (LDN010–017), Rotoplas ni la Septitank, salvo que lo pida.
-- Todo lo de la web va con factura. Español rioplatense con voseo, frases cortas, sin tecnicismos.
+- Todo lo de la web va con factura. Español rioplatense con voseo, frases cortas, sin tecnicismos. **Textos de tienda** (Jesús, 27/12: «que no se note que sos una IA, copiá cómo hacen las demás páginas comerciales»): títulos que nombran la sección («Productos destacados», «Categorías», «Cómo comprar»), datos concretos y botones con verbo; sin preguntas retóricas, frases ingeniosas ni explicaciones de más.
 
 ## Marca
 
@@ -66,7 +66,9 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 - **Inicio**: pasarela a todo el ancho que cambia sola cada 6 s, con pestañas que se llenan y «Pausa» (`data-rotulo` en cada `.lam`; la foto siempre entera; `data-src` en todas menos la primera: se bajan cuando les toca), 10 artículos por pestañas, marcas, rubros con foto, Navidad, calculadora, promos, «Comprar es fácil», envío por barrio, trío y contacto. Al tocar una placa del carrusel, correr `pruebas/qa_placas.py`.
 - **Catálogo** (`precios-rubros.js`, lo usan precios, navidad y jadever): rubros, familias y filtros al costado (disponibilidad, precio, marca, color, medida), orden por lo más pedido, de a 24. `#rubro`, `?fam=Familia#rubro`, `#marca`, `?q=texto`, `?art=CÓDIGO`. En Oportunidades y Navidad las familias van intercaladas.
 - **Tarjeta** (`.tarj`): marca, chip, familia, stock, nombre, medida, precio, ahorro, 3 y 6 cuotas con el logo de Mercado Pago al costado, lista y «Agregar» o «Elegir color y medida». Las puertas usan `corte` en el inicio y `escena` en el catálogo. **Cantidad** (Jesús, 26/12: «para una persona mayor le va a resultar tedioso»): ya en el carrito, «Agregar» pasa a «− cantidad +» (`pasos()` en `carrito.js`), que también se escribe y sigue al carrito en toda la página; debajo queda «✓ En tu carrito» y cada cambio lo confirma con un aviso («es como que no se sabe»); en el celular WhatsApp se esconde si lo tapa.
-- **Detalle**: fotos, color y medidas (borde punteado = hoy sin stock), precio, cantidad, «Para qué sirve», características, «Va bien con» y enlace para compartir. Una familia nueva necesita su regla en `SUBS` y su línea en `VAN_CON`.
+- **Detalle**: fotos, color y medidas (borde punteado = hoy sin stock), precio, cantidad, «Llevá también», características, «Para qué sirve», opiniones y enlace para compartir. Una familia nueva necesita su regla en `SUBS` y su línea en `VAN_CON`.
+- **Llevá también** (Jesús, 27/12: «al toque sugerirle más artículos que vayan con ese»): `vaCon()` en `catalogo.js` lee `VAN_CON` («familia» o «familia:palabras», por ejemplo soldadora → máscara y electrodos), solo con stock y precio, primero lo más pedido. Sale en el detalle y, al agregar, en el aviso (`sugerir()` en `carrito.js`): una vez por familia en cada página.
+- **Opiniones** (Jesús, 27/12): `opiniones.js` tiene la calificación que publica Mercado Libre para el mismo artículo, con fecha y fuente a la vista; nunca inventar una ni sumar comentarios que no existan. El resto invita a opinar por WhatsApp.
 - **Páginas de rubro**: las arma `rubros_tienda.py`.
 
 ## Carrito y pedido (tres pasos, 24/12/2026)
@@ -99,7 +101,7 @@ Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido, 
 - **En qué gastaste** (Jesús, 25/12: gráficos interactivos): barras de un solo color por rubro, artículo, obra o mes; plata, cantidad (solo por artículo: no se suman unidades distintas) o compras; tocar una barra entra. `/c/detalle` lee cada factura de a tandas y queda en memoria del servidor. El rubro sale del catálogo por código y, si no está, de `ADIVINA`.
 - **Compará cantidades** (Jesús, 26/12: «para usar las mismas cantidades en otro proyecto de dúplex»): `verComparar()` en `obra.js`; hasta tres obras lado a lado, comprado menos devuelto, con cemento y cal en kilos (`material()`), por m² si se carga la superficie (`m2` de la obra). «Usar estas cantidades» las lleva al carrito para otra superficie o para varias casas iguales, y se bajan en Excel. Las facturas de una obra se marcan por fecha al crearla.
 - **Detalle de las facturas** (26/12): en los listados de PalJet el número interno viene como `cprId`, no `id`. De qué factura sale una nota tarda unos 7 s por nota: va de a una y queda guardado en el servidor.
-- **En dólares y planilla para la IA** (Jesús, 26/12: «con esto fidelizo mis clientes»): el total y el Excel van también al dólar oficial del BCRA del día de cada compra (`dolar.js`, lo rehace `.herramientas/dolar.py` con la tarea nocturna; la nota usa el dólar de su factura). «Planilla para tu arquitecto o IA» (`datosIA()`, `libroIA()`): una fila por artículo, títulos en la fila 1, sin celdas combinadas, con la hoja «Instrucciones»; la suma tiene que dar el total.
+- **Descargar planilla** (Jesús, 27/12: «simplemente poné descargar planilla y nada más»; sin mencionar la IA ni al arquitecto): un solo botón baja el Excel con todas las hojas y, al final, «Datos» (`hojaDatos()`): una fila por artículo, títulos en la fila 1, sin celdas combinadas; la suma tiene que dar el total. Los importes van también al dólar oficial del BCRA del día de cada compra (`dolar.js`, lo rehace `.herramientas/dolar.py` con la tarea nocturna; la nota usa el dólar de su factura).
 - **Repetir pedido** (26/12): `repetir()` en `obra.js`; toma los artículos de la factura (`/c/detalle`), sin fletes, con el precio de hoy del catálogo por código, y los suma al carrito; lo que no está publicado va «a confirmar».
 - **Cambios** (manual del equipo): dentro de las 72 h de recibido; hierro, cemento y ladrillón, nunca; por encargo, no; liquidación, solo por falla. Por ahora no hay venta a distancia (Jesús, 25/12).
 - **Cinco solapas** (Jesús, 26/12: «no está muy clara la información, quizás habría que ordenarla mejor»): Resumen, Compras y pagos, Materiales, Retiros y envíos, Mis datos. Cada bloque dice dónde va con `data-sec` (`solapas()` en `obra.js`); un bloque nuevo necesita el suyo, y `irA('id')` abre la solapa que corresponde. No repetir el mismo dato en dos solapas.

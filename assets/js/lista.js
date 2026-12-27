@@ -50,7 +50,7 @@
   function pintar() {
     res.textContent = ''; var hay = items.filter(function (i) { return i.cod; }).length, no = items.length - hay;
     res.appendChild(el('h2', null, 'Esto es lo que encontramos'));
-    res.appendChild(el('p', null, 'Revisá medidas y cantidades antes de seguir.' + (no ? ' Lo que no encontramos lo mandamos escrito para que lo busque tu asesor.' : '')));
+    res.appendChild(el('p', null, 'Revisá medidas y cantidades antes de continuar.' + (no ? ' Lo que no encontramos lo mandamos escrito para que lo busque tu asesor.' : '')));
     var ul = el('ul', 'lis__items');
     items.forEach(function (it, k) {
       var x = it.x, li = el('li', 'lit'), ops = (x.art ? [x.art] : []).concat(x.otros || []);
