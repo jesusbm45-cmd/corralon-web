@@ -88,7 +88,7 @@
   var vid = document.querySelector('[data-vidriera]');
   var BC = window.DONCOCO_BLACKCOCO, CAT = window.DONCOCO_CATALOGO, TAR = window.DONCOCO_TARJETA;
   var vigente = window.DONCOCO_VIGENTE || function () { return true; };
-  if (vid && BC && CAT && TAR) {
+  if (vid && BC && CAT && TAR) (function () {   // función aparte: con «var» sueltos, el resto del archivo pisaba «tabs» y «pagina» y las pestañas no se marcaban (27/12)
     var RUBROS = [
       { id: 'oportunidades', nombre: 'Oportunidades', opor: true },
       { id: 'obra', nombre: 'Obra gruesa', cat: 'obra-gruesa', grupos: ['cem', 'lad', 'bloq'] },
@@ -99,7 +99,7 @@
       { id: 'sanitarios', nombre: 'Sanitarios', cat: 'sanitarios', marcas: ['roca', 'ferrum', 'mipileta', 'capea'] },
       { id: 'pinturas', nombre: 'Pinturas', cat: 'pinturas', marcas: ['polacrin', 'casablanca', 'talento', 'megaflex'] },
       { id: 'agua', nombre: 'Tanques', cat: 'agua', marcas: ['tinacos', 'mym'] },
-      { id: 'terminaciones', nombre: 'Puertas', cat: 'aberturas', marcas: ['oblak', 'cielofacil'] }
+      { id: 'terminaciones', nombre: 'Puertas', cat: 'aberturas', grupos: ['abe'], solo: /puerta|port[oó]n/i }
     ];
     var CUANTOS = 10;   // el CSS muestra 8, 9 o 10 según cuántas columnas entran
     var ARTS = {}, todosA = [];
@@ -127,7 +127,7 @@
       }
       if (r.grupos) {
         var fams = [], por = {};
-        todosA.forEach(function (a) { if (r.grupos.indexOf(a.grupo) < 0) return; var x = conStock(a); if (!x) return; var f = a.sub.id; if (!por[f]) { por[f] = []; fams.push(por[f]); } por[f].push(x); });
+        todosA.forEach(function (a) { if (r.grupos.indexOf(a.grupo) < 0) return; var x = conStock(a); if (!x || (r.solo && !r.solo.test(x.p.nombre))) return; var f = a.sub.id; if (!por[f]) { por[f] = []; fams.push(por[f]); } por[f].push(x); });
         fams.forEach(function (l) { l.sort(function (x, y) { return y.v - x.v; }); });   // de cada familia, lo que más se pide
         return alternar(fams.sort(function (x, y) { return y[0].v - x[0].v; }));
       }
@@ -137,27 +137,29 @@
     };
     var opciones = { ver: function (p) { return 'precios.html?art=' + encodeURIComponent(p.codigo); }, grupo: grupoBC, simple: true };
     var tabs = document.querySelector('[data-vidriera-rubros]');
-    var pagina = vid.getAttribute('data-grupos');   // páginas de rubro: una sola lista, sin pestañas
-    if (pagina) RUBROS = [{ id: 'rubro', grupos: pagina.split(' ') }];
-    var rubros = RUBROS.map(function (r) { return { r: r, items: elegir(r) }; }).filter(function (x) { return x.items.length >= (pagina ? 1 : 4); });
+    var unRubro = vid.getAttribute('data-grupos');   // páginas de rubro: una sola lista, sin pestañas
+    if (unRubro) RUBROS = [{ id: 'rubro', grupos: unRubro.split(' ') }];
+    var rubros = RUBROS.map(function (r) { return { r: r, items: elegir(r) }; }).filter(function (x) { return x.items.length >= (unRubro ? 1 : 4); });
     // Destacados de la semana (los elige elegidos.js): primera pestaña
     var dest = (window.DONCOCO_ELEGIDOS || []).map(function (e) {
       var a = (ARTS[e.m.id] || []).filter(function (x) { return x.vars.indexOf(e.p) >= 0; })[0];
       return a ? copia(a, e.p) : null;
     }).filter(Boolean);
-    if (dest.length && !pagina) rubros.unshift({ r: { id: 'destacados', nombre: 'Destacados', dest: true }, items: dest.slice(0, CUANTOS) });
+    if (dest.length && !unRubro) rubros.unshift({ r: { id: 'destacados', nombre: 'Destacados', dest: true }, items: dest.slice(0, CUANTOS) });
+    var arriba = vid.parentNode.querySelector('.ini__cabeza .btn');
     var ver = crear('p', 'vidriera__ver'), verA = crear('a', 'btn btn--linea btn--chico', '');
     ver.appendChild(verA);
     vid.id = 'vidriera-panel';
-    if (!pagina) vid.setAttribute('role', 'tabpanel');
-    if (!pagina) vid.parentNode.insertBefore(ver, vid.nextSibling);
+    if (!unRubro) vid.setAttribute('role', 'tabpanel');
+    if (!unRubro) vid.parentNode.insertBefore(ver, vid.nextSibling);
     var mostrar = function (i, foco) {
       var x = rubros[i];
       vid.textContent = '';
       x.items.forEach(function (a) { vid.appendChild(TAR.tarjeta(a, opciones)); });
-      if (pagina) return;
+      if (unRubro) return;
       verA.textContent = x.r.dest ? 'Ver todo el catálogo' : x.r.opor ? 'Ver todas las oportunidades' : 'Ver todo en ' + x.r.nombre.toLowerCase();
       verA.href = x.r.dest ? 'precios.html' : 'precios.html#' + (x.r.opor ? 'oportunidades' : x.r.cat);
+      if (arriba) arriba.href = verA.href;   // «Ver todos los precios» lleva al mismo rubro (Jesús, 27/12)
       if (tabs) Array.prototype.forEach.call(tabs.children, function (b, j) {
         b.setAttribute('aria-selected', j === i ? 'true' : 'false');
         b.tabIndex = j === i ? 0 : -1;
@@ -181,7 +183,7 @@
       });
     }
     mostrar(0);
-  }
+  })();
 
   /* ---------- Menú: cuántos artículos hay en el carrito · Celular: barra de abajo ---------- */
   var abrirCarrito = function (e) { if (window.DONCOCO_CARRITO) { e.preventDefault(); window.DONCOCO_CARRITO.abrir(); } };
