@@ -201,6 +201,7 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 /* Ver qué tiene cada factura, y pasar varias juntas a una obra (26/12) */
 .pap__fila{border-bottom:1px solid #DDD6CA}.pap__fila .sol__pap{border-bottom:0;padding-bottom:0}
 .pap__ver{margin:-6px 0 0 34px;font-size:14px;line-height:1.4}
+.pap__fila .pap__van{margin:0 0 6px 34px;font-size:13px;font-weight:500;line-height:1.4;color:#45413C}
 .pap__ver summary{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
 .pap__ver summary::-webkit-details-marker{display:none}
 .pap__ver ul{list-style:none;margin:0 0 14px;padding:4px 14px;background:var(--crema);border-radius:4px}
