@@ -1,7 +1,7 @@
 /* ==========================================================
    Don Coco — detalle de un artículo (24/12/2026): la ficha que cierra la venta.
    Foto grande (con acercamiento), color y medidas para elegir, precio, stock, cantidad, «Agregar al carrito» y «Consultar»;
-   abajo características, «Llevá también», características, opiniones y cómo se instala (video, pasos y guía del fabricante).
+   abajo características, «Llevá también», reseña, características y cómo se instala (video, pasos y guía del fabricante).
    Lo abre precios-rubros.js. «Atrás» lo cierra (capas.js) y el enlace ?art=CÓDIGO se puede compartir.
    Datos: fichas.js (DONCOCO_FICHAS por código, DONCOCO_LINEAS por línea, DONCOCO_INSTALACION). Solo del fabricante; no se nombra la fuente.
    ========================================================== */
@@ -137,17 +137,11 @@
     });
     s.appendChild(gr); return s;
   }
-  /* Opiniones (Jesús, 27/12). La calificación es la que publica Mercado Libre para el mismo artículo (opiniones.js): nunca una inventada.
-     Los demás llevan solo la invitación a contar cómo les fue. */
-  function opiniones() {
-    var O = window.DONCOCO_OPINIONES || {}, x = (O.art || {})[p.codigo], s = crear('section', 'det__bloque det__opi'); s.appendChild(crear('h3', 'd det__tit', 'Opiniones'));
-    if (x) {
-      var f = crear('p', 'opi'), n = crear('span', 'd opi__n', x[0].toLocaleString('es-AR', { minimumFractionDigits: 1 })), e = crear('span', 'opi__e', '★★★★★'); e.setAttribute('aria-hidden', 'true'); e.style.setProperty('--v', (x[0] / 5 * 100) + '%');
-      f.appendChild(n); f.appendChild(e); f.appendChild(crear('span', 'opi__c', 'sobre 5, con ' + x[1].toLocaleString('es-AR') + ' opiniones')); s.appendChild(f);
-      s.appendChild(crear('p', 'opi__f', 'Compradores de Mercado Libre, al ' + O.al + '.'));
-    }
-    var l = crear('a', 'opi__l', x ? '¿Ya lo usaste? Contanos cómo te fue' : '¿Lo compraste? Contanos cómo te fue'); l.target = '_blank'; l.rel = 'noopener';
-    l.href = 'https://wa.me/5493874742440?text=' + encodeURIComponent('Hola Don Coco, les dejo mi opinión sobre ' + p.nombre + ' (cód. ' + p.codigo + '): '); s.appendChild(l);
+  // Reseña de la casa (resenas.js): para qué conviene y qué mirar antes de comprar. No es la opinión de un comprador.
+  function resena() {
+    var id = CAT.subDe(p).id, n = CAT.normal(p.nombre + ' ' + (p.detalle || '')), r = (window.DONCOCO_RESENAS || []).filter(function (x) { return x[0] === id && (!x[1] || new RegExp(x[1]).test(n)); })[0]; if (!r) return null;
+    var s = crear('section', 'det__bloque det__res'), c = crear('p', 'res__c'); s.appendChild(crear('h3', 'd det__tit', 'Reseña')); s.appendChild(crear('p', null, r[2]));
+    c.appendChild(crear('strong', null, 'Tené en cuenta: ')); c.appendChild(document.createTextNode(r[3])); s.appendChild(c); s.appendChild(crear('p', 'res__f', 'Reseña de Don Coco'));
     return s;
   }
 
@@ -157,14 +151,14 @@
     var x = crear('button', 'capa__cerrar det__cerrar', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.addEventListener('click', function () { d.close(); }); d.appendChild(x);
     var g = crear('div', 'det__grilla'); g.appendChild(fotos()); g.appendChild(info()); d.appendChild(g);
     var f = TAR.ficha(p, a.m), ab = crear('div', 'det__abajo');
+    var re = resena(); if (re) ab.appendChild(re);
     if (f && f.c && f.c.length) ab.appendChild(lista('Características', f.c));
     if (f && f.i && f.i.length) ab.appendChild(lista('Incluye', f.i));
     if (f && f.u && f.u.length) ab.appendChild(lista('Para qué sirve', f.u));
     var te = TAR.terminos(p); if (te.length) ab.appendChild(lista('Para elegir bien', te));
     var ins = instalacion(); if (ins) ab.appendChild(ins);
-    ab.appendChild(opiniones());
     var lt = llevaTambien(); if (lt) d.appendChild(lt);
-    d.appendChild(ab);
+    if (ab.children.length) d.appendChild(ab);
   }
   window.DONCOCO_DETALLE = { abrir: abrir };
 })();

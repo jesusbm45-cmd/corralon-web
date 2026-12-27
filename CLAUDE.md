@@ -25,7 +25,7 @@ assets/js/   (en este orden, todos con defer)
   catalogo.js            RUBROS, familias (SUBS), sinónimos (IGUALES), colores, agrupar(), precioDe(), ivaDe(). Lo usa todo lo demás
   fletes-zonas.js        barrio → zona y flete
   pedido-datos.js · ubicacion.js · carrito.js     carrito en tres pasos
-  tarjeta.js · opiniones.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
+  tarjeta.js · resenas.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
   calculadora-chapas.js · calculadora.js · elegidos.js · v3.js (inicio, menú, carrusel, envío) · buscador.js · medicion.js (Analytics y píxel)
 assets/lib/leaflet-1.9.4/   mapa para marcar la ubicación (se carga recién al abrirlo)
 assets/img/  black-coco (artículos) · articulos (fotos sumadas el 26/12, nombre = primer código) · luz · obra · calc · rubros · marcas · pagos · fotos · navidad · club · cuenta · jadever
@@ -66,9 +66,9 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 - **Inicio**: pasarela a todo el ancho que cambia sola cada 6 s, con pestañas que se llenan y «Pausa» (`data-rotulo` en cada `.lam`; la foto siempre entera; `data-src` en todas menos la primera: se bajan cuando les toca), 10 artículos por pestañas, marcas, rubros con foto, Navidad, calculadora, promos, «Comprar es fácil», envío por barrio, trío y contacto. Al tocar una placa del carrusel, correr `pruebas/qa_placas.py`.
 - **Catálogo** (`precios-rubros.js`, lo usan precios, navidad y jadever): rubros, familias y filtros al costado (disponibilidad, precio, marca, color, medida), orden por lo más pedido, de a 24. `#rubro`, `?fam=Familia#rubro`, `#marca`, `?q=texto`, `?art=CÓDIGO`. En Oportunidades y Navidad las familias van intercaladas.
 - **Tarjeta** (`.tarj`): marca, chip, familia, stock, nombre, medida, precio, ahorro, 3 y 6 cuotas con el logo de Mercado Pago al costado, lista y «Agregar» o «Elegir color y medida». Las puertas usan `corte` en el inicio y `escena` en el catálogo. **Cantidad** (Jesús, 26/12: «para una persona mayor le va a resultar tedioso»): ya en el carrito, «Agregar» pasa a «− cantidad +» (`pasos()` en `carrito.js`), que también se escribe y sigue al carrito en toda la página; debajo queda «✓ En tu carrito» y cada cambio lo confirma con un aviso («es como que no se sabe»); en el celular WhatsApp se esconde si lo tapa.
-- **Detalle**: fotos, color y medidas (borde punteado = hoy sin stock), precio, cantidad, «Llevá también», características, «Para qué sirve», opiniones y enlace para compartir. Una familia nueva necesita su regla en `SUBS` y su línea en `VAN_CON`.
+- **Detalle**: fotos, color y medidas (borde punteado = hoy sin stock), precio, cantidad, «Llevá también», reseña, características, «Para qué sirve» y enlace para compartir. Una familia nueva necesita su regla en `SUBS` y su línea en `VAN_CON`.
 - **Llevá también** (Jesús, 27/12: «al toque sugerirle más artículos que vayan con ese»): `vaCon()` en `catalogo.js` lee `VAN_CON` («familia» o «familia:palabras», por ejemplo soldadora → máscara y electrodos), solo con stock y precio, primero lo más pedido. Sale en el detalle y, al agregar, en el aviso (`sugerir()` en `carrito.js`): una vez por familia en cada página.
-- **Opiniones** (Jesús, 27/12): `opiniones.js` tiene la calificación que publica Mercado Libre para el mismo artículo, con fecha y fuente a la vista; nunca inventar una ni sumar comentarios que no existan. El resto invita a opinar por WhatsApp.
+- **Reseña** (Jesús, 27/12: «podés simplemente hacer una reseña del producto»): `resenas.js`, por familia y palabras del nombre: para qué conviene y qué mirar antes de comprar. Va firmada «Reseña de Don Coco»; nunca presentarla como opinión de un comprador ni inventar calificaciones. Estructura, gas y electricidad: siempre el profesional.
 - **Páginas de rubro**: las arma `rubros_tienda.py`.
 
 ## Carrito y pedido (tres pasos, 24/12/2026)
