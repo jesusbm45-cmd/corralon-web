@@ -407,3 +407,16 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 .aco__l{display:block;border:2px solid var(--negro);border-radius:4px;background:var(--blanco);padding:0 18px}
 .aco__c{border:0;border-bottom:1px solid #DDD6CA;border-radius:0;padding:14px 0;background:none}.aco__c:last-child{border-bottom:0}
 @media (min-width:900px){.sal__caja{padding-top:30px;padding-bottom:32px}.aco__c{display:grid;grid-template-columns:130px minmax(0,1fr) 340px auto;gap:6px 24px;align-items:center}.aco__c h4,.aco__c .aco__m,.aco__c p.aco__f{margin:0}}
+
+/* Compras por lugar de entrega (27/12) */
+.lug{margin:28px 0;padding:22px 20px 8px;border:1px solid #CFC7B9;border-radius:4px;background:var(--blanco)}
+.lug h3{font-weight:800;font-size:22px;letter-spacing:-.01em;line-height:1.2}
+.lug>p{margin-top:8px;font-weight:500;line-height:1.5;color:#45413C}
+.lug ul{list-style:none;margin:14px 0 0;padding:0}
+.lug li{display:grid;gap:10px;padding:16px 0;border-top:1px solid #DDD6CA}
+.lug li b{display:block;font-weight:800;font-size:17px;line-height:1.3}
+.lug li small{display:block;margin-top:4px;font-size:15px;font-weight:500;color:#45413C}
+.lug__a{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.lug li[hidden]{display:none}.lug__mas{min-height:44px;margin-bottom:8px}
+.lug .aco__baj{margin:0 0 14px}
+@media(min-width:760px){.lug{padding:26px 28px 10px}.lug li{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}}

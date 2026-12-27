@@ -10,7 +10,7 @@
   // Cliente recordado en este dispositivo: completa la entrada y va en el pedido del carrito. «Cerrar sesión» lo borra.
   function cliente(v) { var C = 'doncoco-cliente'; try { if (v === undefined) return JSON.parse(localStorage.getItem(C) || 'null') || {}; if (v) localStorage.setItem(C, JSON.stringify(v)); else localStorage.removeItem(C); } catch (e) {} return {}; }
   // Los comprobantes se muestran solo con sus últimos números (Jesús, 26/12: «basta con el nro»): ni la letra ni el punto de venta. Adentro se sigue usando el número entero.
-  function corto(t) { return typeof t === 'string' ? t.replace(/(?:\b[A-Z] )?\b\d{4,5}-(?=\d{8}\b)0*(\d+)\b/g, '$1') : t; }
+  function corto(t) { return typeof t === 'string' ? t.replace(/(?:\b[A-Z] )?\b\d{4,5}-\d{4}(\d{4})\b/g, '$1') : t; }
   function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = corto(x); return e; }
   function mil(n) { return Math.round(n).toLocaleString('es-AR'); }
   function fecha(s) { var p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
@@ -24,7 +24,7 @@
   function ejemplo(ruta) {
     var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
       compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
-      nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, cc: { saldo: 86900, lim: 1500000, ch: 0, cal: 3 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
+      nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, entf: 0, ent: [{ n: 'R 0001-00000052', f: '2026-12-19', o: 'B 0005-00000014', l: 'LOS OLIVOS 120', loc: 'SALTA' }, { n: 'R 0001-00000047', f: '2026-12-02', o: 'B 0005-00000013', l: 'Bº SANTA ANA MZA 5 LOTE 3', loc: 'SALTA' }, { n: 'R 0001-00000044', f: '2026-12-02', o: 'B 0005-00000012', l: 'BARRIO SANTA ANA MZ 5 LTE 3', loc: 'SALTA' }, { n: 'R 0001-00000031', f: '2026-11-04', o: 'B 0005-00000012', l: '', loc: '' }], cc: { saldo: 86900, lim: 1500000, ch: 0, cal: 3 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
       pend: [{ n: 'LADRILLO HUECO 12 X 18 X 33', cant: 200, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000012', f: '2026-10-27', c: 600, s: 600 }, { q: 'Retiro o entrega', d: 'R 0001-00000031', f: '2026-11-04', c: -250, s: 350 }, { q: 'Retiro o entrega', d: 'R 0001-00000044', f: '2026-12-02', c: -150, s: 200 }] },
         { n: 'CEMENTO BOLSA X 25 KG', cant: 6, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000014', f: '2026-12-18', c: 10, s: 10 }, { q: 'Retiro o entrega', d: 'R 0001-00000052', f: '2026-12-19', c: -4, s: 6 }] }] };
     if (ruta === '/c/detalle') return Promise.resolve({ ok: true, faltan: 0, mal: 0, det: {
