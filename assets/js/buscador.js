@@ -110,6 +110,7 @@
       else if (f.n.indexOf(w) >= 0) s += 12;
       else if (normal(f.m.nombre).indexOf(w) === 0) s += 14;
       else if (/^\d/.test(w) && en.indexOf(w) >= 0) s += 16;   // una medida
+      else if ((CAT.IGUALES[w] || []).some(function (x) { return f.n.indexOf(x) === 0; })) s += 20;   // «klaukol»: primero lo que se llama pegamento
       else s += en.indexOf(w) >= 0 ? 2 : 4;   // «cemento» como color de una pintura va último
     });
     // entre las medidas que coinciden: primero con stock y precio

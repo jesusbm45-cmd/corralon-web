@@ -289,7 +289,7 @@
     document.body.appendChild(aviso);
   }
   function abrir() {
-    armar(); paso = 0; enviado = false; salteo = false; pintar();
+    armar(); paso = 0; enviado = false; salteo = false; pintar(); verStock(true);
     if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(panel);
     else if (panel.showModal) { if (!panel.open) panel.showModal(); } else panel.setAttribute('open', '');
     cuerpo.scrollTop = 0;
@@ -303,7 +303,7 @@
     mostrar(n);
   }
   function atras() { mostrar(Math.max(0, paso - 1)); }
-  function mostrar(n) { if (n === 2 && paso < 2) guardarDireccion(); paso = n; enviado = false; pintar(); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
+  function mostrar(n) { if (n === 2 && paso < 2) guardarDireccion(); paso = n; enviado = false; pintar(); if (n === 2) verStock(true); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
 
   var tAviso;
   function avisar(t, no) {
@@ -383,7 +383,7 @@
       li.appendChild(b); indice.appendChild(li);
     });
     if (paso === 0) pasoLista(); else if (paso === 1) pasoDatos(); else pasoPago();
-    pintarBarra();
+    pintarBarra(); pintarStock();
   }
   // Pasa de paso; de «Entrega y datos» a «Pago» revisa que esté completo
   function seguir(n) {
@@ -411,6 +411,7 @@
       var tx = crear('div', 'carrito__tx');
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
       tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(deLista(it)) + ' c/u de lista' : 'precio a confirmar')));
+      var sk = crear('p', 'carrito__stock'); sk.setAttribute('data-stock', it.codigo); sk.setAttribute('role', 'status'); sk.hidden = true; tx.appendChild(sk);
       var cant = crear('div', 'carrito__cant');
       var quitar = boton2('carrito__quitar', 'Quitar', function () { cambiar(it.codigo, -it.cant); }); quitar.setAttribute('aria-label', 'Quitar ' + it.nombre);
       cant.appendChild(pasos({ cod: function () { return it.codigo; }, nombre: function () { return it.nombre; } }, 'pasos--fila')); cant.appendChild(quitar);
@@ -442,6 +443,7 @@
   /* 3 · forma de pago y envío del pedido */
   function pasoPago() {
     var pie = crear('div', 'carrito__pie'), forma = elegida(), cta = cuentaDe(items), faltan = sinPrecio(), todoSin = faltan === items.length;
+    var rs = crear('div', 'carrito__sinstock'); rs.setAttribute('data-stock-pago', ''); rs.setAttribute('role', 'status'); rs.hidden = true; pie.appendChild(rs);
     if (!todoSin) {
       var grupo = crear('fieldset', 'carrito__pago');
       grupo.appendChild(crear('legend', 'carrito__pago-tit carrito__pago-tit--oculto', 'Cómo pagás'));
@@ -520,7 +522,7 @@
     var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca && !corto ? ' ' + it.marca : '') +
-        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : corto ? '' : ': ' + pesos(deLista(it) * it.cant) + ' de lista'));
+        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : corto ? '' : ': ' + pesos(deLista(it) * it.cant) + ' de lista') + (faltaStock(it) === 'n' ? ' (la web lo da sin stock)' : faltaStock(it) === 'f' ? ' (la web avisa que no alcanza el stock)' : ''));
     });
     l.push('', '*Pago*');
     if (!hay) l.push('Me pasan el precio.');
@@ -550,6 +552,25 @@
     return l.join('\n');
   }
 
+  /* Stock en vivo (Jesús, 27/12): al abrir el carrito, al cambiar una cantidad y al pasar al pago. Avisa, no frena: el asesor ofrece otra opción */
+  var vivo = {}, tStock, vuelta = 0;
+  function faltaStock(it) { var e = vivo[it.codigo]; return e === 'n' ? 'n' : e === 'f' ? 'f' : ''; }
+  function verStock(ya) {
+    var V = window.DONCOCO_STOCK; clearTimeout(tStock); if (!V || !items.length) return;
+    tStock = setTimeout(function () {
+      var n = ++vuelta; V.ver(items.map(function (it) { return [it.codigo, it.cant]; })).then(function (s) { if (n !== vuelta) return; vivo = s; pintarStock(); });
+    }, ya ? 0 : 500);
+  }
+  function pintarStock() {
+    if (!panel) return;
+    panel.querySelectorAll('[data-stock]').forEach(function (x) {
+      var it = buscar(x.getAttribute('data-stock')), e = it && faltaStock(it), t = e === 'n' ? 'Sin stock en este momento. Tu asesor te ofrece otra opción.' : e === 'f' ? 'No alcanza el stock para esa cantidad. Tu asesor lo ve con vos.' : '';
+      if (x.textContent !== t) x.textContent = t; x.hidden = !t;
+    });
+    var r = panel.querySelector('[data-stock-pago]'); if (!r) return;
+    var l = items.filter(faltaStock); r.hidden = !l.length; r.textContent = '';
+    if (l.length) { r.appendChild(crear('strong', null, 'Para revisar con tu asesor')); l.forEach(function (it) { r.appendChild(crear('p', null, it.nombre + (it.detalle ? ' · ' + it.detalle : '') + (faltaStock(it) === 'n' ? ': sin stock en este momento.' : ': no alcanza para ' + it.cant + '.'))); }); }
+  }
   function cambiar(codigo, d) {
     var it = buscar(codigo);
     if (!it) return;
@@ -615,7 +636,7 @@
     caja.ver(); return caja;
   }
   // Todo lo que está a la vista sigue al carrito, se cambie desde donde se cambie
-  window.addEventListener('doncoco-carrito', function () { document.querySelectorAll('.pone').forEach(function (x) { if (x.ver) x.ver(); }); });
+  window.addEventListener('doncoco-carrito', function () { if (panel && panel.open) verStock(); document.querySelectorAll('.pone').forEach(function (x) { if (x.ver) x.ver(); }); });
   // Junta «Consultar» y «Agregar» en una fila
   function acciones(consultar, dameItem) {
     var f = crear('div', 'carrito-acciones');

@@ -24,7 +24,7 @@ assets/js/   (en este orden, todos con defer)
   fichas.js              características por código, «Para qué sirve», líneas de cada marca y glosario
   catalogo.js            RUBROS, familias (SUBS), sinónimos (IGUALES), colores, agrupar(), precioDe(), ivaDe(). Lo usa todo lo demás
   fletes-zonas.js        barrio → zona y flete
-  pedido-datos.js · ubicacion.js · carrito.js     carrito en tres pasos
+  pedido-datos.js · ubicacion.js · stock-vivo.js · carrito.js     carrito en tres pasos
   tarjeta.js · resenas.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
   calculadora-chapas.js · calculadora.js · elegidos.js · v3.js (inicio, menú, carrusel, envío) · buscador.js · medicion.js (Analytics y píxel)
 assets/lib/leaflet-1.9.4/   mapa para marcar la ubicación (se carga recién al abrirlo)
@@ -55,6 +55,7 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 - **Áridos** (Jesús, 26/12: «solo con envío por m³», «tienen que incluir el envío, aunque estén sectorizadas»): por m³ y por viaje de 6 m³, con el envío ya incluido en el precio de su zona (el detalle: «zona sur y alrededores» o «zona norte»). `arido()` en `catalogo.js` los reconoce; el carrito no les suma flete, no deja retirarlos, no los cuenta para bonificar el flete del resto y avisa si el barrio es de otra zona (`ZONAS_AR`). Las bolsas van como cualquier artículo. Probar con `qa_aridos.py`.
 - **IVA** (24/12): `sync_precios.py` lee la alícuota de PalJet; recién cuando el archivo lleva `"iva": 21` el carrito discrimina neto e IVA y el detalle muestra «Precio sin impuestos nacionales». Hasta entonces dice «Los precios incluyen IVA».
 - **Stock a la vista**: «En stock», «Quedan pocas» (3 o menos), «Sin stock · consultá»; nunca la cantidad. Obra gruesa no lleva `stock`.
+- **Stock en vivo** (Jesús, 27/12: «pensé que estaba en tiempo real»): `stock-vivo.js` pregunta por `/c/stock` al abrir un artículo y en el carrito (al abrirlo, al cambiar cantidades y al pasar al pago); los listados siguen con el de la noche. El servidor contesta «hay», «pocas», «no hay» o «no alcanza», nunca la cantidad, con un minuto de memoria, tres consultas a la vez y límite por visitante (PalJet tarda 0,7 s por artículo). Avisa, no frena la compra; si no contesta, queda el de la noche. Probar con `qa_stock.py`.
 - **PalJet, solo GET** por el servidor de WhatsApp. `sync_precios.py CONF.json --seco` compara sin escribir. Para probarlo sin servidor: `.herramientas/pruebas/falso_paljet.py`.
 - `arreglos.py` (con `correcciones.json`) deja prolijos nombres, medidas, familias y marcas; se corre dos veces y es repetible. Va después de cualquier generador de artículos. `pulir_fichas.py` y después `lineas.py` rehacen `fichas.js` (nunca el link ni el nombre de la fuente en la web).
 - **Oportunidades** (parados, hasta agotar stock) y **Mejor precio** (`mejor_precio`): las listas las aprueba Jesús. Un rubro lleva rótulo de «% menos» solo si alcanza a 1 de cada 4 artículos.

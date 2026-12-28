@@ -500,5 +500,5 @@
     for (var k = 0; k < 3 && sale.length < n; k++) colas.forEach(function (c) { while (c.length && usados[c[0].p.codigo]) c.shift(); if (c.length && sale.length < n) { usados[c[0].p.codigo] = 1; sale.push(c.shift()); } });
     return sale;
   }
-  window.DONCOCO_CATALOGO = { agrupar: agrupar, todos: todos, porCodigo: porCodigo, vaCon: vaCon, precioDe: precioDe, arido: arido, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
+  window.DONCOCO_CATALOGO = { IGUALES: IGUALES, agrupar: agrupar, todos: todos, porCodigo: porCodigo, vaCon: vaCon, precioDe: precioDe, arido: arido, ivaDe: ivaDe, cuota: cuota, LOGOS: LOGOS, marcaVisible: marcaVisible, partes: partes, ejesDe: ejesDe, RUBROS: RUBROS, equivale: equivale, palabras: palabras, SUBS: SUBS, VAN_CON: VAN_CON, subDe: subDe, base: base, normal: normal, colorDe: colorDe, sinColor: sinColor };
 })();

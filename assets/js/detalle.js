@@ -159,6 +159,17 @@
     var ins = instalacion(); if (ins) ab.appendChild(ins);
     var lt = llevaTambien(); if (lt) d.appendChild(lt);
     if (ab.children.length) d.appendChild(ab);
+    alMomento();
+  }
+  // Stock en vivo (stock-vivo.js): si PalJet dice otra cosa que la noche, se corrige acá mismo sin mover la pantalla
+  function alMomento() {
+    var q = p, V = window.DONCOCO_STOCK, cartel = function () { var s = TAR.stock(q); return s ? s.textContent : ''; }, antes = cartel(); if (!V) return;
+    V.ver([[q.codigo, 1]]).then(function () {
+      if (p !== q || !d.open || cartel() === antes) return;
+      var i = d.querySelector('.det__info'), foco = i.contains(document.activeElement) ? document.activeElement : null, y = d.scrollTop, st = d.querySelector('.det__info .disp');
+      if (foco && foco.tagName === 'INPUT') { if (st) st.replaceWith(TAR.stock(q)); return; }   // está escribiendo la cantidad: solo cambia el cartel
+      i.replaceWith(info()); d.scrollTop = y; if (foco) d.querySelector('#det-nombre').focus({ preventScroll: true });
+    });
   }
   window.DONCOCO_DETALLE = { abrir: abrir };
 })();
