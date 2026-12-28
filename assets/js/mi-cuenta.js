@@ -15,14 +15,16 @@
   function mil(n) { return Math.round(n).toLocaleString('es-AR'); }
   function fecha(s) { var p = String(s).slice(0, 10).split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
   function pedir(ruta, cuerpo) {
-    if (EJ) return ejemplo(ruta);
+    if (EJ) return ejemplo(ruta, cuerpo);
     return fetch(API + ruta, { method: cuerpo ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + (token() || '') }, body: cuerpo ? JSON.stringify(cuerpo) : undefined })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.err || 'No pudimos conectarnos.'); e.c = r.status; throw e; } return j; }); }, function () { throw new Error('No pudimos conectarnos. Revisá tu conexión y probá de nuevo.'); });
   }
   // Métricas: qué función se usa, sin datos del cliente. A Analytics va solo el nombre de la función.
   window.DONCOCO_USO = function (e) { if (window.gtag) window.gtag('event', 'cuenta_' + e); if (!EJ && token()) pedir('/c/uso', { e: e }).catch(function () {}); };
   var EJNV = false;
-  function ejemplo(ruta) {
+  var EJF = [['00000', 'Cliente de ejemplo']], EJA = '00000';
+  function ejemplo(ruta, b) {
+    if (ruta === '/c/sumar' && EJF.length < 2) EJF.push(['00001', 'Obra de ejemplo']); if (ruta === '/c/ficha') EJA = b.cod; if (ruta === '/c/quitar') { EJF = EJF.slice(0, 1); EJA = '00000'; }
     var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
       compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
       nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, entf: 0, ent: [{ n: 'R 0001-00000052', f: '2026-12-19', o: 'B 0005-00000014', l: 'LOS OLIVOS 120', loc: 'SALTA' }, { n: 'R 0001-00000047', f: '2026-12-02', o: 'B 0005-00000013', l: 'Bº SANTA ANA MZA 5 LOTE 3', loc: 'SALTA' }, { n: 'R 0001-00000044', f: '2026-12-02', o: 'B 0005-00000012', l: 'BARRIO SANTA ANA MZ 5 LTE 3', loc: 'SALTA' }, { n: 'R 0001-00000031', f: '2026-11-04', o: 'B 0005-00000012', l: '', loc: '' }], cc: { saldo: 86900, lim: 1500000, ch: 0, cal: 3 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
@@ -35,7 +37,7 @@
       'B 0005-00000012': [['', 'LADRILLO HUECO 12 X 18 X 33', 600, 'UNIDAD', 456000], ['CEM017', 'CEMENTO BOLSA X 25 KG', 4, 'UNIDAD', 38000], ['CAL004', 'CAL HIDRATADA X 25 KG', 5, 'UNIDAD', 36000]] } });
     if (ruta === '/c/nueva') EJNV = true; if (ruta === '/c/vincular') EJNV = false;
     if (ruta === '/c/yo' && EJNV) return Promise.resolve({ ok: true, nuevo: true, nom: 'Ana Ejemplo', mail: 'ana@ejemplo.com', doc: '30555666', tel: '3874123456', ver: true, contacto: null });
-    return Promise.resolve(ruta === '/c/yo' ? { ok: true, cambia: true, contacto: null, d: d } : { ok: true, t: 'ejemplo' });
+    return Promise.resolve(ruta === '/c/yo' ? { ok: true, cambia: true, fichas: EJF.map(function (x, i) { return { cod: x[0], nom: x[1], p: !i, a: x[0] === EJA }; }), contacto: null, d: (d.cod = EJA, d.nom = EJF.filter(function (x) { return x[0] === EJA; })[0][1], d) } : { ok: true, t: 'ejemplo' });
   }
   function limpiar() { raiz.textContent = ''; if (EJ) { var a = el('div', 'cta__ej'), b = el('p', 'contenedor', 'Vista de ejemplo: los datos son inventados.'); a.appendChild(b); raiz.appendChild(a); } }
 
@@ -231,13 +233,34 @@
   }
   function salirDe(pie) { var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) { cliente(null); try { ['doncoco-dirs', 'doncoco-datos', 'doncoco-carrito-obra', 'doncoco-carrito-envio'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch (e) {} } entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); }
   // Sumar o cambiar el N.º de cliente sin registrarse de nuevo (Jesús, 28/12). Pide número y documento, como el registro; conserva correo, contraseña, direcciones y obras
-  function numero(tit, ayuda, bot, doc) {
+  function numero(tit, ayuda, bot, doc, ruta) {
     var q = seccion(tit, ayuda), f = el('form', 'ent__form ent__form--chico'); f.appendChild(campo('N.º de cliente', 'cod', '', NUM)); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); if (doc) f.querySelector('[name=doc]').value = doc;
-    var o = el('button', 'btn btn--negro', bot); o.type = 'submit'; f.appendChild(o); enviar(f, o, function (d) { return pedir('/c/vincular', { cod: d.get('cod'), doc: d.get('doc') }).then(function (x) { return adentro(x); }); }); q.appendChild(f); return q;
+    var o = el('button', 'btn btn--negro', bot); o.type = 'submit'; f.appendChild(o); enviar(f, o, function (d) { return pedir(ruta || '/c/vincular', { cod: d.get('cod'), doc: d.get('doc') }).then(function (x) { return ruta ? panel() : adentro(x); }); }); q.appendChild(f); return q;
   }
-  function cambiarNumero(cod) {
-    var s = seccion('Tu N.º de cliente'), p = el('p', 'res__vacio', cod + ' '), b = el('button', 'ent__link', 'Cambiar'); s.id = 'numero'; b.type = 'button'; p.appendChild(b); s.appendChild(p);
-    b.addEventListener('click', function () { var n = numero('Cambiá tu N.º de cliente', 'Si tenés más de uno, poné el que usás ahora. Está en tu último presupuesto, donde dice «Nº CTA», o te lo pasa tu vendedor. Tu correo y tu contraseña siguen iguales.', 'Cambiar'); n.id = 'numero'; n.dataset.sec = 'dat'; s.replaceWith(n); n.querySelector('input').focus(); }); return s;
+  /* Una entrada con varias fichas (Jesús, 28/12: Eko B2 y Eko B3; arquitectos con varias obras). Arriba se elige cuál mirar; todo lo de abajo, y el pedido, es de esa */
+  // Se recarga para que el carrito tampoco arrastre la dirección ni las obras de la otra
+  function otra() { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); if (EJ) return panel(); try { ['doncoco-dirs', 'doncoco-carrito-obra', 'doncoco-carrito-envio'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch (e) {} location.reload(); return new Promise(function () {}); }
+  function ir(cod) { return pedir('/c/ficha', { cod: cod }).then(otra); }
+  function elegirFicha(l) {
+    var c = el('label', 'fic'), s = el('select'), e = el('p', 'fic__e'); c.appendChild(el('span', null, 'Estás viendo')); e.setAttribute('role', 'alert');
+    l.forEach(function (x) { var o = el('option', null, x.nom + ' · N.º ' + x.cod); o.value = x.cod; o.selected = !!x.a; s.appendChild(o); });
+    s.addEventListener('change', function () { s.disabled = true; ir(s.value).catch(function (y) { s.disabled = false; e.textContent = y.message; }); }); c.appendChild(s); c.appendChild(e); return c;
+  }
+  function numeros(l) {
+    var s = seccion(l.length > 1 ? 'Tus N.º de cliente' : 'Tu N.º de cliente'), ul = el('ul', 'res__filas'), er = el('p', 'ent__err'), mira = l.filter(function (x) { return x.a; })[0]; s.id = 'numero'; er.hidden = true; er.setAttribute('role', 'alert');
+    function falla(b) { return function (e) { b.disabled = false; er.textContent = e.message; er.hidden = false; }; }
+    function abrir(n) { n.id = 'numero'; n.dataset.sec = 'dat'; var v = el('button', 'ent__link', 'Cancelar'); v.type = 'button'; v.addEventListener('click', function () { n.replaceWith(s); }); n.querySelector('form').appendChild(v); s.replaceWith(n); n.querySelector('input').focus(); }
+    l.forEach(function (x) {
+      var li = el('li'), t = el('div'), b = el('button', 'res__cam', x.p ? 'Cambiar' : 'Quitar'); t.appendChild(el('b', null, x.nom)); t.appendChild(el('small', null, 'N.º ' + x.cod + (l.length > 1 && x.p ? ' · principal' : ''))); li.appendChild(t); b.type = 'button'; b.setAttribute('aria-label', (x.p ? 'Cambiar' : 'Quitar') + ' el N.º de cliente ' + x.cod);
+      b.addEventListener('click', function () {
+        if (!x.p) { b.disabled = true; return void pedir('/c/quitar', { cod: x.cod }).then(x.a ? otra : panel).catch(falla(b)); }
+        abrir(numero('Cambiá tu N.º de cliente', 'Si tenés más de uno, poné el que usás ahora. Está en tu último presupuesto, donde dice «Nº CTA», o te lo pasa tu vendedor. Tu correo y tu contraseña siguen iguales.', 'Cambiar'));
+      });
+      if (!x.p || (mira && mira.p)) li.appendChild(b); ul.appendChild(li);
+    });
+    s.appendChild(ul); s.appendChild(er); var m = el('button', 'btn btn--linea', 'Sumar otro N.º de cliente'); m.type = 'button'; s.appendChild(m);
+    s.appendChild(el('p', 'res__ayuda', 'Para ver otra obra o empresa que administrás sin salir de tu cuenta.'));
+    m.addEventListener('click', function () { abrir(numero('Sumá otro N.º de cliente', 'Poné el número y el DNI o CUIT con el que está registrado en el corralón. Cada uno guarda sus compras, obras y direcciones por separado.', 'Sumar', '', '/c/sumar')); }); return s;
   }
   // Cuenta de quien todavía no compró: sus datos, sus direcciones y cómo sumar el N.º de cliente. No hay compras que mostrar
   function panelNuevo(r) {
@@ -253,7 +276,7 @@
       if (r.nuevo) return panelNuevo(r);
       var d = r.d; limpiar(); if (!EJ) { var c0 = cliente(); cliente({ mail: c0.mail || '', cod: d.cod, nom: d.nom }); }
       var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tu saldo a favor');
-      i.appendChild(el('h1', null, d.nom)); i.appendChild(el('p', 'sal__cli', 'Cliente N.º ' + d.cod));
+      i.appendChild(el('h1', null, d.nom)); i.appendChild(el('p', 'sal__cli', 'Cliente N.º ' + d.cod)); if (r.fichas && r.fichas.length > 1) i.appendChild(elegirFicha(r.fichas));
       if (d.cocos) { i.appendChild(el('p', 'sal__rot', 'Saldo a favor')); i.appendChild(el('p', 'sal__n', '$' + mil(d.cocos))); }
       i.appendChild(el('p', 'sal__p', d.cocos ? 'Pedí que te lo descuenten en tu próxima compra.' : 'Hoy no tenés saldo a favor. Mirá cómo sumar en «Compras y pagos».'));
       c.appendChild(i); s.appendChild(c); raiz.appendChild(s);
@@ -269,7 +292,7 @@
       var su = seccion('Cómo sumar más');
       [['$50.000 a favor', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1% a favor', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 
-      if (r.cambia) { var nu = cambiarNumero(d.cod); nu.dataset.sec = 'dat'; izq.appendChild(nu); }
+      if (r.cambia) { var nu = numeros(r.fichas || [{ cod: d.cod, nom: d.nom, p: 1, a: 1 }]); nu.dataset.sec = 'dat'; izq.appendChild(nu); }
       var di = direcciones(); di.dataset.sec = 'dat'; izq.appendChild(di);
       if (r.nov === undefined) { var cn = correoNov(r.contacto); cn.dataset.sec = 'dat'; raiz.appendChild(cn); }
       var pie = el('div', 'pan__pie'); pie.dataset.sec = 'dat'; pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));

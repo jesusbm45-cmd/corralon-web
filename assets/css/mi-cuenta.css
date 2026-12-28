@@ -425,3 +425,10 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 .ent__form--chico{max-width:none;margin:16px 0 0}
 .sal__p+.btn{margin-top:16px}
 @media (min-width:900px){.pan__izq .ent__form--chico{max-width:420px}}
+/* Varias fichas en una cuenta (28/12) */
+.fic{display:grid;gap:6px;max-width:420px;margin-top:16px;font-weight:700;font-size:14px}
+.fic select{width:100%;min-height:50px;padding:0 12px;border:1px solid #8C877F;border-radius:4px;background:var(--blanco);color:var(--negro);font:700 16px/1.2 Montserrat,sans-serif}
+.fic select:focus-visible{outline:3px solid var(--amarillo);outline-offset:2px}
+.fic__e:empty{display:none}
+#numero>.btn{justify-self:start;margin-top:18px}
+#numero>.btn+.res__ayuda{margin-top:12px}
