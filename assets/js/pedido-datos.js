@@ -46,14 +46,16 @@ window.DONCOCO_DATOS = (function () {
      «Cerrar sesión» borra la copia. Un punto con link corto va sin coordenadas. */
   var API = window.DONCOCO_API || 'https://lively-daisy-196886.hostingersite.com', KD = 'doncoco-dirs', pedidas = null;
   function llave() { try { return localStorage.getItem('doncoco-cuenta') || ''; } catch (e) { return ''; } }
-  function conCuenta() { return !!(llave() && cuenta().cod); }
+  function conCuenta() { return !!(llave() && (cuenta().cod || cuenta().nuevo)); }
   function copia(v) { try { if (v) localStorage.setItem(KD, JSON.stringify(v)); else if (v === null) localStorage.removeItem(KD); return JSON.parse(localStorage.getItem(KD) || 'null'); } catch (e) { return null; } }
-  function dirs() { var c = conCuenta() && copia(); return c && c.cod === cuenta().cod && Array.isArray(c.l) ? c.l : []; }
+  function dirs() { var c = conCuenta() && copia(); return c && (c.cod || '') === (cuenta().cod || '') && Array.isArray(c.l) ? c.l : []; }
   function tomar(r) { copia({ cod: cuenta().cod, l: r.l || [], tel: r.tel || '' }); if (r.tel && !telSolo(d.tel)) { d.tel = telLindo(r.tel); if (cTel && !cTel.inp.value) cTel.inp.value = d.tel; } return dirs(); }
   function hablar(b) { return fetch(API + '/c/dir', { method: b ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + llave() }, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.err || ''); return tomar(j); }); }); }
   // una sola vez por página; si no hay conexión queda la copia
   function traerDirs() { if (!conCuenta()) return Promise.resolve([]); return pedidas || (pedidas = hablar().catch(function () { pedidas = null; return dirs(); })); }
   function guardarDir(b) { return conCuenta() ? hablar(b) : Promise.reject(new Error('')); }
+  // Cuenta sin N.º de cliente (28/12): su nombre, documento y teléfono completan lo que esté vacío
+  (function () { var k = cuenta(); if (!llave() || !k.nuevo) return; if (!d.nom) d.nom = k.nom || ''; if (!d.doc) d.doc = String(k.doc || ''); if (!d.tel && k.tel) d.tel = telLindo(k.tel); })();
   (function () { var c = conCuenta() && copia(); if (c && c.tel && !d.tel) d.tel = telLindo(c.tel); })();
 
   /* ---------- Revisar y dejar prolijo ---------- */
@@ -117,7 +119,7 @@ window.DONCOCO_DATOS = (function () {
     cNom = cDoc = null;
     if (cl.cod) f1.appendChild(crear('p', 'carrito__flete', 'Entraste como ' + cl.nom + ', cliente N.º ' + cl.cod + '. Ya tenemos tus datos de facturación.'));
     else {
-      var ya = crear('p', 'pdatos__ya', '¿Ya sos cliente? '), en = crear('a', 'enlace', 'Entrá a tu cuenta y no los cargues más'); en.href = 'mi-cuenta.html?volver'; ya.appendChild(en); f1.appendChild(ya);
+      if (!conCuenta()) { var ya = crear('p', 'pdatos__ya', '¿Ya sos cliente? '), en = crear('a', 'enlace', 'Entrá a tu cuenta y no los cargues más'); en.href = 'mi-cuenta.html?volver'; ya.appendChild(en); f1.appendChild(ya); }
       var ops = crear('div', 'pdatos__fac'); ops.setAttribute('role', 'radiogroup'); ops.setAttribute('aria-label', 'Qué factura necesitás');
       f1.appendChild(crear('p', 'campo__lab', 'Qué factura necesitás')); f1.appendChild(ops);
       var labs = FACTURAS.map(function (f) {
