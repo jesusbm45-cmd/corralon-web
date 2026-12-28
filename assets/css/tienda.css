@@ -340,7 +340,9 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
 .mira img{width:54px;height:96px;border-radius:3px}
 .mira strong{display:block;font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .mira small{display:block;margin-top:4px;font-size:14px;color:#E4DFD6}
-.ent__txt .mira{margin-top:24px}
+.miras{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.miras .mira{margin-top:0}
+@media (max-width:640px){.miras{display:grid;grid-template-columns:1fr 1fr;gap:10px}.miras .mira{gap:10px;padding:6px 8px 6px 6px;font-size:14px;align-content:center}.miras .mira img{width:42px;height:75px}.miras .mira small{font-size:13px}}
 .video{width:fit-content;max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;color:var(--blanco)}
 .video::backdrop{background:rgba(20,20,20,.86)}
 .video video{display:block;width:auto;height:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 88px);aspect-ratio:9/16;border-radius:6px;background:var(--negro)}

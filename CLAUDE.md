@@ -119,7 +119,7 @@ Jesús: «para atención primaria», «que no tenga información sensible». `as
 
 ## Videos
 
-`assets/video/`: `como-comprar` (inicio, «Comprar es fácil») y `mi-cuenta` (pantalla de entrada), rehechos el 28/12 con voz, música suave y subtítulos, sin efectos de sonido y sin que la voz diga el nombre del corralón (Jesús, 26/12: no le gustaron), sin arrancar solos: `data-video="archivo"` en un botón `.mira` los abre en una capa (`v3.js`; al cambiar un video, subir su `?v=` ahí, en `index.html` y en `mi-cuenta.js`). Los guiones los aprueba Jesús. El de compras muestra precios de diciembre: rehacerlo si cambian mucho.
+`assets/video/`: `como-comprar` (inicio, «Comprar es fácil»), `mi-cuenta` y `varias-obras` (para arquitectos; los dos en la pantalla de entrada), del 28/12 con voz, música suave y subtítulos, sin efectos de sonido y sin que la voz diga el nombre del corralón (Jesús, 26/12: no le gustaron), sin arrancar solos: `data-video="archivo"` en un botón `.mira` los abre en una capa (`v3.js`; al cambiar un video, subir su `?v=` ahí, en `index.html` y en `mi-cuenta.js`). Los guiones los aprueba Jesús. El de compras muestra precios de diciembre: rehacerlo si cambian mucho.
 
 ## Campañas y promos
 
