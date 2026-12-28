@@ -424,3 +424,4 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 /* 28/12/2026: registro de quien todavía no compró */
 .ent__form--chico{max-width:none;margin:16px 0 0}
 .sal__p+.btn{margin-top:16px}
+@media (min-width:900px){.pan__izq .ent__form--chico{max-width:420px}}

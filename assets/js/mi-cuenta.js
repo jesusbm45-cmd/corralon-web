@@ -35,7 +35,7 @@
       'B 0005-00000012': [['', 'LADRILLO HUECO 12 X 18 X 33', 600, 'UNIDAD', 456000], ['CEM017', 'CEMENTO BOLSA X 25 KG', 4, 'UNIDAD', 38000], ['CAL004', 'CAL HIDRATADA X 25 KG', 5, 'UNIDAD', 36000]] } });
     if (ruta === '/c/nueva') EJNV = true; if (ruta === '/c/vincular') EJNV = false;
     if (ruta === '/c/yo' && EJNV) return Promise.resolve({ ok: true, nuevo: true, nom: 'Ana Ejemplo', mail: 'ana@ejemplo.com', doc: '30555666', tel: '3874123456', ver: true, contacto: null });
-    return Promise.resolve(ruta === '/c/yo' ? { ok: true, contacto: null, d: d } : { ok: true, t: 'ejemplo' });
+    return Promise.resolve(ruta === '/c/yo' ? { ok: true, cambia: true, contacto: null, d: d } : { ok: true, t: 'ejemplo' });
   }
   function limpiar() { raiz.textContent = ''; if (EJ) { var a = el('div', 'cta__ej'), b = el('p', 'contenedor', 'Vista de ejemplo: los datos son inventados.'); a.appendChild(b); raiz.appendChild(a); } }
 
@@ -230,15 +230,22 @@
     } pintar(); return s;
   }
   function salirDe(pie) { var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) { cliente(null); try { ['doncoco-dirs', 'doncoco-datos', 'doncoco-carrito-obra', 'doncoco-carrito-envio'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch (e) {} } entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); }
+  // Sumar o cambiar el N.º de cliente sin registrarse de nuevo (Jesús, 28/12). Pide número y documento, como el registro; conserva correo, contraseña, direcciones y obras
+  function numero(tit, ayuda, bot, doc) {
+    var q = seccion(tit, ayuda), f = el('form', 'ent__form ent__form--chico'); f.appendChild(campo('N.º de cliente', 'cod', '', NUM)); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); if (doc) f.querySelector('[name=doc]').value = doc;
+    var o = el('button', 'btn btn--negro', bot); o.type = 'submit'; f.appendChild(o); enviar(f, o, function (d) { return pedir('/c/vincular', { cod: d.get('cod'), doc: d.get('doc') }).then(function (x) { return adentro(x); }); }); q.appendChild(f); return q;
+  }
+  function cambiarNumero(cod) {
+    var s = seccion('Tu N.º de cliente'), p = el('p', 'res__vacio', cod + ' '), b = el('button', 'ent__link', 'Cambiar'); s.id = 'numero'; b.type = 'button'; p.appendChild(b); s.appendChild(p);
+    b.addEventListener('click', function () { var n = numero('Cambiá tu N.º de cliente', 'Si tenés más de uno, poné el que usás ahora. Está en tu último presupuesto, donde dice «Nº CTA», o te lo pasa tu vendedor. Tu correo y tu contraseña siguen iguales.', 'Cambiar'); n.id = 'numero'; n.dataset.sec = 'dat'; s.replaceWith(n); n.querySelector('input').focus(); }); return s;
+  }
   // Cuenta de quien todavía no compró: sus datos, sus direcciones y cómo sumar el N.º de cliente. No hay compras que mostrar
   function panelNuevo(r) {
     limpiar(); if (!EJ) cliente({ mail: r.mail, cod: '', nom: r.nom, doc: r.doc, tel: r.tel, nuevo: 1 });
     var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tu cuenta'); i.appendChild(el('h1', null, r.nom || 'Tu cuenta')); i.appendChild(el('p', 'sal__cli', r.mail));
     i.appendChild(el('p', 'sal__p', r.doc ? 'Tus datos y direcciones se cargan solos en cada pedido.' : 'Tu cuenta está lista. Tus datos se guardan con tu primer pedido y no los cargás más.')); var v = el('a', 'btn btn--amarillo', 'Ver productos'); v.href = 'precios.html'; i.appendChild(v); c.appendChild(i); s.appendChild(c); raiz.appendChild(s);
     var p = caja('pan'), a = el('div', 'pan__izq'), b = el('aside', 'pan__der'); p.appendChild(a); p.appendChild(b); raiz.appendChild(p); a.appendChild(direcciones());
-    var q = seccion('Sumá tu N.º de cliente', 'Si ya compraste en el corralón, ves tus compras, tus entregas y tu saldo a favor. Está en tu presupuesto, donde dice «Nº CTA».'), f = el('form', 'ent__form ent__form--chico');
-    f.appendChild(campo('N.º de cliente', 'cod', '', NUM)); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); if (r.doc) f.querySelector('[name=doc]').value = r.doc; var o = el('button', 'btn btn--negro', 'Sumar'); o.type = 'submit'; f.appendChild(o);
-    enviar(f, o, function (d) { return pedir('/c/vincular', { cod: d.get('cod'), doc: d.get('doc') }).then(function (x) { return adentro(x); }); }); q.appendChild(f); b.appendChild(q);
+    b.appendChild(numero('Sumá tu N.º de cliente', 'Si ya compraste en el corralón, ves tus compras, tus entregas y tu saldo a favor. Está en tu presupuesto, donde dice «Nº CTA».', 'Sumar', r.doc));
     var cn = correoNov(r.contacto), pie = el('div', 'pan__pie'); raiz.appendChild(cn); salirDe(pie); p.appendChild(pie); window.scrollTo(0, 0);
   }
   function panel() {
@@ -262,6 +269,7 @@
       var su = seccion('Cómo sumar más');
       [['$50.000 a favor', 'Si sos profesional y nos recomendás un cliente que compra $600.000 o más. Hasta 2 por mes.'], ['El 1% a favor', 'De una compra única de más de $5.000.000.']].forEach(function (x) { var q = el('p', 'sumar'); q.appendChild(el('b', null, x[0])); q.appendChild(document.createTextNode(x[1])); su.appendChild(q); }); der.appendChild(su);
 
+      if (r.cambia) { var nu = cambiarNumero(d.cod); nu.dataset.sec = 'dat'; izq.appendChild(nu); }
       var di = direcciones(); di.dataset.sec = 'dat'; izq.appendChild(di);
       if (r.nov === undefined) { var cn = correoNov(r.contacto); cn.dataset.sec = 'dat'; raiz.appendChild(cn); }
       var pie = el('div', 'pan__pie'); pie.dataset.sec = 'dat'; pie.appendChild(el('p', null, 'Mostramos desde el ' + fecha(d.desde) + '. Por compras anteriores, consultá con tu vendedor. Contamos qué funciones se usan para mejorar esta página.'));

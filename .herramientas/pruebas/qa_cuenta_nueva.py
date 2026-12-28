@@ -16,5 +16,7 @@ with sync_playwright() as p:
         g.evaluate("sessionStorage.clear()"); g.reload(); g.wait_for_timeout(1000); x=g.evaluate("DONCOCO_DATOS.resumen().join('|')"); V(f'{w} el segundo pedido se completa solo',x.startswith('Juan Pérez|DNI 30.555.666|Tel.'),x)
         g.goto(H+'mi-cuenta.html'); g.wait_for_selector('.sal__cli'); g.fill('[name=cod]','1521'); g.fill('[name=doc]','28999888')
         if w==1440: g.click('button:text-is("Sumar")'); g.wait_for_function("document.querySelector('.sal__cli')&&/Cliente/.test(document.querySelector('.sal__cli').textContent)",timeout=15000); V('suma su N.º de cliente','01521' in g.inner_text('.sal__cli'))
+        g.goto(H+'mi-cuenta.html?ejemplo'); g.fill('[name=mail]','a@a.com'); g.fill('[name=clave]','12345678x'); g.click('.ent__form button[type=submit]'); g.wait_for_selector('.sal__cli'); g.wait_for_timeout(500); g.click('text=Mis datos'); g.wait_for_timeout(300)
+        g.click('#numero button'); g.wait_for_timeout(200); V(f'{w} se puede cambiar el número',g.locator('#numero [name=cod]').is_visible()); g.screenshot(path=f'/tmp/cn_{w}_3.png'); V(f'{w} datos sin desborde',g.evaluate('document.documentElement.scrollWidth')<=w)
         V(f'{w} sin errores',not er,er); c.close()
     print('mal',mal)
