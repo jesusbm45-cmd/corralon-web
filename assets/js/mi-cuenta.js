@@ -25,6 +25,7 @@
     var d = { nom: 'Cliente de ejemplo', cod: '00000', desde: '2025-12-21', cocos: 48500, nc: [{ n: 'B 0005-00000002', f: '2026-12-10', s: 36000 }, { n: 'B 0005-00000001', f: '2026-11-18', s: 12500 }],
       compras: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 214300, debe: 0 }, { n: 'B 0005-00000013', f: '2026-12-02', m: 86900, debe: 86900 }, { n: 'B 0005-00000012', f: '2026-10-27', m: 530000, debe: 0 }],
       nca: [{ n: 'B 0005-00000002', f: '2026-12-10', m: 36000, t: 'NC', o: 'B 0005-00000012', debe: 0 }, { n: 'B 0005-00000001', f: '2026-11-18', m: 12500, t: 'NC', o: null, debe: 0 }], obras: { l: [], a: {} }, entf: 0, ent: [{ n: 'R 0001-00000052', f: '2026-12-19', o: 'B 0005-00000014', l: 'LOS OLIVOS 120', loc: 'SALTA' }, { n: 'R 0001-00000047', f: '2026-12-02', o: 'B 0005-00000013', l: 'Bº SANTA ANA MZA 5 LOTE 3', loc: 'SALTA' }, { n: 'R 0001-00000044', f: '2026-12-02', o: 'B 0005-00000012', l: 'BARRIO SANTA ANA MZ 5 LTE 3', loc: 'SALTA' }, { n: 'R 0001-00000031', f: '2026-11-04', o: 'B 0005-00000012', l: '', loc: '' }], cc: { saldo: 86900, lim: 1500000, ch: 0, cal: 3 }, cr: [{ n: 'B 0005-00000014', f: '2026-12-18', m: 64000, est: '', vale: '1203' }],
+      desp: [{ d: 'B 0005-00000014', n: 'CEMENTO BOLSA X 25 KG', c: 6 }],
       pend: [{ n: 'LADRILLO HUECO 12 X 18 X 33', cant: 200, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000012', f: '2026-10-27', c: 600, s: 600 }, { q: 'Retiro o entrega', d: 'R 0001-00000031', f: '2026-11-04', c: -250, s: 350 }, { q: 'Retiro o entrega', d: 'R 0001-00000044', f: '2026-12-02', c: -150, s: 200 }] },
         { n: 'CEMENTO BOLSA X 25 KG', cant: 6, u: 'UNIDAD', mov: [{ q: 'Compra', d: 'B 0005-00000014', f: '2026-12-18', c: 10, s: 10 }, { q: 'Retiro o entrega', d: 'R 0001-00000052', f: '2026-12-19', c: -4, s: 6 }] }] };
     if (ruta === '/c/detalle') return Promise.resolve({ ok: true, faltan: 0, mal: 0, det: {
@@ -59,7 +60,7 @@
     var s = el('div', 'ent'), t = el('div', 'ent__lado'), x = el('div', 'ent__txt');
     x.appendChild(el('h1', null, 'Tu cuenta en el corralón'));
     x.appendChild(el('p', null, 'Consultá tus compras, entregas pendientes y saldo a favor.'));
-    var vb = el('button', 'mira'), vi = el('img'), vt = el('span'); vb.type = 'button'; vb.setAttribute('data-video', 'mi-cuenta'); vi.src = 'assets/video/mi-cuenta.webp?v=20261228b'; vi.alt = ''; vi.width = 720; vi.height = 1280; vt.appendChild(el('strong', null, 'Mirá para qué sirve')); vt.appendChild(el('small', null, 'Video de 51 segundos')); vb.appendChild(vi); vb.appendChild(vt); x.appendChild(vb);
+    var vb = el('button', 'mira'), vi = el('img'), vt = el('span'); vb.type = 'button'; vb.setAttribute('data-video', 'mi-cuenta'); vi.src = 'assets/video/mi-cuenta.webp?v=20261228c'; vi.alt = ''; vi.width = 720; vi.height = 1280; vt.appendChild(el('strong', null, 'Mirá para qué sirve')); vt.appendChild(el('small', null, 'Video de 51 segundos')); vb.appendChild(vi); vb.appendChild(vt); x.appendChild(vb);
     t.appendChild(logoClub()); t.appendChild(x); s.appendChild(t);
     var d = el('div', 'ent__der'), f = el('form', 'ent__form'); hacerForm(f); d.appendChild(f); s.appendChild(d); raiz.appendChild(s);
   }
