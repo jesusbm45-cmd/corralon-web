@@ -213,3 +213,9 @@
   .mini-tarjs{display:flex;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
   .mini{flex:0 0 150px}
 }
+
+/* Reseña propia del artículo (28/12/2026) */
+.res__t{font-weight:800;font-size:18px;line-height:1.35}
+.det__res .res__l{margin:12px 0 18px;padding:0;list-style:none}
+.res__l li{position:relative;margin:8px 0 0;padding-left:26px;line-height:1.5}
+.res__l li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--negro)}

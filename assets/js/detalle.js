@@ -138,10 +138,17 @@
     s.appendChild(gr); return s;
   }
   // Reseña de la casa (resenas.js): para qué conviene y qué mirar antes de comprar. No es la opinión de un comprador.
+  // Reseña propia del artículo; si no tiene, los consejos de su familia (resenas.js)
   function resena() {
+    var q = (window.DONCOCO_RESENAS_ART || {})[p.codigo], s = crear('section', 'det__bloque det__res'), dato = function (t, x) { var c = crear('p', 'res__c'); c.appendChild(crear('strong', null, t + ': ')); c.appendChild(document.createTextNode(x)); s.appendChild(c); };
+    if (q) {
+      s.appendChild(crear('h3', 'd det__tit', 'Reseña')); s.appendChild(crear('p', 'res__t', q[0]));
+      var u = crear('ul', 'res__l'); q[1].forEach(function (x) { u.appendChild(crear('li', null, x)); }); s.appendChild(u);
+      dato('Ideal para', q[2]); dato('Buen dato', q[3]); s.appendChild(crear('p', 'res__f', 'Reseña de Don Coco, con los datos del fabricante'));
+      return s;
+    }
     var id = CAT.subDe(p).id, n = CAT.normal(p.nombre + ' ' + (p.detalle || '')), r = (window.DONCOCO_RESENAS || []).filter(function (x) { return x[0] === id && (!x[1] || new RegExp(x[1]).test(n)); })[0]; if (!r) return null;
-    var s = crear('section', 'det__bloque det__res'), c = crear('p', 'res__c'); s.appendChild(crear('h3', 'd det__tit', 'Reseña')); s.appendChild(crear('p', null, r[2]));
-    c.appendChild(crear('strong', null, 'Tené en cuenta: ')); c.appendChild(document.createTextNode(r[3])); s.appendChild(c); s.appendChild(crear('p', 'res__f', 'Reseña de Don Coco'));
+    s.appendChild(crear('h3', 'd det__tit', 'Consejos de uso')); s.appendChild(crear('p', null, r[2])); dato('Tené en cuenta', r[3]);
     return s;
   }
 
