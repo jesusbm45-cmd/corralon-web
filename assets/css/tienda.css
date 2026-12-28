@@ -134,6 +134,7 @@ html.con-capa{overflow:hidden}
 .placa{position:absolute;right:0;top:0;z-index:1;display:flex;align-items:center;height:34px;padding:7px 12px;background:var(--negro);color:var(--blanco)}
 .placa img{width:auto;height:100%;max-width:96px;object-fit:contain}
 .placa--texto{font:800 15px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.placa--clara{height:40px;padding:7px 10px;background:var(--blanco);border:1px solid #DDD8CC;border-top:0;border-right:0}
 .tarj__top{position:absolute;left:0;bottom:0;z-index:1;background:var(--carbon);color:var(--blanco);font:700 14px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:7px 11px 5px}
 .tarj__cuerpo{display:flex;flex-direction:column;gap:8px;flex:1;padding:14px 16px 16px}
 .tarj__sup{display:flex;justify-content:space-between;align-items:flex-start;gap:4px 10px;min-height:18px}

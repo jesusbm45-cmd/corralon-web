@@ -35,7 +35,7 @@
   function placa(m) {
     var logo = CAT.LOGOS[m.id], nombre = CAT.marcaVisible(m);
     if (!logo && !nombre) return null;
-    var s = crear('span', 'placa' + (logo ? '' : ' placa--texto'), logo ? null : nombre);
+    var s = crear('span', 'placa' + (logo ? (/-claro\./.test(logo) ? ' placa--clara' : '') : ' placa--texto'), logo ? null : nombre);
     if (logo) { var i = document.createElement('img'); i.src = MARCAS + logo; i.alt = nombre; i.loading = 'lazy'; s.appendChild(i); }
     return s;
   }
