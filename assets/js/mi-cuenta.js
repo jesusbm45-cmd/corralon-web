@@ -234,7 +234,7 @@
   function salirDe(pie) { var z = el('button', 'ent__link', 'Cerrar sesión'); z.type = 'button'; z.addEventListener('click', function () { var fin = function () { if (window.DONCOCO_OBRA) window.DONCOCO_OBRA.salir(); token(''); if (!EJ) { cliente(null); try { ['doncoco-dirs', 'doncoco-datos', 'doncoco-carrito-obra', 'doncoco-carrito-envio'].forEach(function (k) { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch (e) {} } entrar(); }; pedir('/c/salir', {}).then(fin, fin); }); pie.appendChild(z); }
   // Sumar o cambiar el N.º de cliente sin registrarse de nuevo (Jesús, 28/12). Pide número y documento, como el registro; conserva correo, contraseña, direcciones y obras
   function numero(tit, ayuda, bot, doc, ruta) {
-    var q = seccion(tit, ayuda), f = el('form', 'ent__form ent__form--chico'); f.appendChild(campo('N.º de cliente', 'cod', '', NUM)); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); if (doc) f.querySelector('[name=doc]').value = doc;
+    var q = seccion(tit, ayuda), f = el('form', 'ent__form ent__form--chico'); f.appendChild(campo('N.º de cliente', 'cod', '', NUM)); f.appendChild(campo('DNI, CUIT o número de una factura', 'doc', 'El documento con el que está registrado, o una factura de los últimos 24 meses. De la factura, los últimos números, sin los ceros.', NUM)); if (doc) f.querySelector('[name=doc]').value = doc;
     var o = el('button', 'btn btn--negro', bot); o.type = 'submit'; f.appendChild(o); enviar(f, o, function (d) { return pedir(ruta || '/c/vincular', { cod: d.get('cod'), doc: d.get('doc') }).then(function (x) { return ruta ? panel() : adentro(x); }); }); q.appendChild(f); return q;
   }
   /* Una entrada con varias fichas (Jesús, 28/12: Eko B2 y Eko B3; arquitectos con varias obras). Arriba se elige cuál mirar; todo lo de abajo, y el pedido, es de esa */
@@ -260,7 +260,7 @@
     });
     s.appendChild(ul); s.appendChild(er); var m = el('button', 'btn btn--linea', 'Sumar otro N.º de cliente'); m.type = 'button'; s.appendChild(m);
     s.appendChild(el('p', 'res__ayuda', 'Para ver otra obra o empresa que administrás sin salir de tu cuenta.'));
-    m.addEventListener('click', function () { abrir(numero('Sumá otro N.º de cliente', 'Poné el número y el DNI o CUIT con el que está registrado en el corralón. Cada uno guarda sus compras, obras y direcciones por separado.', 'Sumar', '', '/c/sumar')); }); return s;
+    m.addEventListener('click', function () { abrir(numero('Sumá otro N.º de cliente', 'Cada uno guarda sus compras, obras y direcciones por separado.', 'Sumar', '', '/c/sumar')); }); return s;
   }
   // Cuenta de quien todavía no compró: sus datos, sus direcciones y cómo sumar el N.º de cliente. No hay compras que mostrar
   function panelNuevo(r) {
