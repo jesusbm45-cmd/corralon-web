@@ -138,13 +138,13 @@
     s.appendChild(gr); return s;
   }
   // Reseña de la casa (resenas.js): para qué conviene y qué mirar antes de comprar. No es la opinión de un comprador.
-  // Reseña propia del artículo; si no tiene, los consejos de su familia (resenas.js)
+  // «Por qué te conviene», propio del artículo; si no tiene, los consejos de su familia (resenas.js)
   function resena() {
-    var q = (window.DONCOCO_RESENAS_ART || {})[p.codigo], s = crear('section', 'det__bloque det__res'), dato = function (t, x) { var c = crear('p', 'res__c'); c.appendChild(crear('strong', null, t + ': ')); c.appendChild(document.createTextNode(x)); s.appendChild(c); };
+    var q = (window.DONCOCO_CONVIENE || {})[p.codigo], s = crear('section', 'det__bloque det__res'), dato = function (t, x) { var c = crear('p', 'res__c'); c.appendChild(crear('strong', null, t + ': ')); c.appendChild(document.createTextNode(x)); s.appendChild(c); };
     if (q) {
-      s.appendChild(crear('h3', 'd det__tit', 'Reseña')); s.appendChild(crear('p', 'res__t', q[0]));
+      s.appendChild(crear('h3', 'd det__tit', 'Por qué te conviene')); s.appendChild(crear('p', 'res__t', q[0]));
       var u = crear('ul', 'res__l'); q[1].forEach(function (x) { u.appendChild(crear('li', null, x)); }); s.appendChild(u);
-      dato('Ideal para', q[2]); dato('Buen dato', q[3]); s.appendChild(crear('p', 'res__f', 'Reseña de Don Coco, con los datos del fabricante'));
+      dato('Ideal para', q[2]); dato('Buen dato', q[3]);
       return s;
     }
     var id = CAT.subDe(p).id, n = CAT.normal(p.nombre + ' ' + (p.detalle || '')), r = (window.DONCOCO_RESENAS || []).filter(function (x) { return x[0] === id && (!x[1] || new RegExp(x[1]).test(n)); })[0]; if (!r) return null;
@@ -161,7 +161,7 @@
     var re = resena(); if (re) ab.appendChild(re);
     if (f && f.c && f.c.length) ab.appendChild(lista('Características', f.c));
     if (f && f.i && f.i.length) ab.appendChild(lista('Incluye', f.i));
-    if (f && f.u && f.u.length) ab.appendChild(lista('Para qué sirve', f.u));
+    if (f && f.u && f.u.length && !(window.DONCOCO_CONVIENE || {})[p.codigo]) ab.appendChild(lista('Para qué sirve', f.u));
     var te = TAR.terminos(p); if (te.length) ab.appendChild(lista('Para elegir bien', te));
     var ins = instalacion(); if (ins) ab.appendChild(ins);
     var lt = llevaTambien(); if (lt) d.appendChild(lt);
