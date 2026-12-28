@@ -422,11 +422,5 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 @media(min-width:760px){.lug{padding:26px 28px 10px}.lug li{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}}
 
 /* 28/12/2026: registro de quien todavía no compró */
-.ent__tipo{display:grid;grid-template-columns:1fr 1fr;border:1px solid #8C877F;border-radius:4px;overflow:hidden}
-.ent__tipo button{min-height:50px;padding:6px 8px;border:0;background:var(--blanco);color:var(--negro);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer}
-.ent__tipo button[aria-pressed="true"]{background:var(--negro);color:var(--blanco)}
-.ent__tipo button:focus-visible{outline:3px solid var(--rojo);outline-offset:-3px}
-.ent__grupo{display:grid;gap:20px}
-.ent__grupo[hidden]{display:none}
 .ent__form--chico{max-width:none;margin:16px 0 0}
 .sal__p+.btn{margin-top:16px}

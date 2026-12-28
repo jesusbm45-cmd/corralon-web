@@ -53,6 +53,12 @@ window.DONCOCO_DATOS = (function () {
   function hablar(b) { return fetch(API + '/c/dir', { method: b ? 'POST' : 'GET', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + llave() }, body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.err || ''); return tomar(j); }); }); }
   // una sola vez por página; si no hay conexión queda la copia
   function traerDirs() { if (!conCuenta()) return Promise.resolve([]); return pedidas || (pedidas = hablar().catch(function () { pedidas = null; return dirs(); })); }
+  // Cuenta nueva (28/12): lo que cargó en su primer pedido queda en su cuenta y no se le pide más
+  function guardarPerfil() {
+    var k = cuenta(); if (!llave() || !k.nuevo) return; var n = { nom: d.nom.trim(), doc: errorDoc() ? '' : solo(d.doc), tel: telSolo(d.tel).length === 10 ? telSolo(d.tel) : '' };
+    if (n.nom === (k.nom || '') && n.doc === String(k.doc || '') && n.tel === String(k.tel || '')) return;
+    fetch(API + '/c/perfil', { method: 'POST', headers: { 'content-type': 'application/json', authorization: 'Bearer ' + llave() }, body: JSON.stringify(n) }).then(function (r) { return r.ok && r.json(); }).then(function (j) { if (!j) return; k = cuenta(); k.nom = j.nom; k.doc = j.doc; k.tel = j.tel; try { localStorage.setItem('doncoco-cliente', JSON.stringify(k)); } catch (e) {} }).catch(function () {});
+  }
   function guardarDir(b) { return conCuenta() ? hablar(b) : Promise.reject(new Error('')); }
   // Cuenta sin N.º de cliente (28/12): su nombre, documento y teléfono completan lo que esté vacío
   (function () { var k = cuenta(); if (!llave() || !k.nuevo) return; if (!d.nom) d.nom = k.nom || ''; if (!d.doc) d.doc = String(k.doc || ''); if (!d.tel && k.tel) d.tel = telLindo(k.tel); })();
@@ -182,5 +188,5 @@ window.DONCOCO_DATOS = (function () {
     return l;
   }
 
-  return { d: d, crear: crear, campo: campo, form: form, faltan: faltan, resumen: resumen, lineas: lineas, factura: factura, cuenta: cuenta, guardar: guardar, traer: traer, conCuenta: conCuenta, dirs: dirs, traerDirs: traerDirs, guardarDir: guardarDir, cuitBien: cuitBien, docLindo: docLindo, telSolo: telSolo, telLindo: telLindo };
+  return { d: d, crear: crear, campo: campo, form: form, faltan: faltan, resumen: resumen, lineas: lineas, factura: factura, cuenta: cuenta, guardar: guardar, traer: traer, conCuenta: conCuenta, dirs: dirs, traerDirs: traerDirs, guardarDir: guardarDir, guardarPerfil: guardarPerfil, cuitBien: cuitBien, docLindo: docLindo, telSolo: telSolo, telLindo: telLindo };
 })();

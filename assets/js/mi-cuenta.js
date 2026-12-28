@@ -115,12 +115,13 @@
   }
   function recuerda(m) { if (!EJ) { var k = cliente(); k.mail = m; cliente(k); } }
   function completar(pase, mail, nom) {
+    if (NUEVA) return pedir('/c/nueva', { pase: pase }).then(function (r) { recuerda(mail); return adentro(r); });   // con Google no se pide nada más (28/12)
     marco(function (f) {
       f.appendChild(el('h2', null, 'Hola' + (nom ? ', ' + nom.split(' ')[0] : '') + '. Falta un paso')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con Google (' + mail + ') y listo.'));
-      var T = tipo(f, 'Si no lo tenés, te lo pasa tu vendedor.', true, nom);
+      f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA». Si no lo tenés, te lo pasa tu vendedor.', NUM)); recordado(f, 'cod'); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM));
       f.appendChild(acepto('Quiero recibir novedades y promociones por correo. Es opcional y me puedo dar de baja cuando quiera.'));
       var b = boton('Entrar a mi cuenta'); f.appendChild(b); f.appendChild(cambio('¿Preferís usar una contraseña?', 'Creá tu cuenta', crear));
-      enviar(f, b, function (d) { return pedir(T.nueva() ? '/c/nueva' : '/c/google', T.datos(d, { pase: pase })).then(function (r) { recuerda(mail); return adentro(r); }); });
+      enviar(f, b, function (d) { return pedir('/c/google', { pase: pase, cod: d.get('cod'), doc: d.get('doc'), nov: !!d.get('nov') }).then(function (r) { recuerda(mail); return adentro(r); }); });
     });
   }
   function correoDe(f) { f.appendChild(campo('Correo', 'mail', '', { type: 'email', inputmode: 'email', autocomplete: 'username', id: 'ent-mail', autocapitalize: 'none' })); }
@@ -133,7 +134,7 @@
       f.appendChild(el('h2', null, 'Entrá a tu cuenta'));
       var a = el('button', 'btn btn--rojo', 'Es mi primera vez'), b = el('button', 'btn btn--linea', 'Ya tengo cuenta'); a.type = b.type = 'button';
       a.addEventListener('click', crear); b.addEventListener('click', conClave);
-      f.appendChild(a); conGoogle(f, a); f.appendChild(el('p', 'ent__baj ent__nota', NUEVA ? 'Te registrás una sola vez, seas cliente o no.' : 'Te registrás una sola vez, con tu N.º de cliente.')); f.appendChild(b);
+      f.appendChild(a); conGoogle(f, a); f.appendChild(el('p', 'ent__baj ent__nota', NUEVA ? 'Te registrás una sola vez, con tu correo.' : 'Te registrás una sola vez, con tu N.º de cliente.')); f.appendChild(b);
     });
   }
   function conClave() {
@@ -144,27 +145,15 @@
       enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir('/c/clave', { mail: m, clave: c }).then(function (r) { guardarClave(m, c); return adentro(r); }); });
     });
   }
-  /* 28/12/2026 (Jesús: registro con correo para pagar en la web): quien todavía no compró se registra sin N.º de cliente, con nombre, DNI o CUIT y teléfono.
-     Se ve solo si el servidor lo acepta (`nueva` en /c/modo). La elección cambia los campos sin borrar lo escrito. */
-  function tipo(f, ayuda, conNombre, nom) {
-    var cl = el('div', 'ent__grupo'), nv = el('div', 'ent__grupo'), nueva = false, g = el('div', 'ent__tipo'), bs;
-    cl.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA».' + (ayuda ? ' ' + ayuda : ''), NUM));
-    nv.appendChild(campo('Nombre y apellido', 'nom', '', { autocomplete: 'name', maxlength: 80 })); nv.appendChild(campo('Teléfono', 'tel', 'Con la característica, sin 0 ni 15. Ejemplo: 387 4123456.', { type: 'tel', autocomplete: 'tel-national', inputmode: 'tel' }));
-    if (nom) nv.querySelector('[name=nom]').value = nom;
-    function elegir(x) { nueva = x; bs.forEach(function (b, i) { b.setAttribute('aria-pressed', (i === 1) === x ? 'true' : 'false'); }); [[cl, x], [nv, !x]].forEach(function (y) { y[0].hidden = y[1]; Array.prototype.forEach.call(y[0].querySelectorAll('input'), function (i) { i.disabled = y[1]; }); }); }
-    bs = ['Ya soy cliente', 'Todavía no compré'].map(function (t, i) { var b = el('button', null, t); b.type = 'button'; b.addEventListener('click', function () { elegir(i === 1); }); g.appendChild(b); return b; });
-    g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Elegí tu caso'); if (NUEVA) f.appendChild(g);
-    f.appendChild(cl); f.appendChild(nv); recordado(f, 'cod'); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); elegir(NUEVA && /[?&]nueva\b/.test(location.search));
-    return { nueva: function () { return nueva; }, datos: function (d, o) { o.doc = d.get('doc'); o.nov = !!d.get('nov'); if (nueva) { o.nom = d.get('nom'); o.tel = d.get('tel'); } else o.cod = d.get('cod'); return o; } };
-  }
   function crear() {
     marco(function (f) {
-      f.appendChild(el('h2', null, 'Creá tu cuenta')); f.appendChild(el('p', 'ent__baj', 'Es una sola vez. Después entrás con tu correo.')); conGoogle(f);
-      var T = tipo(f, ''); correoDe(f);
+      f.appendChild(el('h2', null, 'Creá tu cuenta')); f.appendChild(el('p', 'ent__baj', NUEVA ? 'Solo necesitás tu correo. Si ya sos cliente, después sumás tu número y ves tus compras.' : 'Es una sola vez. Después entrás con tu correo.')); conGoogle(f);
+      if (!NUEVA) { f.appendChild(campo('N.º de cliente', 'cod', 'Está en tu cupón Club y en tu presupuesto, donde dice «Nº CTA».', NUM)); recordado(f, 'cod'); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); }
+      correoDe(f);
       f.appendChild(clave('Contraseña', 'new-password', 'Mínimo 8 caracteres. Podés usar la que sugiere tu navegador.'));
       f.appendChild(acepto('Quiero recibir novedades y promociones por correo. Es opcional y me puedo dar de baja cuando quiera.'));
       var b = boton('Crear mi cuenta'); f.appendChild(b); f.appendChild(cambio('¿Ya tenés cuenta?', 'Entrá', conClave));
-      enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir(T.nueva() ? '/c/nueva' : '/c/crear', T.datos(d, { mail: m, clave: c })).then(function (r) { guardarClave(m, c); return adentro(r); }); });
+      enviar(f, b, function (d) { var m = String(d.get('mail')).trim().toLowerCase(), c = d.get('clave'); return pedir(NUEVA ? '/c/nueva' : '/c/crear', { cod: d.get('cod'), doc: d.get('doc'), mail: m, clave: c, nov: !!d.get('nov') }).then(function (r) { guardarClave(m, c); return adentro(r); }); });
     });
   }
   function directo() {
@@ -244,8 +233,8 @@
   // Cuenta de quien todavía no compró: sus datos, sus direcciones y cómo sumar el N.º de cliente. No hay compras que mostrar
   function panelNuevo(r) {
     limpiar(); if (!EJ) cliente({ mail: r.mail, cod: '', nom: r.nom, doc: r.doc, tel: r.tel, nuevo: 1 });
-    var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tu cuenta'); i.appendChild(el('h1', null, r.nom)); i.appendChild(el('p', 'sal__cli', r.mail));
-    i.appendChild(el('p', 'sal__p', 'Tu cuenta está lista. Tus datos y direcciones se cargan solos en cada pedido.')); var v = el('a', 'btn btn--amarillo', 'Ver productos'); v.href = 'precios.html'; i.appendChild(v); c.appendChild(i); s.appendChild(c); raiz.appendChild(s);
+    var s = el('section', 'sal'), c = caja('sal__caja'), i = el('div', 'sal__txt'); s.setAttribute('aria-label', 'Tu cuenta'); i.appendChild(el('h1', null, r.nom || 'Tu cuenta')); i.appendChild(el('p', 'sal__cli', r.mail));
+    i.appendChild(el('p', 'sal__p', r.doc ? 'Tus datos y direcciones se cargan solos en cada pedido.' : 'Tu cuenta está lista. Tus datos se guardan con tu primer pedido y no los cargás más.')); var v = el('a', 'btn btn--amarillo', 'Ver productos'); v.href = 'precios.html'; i.appendChild(v); c.appendChild(i); s.appendChild(c); raiz.appendChild(s);
     var p = caja('pan'), a = el('div', 'pan__izq'), b = el('aside', 'pan__der'); p.appendChild(a); p.appendChild(b); raiz.appendChild(p); a.appendChild(direcciones());
     var q = seccion('Sumá tu N.º de cliente', 'Si ya compraste en el corralón, ves tus compras, tus entregas y tu saldo a favor. Está en tu presupuesto, donde dice «Nº CTA».'), f = el('form', 'ent__form ent__form--chico');
     f.appendChild(campo('N.º de cliente', 'cod', '', NUM)); f.appendChild(campo('DNI o CUIT', 'doc', '', NUM)); if (r.doc) f.querySelector('[name=doc]').value = r.doc; var o = el('button', 'btn btn--negro', 'Sumar'); o.type = 'submit'; f.appendChild(o);

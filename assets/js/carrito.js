@@ -303,7 +303,7 @@
     mostrar(n);
   }
   function atras() { mostrar(Math.max(0, paso - 1)); }
-  function mostrar(n) { if (n === 2 && paso < 2) guardarDireccion(); paso = n; enviado = false; pintar(); if (n === 2) verStock(true); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
+  function mostrar(n) { if (n === 2 && paso < 2) { guardarDireccion(); if (DAT && DAT.guardarPerfil) DAT.guardarPerfil(); } paso = n; enviado = false; pintar(); if (n === 2) verStock(true); cuerpo.scrollTop = 0; titulo.focus({ preventScroll: true }); }
 
   var tAviso;
   function avisar(t, no) {
