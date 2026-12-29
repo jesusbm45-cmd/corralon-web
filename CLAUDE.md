@@ -23,12 +23,13 @@ assets/js/   (en este orden, todos con defer)
   black-coco-productos.js · mostrador-productos.js · completo-productos.js     artículos (única fuente; no escribir precios en el HTML)
   fichas.js              características por código, «Para qué sirve», líneas de cada marca y glosario
   catalogo.js            RUBROS, familias (SUBS), sinónimos (IGUALES), colores, agrupar(), precioDe(), ivaDe(). Lo usa todo lo demás
+  galeria.js             más fotos y videos por código (va antes de detalle.js)
   fletes-zonas.js        barrio → zona y flete
   pedido-datos.js · ubicacion.js · stock-vivo.js · carrito.js     carrito en tres pasos
   tarjeta.js · resenas.js · detalle.js · precios-rubros.js     tarjeta, detalle y catálogo
   calculadora-chapas.js · calculadora.js · elegidos.js · v3.js (inicio, menú, carrusel, envío) · buscador.js · medicion.js (Analytics y píxel)
 assets/lib/leaflet-1.9.4/   mapa para marcar la ubicación (se carga recién al abrirlo)
-assets/img/  black-coco (artículos) · articulos (fotos sumadas el 26/12, nombre = primer código) · luz · obra · calc · rubros · marcas · pagos · fotos · navidad · club · cuenta · jadever
+assets/img/  black-coco (artículos) · galeria (más fotos por artículo) · articulos (fotos sumadas el 26/12, nombre = primer código) · luz · obra · calc · rubros · marcas · pagos · fotos · navidad · club · cuenta · jadever
 .herramientas/   generadores y pruebas (no se publican)
 ```
 
@@ -69,6 +70,7 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 - **Tarjeta** (`.tarj`): marca, chip, familia, stock, nombre, medida, precio, ahorro, 3 y 6 cuotas con el logo de Mercado Pago al costado, lista y «Agregar» o «Elegir color y medida». Las puertas usan `corte` en el inicio y `escena` en el catálogo. **Cantidad** (Jesús, 26/12: «para una persona mayor le va a resultar tedioso»): ya en el carrito, «Agregar» pasa a «− cantidad +» (`pasos()` en `carrito.js`), que también se escribe y sigue al carrito en toda la página; debajo queda «✓ En tu carrito» y cada cambio lo confirma con un aviso («es como que no se sabe»); en el celular WhatsApp se esconde si lo tapa.
 - **Logo de la marca** (Jesús, 28/12: «a lo que puedas, subilo con el logo»): `LOGOS` y `LOGOS_28` en `catalogo.js`; archivos en `assets/img/marcas/`: `-blanco` va en la placa negra y `-claro` (a color) en placa blanca. Solo el oficial y de la misma empresa: hay marcas con nombre igual a otra (Bremen, Fisher, Dealer, Kekel, Errede). Sin logo, el nombre en letras.
 - **Detalle**: fotos, color y medidas (borde punteado = hoy sin stock), precio, cantidad, «Llevá también», por qué te conviene, características, «Para qué sirve» y enlace para compartir. Una familia nueva necesita su regla en `SUBS` y su línea en `VAN_CON`.
+- **Más fotos y videos** (Jesús, 29/12: «como en Mercado Libre»): `DONCOCO_GALERIA` en `galeria.js`; fotos en `assets/img/galeria/`. Solo fotos de la marca, del mismo modelo y color, miradas una por una; nunca de otro vendedor. Los videos son de los canales oficiales de YouTube y se cargan recién al tocar. Probar con `qa_galeria.py`.
 - **Llevá también** (Jesús, 27/12: «al toque sugerirle más artículos que vayan con ese»): `vaCon()` en `catalogo.js` lee `VAN_CON` («familia» o «familia:palabras», por ejemplo soldadora → máscara y electrodos), solo con stock y precio, primero lo más pedido. Sale en el detalle y, al agregar, en el aviso (`sugerir()` en `carrito.js`): una vez por familia en cada página.
 - **Por qué te conviene** (Jesús, 28/12: «tratá de venderlo, no me tires abajo el producto, tratá de ser justo»; «no se repite con las características, cambiá por otra palabra lo de reseña»): `DONCOCO_CONVIENE` en `resenas.js`: titular, ventajas, ideal para y «Buen dato» (lo que hay que saber, dicho como ayuda, nunca callado). Dice la ventaja, no el número, que ya está en Características. No usar la palabra «reseña» en la web, ni decir que lo probamos, ni estrellas. Lo que no tiene el suyo muestra «Consejos de uso», por familia. Estructura, gas y electricidad: siempre el profesional.
 - **Páginas de rubro**: las arma `rubros_tienda.py`.

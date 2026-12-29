@@ -35,25 +35,40 @@
     var f = d.querySelector(que === 'color' ? '.color[aria-pressed="true"]' : que === 'lista' ? '.eje select' : '.eje__op[aria-pressed="true"]'); if (f) f.focus({ preventScroll: true });
   }
 
+  var GAL = window.DONCOCO_GALERIA || { fotos: {}, videos: {}, de: {} };
   function fotos() {
     var m = a.m, caja = crear('div', 'det__fotos'), marco = crear('div', 'det__foto' + (p.escena ? ' det__foto--escena' : '')), x = CAT.precioDe(p, m), f = TAR.ficha(p, m) || {};
-    var todas = (p.foto ? [p.foto] : []).concat(p.fotos || []).concat((f.g || []).filter(function (g) { return !g.c || g.c === TAR.colorId(p); }).map(function (g) { return g.f || g; }));
+    var todas = (p.foto ? [p.foto] : []).concat(p.fotos || []).concat((f.g || []).filter(function (g) { return !g.c || g.c === TAR.colorId(p); }).map(function (g) { return g.f || g; }))
+      .concat((GAL.fotos[p.codigo] || []).map(function (n) { return '../galeria/' + n; }));
+    var yt = GAL.de[p.codigo], cine = null;
     if (x.chip) marco.appendChild(crear('span', 'tarj__chip tarj__chip--' + x.tipo, x.chip));
     var pl = TAR.placa(m); if (pl) marco.appendChild(pl);
     if (!todas.length) { marco.appendChild(crear('span', 'tarj__sinfoto', 'Foto en camino')); caja.appendChild(marco); return caja; }
     var img = TAR.imagen(TAR.IMG + todas[0], p.nombre + ' ' + CAT.marcaVisible(m), 800, true); marco.appendChild(img);
-    marco.addEventListener('click', function (e) { if (!window.matchMedia('(hover:hover)').matches) return; var z = marco.classList.toggle('det__foto--cerca'); if (z) mover(e); });
+    marco.addEventListener('click', function (e) { if (cine || !window.matchMedia('(hover:hover)').matches) return; var z = marco.classList.toggle('det__foto--cerca'); if (z) mover(e); });
     function mover(e) { if (!marco.classList.contains('det__foto--cerca')) return; var r = marco.getBoundingClientRect(); img.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; }
     marco.addEventListener('mousemove', mover); marco.addEventListener('mouseleave', function () { marco.classList.remove('det__foto--cerca'); });
     caja.appendChild(marco);
-    if (todas.length > 1) {
-      var t = crear('div', 'det__minis');
+    if (todas.length > 1 || yt) {
+      var t = crear('div', 'det__minis'), marcar = function (b) { Array.prototype.forEach.call(t.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); }); };
       todas.forEach(function (s, i) {
         var b = crear('button', 'det__mini'); b.type = 'button'; b.setAttribute('aria-label', 'Foto ' + (i + 1)); b.setAttribute('aria-pressed', i ? 'false' : 'true'); b.appendChild(TAR.imagen(TAR.IMG + s, '', 80, true));
-        b.addEventListener('click', function () { img.src = TAR.IMG + s; marco.classList.toggle('det__foto--detalle', i > 0); Array.prototype.forEach.call(t.children, function (c) { c.setAttribute('aria-pressed', c === b ? 'true' : 'false'); }); });
+        b.addEventListener('click', function () { if (cine) { cine.remove(); cine = null; marco.classList.remove('det__foto--video'); } img.src = TAR.IMG + s; marco.classList.remove('det__foto--cerca'); marco.classList.toggle('det__foto--detalle', i > 0); marcar(b); });
         t.appendChild(b);
       });
+      if (yt) {
+        // el reproductor de YouTube (canal oficial de la marca) se baja recién al tocar
+        var dv = GAL.videos[yt], bv = crear('button', 'det__mini det__mini--video'); bv.type = 'button'; bv.setAttribute('aria-pressed', 'false'); bv.setAttribute('aria-label', 'Ver video: ' + dv[0]);
+        bv.appendChild(TAR.imagen(TAR.IMG + '../galeria/yt-' + yt + '.webp', '', 80, true)); bv.appendChild(crear('span', null, 'Video'));
+        bv.addEventListener('click', function () {
+          if (cine) return; marco.classList.remove('det__foto--cerca'); marco.classList.add('det__foto--video');
+          cine = crear('iframe'); cine.title = dv[0]; cine.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; cine.allowFullscreen = true; cine.referrerPolicy = 'strict-origin-when-cross-origin';
+          cine.src = 'https://www.youtube-nocookie.com/embed/' + yt + '?autoplay=1&rel=0&playsinline=1&hl=es'; marco.appendChild(cine); marcar(bv);
+        });
+        t.appendChild(bv);
+      }
       caja.appendChild(t);
+      if (yt) caja.appendChild(crear('p', 'det__video', 'Video: ' + dv[0] + ' (' + dv[1] + ')'));
     }
     return caja;
   }

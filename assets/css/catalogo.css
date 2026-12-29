@@ -110,12 +110,19 @@
 .det__foto>img{display:block;width:100%;height:100%;object-fit:contain;padding:44px 24px 24px;transition:transform .15s}
 .det__foto--escena{aspect-ratio:1/1.15;max-height:660px}
 .det__foto--escena>img{padding:0;object-fit:cover}
-.det__foto--detalle>img{padding:0;object-fit:cover}
+.det__foto--detalle>img{padding:0}
+.det__foto--detalle .placa,.det__foto--detalle .tarj__chip,.det__foto--video .placa,.det__foto--video .tarj__chip{display:none}
+.det__foto--video{cursor:default;background:var(--negro)}
+.det__foto>iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .det__foto--cerca{cursor:zoom-out}
 .det__foto--cerca>img{transform:scale(2.2)}
-.det__minis{display:flex;gap:8px;margin-top:10px}
+.det__minis{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .det__mini{width:76px;height:76px;padding:3px;border:1.5px solid var(--junta);border-radius:4px;background:var(--blanco);cursor:pointer;overflow:hidden}
 .det__mini img{width:100%;height:100%;object-fit:cover}
+.det__mini--video{position:relative}
+.det__mini--video span{position:absolute;inset:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(20,20,20,.55);color:var(--blanco);font:700 13px/1 Montserrat,sans-serif}
+.det__mini--video span::before{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:currentColor}
+.det__video{margin-top:8px;font-size:14px;line-height:1.4}
 .det__mini[aria-pressed="true"]{border-color:var(--negro);box-shadow:inset 0 0 0 1px var(--negro)}
 .det__info{display:grid;gap:14px;align-content:start;justify-items:stretch;padding:8px 44px 0 0;min-width:0}
 .det__meta{font-size:13px;color:var(--gris);line-height:1.4}
@@ -205,7 +212,7 @@
   .det__foto .placa{right:auto;left:0;top:auto;bottom:0;height:32px}
   .det__foto .placa--clara{border:1px solid #DDD8CC;border-bottom:0;border-left:0}
   .det__foto--escena>img,.det__foto--detalle>img{padding:0}
-  .det__minis{padding-inline:16px}
+  .det__minis,.det__video{padding-inline:16px}
   .det__info{padding:0 16px;gap:12px}
   .det .px__num{font-size:48px}
   .det__abajo{grid-template-columns:minmax(0,1fr);padding:20px 16px 24px;gap:22px}
