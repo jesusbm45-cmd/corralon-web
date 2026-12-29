@@ -130,7 +130,8 @@ html.con-capa{overflow:hidden}
 .tarj__foto--escena>img{object-fit:cover}
 .tarj__sinfoto{display:grid;place-items:center;height:100%;background:var(--crema);color:var(--gris);font-size:13px;font-weight:600}
 .tarj__chip{position:absolute;left:0;top:0;z-index:1;background:var(--rojo);color:var(--blanco);font:800 20px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:8px 12px 6px}
-.tarj__chip--liq,.tarj__chip--contado{background:var(--carbon)}
+.tarj__chip--contado{background:var(--carbon)}
+.tarj__chip--liq{font-size:25px;font-weight:900;padding:9px 14px 7px}  /* Jesús, 29/12: «resaltá más la palabra liquidación» */
 .placa{position:absolute;right:0;top:0;z-index:1;display:flex;align-items:center;height:34px;padding:7px 12px;background:var(--negro);color:var(--blanco)}
 .placa img{width:auto;height:100%;max-width:96px;object-fit:contain}
 .placa--texto{font:800 15px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -302,6 +303,8 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
   .tarj__foto{padding:30px 10px 10px}
   .tarj__foto--escena{padding:0}
   .tarj__chip{font-size:15px;padding:6px 8px 5px}
+  .tarj__chip--liq{font-size:17px;padding:7px 8px 5px}
+  .tarj__chip--liq~.placa{top:auto;bottom:0}   /* en el celular no entran los dos arriba: la marca baja */
   .tarj__top{font-size:12px;padding:5px 8px 4px}
   .placa{height:26px;padding:6px 8px}
   .placa img{max-width:62px}

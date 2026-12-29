@@ -161,7 +161,7 @@
   if (!FIJA) {
     tira.setAttribute('aria-label', 'Rubros');
     RUBROS.forEach(function (r) {
-      var li = crear('li'), b = crear('a', 'tira__op' + (r.grande ? ' tira__op--menos' : '')); b.href = '#' + r.id; b.setAttribute('data-rubro', r.id);
+      var li = crear('li'), b = crear('a', 'tira__op' + (r.grande ? ' tira__op--menos' : '') + (r.id === 'liquidacion' ? ' tira__op--liq' : '')); b.href = '#' + r.id; b.setAttribute('data-rubro', r.id);
       if (r.foto) { var im = TAR.imagen(r.foto, '', 44, true); b.appendChild(im); } else b.appendChild(crear('strong', 'd', r.grande || '+'));
       b.appendChild(crear('span', null, r.nombre));
       b.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); irRubro(r.id); });
@@ -261,6 +261,7 @@
     visibles = ordenar(visibles);
     // encabezado
     titulo.textContent = S.q ? 'Resultados de «' + S.q + '»' : S.marca ? (FIJA ? 'Herramientas ' + S.marca.nombre : S.marca.nombre) : S.rubro.nombre;
+    cab.classList.toggle('cat__cab--liq', !S.q && !S.marca && S.rubro.id === 'liquidacion');
     // el mismo número que suman las familias del costado; aparte, cuántos son con cada medida y color
     var nv = visibles.length, nt = visibles.reduce(function (n, a) { return n + solo(a).length; }, 0);
     cuenta.textContent = '';

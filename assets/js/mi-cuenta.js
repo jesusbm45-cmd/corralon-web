@@ -66,7 +66,7 @@
     x.appendChild(el('h1', null, 'Tu cuenta en el corralón'));
     x.appendChild(el('p', null, 'Consultá tus compras, entregas pendientes y saldo a favor.'));
     var vs = el('div', 'miras'); [['mi-cuenta', 'Mirá para qué sirve', 51], ['varias-obras', 'Para arquitectos', 36]].forEach(function (y) {
-      var vb = el('button', 'mira'), vi = el('img'), vt = el('span'); vb.type = 'button'; vb.setAttribute('data-video', y[0]); vi.src = 'assets/video/' + y[0] + '.webp?v=20261229b'; vi.alt = ''; vi.width = 720; vi.height = 1280; vt.appendChild(el('strong', null, y[1])); vt.appendChild(el('small', null, 'Video de ' + y[2] + ' segundos')); vb.appendChild(vi); vb.appendChild(vt); vs.appendChild(vb);
+      var vb = el('button', 'mira'), vi = el('img'), vt = el('span'); vb.type = 'button'; vb.setAttribute('data-video', y[0]); vi.src = 'assets/video/' + y[0] + '.webp?v=20261229c'; vi.alt = ''; vi.width = 720; vi.height = 1280; vt.appendChild(el('strong', null, y[1])); vt.appendChild(el('small', null, 'Video de ' + y[2] + ' segundos')); vb.appendChild(vi); vb.appendChild(vt); vs.appendChild(vb);
     }); x.appendChild(vs);
     t.appendChild(logoClub()); t.appendChild(x); s.appendChild(t);
     var d = el('div', 'ent__der'), f = el('form', 'ent__form'); hacerForm(f); d.appendChild(f); s.appendChild(d); raiz.appendChild(s);
