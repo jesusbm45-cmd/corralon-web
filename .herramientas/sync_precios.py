@@ -72,7 +72,7 @@ for p in range((total + 59) // 60):
         l = [x for x in (a.get('listas') or []) if x['lista']['id'] == 0]
         k = [x for x in (a.get('listas') or []) if x['lista']['id'] == 2]   # Lista Club: la usa el carrito desde $600.000
         disp = sum(s['disponible'] for s in (a.get('stock') or []) if s['deposito']['activo'] == 'S')
-        arts[a['codigo']] = {'pf': l[0]['pr_final'] if l else None, 'f': (l[0].get('fh_pr_vta_modif') or '')[:10] if l else '', 'disp': disp, 'club': round(k[0]['pr_final'], 2) if k and k[0]['pr_final'] else None, 'iva': alicuota(a, l[0] if l else None)}
+        arts[a['codigo']] = {'pf': l[0]['pr_final'] if l else None, 'f': (l[0].get('fh_pr_vta_modif') or '')[:10] if l else '', 'disp': disp, 'liq': 'LIQUIDACION' in (a.get('descripcion') or '').upper(), 'club': round(k[0]['pr_final'], 2) if k and k[0]['pr_final'] else None, 'iva': alicuota(a, l[0] if l else None)}
 if len(arts) < total * 0.95: raise SystemExit('Lectura incompleta (%d de %d): no se cambia nada' % (len(arts), total))
 
 s = open(DATOS).read()
@@ -99,6 +99,8 @@ for m in d['marcas'] + otras:
             else:
                 p.pop('conf'); p['lista'] = round(a['pf'], 2); p['contado'] = p['contado_normal'] = round(a['pf'] * 0.8265, 2); continue_conf = False
             if continue_conf: quedan.append(p); continue
+        if a['liq'] and p.get('lista'): p['liq'] = 1   # sección Liquidación (29/12)
+        else: p.pop('liq', None)
         if a['club']: p['club'] = a['club']
         else: p.pop('club', None)
         nueva = round(a['pf'], 2)

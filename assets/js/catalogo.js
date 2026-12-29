@@ -390,7 +390,7 @@
      conf    sin precio al día en PalJet: «Precio a confirmar»
      opor    Oportunidad (lista × 0,75), mientras haya stock
      nav     Precio de Navidad (lista × 0,77), del 14 al 26/12, según navidad.js
-     liq     liquidación: el contado de siempre, hasta agotar stock
+     liq     liquidación (marca «liq» o campo p.liq, que sync_precios.py lee de PalJet): el contado de siempre, hasta agotar stock
      contado contado o transferencia (lista × 0,8265)
      El «23% menos» y el «25% menos» son sobre el precio de lista; «antes» es el contado de siempre. Por eso la lista va siempre a la vista. */
   var CUOTAS = [[3, 0.9006], [6, 0.948]];   // Mercado Pago, sobre el precio de lista
@@ -403,7 +403,7 @@
     if (p.oportunidad && p.stock !== 0) return { tipo: 'opor', n: p.oportunidad, antes: base_, lista: p.lista, chip: '25% menos', rotulo: 'Oportunidad · hasta agotar stock' };
     var nav = N && N.activa() ? N.precio(p, m.id) : null;
     if (nav != null) return { tipo: 'nav', n: nav, antes: base_, lista: p.lista, chip: '23% menos', rotulo: 'Precio de Navidad · hasta el 26/12' };
-    if (m.tipo === 'liq') return { tipo: 'liq', n: base_, antes: 0, lista: p.lista, chip: 'Liquidación', rotulo: 'Hasta agotar stock' };
+    if (m.tipo === 'liq' || p.liq) return { tipo: 'liq', n: base_, antes: 0, lista: p.lista, chip: 'Liquidación', rotulo: 'Hasta agotar stock' };
     return { tipo: 'contado', n: base_, antes: 0, lista: p.lista, chip: p.pedido ? 'A pedido' : '', rotulo: 'Contado o transferencia' };
   }
   // Alícuota de IVA del artículo: la escribe sync_precios.py desde PalJet (21 para todo, salvo los que llevan p.iva).

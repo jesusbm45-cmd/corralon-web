@@ -201,7 +201,7 @@
       if (x.chip) foto.appendChild(crear('span', 'tarj__chip tarj__chip--' + x.tipo, x.chip));
       var pl = placa(m); if (pl) foto.appendChild(pl);
       foto.appendChild(p.foto ? imagen(IMG + (corte || p.foto), '', 400, o.ya) : crear('span', 'tarj__sinfoto', 'Foto en camino'));
-      if (a.top) foto.appendChild(crear('span', 'tarj__top', 'El más pedido'));   // campo top: el que más se factura de su familia (arreglos.py)
+      if (a.top && ['opor', 'liq'].indexOf(CAT.precioDe(a.p, a.m).tipo) < 0) foto.appendChild(crear('span', 'tarj__top', 'El más pedido'));   // campo top: el que más se factura de su familia (arreglos.py)
       el.appendChild(foto);
 
       var c = crear('div', 'tarj__cuerpo'), sup = crear('p', 'tarj__sup');

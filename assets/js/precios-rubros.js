@@ -40,6 +40,11 @@
   var opor = arts.filter(function (a) { return a.vars.some(esOpor); }).sort(function (x, y) { return ordenOpor(x) - ordenOpor(y); });
   function ordenOpor(a) { return Math.min.apply(null, a.vars.filter(esOpor).map(function (p) { return p.oportunidad_orden || 999; })); }
   if (opor.length && !FIJA) RUBROS.unshift({ id: 'oportunidades', nombre: 'Oportunidades', grande: '25%', arts: opor, solo: function (p) { return esOpor(p); } });
+  // Liquidación (Jesús, 29/12: «va con el descuento común», «en otra sección»): precio de contado, hasta agotar stock
+  function esLiq(p, m) { return p.stock !== 0 && CAT.precioDe(p, m).tipo === 'liq'; }
+  var liqs = arts.filter(function (a) { return a.vars.some(function (p) { return esLiq(p, a.m); }); });
+  var fotoLiq = ''; liqs.some(function (a) { return a.vars.some(function (p) { return esLiq(p, a.m) && p.foto && (fotoLiq = TAR.IMG + p.foto); }); });
+  if (liqs.length && !FIJA) RUBROS.splice(opor.length ? 1 : 0, 0, { id: 'liquidacion', nombre: 'Liquidación', foto: fotoLiq, arts: liqs, solo: function (p, m) { return esLiq(p, m); } });
   if (EN_NAVIDAD && NAV && NAV.activa()) {
     var navs = arts.filter(function (a) { return a.vars.some(function (p) { return esNav(p, a.m); }); });
     if (navs.length) RUBROS.unshift({ id: 'precio-de-navidad', nombre: 'Precio de Navidad', grande: '23%', arts: navs, solo: function (p, m) { return esNav(p, m); } });
@@ -125,11 +130,13 @@
     return s;
   }
   // Oportunidades y Precio de Navidad juntan todos los rubros: se muestran de a uno por familia, para que en la primera pantalla haya de todo
+  // y en Oportunidades y Liquidación va primero lo que tiene foto y vale más: un tarugo de $13 no abre la sección (29/12)
+  function peso(a) { return S.rubro.id !== 'oportunidades' && S.rubro.id !== 'liquidacion' ? puntos(a, a.p) : (a.p.foto ? 100 : 0) + 10 * Math.log(Math.max(1, CAT.precioDe(a.p, a.m).n)) / Math.LN10; }
   function mezclar(l) {
     var g = {}, orden = [];
     l.forEach(function (a) { var k = a.fam; if (!g[k]) { g[k] = []; orden.push(k); } g[k].push(a); });
-    orden.forEach(function (k) { g[k].sort(function (x, y) { return puntos(y, y.p) - puntos(x, x.p) || x.i - y.i; }); });
-    orden.sort(function (x, y) { return puntos(g[y][0], g[y][0].p) - puntos(g[x][0], g[x][0].p); });
+    orden.forEach(function (k) { g[k].sort(function (x, y) { return peso(y) - peso(x) || x.i - y.i; }); });
+    orden.sort(function (x, y) { return peso(g[y][0]) - peso(g[x][0]); });
     // dos familias del mismo rubro no van seguidas
     var fila = [], resto = orden.slice(); while (resto.length) { var ult = fila.length ? g[fila[fila.length - 1]][0].rubro : '', i = 0; while (i < resto.length && g[resto[i]][0].rubro === ult) i++; fila.push(resto.splice(i < resto.length ? i : 0, 1)[0]); }
     var o = []; for (var n = 0; o.length < l.length; n++) fila.forEach(function (k) { if (g[k][n]) o.push(g[k][n]); });
@@ -255,7 +262,7 @@
     // encabezado
     titulo.textContent = S.q ? 'Resultados de «' + S.q + '»' : S.marca ? (FIJA ? 'Herramientas ' + S.marca.nombre : S.marca.nombre) : S.rubro.nombre;
     // el mismo número que suman las familias del costado; aparte, cuántos son con cada medida y color
-    var nv = visibles.length, nt = visibles.reduce(function (n, a) { return n + a.vars.length; }, 0);
+    var nv = visibles.length, nt = visibles.reduce(function (n, a) { return n + solo(a).length; }, 0);
     cuenta.textContent = '';
     var tipos = { nav: 0, opor: 0 }, tot = 0; as.forEach(function (a) { solo(a).forEach(function (p) { tot++; var t = CAT.precioDe(p, a.m).tipo; if (tipos[t] != null) tipos[t]++; }); });
     var menos = tipos.opor === tot ? '25% menos sobre lista' : tipos.nav === tot ? '23% menos sobre lista' : tipos.nav >= tot * 0.25 ? 'Hasta 23% menos' : tipos.opor >= tot * 0.25 ? 'Hasta 25% menos' : '';
