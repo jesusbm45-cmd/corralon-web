@@ -443,3 +443,5 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 .pap__q{min-height:44px}
 .aco .pap__ya{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;margin:14px 0 0;padding:6px 14px;border:2px solid var(--stock);border-radius:4px;background:var(--blanco);font-weight:600;outline:0}
 .pap__ya .res__cam{min-height:44px}
+/* Qué compras muestra la cuenta (30/12) */
+.obra .cta__parte,[data-cuenta] .cta__parte{margin:18px 0 0;font-weight:500;line-height:1.5}.cta__parte .res__cam{font-size:inherit;min-height:44px}
