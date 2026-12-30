@@ -440,3 +440,6 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 .igu h3{font-weight:800;font-size:20px;line-height:1.25}
 .igu p{margin:8px 0 14px;font-weight:500;line-height:1.5}
 .sol__pap input[type=radio]{accent-color:var(--negro)}
+.pap__q{min-height:44px}
+.aco .pap__ya{display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;margin:14px 0 0;padding:6px 14px;border:2px solid var(--stock);border-radius:4px;background:var(--blanco);font-weight:600;outline:0}
+.pap__ya .res__cam{min-height:44px}

@@ -83,7 +83,7 @@
   function copia() { return JSON.stringify(OB); }
   function guardarObras(antes, bien, mal) { GUARDA({ l: OB.l, a: OB.a, ven: OB.ven || '', env: OB.env || [] }).then(function (r) { if (r && r.obras) OB = r.obras; redibujar(); if (bien) bien(); }, function (e) { OB = JSON.parse(antes); redibujar(); if (mal) mal((e && e.message) || 'No se pudo guardar. Probá de nuevo.'); }); }
   function redibujar() { if (!T) return; if (V && !obra(V)) V = ''; D = vista(V); dibujar(); document.dispatchEvent(new Event('doncoco-obras')); }
-  function elegir(id) { if (id) uso('obra_ver'); V = id; redibujar(); if (CAJA) CAJA.scrollIntoView({ block: 'start' }); }
+  function elegir(id) { if (id) uso('obra_ver'); QUITO = null; V = id; redibujar(); if (CAJA) CAJA.scrollIntoView({ block: 'start' }); }
   function capa(id, tit, baj) { var d = el('dialog', 'sol'), f = el('form', 'sol__form'), x = el('button', 'sol__x', 'Cerrar'), h = el('h2', null, tit); x.type = 'button'; x.addEventListener('click', function () { d.close(); }); h.id = id; d.setAttribute('aria-labelledby', id); f.appendChild(x); f.appendChild(h); f.appendChild(el('p', 'ent__baj', baj)); d.appendChild(f); d.addEventListener('close', function () { d.remove(); }); return { d: d, f: f }; }
   function mostrar(d) { document.body.appendChild(d); if (window.DONCOCO_CAPA) window.DONCOCO_CAPA.abrir(d); else d.showModal(); }
   function uso(e) { if (window.DONCOCO_USO) window.DONCOCO_USO(e); }
@@ -747,11 +747,24 @@
     }); s.appendChild(g); if (A.length > 6) { var mas = boton('btn btn--linea btn--sin-flecha res__env', 'Ver las ' + A.length + ' facturas', function () { Array.prototype.forEach.call(g.children, function (c) { c.hidden = false; }); mas.remove(); }); s.appendChild(mas); } s.appendChild(el('p', 'aco__baj', 'Pasada esa fecha puede haber un recargo al retirar. Consultalo con tu vendedor.')); return s;
   }
   function boton(c, t, fn) { var b = el('button', c, t); b.type = 'button'; b.addEventListener('click', fn); return b; }
+  // Quitar una boleta desde la obra, con «Deshacer» (Jesús, 30/12). Queda sin obra y sus notas salen con ella. Las de más de 12 meses piden un segundo toque: fuera de la obra pueden dejar de verse
+  var QUITO = null;
+  function quitar(p) {
+    var id = V, er = el('small', 'res__debe'), seg = false, b = boton('res__cam pap__q', 'Quitar de la obra', function () {
+      if (p.x.arch && !seg) { seg = true; b.textContent = 'Tocá de nuevo para quitarla'; er.textContent = 'Tiene más de 12 meses: fuera de la obra puede dejar de verse.'; er.hidden = false; return; }
+      uso('obra_asignar'); var an = copia(); b.disabled = true; asignar(p.n, ''); QUITO = { n: p.n, id: id, t: rotulo(p) };
+      guardarObras(an, function () { var x = CAJA && CAJA.querySelector('.pap__ya'); if (x) { x.focus({ preventScroll: true }); x.scrollIntoView({ block: 'center' }); } }, function (m) { QUITO = null; redibujar(); var x = document.getElementById('papeles'); if (x) x.insertBefore(el('p', 'sol__aviso', m), x.children[1] || null); });
+    }); b.setAttribute('aria-label', 'Quitar de la obra: ' + rotulo(p)); er.hidden = true; var d = el('div'); d.appendChild(b); d.appendChild(er); return d;
+  }
+  function quitada() {
+    if (!QUITO || QUITO.id !== V || obraDe({ n: QUITO.n }) === V) return null; var q = QUITO, a = el('p', 'pap__ya', q.t + ' ya no está en esta obra. '); a.tabIndex = -1; a.setAttribute('role', 'status');
+    a.appendChild(boton('res__cam', 'Deshacer', function () { var an = copia(); asignar(q.n, q.id); QUITO = null; guardarObras(an, null, function () { QUITO = q; redibujar(); }); })); return a;
+  }
   function verPapeles() {
-    var P = papeles(D), s = el('section', 'aco'), w = el('div', 'pap__w'), t = el('table', 'pap'), h = el('tr'), th = el('thead'), tb = el('tbody'), tf = el('tfoot'), Q = tot(D); s.id = 'papeles'; s.appendChild(el('h3', 'obra__h3', 'Comprobantes'));
+    var P = papeles(D), s = el('section', 'aco'), w = el('div', 'pap__w'), t = el('table', 'pap'), h = el('tr'), th = el('thead'), tb = el('tbody'), tf = el('tfoot'), Q = tot(D); s.id = 'papeles'; s.appendChild(el('h3', 'obra__h3', 'Comprobantes')); var ya = quitada(); if (ya) s.appendChild(ya);
     if (!P.length) { s.appendChild(el('p', 'aco__baj', 'Esta obra todavía no tiene facturas.')); s.appendChild(boton('btn btn--negro btn--sin-flecha res__env', 'Elegir facturas', function () { editar(V); })); return s; }
     ['Comprobante', 'Importe', 'Falta pagar'].forEach(function (x, i) { var c = el('th', i ? 'mov__n' : '', x); c.scope = 'col'; h.appendChild(c); }); th.appendChild(h); t.appendChild(th);
-    P.forEach(function (p) { var r = el('tr', p.hija ? 'pap__h' : ''), c = el('th', null, rotulo(p)); c.scope = 'row'; c.appendChild(el('small', null, fecha(p.f))); var re = p.t === 'Factura' ? remitosDe(p.n) : []; if (re.length) c.appendChild(el('small', null, (re.length > 1 ? 'Remitos ' : 'Remito ') + junto(re.map(corto)))); r.appendChild(c); r.appendChild(el('td', 'mov__n' + (p.m < 0 ? ' pap__nc' : ''), (p.m < 0 ? '−' : '') + pesos(Math.abs(p.m)))); r.appendChild(el('td', 'mov__n' + (p.debe ? ' pap__debe' : ''), p.x.arch ? 'Consultá' : p.debe ? pesos(p.debe) : '—')); tb.appendChild(r); });
+    P.forEach(function (p) { var r = el('tr', p.hija ? 'pap__h' : ''), c = el('th', null, rotulo(p)); c.scope = 'row'; c.appendChild(el('small', null, fecha(p.f))); var re = p.t === 'Factura' ? remitosDe(p.n) : []; if (re.length) c.appendChild(el('small', null, (re.length > 1 ? 'Remitos ' : 'Remito ') + junto(re.map(corto)))); if (!p.hija && !(p.x.o && OB.a[p.x.o] === V)) c.appendChild(quitar(p)); r.appendChild(c); r.appendChild(el('td', 'mov__n' + (p.m < 0 ? ' pap__nc' : ''), (p.m < 0 ? '−' : '') + pesos(Math.abs(p.m)))); r.appendChild(el('td', 'mov__n' + (p.debe ? ' pap__debe' : ''), p.x.arch ? 'Consultá' : p.debe ? pesos(p.debe) : '—')); tb.appendChild(r); });
     var r = el('tr'), c = el('th', null, 'Total de la obra'); c.scope = 'row'; r.appendChild(c); r.appendChild(el('td', 'mov__n', pesos(Q.t))); r.appendChild(el('td', 'mov__n', pesos(Q.debe))); tf.appendChild(r); t.appendChild(tb); t.appendChild(tf); w.appendChild(t); s.appendChild(w);
     if (T.nca === null) s.appendChild(el('p', 'aco__baj', 'Ahora no pudimos traer las notas de crédito y débito: el total es solo de facturas. Probá en unos minutos.')); return s;
   }
