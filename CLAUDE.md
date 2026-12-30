@@ -80,7 +80,7 @@ Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #14
 
 Jesús: «que ya le manden al vendedor todo listo para pasar la nota de pedido, incluyendo la ubicación al grupo de logística»; «la idea es que sea el paso previo a sumar el carrito de pago».
 
-1. **Carrito**: artículos a precio de lista; lo que se resta va abajo, por renglones. Desde $600.000 de contado pasa solo a Lista Club.
+1. **Carrito**: artículos a precio de lista; lo que se resta va abajo, por renglones, con el importe en verde (Jesús, 29/12). Desde $600.000 de contado pasa solo a Lista Club.
 2. **Entrega y datos**: retiro o envío; barrio (si está en `fletes-zonas.js` muestra el flete; si no, se escribe igual), dirección, referencia y **ubicación** por GPS, marcada en el mapa o con el link de Google Maps pegado. Factura (consumidor final o exento → B; responsable inscripto o monotributo → A; la C no la emite un responsable inscripto), nombre o razón social, DNI o CUIT (con dígito verificador) y teléfono. Si falta algo se marca, con «Seguir igual» para no perder la venta. A quien entró por Mi cuenta no se le piden los datos fiscales.
 3. **Pago**: contado o transferencia, 3 o 6 cuotas y, desde $600.000, «Quiero un precio mejor pagando en efectivo», que va al asesor. **Acá se suma el cobro con Mercado Pago** cuando esté.
 

@@ -228,3 +228,4 @@
 .carrito__stock{margin:6px 0 0;font:700 14px/1.35 var(--texto);color:#B8000F}
 .carrito__sinstock{margin:0 0 16px;padding:12px 14px;border:1.5px solid #B8000F;border-radius:4px;font:500 15px/1.4 var(--texto)}
 .carrito__sinstock p{margin:4px 0 0}
+.cuenta dd.cuenta__menos{color:var(--stock)}

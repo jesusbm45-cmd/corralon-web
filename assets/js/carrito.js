@@ -116,7 +116,7 @@
   // Renglones del total. cuotas: { n, total } si paga con Mercado Pago; f: lo que devuelve flete()
   function resumen(c, cuotas, f, faltan, l) {
     var dl = crear('dl', 'cuenta');
-    function fila(a, b, cl) { var d = crear('div', cl || ''); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', null, b)); dl.appendChild(d); }
+    function fila(a, b, cl) { var d = crear('div', cl || ''); d.appendChild(crear('dt', null, a)); d.appendChild(crear('dd', b.charAt(0) === '−' ? 'cuenta__menos' : null, b)); dl.appendChild(d); }
     var env = f && f.monto ? f.monto : 0, tot = cuotas ? cuotas.total : c.total;
     fila('Materiales a precio de lista', pesos(c.lista));
     if (cuotas) { if (c.lista > cuotas.total) fila('Pagando en ' + cuotas.n + ' cuotas con Mercado Pago', '−' + pesos(c.lista - cuotas.total)); }
