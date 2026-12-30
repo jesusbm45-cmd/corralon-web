@@ -33,8 +33,8 @@
     var por = {}; items.forEach(function (it) { por[it.codigo] = it; });
     BC.marcas.forEach(function (m) { m.productos.forEach(function (p) {
       var it = por[p.codigo]; if (!it) return;
-      var x = CAT.precioDe(p, m), club = p.club || 0, iva = CAT.ivaDe(p);
-      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club || it.iva !== iva) { it.precio = x.n; it.lista = x.lista; it.club = club; it.iva = iva; cambio = true; }
+      var x = CAT.precioDe(p, m), liq = x.tipo === 'liq', club = liq ? 0 : p.club || 0, iva = CAT.ivaDe(p);
+      if (it.precio !== x.n || it.lista !== x.lista || (it.club || 0) !== club || !!it.liq !== liq || it.iva !== iva) { it.precio = x.n; it.lista = x.lista; it.club = club; it.liq = liq; it.iva = iva; cambio = true; }
     }); });
     if (cambio) guardar();
   }
@@ -338,12 +338,14 @@
     }, 60);
   }
 
+  // Liquidación va al contado y sin ningún otro descuento: ni Lista Club, ni efectivo, ni cupón (29/12)
+  function sinLiq() { return items.filter(function (it) { return !it.liq; }); }
   // Formas de pago con su total. «efectivo»: en compras de Lista Club (desde CLUB_DESDE) puede pedirle un precio mejor a su asesor (Jesús, 24/12)
   function formas() {
     var lis = total('lista'), cta = cuentaDe(items);
     var l = [{ id: 'contado', txt: cta.club ? 'Contado o transferencia · Lista Club' : 'Contado o transferencia', total: cta.total, cuotas: 1 }];
     if (lis) CUOTAS.forEach(function (c) { l.push({ id: 'mp' + c[0], txt: c[0] + ' cuotas con Mercado Pago', total: Math.ceil(lis * c[1] / c[0]) * c[0], cuotas: c[0], factor: c[1] }); });
-    if (cta.contado >= CLUB_DESDE) l.push({ id: 'efectivo', txt: 'Quiero un precio mejor pagando en efectivo', det: 'Se acuerda con tu asesor por WhatsApp', total: cta.total, cuotas: 1 });
+    if (sumaContado(sinLiq()) >= CLUB_DESDE) l.push({ id: 'efectivo', txt: 'Quiero un precio mejor pagando en efectivo', det: 'Se acuerda con tu asesor por WhatsApp' + (items.some(function (it) { return it.liq; }) ? '. No incluye Liquidación' : ''), total: cta.total, cuotas: 1 });
     if (!l.some(function (o) { return o.id === pago; })) pago = 'contado';
     return l;
   }
@@ -410,6 +412,7 @@
       }
       var tx = crear('div', 'carrito__tx');
       tx.appendChild(crear('p', 'carrito__nombre', it.nombre + (it.detalle ? ' · ' + it.detalle : '')));
+      if (it.liq) tx.appendChild(crear('p', 'carrito__liq', 'Liquidación · no suma otros descuentos'));
       tx.appendChild(crear('p', 'carrito__meta', (it.marca ? it.marca + ' · ' : '') + (granel(it) ? '' : 'Cód. ' + it.codigo + ' · ') + (it.precio ? pesos(deLista(it)) + ' c/u de lista' : 'precio a confirmar')));
       var sk = crear('p', 'carrito__stock'); sk.setAttribute('data-stock', it.codigo); sk.setAttribute('role', 'status'); sk.hidden = true; tx.appendChild(sk);
       var cant = crear('div', 'carrito__cant');
@@ -522,7 +525,7 @@
     var l = ['Hola Don Coco' + (cl.cod ? ', soy ' + cl.nom + ', cliente N.º ' + cl.cod : '') + '. Quiero hacer este pedido desde la web:'];
     items.forEach(function (it) {
       l.push('- ' + it.cant + ' × ' + it.nombre + (it.detalle ? ' (' + it.detalle + ')' : '') + (it.marca && !corto ? ' ' + it.marca : '') +
-        (granel(it) ? '' : ', cód. ' + it.codigo) + (!it.precio ? ': precio a confirmar' : corto ? '' : ': ' + pesos(deLista(it) * it.cant) + ' de lista') + (faltaStock(it) === 'n' ? ' (la web lo da sin stock)' : faltaStock(it) === 'f' ? ' (la web avisa que no alcanza el stock)' : ''));
+        (granel(it) ? '' : ', cód. ' + it.codigo) + (it.liq ? ' [Liquidación, sin otro descuento]' : '') + (!it.precio ? ': precio a confirmar' : corto ? '' : ': ' + pesos(deLista(it) * it.cant) + ' de lista') + (faltaStock(it) === 'n' ? ' (la web lo da sin stock)' : faltaStock(it) === 'f' ? ' (la web avisa que no alcanza el stock)' : ''));
     });
     l.push('', '*Pago*');
     if (!hay) l.push('Me pasan el precio.');
@@ -530,7 +533,7 @@
     else {
       l.push((forma.id === 'efectivo' ? 'En efectivo. Total' : 'Contado o transferencia. Total') + (sinPrecio() ? ' de lo que tiene precio' : '') + ': ' + pesos(c.contado) + ' (de lista, ' + pesos(c.lista) + ').');
       if (c.club) l.push('Con precio Lista Club (compra desde ' + pesos(CLUB_DESDE) + '): ' + pesos(c.total) + '.');
-      if (forma.id === 'efectivo') l.push('Quiero consultar un precio mejor pagando en efectivo.');
+      if (forma.id === 'efectivo') l.push('Quiero consultar un precio mejor pagando en efectivo' + (items.some(function (it) { return it.liq; }) ? ' (no incluye Liquidación).' : '.'));
     }
     var f = flete(forma.total, true);
     if (hay && f && f.monto && forma.cuotas === 1) l.push('Total con flete: ' + pesos(forma.total + f.monto) + '.');
@@ -589,9 +592,9 @@
     armar();
     cant = Math.max(1, Math.min(9999, Math.round(cant || 1)));
     var it = buscar(item.codigo);
-    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; it.club = item.club || 0; it.iva = item.iva; }
+    if (it) { it.cant = Math.min(9999, it.cant + cant); it.precio = item.precio; it.lista = item.lista; it.club = item.club || 0; it.liq = !!item.liq; it.iva = item.iva; }
     else items.push({ codigo: item.codigo, nombre: item.nombre, detalle: item.detalle || '', marca: item.marca || '',
-      precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, iva: item.iva, foto: item.foto || '', cant: cant });
+      precio: item.precio || 0, lista: item.lista || 0, club: item.club || 0, liq: !!item.liq, iva: item.iva, foto: item.foto || '', cant: cant });
     guardar(); if (panel.open) pintar();
   }
   // Deja la cantidad exacta de un artículo que ya está en el carrito; con 0 lo quita

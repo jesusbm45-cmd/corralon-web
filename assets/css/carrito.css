@@ -35,6 +35,7 @@
 .carrito__item img{width:64px;height:64px;object-fit:contain;background:var(--blanco)}
 .carrito__tx{min-width:0}
 .carrito__nombre{margin:0;font:700 15px/1.3 var(--texto)}
+.carrito__liq{margin:2px 0 0;font:600 13px/1.35 var(--texto);color:#55524c}
 .carrito__meta{margin:4px 0 0;font:500 13px/1.3 var(--texto);color:#45413C}
 .carrito__cant{display:flex;align-items:center;gap:6px;margin-top:8px}
 .carrito__mas-menos{width:44px;height:44px;border:2px solid var(--negro);background:var(--blanco);color:var(--negro);font:800 20px/1 var(--texto);cursor:pointer}
