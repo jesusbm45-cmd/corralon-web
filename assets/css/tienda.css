@@ -3,7 +3,8 @@
    Encabezado con buscador, tarjeta de artículo, rubros con foto, detalle, carrito y barra de celular.
    Reparto de colores (Jesús, 24/12: «sin tanto amarillo chillón», «usar más el negro o el gris oscuro»):
      negro y gris oscuro   estructura: barra, menú, bandas, placas de marca, botones
-     rojo                  la franja del logo, los chips y el ahorro
+     rojo                  la franja del logo
+     verde (--stock)       «En stock» y todo lo que es menos precio: chip «25% menos» y «Ahorrás» (Jesús, 29/12)
      amarillo              solo el precio y el botón principal de cada pantalla
      crema y blanco        fondo y tarjetas
    ========================================================== */
@@ -53,7 +54,7 @@ html.con-capa{overflow:hidden}
 .busca__det{font-size:13px;color:var(--gris)}
 .busca__pre{text-align:right;display:grid;justify-items:end;gap:3px}
 .busca__num{font:900 24px/1 var(--display)}
-.busca__menos{font-size:12px;font-weight:700;color:var(--rojo-prof)}
+.busca__menos{font-size:12px;font-weight:700;color:var(--stock)}
 .busca__conf{font-size:13px;font-weight:600;max-width:9ch;line-height:1.2}
 .busca__op:hover,.busca__op[aria-selected="true"]{background:var(--crema)}
 .busca__op[aria-selected="true"]{box-shadow:inset 4px 0 0 var(--rojo)}
@@ -131,7 +132,8 @@ html.con-capa{overflow:hidden}
 .tarj__sinfoto{display:grid;place-items:center;height:100%;background:var(--crema);color:var(--gris);font-size:13px;font-weight:600}
 .tarj__chip{position:absolute;left:0;top:0;z-index:1;background:var(--rojo);color:var(--blanco);font:800 20px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:8px 12px 6px}
 .tarj__chip--contado{background:var(--carbon)}
-.tarj__chip--liq{font-size:25px;font-weight:900;padding:9px 14px 7px}  /* Jesús, 29/12: «resaltá más la palabra liquidación» */
+.tarj__chip--opor,.tarj__chip--nav{background:var(--stock)}
+.tarj__chip--liq{background:var(--negro);color:var(--amarillo);font-size:25px;font-weight:900;padding:9px 14px 7px}  /* Jesús, 29/12: «resaltá más la palabra liquidación» */
 .placa{position:absolute;right:0;top:0;z-index:1;display:flex;align-items:center;height:34px;padding:7px 12px;background:var(--negro);color:var(--blanco)}
 .placa img{width:auto;height:100%;max-width:96px;object-fit:contain}
 .placa--texto{font:800 15px/1 var(--display);letter-spacing:.03em;text-transform:uppercase;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -169,12 +171,13 @@ html.con-capa{overflow:hidden}
 .px__antes del{font-weight:700;color:var(--negro);text-decoration-color:var(--rojo);text-decoration-thickness:2px}
 .px__num{font-size:42px;font-size:clamp(29px,16cqw,46px);line-height:1;background:var(--amarillo);padding:5px 9px 1px}
 .px__uni{font:700 .4em/1 var(--texto);text-transform:none;letter-spacing:0}
-.px__ahorro{background:var(--rojo);color:var(--blanco);font:800 17px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:5px 9px 3px}
+.px__ahorro{background:var(--stock);color:var(--blanco);font:800 17px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:5px 9px 3px}
 /* el logo de Mercado Pago siempre al lado de las dos cuotas; solo en tarjetas muy angostas (celular) va arriba */
-.px__cuotas{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 9px;margin-top:3px}
+.px__cuotas{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 10px;width:100%;margin-top:5px;padding:8px 10px;border-radius:4px;background:var(--crema)}   /* cuotas con tarjeta destacadas (Jesús, 29/12) */
 .px__cuotas img{height:22px;height:clamp(17px,7.2cqw,22px);width:auto}
-.px__cuotas p{display:grid;gap:1px;font-size:14px;font-size:clamp(12.5px,4.85cqw,14px);line-height:1.3;font-weight:700;white-space:nowrap}
-@container (max-width:239px){.px__cuotas{grid-template-columns:minmax(0,1fr);justify-items:start}}
+.px__cuotas p{display:grid;gap:1px;font-size:14px;font-size:clamp(12.5px,4.85cqw,14px);line-height:1.25;font-weight:700;white-space:nowrap}
+.px__cuotas b{font:800 1.42em/1 var(--display);letter-spacing:.01em}
+@container (max-width:299px){.px__cuotas{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .px__lista{font-size:13px;color:var(--gris)}
 .px__conf{font:800 26px/1.05 var(--display);text-transform:uppercase}
 
@@ -205,7 +208,8 @@ html.con-capa{overflow:hidden}
 .reng__nombre:hover{text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px}
 .reng__sub{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--gris)}
 .reng__chip,.reng__top{padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700}
-.reng__chip{background:var(--rojo);color:var(--blanco)}
+.reng__chip{background:var(--stock);color:var(--blanco)}
+.reng__chip--liq{background:var(--negro);color:var(--amarillo)}
 .reng__top{background:var(--crema);color:var(--negro)}
 .reng__num{font-size:32px;line-height:1}
 .reng__lista{font-size:12px;color:var(--gris);margin-top:2px}
@@ -221,9 +225,9 @@ html.con-capa{overflow:hidden}
 .rub:hover{border-color:var(--negro)}
 .rub:hover>span{background:var(--rojo)}
 @media (hover:hover){.rub:hover img{transform:scale(1.06)}}
-.rub__menos{position:absolute;left:0;top:0;z-index:1;background:var(--rojo);color:var(--blanco);font:800 14px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:5px 8px 4px}
-.rub--opor{background:var(--carbon);border-color:var(--carbon);color:var(--blanco)}
-.rub--opor strong{display:grid;align-content:center;font-size:58px;line-height:.8;color:var(--amarillo)}
+.rub__menos{position:absolute;left:0;top:0;z-index:1;background:var(--stock);color:var(--blanco);font:800 14px/1 var(--display);letter-spacing:.02em;text-transform:uppercase;padding:5px 8px 4px}
+.rub--opor{background:var(--stock);border-color:var(--stock);color:var(--blanco)}
+.rub--opor strong{display:grid;align-content:center;font-size:58px;line-height:.8;color:var(--blanco)}
 .rub--opor strong::after{content:"menos";font-size:21px;line-height:1;margin-top:6px;color:var(--blanco)}
 
 /* ---------- capas: detalle, carrito y filtros ---------- */
@@ -319,7 +323,9 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
   .px__rot{font-size:13px;letter-spacing:.03em}
   .px__ahorro{font-size:15px}
   .px__cuotas img{height:19px}
-  .px__cuotas p{font-size:13px}
+  .px__cuotas{padding:7px 8px}
+  .px__cuotas p{font:700 16px/1.25 var(--display);letter-spacing:.01em}
+  .px__cuotas b{font-size:1.2em}
   .rubs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
   .rub{grid-template-rows:minmax(0,1fr) 46px}
   .rub>span{font-size:16px}
@@ -351,3 +357,4 @@ dialog::backdrop{background:rgba(20,20,20,.72)}
 .video::backdrop{background:rgba(20,20,20,.86)}
 .video video{display:block;width:auto;height:auto;max-width:calc(100vw - 32px);max-height:calc(100dvh - 88px);aspect-ratio:9/16;border-radius:6px;background:var(--negro)}
 .video__x{display:block;min-height:44px;margin:0 0 6px auto;padding:0 4px;border:0;background:none;color:inherit;font:700 16px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:380px){.px__cuotas p{font-size:14px}}

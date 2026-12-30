@@ -98,8 +98,9 @@
       var c = crear('div', 'px__cuotas'), i = document.createElement('img');
       i.src = MP; i.alt = 'Con Mercado Pago:'; i.width = 276; i.height = 71; i.loading = 'lazy'; c.appendChild(i);
       var t = crear('p');
-      t.appendChild(crear('span', null, '3 cuotas de ' + pesos(CAT.cuota(x.lista, 0))));
-      t.appendChild(crear('span', null, '6 cuotas de ' + pesos(CAT.cuota(x.lista, 1))));
+      var cuo = function (n, i) { var s = crear('span', null, n + ' cuotas de '); s.appendChild(crear('b', null, pesos(CAT.cuota(x.lista, i)))); t.appendChild(s); };
+      cuo('3', 0);
+      cuo('6', 1);
       c.appendChild(t); caja.appendChild(c);
       caja.appendChild(crear('p', 'px__lista', 'Lista ' + pesos(x.lista)));
     }
@@ -247,7 +248,7 @@
       var p = a.p, x = CAT.precioDe(p, m);
       el.textContent = '';
       // arriba, los rótulos; abajo, siempre a la misma altura, el precio y el botón
-      var rot = crear('p', 'reng__rot'); if (x.chip && x.tipo !== 'contado') rot.appendChild(crear('span', 'reng__chip', x.chip)); if (a.top) rot.appendChild(crear('span', 'reng__top', 'El más pedido'));
+      var rot = crear('p', 'reng__rot'); if (x.chip && x.tipo !== 'contado') rot.appendChild(crear('span', 'reng__chip reng__chip--' + x.tipo, x.chip)); if (a.top) rot.appendChild(crear('span', 'reng__top', 'El más pedido'));
       var t = crear('div', 'reng__txt'), n = crear('a', 'reng__nombre', junto(p.nombre)); n.href = o.ver(p);
       if (o.abrir) n.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); o.abrir(a); });
       if (rot.childNodes.length) t.appendChild(rot);

@@ -36,7 +36,7 @@ assets/img/  black-coco (artículos) · galeria (más fotos por artículo) · ar
 ## Reglas de Jesús que no se negocian
 
 - **No cambiar la identidad**: se mejora la web que hay, tomando lo mejor de Mercado Libre; no se reemplaza por otra estética. Todo intuitivo y poco cargado.
-- **Colores**: negro y gris oscuro para la estructura (barras, bandas, botones, placas); rojo solo en la franja del logo, los chips y el ahorro; **amarillo solo en el precio y en el botón principal**; crema y blanco de fondo. «Sin tanto amarillo chillón».
+- **Colores**: negro y gris oscuro para la estructura (barras, bandas, botones, placas); rojo en la franja del logo; **los descuentos en verde** («25% menos», «Ahorrás»; Jesús, 29/12); **amarillo solo en el precio, en el botón principal y en «Liquidación», que va en letras amarillas sobre negro** (Jesús, 29/12); las cuotas con tarjeta, destacadas en un recuadro crema; crema y blanco de fondo. «Sin tanto amarillo chillón».
 - **Fotos enteras, sin recortar**, en portada y campañas. Fotos reales (marca, catálogo o propias); nada de productos inventados, ni imágenes de otro corralón, ni la marca de otro en un artículo. Sin íconos dibujados en la calculadora. Si el artículo tiene marca, la foto es de esa marca y de la misma pieza y color; si no hay, queda «Foto en camino».
 - No inventar artículos, precios, plazos ni características. No nombrar a la competencia ni mostrar sus precios.
 - Nunca «envío gratis»: «bonificado desde $X». Nunca «cuotas sin interés» ni «hasta 12 cuotas» sueltas. En diciembre no decir «descuento», «oferta», «feria» ni «no te lo pierdas»: «23% menos», «Precio de Navidad».
@@ -46,7 +46,7 @@ assets/img/  black-coco (artículos) · galeria (más fotos por artículo) · ar
 
 ## Marca
 
-Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #141414, `--carbon` #232220, `--crema`, `--stock` #1F7A3A (solo para «En stock»). Montserrat para texto (800–900 en títulos) y Barlow Condensed (`--display`) en mayúsculas para precios, botones y rótulos. **Botones** (Jesús, 29/12: «no combinan con el resto de la página»; eligió «Suave» entre tres): color liso, sin brillo ni sombra, esquinas de 8 px (`--radio`), «Agregar» con borde en los listados y lleno en el artículo; todos definidos en `botones.css`, que va último en cada página; los que llevan a WhatsApp muestran su logo. Campos y tarjetas, 4 px. Recursos propios: techo a 47°, cinta de obra, etiqueta de precio. Logos en `assets/img/logo/` (sobre rojo o negro: amarillo-blanco); no deformar ni recolorear. Logos de terceros, solo los oficiales.
+Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #141414, `--carbon` #232220, `--crema`, `--stock` #1F7A3A («En stock» y los descuentos). Montserrat para texto (800–900 en títulos) y Barlow Condensed (`--display`) en mayúsculas para precios, botones y rótulos. **Botones** (Jesús, 29/12: «no combinan con el resto de la página»; eligió «Suave» entre tres): color liso, sin brillo ni sombra, esquinas de 8 px (`--radio`), «Agregar» con borde en los listados y lleno en el artículo; todos definidos en `botones.css`, que va último en cada página; los que llevan a WhatsApp muestran su logo. Campos y tarjetas, 4 px. Recursos propios: techo a 47°, cinta de obra, etiqueta de precio. Logos en `assets/img/logo/` (sobre rojo o negro: amarillo-blanco); no deformar ni recolorear. Logos de terceros, solo los oficiales.
 
 ## Artículos y precios
 
