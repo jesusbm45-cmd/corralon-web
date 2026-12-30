@@ -12,6 +12,7 @@
 html{scroll-padding-top:124px}
 html.con-capa{overflow:hidden}
 @media (min-width:1700px){:root{--ancho:1520px}}
+@media (min-width:2100px){:root{--ancho:1840px}}   /* pantallas grandes: menos vacío a los costados (Jesús, 29/12) */
 
 /* ---------- botones ---------- */
 .btn{border-radius:4px}
@@ -141,7 +142,9 @@ html.con-capa{overflow:hidden}
 .tarj__top{position:absolute;left:0;bottom:0;z-index:1;background:var(--carbon);color:var(--blanco);font:700 14px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;padding:7px 11px 5px}
 .tarj__cuerpo{display:flex;flex-direction:column;gap:8px;flex:1;padding:14px 16px 16px}
 .tarj__sup{display:flex;justify-content:space-between;align-items:flex-start;gap:4px 10px;min-height:18px}
-.tarj__cat{font:700 14px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--rojo-prof)}
+.tarj__cat{font:700 14px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--rojo-prof);min-width:0}
+/* listados parejos y cortos: el resto se ve al abrir el artículo (Jesús, 29/12) */
+@media (min-width:761px){.tarj__cat,.tarj__ofrece,.tarj__detalle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tarj__nombre{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 .tarj__nombre{font:800 16px/1.28 var(--texto);text-wrap:pretty}
 .tarj__nombre a{text-decoration:none}
 .tarj__nombre a:hover,.tarj__nombre a:focus-visible{text-decoration:underline;text-decoration-color:var(--rojo);text-underline-offset:3px}
@@ -179,7 +182,9 @@ html.con-capa{overflow:hidden}
 .px__cuotas b{font:800 1.42em/1 var(--display);letter-spacing:.01em}
 @container (max-width:299px){.px__cuotas{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .px__lista{font-size:13px;color:var(--gris)}
-.tarj .px__lista--comun{display:none}   /* listados más livianos (Jesús, 29/12): la lista se ve adentro del artículo; con «25% menos» queda, porque el 25% es sobre ella */
+.tarj .px__lista--comun,.tarj .px__lista--menos,.px__conlista,.tarj__ofrece{display:none}
+.tarj .px__conlista{display:inline}
+.tarj .px__antes{font-size:13.5px}   /* listados más livianos (Jesús, 29/12): la lista se ve adentro del artículo; con «25% menos» queda, porque el 25% es sobre ella */
 .px__conf{font:800 26px/1.05 var(--display);text-transform:uppercase}
 
 /* colores y medidas */

@@ -154,7 +154,7 @@
   /* ---------- armazón ---------- */
   var seo = raiz.querySelector('[data-seo-lista]'); if (seo) seo.remove();
   raiz.textContent = '';
-  var opts = { ver: function (p) { return location.pathname.split('/').pop() + '?art=' + encodeURIComponent(p.codigo); }, abrir: abrir, grupo: function (g) { return nombreGrupo[g] || ''; }, claves: 3 };
+  var opts = { ver: function (p) { return location.pathname.split('/').pop() + '?art=' + encodeURIComponent(p.codigo); }, abrir: abrir, grupo: function (g) { return nombreGrupo[g] || ''; }, claves: 0 };
   function abrir(a) { if (window.DONCOCO_DETALLE) window.DONCOCO_DETALLE.abrir(a, { arts: arts, porCodigo: porCodigo, ver: opts.ver, grupo: opts.grupo }); }
 
   var tira = crear('ul', 'tira'), selR = crear('div', 'tira-sel');

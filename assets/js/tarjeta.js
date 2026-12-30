@@ -89,7 +89,7 @@
     }
     caja.appendChild(crear('p', 'px__rot', x.rotulo));
     if (x.antes > x.n) {
-      var an = crear('p', 'px__antes', 'Antes '); an.appendChild(crear('del', null, pesos(x.antes))); caja.appendChild(an);
+      var an = crear('p', 'px__antes', 'Antes '); an.appendChild(crear('del', null, pesos(x.antes))); if (x.lista) an.appendChild(crear('span', 'px__conlista', ' · Lista ' + pesos(x.lista))); caja.appendChild(an);
     }
     var num = crear('p', 'd px__num', pesos(x.n)); if (p.unidad) num.appendChild(crear('span', 'px__uni', ' ' + p.unidad)); caja.appendChild(num);
     if (CAT.arido(p)) caja.appendChild(crear('p', 'px__env', 'Envío incluido'));
