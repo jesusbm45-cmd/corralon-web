@@ -61,11 +61,19 @@
   function partes(t) { return nor(t).replace(/[ºª°.]/g, ' ').replace(/\bmanzana\b|\bmz(na)?\b/g, 'mza').replace(/\blt(e)?\b/g, 'lote').replace(/^\s*(bo?|b\/)\s+(?=\w{3})/, ' ').replace(/\b(barrio|calle|av|avda|avenida|nro|numero)\b(?! *$)/g, ' ').replace(/\bn\s+(?=\d)/g, ' ').replace(/([a-z])(\d)|(\d)([a-z])/g, '$1$3 $2$4').split(/[^a-z0-9]+/).filter(Boolean); }
   function casi(a, b) { if (a === b) return true; if (/\d/.test(a + b) || Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false; var i = 0, j = 0, d = 0; while (i < a.length && j < b.length) { if (a[i] === b[j]) { i++; j++; continue; } if (++d > 1) return false; if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; } } return d + (a.length - i) + (b.length - j) <= 1; }
   function mismo(a, b) { var x = partes(a), y = partes(b); return !!x.length && x.length === y.length && x.every(function (q, i) { return casi(q, y[i]); }); }
+  // Casi seguro es la misma, con un error de tipeo («Mza B2 Lote 3» y «Mza B 2 Lote B3»): mismos números y en el mismo orden, y a lo sumo una letra suelta de más o la palabra «mza» o «lote» que falta (Jesús, 30/12).
+  // Con otro número o con una letra cambiada por otra es otro lugar. Siempre se propone: lo confirma el cliente.
+  function parecido(a, b) {
+    if (mismo(a, b)) return true; var x = partes(a), y = partes(b), nu = function (q) { return /^\d+$/.test(q); }, i, j, s, l; if (!x.length || !y.length || x.filter(nu).join() !== y.filter(nu).join()) return false;
+    if (x.length === y.length) return false; if (x.length > y.length) { l = x; x = y; y = l; } if (y.length - x.length > 1 || x.length < 3) return false;
+    for (i = 0; i < y.length; i++) { s = y[i]; if (!/^([a-z]|mza|lote|casa)$/.test(s)) continue; l = y.slice(0, i).concat(y.slice(i + 1)); for (j = 0; j < l.length && casi(l[j], x[j]); j++); if (j === l.length) return true; } return false;
+  }
+  function misma(o, q) { return parecido(o.nom, q.nom) || !!(o.dir && q.dir && /\d/.test(o.dir) && parecido([o.bar, o.dir].join(' '), [q.bar, q.dir].join(' '))); }
   function lugares() {
-    var G = [], F = {}; ((T && T.ent) || []).forEach(function (e) { if (!e.l || /^(es )?para /i.test(e.l)) return; var g = G.filter(function (x) { return mismo(x.l, e.l); })[0]; if (!g) G.push(g = { l: e.l, loc: e.loc || '', p: [], q: {} }); if (e.o) { F[e.o] = F[e.o] || []; if (F[e.o].indexOf(g) < 0) F[e.o].push(g); } });
+    var G = [], F = {}; ((T && T.ent) || []).forEach(function (e) { if (!e.l || /^(es )?para /i.test(e.l)) return; var g = G.filter(function (x) { return mismo(x.l, e.l); })[0] || G.filter(function (x) { return parecido(x.l, e.l); })[0]; if (!g) G.push(g = { l: e.l, loc: e.loc || '', p: [], q: {}, v: [] }); if (!mismo(g.l, e.l) && !g.v.some(function (q) { return mismo(q, e.l); })) g.v.push(e.l); if (e.o) { F[e.o] = F[e.o] || []; if (F[e.o].indexOf(g) < 0) F[e.o].push(g); } });
     if (G.length < 2) return [];
     papeles(T).forEach(function (p) { if (p.t !== 'Factura') return; var g = F[p.n], o = obraDe(p.x); if (!g || g.length > 1) return; if (o) g[0].q[o] = (g[0].q[o] || 0) + 1; else g[0].p.push(p); });
-    G.forEach(function (g) { var k = Object.keys(g.q).filter(obra).sort(function (a, b) { return g.q[b] - g.q[a]; })[0]; g.obra = k || (OB.l.filter(function (o) { return mismo(o.nom, g.l) || (o.dir && mismo(o.dir, g.l)) || (o.bar && mismo(o.bar + ' ' + o.dir, g.l)); })[0] || {}).id || ''; });
+    G.forEach(function (g) { var k = Object.keys(g.q).filter(obra).sort(function (a, b) { return g.q[b] - g.q[a]; })[0]; g.obra = k || (OB.l.filter(function (o) { return parecido(o.nom, g.l) || (o.dir && parecido(o.dir, g.l)) || (o.bar && parecido(o.bar + ' ' + o.dir, g.l)); })[0] || {}).id || ''; });
     return G.filter(function (g) { return g.p.length; }).sort(function (a, b) { return b.p.length - a.p.length; });
   }
   function dirLinda(t) { return String(t || '').toLowerCase().replace(/\s+/g, ' ').trim().replace(/(^|[\s.(/])([a-zñáéíóú])/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/^(B[º°.]|Bo\.?)\s*/i, 'B.º '); }
@@ -198,12 +206,16 @@
     d.addEventListener('toggle', function () { if (!d.open) return; uso('factura_ver'); if (!DETA || !DETA[k]) traerDetalle(); pinta(); }); document.addEventListener('doncoco-detalle', pinta); return d;
   }
   // Renglones para tildar: fecha, importe y detalle. «marcada» dice cuáles vienen tildadas; «libre», cuáles alcanza el filtro por fecha
-  function filas(fs, P, L, marcada, libre, sumar) {
+  function filas(fs, P, L, marcada, libre, avisa) {
+    var una = P.every(function (p) { return obraDe(p.x) === obraDe(P[0].x); }), to = el('input'), tl = el('label', 'sol__pap sol__todas'), lib = function () { return L.filter(function (y) { return libre(y[0]); }); }; to.type = 'checkbox';
+    function estado_() { var l = lib(), n = l.filter(function (y) { return y[1].checked; }).length; to.checked = !!n && n === l.length; to.indeterminate = !!n && n < l.length; }
+    function sumar() { estado_(); avisa(); }
+    if (P.length > 1) { var q = P.filter(libre).length; if (q > 1) { tl.appendChild(to); tl.appendChild(el('span', null, 'Marcar todas' + (q < P.length ? ' las que no están en otra obra' : '') + ' (' + q + ')')); fs.appendChild(tl); to.addEventListener('change', function () { var si = to.checked; lib().forEach(function (y) { y[1].checked = si; }); sumar(); }); } }
     if (P.length > 5) {   // muchas facturas: se marcan por fecha (26/12)
-      var fe = el('div', 'sol__fe'), d1 = el('input'), d2 = el('input'), mk = function (si) { L.forEach(function (y) { var q = y[0].f; if (!si) y[1].checked = false; else if ((!d1.value || q >= d1.value) && (!d2.value || q <= d2.value) && libre(y[0])) y[1].checked = true; }); sumar(); }; d1.type = d2.type = 'date'; d1.min = d2.min = P[P.length - 1].f; d1.max = d2.max = P[0].f;
-      fe.appendChild(caja('Desde', d1)); fe.appendChild(caja('Hasta', d2)); fe.appendChild(boton('btn btn--negro btn--chico btn--sin-flecha', 'Marcar esas fechas', function () { mk(true); })); fe.appendChild(boton('res__cam', 'Quitar todas las marcas', function () { mk(false); })); fs.appendChild(fe);
+      var fe = el('div', 'sol__fe'), d1 = el('input'), d2 = el('input'), mk = function () { L.forEach(function (y) { var q = y[0].f; if ((!d1.value || q >= d1.value) && (!d2.value || q <= d2.value) && libre(y[0])) y[1].checked = true; }); sumar(); }; d1.type = d2.type = 'date'; d1.min = d2.min = P[P.length - 1].f; d1.max = d2.max = P[0].f;
+      fe.appendChild(caja('Desde', d1)); fe.appendChild(caja('Hasta', d2)); fe.appendChild(boton('btn btn--negro btn--chico btn--sin-flecha', 'Marcar esas fechas', mk)); fs.appendChild(fe);
     }
-    P.forEach(function (p) { var r = el('div', 'pap__fila'), l = el('label', 'sol__pap'), k = el('input'), t = el('span', null, rotulo(p)), de = obraDe(p.x); l.dataset.n = p.n; k.type = 'checkbox'; k.checked = marcada(p); t.appendChild(el('small', null, fecha(p.f) + (p.t !== 'Factura' ? ' · sin factura informada' : '') + (de && !k.checked ? ' · hoy en ' + nomObra(p.x) : ''))); l.appendChild(k); l.appendChild(t); l.appendChild(el('b', null, pesos(p.m))); r.appendChild(l); if (p.t === 'Factura') { var j = van(p); if (j.length) r.appendChild(el('p', 'pap__van', 'Con ella van: ' + junto(j) + '.')); } r.appendChild(verDetalle(p)); fs.appendChild(r); L.push([p, k]); k.addEventListener('change', sumar); });
+    P.forEach(function (p) { var r = el('div', 'pap__fila'), l = el('label', 'sol__pap'), k = el('input'), t = el('span', null, rotulo(p)), de = obraDe(p.x); l.dataset.n = p.n; k.type = 'checkbox'; k.checked = marcada(p); t.appendChild(el('small', null, fecha(p.f) + (p.t !== 'Factura' ? ' · sin factura informada' : '') + (de && !k.checked && !una ? ' · hoy en ' + nomObra(p.x) : ''))); l.appendChild(k); l.appendChild(t); l.appendChild(el('b', null, pesos(p.m))); r.appendChild(l); if (p.t === 'Factura') { var j = van(p); if (j.length) r.appendChild(el('p', 'pap__van', 'Con ella van: ' + junto(j) + '.')); } r.appendChild(verDetalle(p)); fs.appendChild(r); L.push([p, k]); k.addEventListener('change', sumar); }); estado_();
   }
   // Crear o editar una obra
   function editar(id) {
@@ -216,7 +228,8 @@
     filas(fs, P, L, function (p) { return !!o && obraDe(p.x) === o.id; }, function (p) { return !obraDe(p.x) || (o && obraDe(p.x) === o.id); }, function () { sumar(); });
     var su = el('p', 'sol__suma'); su.setAttribute('role', 'status'); function sumar() { var s = 0, n = 0; L.forEach(function (y) { if (!y[1].checked) return; n++; s += conNotas(y[0]); }); su.textContent = n ? 'Total de la obra: ' + pesos(s) + (n > 5 ? ', en ' + n + ' comprobantes' : '') : ''; } f.appendChild(fs); f.appendChild(su); sumar();
     var av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', o ? 'Guardar' : 'Crear obra'); av.hidden = true; av.setAttribute('role', 'alert'); b.type = 'submit'; f.appendChild(av); f.appendChild(b);
-    if (o) { var q = el('button', 'res__cam sol__borra', 'Borrar esta obra'), seg = false; q.type = 'button'; q.addEventListener('click', function () { if (!seg) { seg = true; q.textContent = 'Tocá de nuevo para borrarla. Tus facturas quedan.'; return; } uso('obra_borrar'); var an = copia(); OB.l = OB.l.filter(function (y) { return y.id !== o.id; }); for (var n in OB.a) if (OB.a[n] === o.id) delete OB.a[n]; mandar(an, ''); }); f.appendChild(q); }
+    if (o && OB.l.length > 1) f.appendChild(boton('res__cam', 'Unir con otra obra', function () { c.d.close(); setTimeout(function () { unir(o.id); }, 60); }));
+    if (o) { var q = el('button', 'res__cam sol__borra', 'Borrar esta obra'), seg = false; q.type = 'button'; q.addEventListener('click', function () { if (!seg) { seg = true; q.textContent = 'Tocá de nuevo para borrarla. Tus facturas quedan.'; return; } uso('obra_borrar'); var an = copia(); borrar(o.id); mandar(an, ''); }); f.appendChild(q); }
     function mandar(an, va) { b.disabled = true; V = va; guardarObras(an, function () { c.d.close(); }, function (m) { b.disabled = false; av.hidden = false; av.textContent = m; }); }
     f.addEventListener('submit', function (e) {
       e.preventDefault(); var n = iN.value.trim(); if (!n) return; if (OB.l.some(function (y) { return nor(y.nom) === nor(n) && (!o || y.id !== o.id); })) { av.hidden = false; av.textContent = 'Ya tenés una obra con ese nombre.'; return; }
@@ -225,29 +238,58 @@
     });
     mostrar(c.d); return c.d;
   }
+  function borrar(id) { OB.l = OB.l.filter(function (y) { return y.id !== id; }); for (var n in OB.a) if (OB.a[n] === id) delete OB.a[n]; }
+  // Unir dos obras que son la misma: todo pasa a la que se elige y la otra se borra. Lo que la primera no tenía cargado (barrio, dirección, superficie) lo toma de la otra (Jesús, 30/12)
+  function unir(id, con_) {
+    var o = obra(id), c = capa('uni-t', 'Unir obras', 'Las compras, los envíos y los datos de las dos quedan en una sola.'), f = c.f, fs = el('fieldset', 'sol__arts'), s, su = el('p', 'aco__baj'), av = el('p', 'sol__aviso'), b = el('button', 'btn btn--negro sol__ir', 'Unir las dos'), q = 0; b.type = 'submit'; av.hidden = true; av.setAttribute('role', 'alert');
+    s = opciones(el('select'), otras(id).map(function (y) { return [y.id, y.nom]; })); if (con_) s.value = con_; f.appendChild(con_ ? el('span') : caja('Unir ' + o.nom + ' con', s));
+    fs.appendChild(el('legend', null, 'Con qué nombre queda')); f.appendChild(fs); f.appendChild(su); f.appendChild(av); f.appendChild(b);
+    function pinta() {
+      Array.prototype.slice.call(fs.querySelectorAll('label')).forEach(function (x) { x.remove(); }); var m = 0;
+      [o, obra(s.value)].forEach(function (y, i) { var l = el('label', 'sol__pap'), k = el('input'), t = el('span', null, y.nom), w = tot(vista(y.id)); m += w.t; t.appendChild(el('small', null, w.nf === 1 ? '1 factura' : w.nf + ' facturas')); k.type = 'radio'; k.name = 'queda'; k.value = y.id; k.checked = !i; l.appendChild(k); l.appendChild(t); l.appendChild(el('b', null, pesos(w.t))); fs.appendChild(l); }); su.textContent = 'Total de las dos: ' + pesos(m) + '.';
+    }
+    pinta(); s.addEventListener('change', pinta);
+    f.onsubmit = function (e) {
+      e.preventDefault(); var k = fs.querySelector('input:checked').value, x = k === o.id ? s.value : o.id, a = obra(k), z = obra(x), an = copia(), n; uso('obra_asignar'); b.disabled = true;
+      if (!a.dir && !a.bar) { a.dir = z.dir || ''; a.bar = z.bar || ''; } if (!a.m2) a.m2 = z.m2 || 0; if (!a.eta) a.eta = z.eta || '';
+      for (n in OB.a) if (OB.a[n] === x) OB.a[n] = k; (OB.env || []).forEach(function (y) { if (y.o === x) y.o = k; }); borrar(x); V = k;
+      guardarObras(an, function () { c.d.close(); }, function (m) { b.disabled = false; av.hidden = false; av.textContent = m; });
+    };
+    mostrar(c.d); return c.d;
+  }
+  // Dos obras que parecen la misma: se avisa y se unen con un toque. «No son la misma» queda anotado en el equipo
+  var DISNO = 'doncoco-obras-distintas';
+  function verIguales() {
+    var no = [], i, j, R = null; try { no = JSON.parse(localStorage.getItem(DISNO) || '[]'); } catch (e) {}
+    for (i = 0; i < OB.l.length && !R; i++) for (j = i + 1; j < OB.l.length && !R; j++) if (no.indexOf(OB.l[i].id + OB.l[j].id) < 0 && misma(OB.l[i], OB.l[j]) && (!V || V === OB.l[i].id || V === OB.l[j].id)) R = [OB.l[i], OB.l[j]];
+    if (!R) return null; var s = el('section', 'igu'), a = el('div', 'lug__a'); s.appendChild(el('h3', null, 'Estas dos obras parecen la misma')); s.appendChild(el('p', null, '«' + R[0].nom + '» y «' + R[1].nom + '»'));
+    a.appendChild(boton('btn btn--negro btn--chico btn--sin-flecha', 'Unirlas', function () { unir(R[0].id, R[1].id); })); a.appendChild(boton('res__cam', 'Son distintas', function () { no.push(R[0].id + R[1].id); try { localStorage.setItem(DISNO, JSON.stringify(no.slice(-60))); } catch (e) {} redibujar(); })); s.appendChild(a); return s;
+  }
   // Repartir lo que no tiene obra: se tildan varias, se elige la obra y pasan juntas; la lista queda abierta con las que faltan (Jesús, 26/12)
-  function repartir() {
-    if (!OB.l.length) return editar(); var c = capa('rep-t', 'Asignar facturas', 'Tildá las facturas, elegí la obra y pasalas todas juntas. Sus remitos y notas de crédito van solos con cada una.'), f = c.f, z = el('div', 'rep-z'), av = el('p', 'sol__aviso'), ult = V || OB.l[0].id; av.setAttribute('role', 'status'); av.hidden = true; f.appendChild(av); f.appendChild(z);
+  // Con «de», lo mismo pero desde una obra: pasa sus compras a otra o las saca (Jesús, 30/12)
+  function otras(de) { return OB.l.filter(function (o) { return o.id !== de; }); }
+  function repartir(de) {
+    if (!OB.l.length) return editar(); var c = capa('rep-t', de ? 'Pasar compras a otra obra' : 'Asignar facturas', de ? 'Hoy están en ' + obra(de).nom + '. Tildá cuáles y elegí a qué obra van. Sus remitos y notas de crédito van solos con cada una.' : 'Tildá las facturas, elegí la obra y pasalas todas juntas. Sus remitos y notas de crédito van solos con cada una.'), f = c.f, z = el('div', 'rep-z'), av = el('p', 'sol__aviso'), OT = otras(de), ult = de ? (OT.filter(function (q) { return misma(q, obra(de)); })[0] || OT[0] || { id: '+' }).id : V || OB.l[0].id; av.setAttribute('role', 'status'); av.hidden = true; f.appendChild(av); f.appendChild(z);
     function decir(t, mal) { av.hidden = !t; av.textContent = t || ''; av.classList.toggle('sol__aviso--ok', !mal); }
     function pinta() {
-      var P = sueltos(), L = []; z.textContent = ''; if (!P.length) { z.appendChild(el('p', 'aco__baj', 'Todas tus facturas ya tienen obra.')); z.appendChild(boton('btn btn--negro sol__ir', 'Listo', function () { c.d.close(); })); return; }
-      var fs = el('fieldset', 'sol__arts'), s = opciones(el('select'), OB.l.map(function (o) { return [o.id, o.nom]; }).concat([['+', 'Nueva obra…']])), su = el('p', 'sol__suma'), b = el('button', 'btn btn--negro sol__ir'), pie = el('div', 'rep-pie'); b.type = 'submit'; su.setAttribute('role', 'status'); if (obra(ult)) s.value = ult;
+      var P = de ? papeles(T).filter(function (p) { return !p.hija && obraDe(p.x) === de; }) : sueltos(), L = []; z.textContent = ''; if (!P.length) { z.appendChild(el('p', 'aco__baj', de ? 'No quedan compras en ' + obra(de).nom + '.' : 'Todas tus facturas ya tienen obra.')); if (de) z.appendChild(boton('btn btn--linea sol__ir btn--sin-flecha', 'Borrar esa obra vacía', function () { var an = copia(); borrar(de); V = ''; guardarObras(an, function () { c.d.close(); }, function (m) { decir(m, true); }); })); z.appendChild(boton('btn btn--negro sol__ir', 'Listo', function () { c.d.close(); })); return; }
+      var fs = el('fieldset', 'sol__arts'), s = opciones(el('select'), otras(de).map(function (o) { return [o.id, o.nom]; }).concat([['+', 'Nueva obra…']], de ? [['-', 'Sin obra']] : [])), su = el('p', 'sol__suma'), b = el('button', 'btn btn--negro sol__ir'), pie = el('div', 'rep-pie'); b.type = 'submit'; su.setAttribute('role', 'status'); if (obra(ult)) s.value = ult;
       function van() { return L.filter(function (y) { return y[1].checked; }).map(function (y) { return y[0]; }); }
-      function sumar() { var v = van(), t = 0; v.forEach(function (p) { t += conNotas(p); }); su.textContent = v.length ? (v.length === 1 ? '1 marcada: ' : v.length + ' marcadas: ') + pesos(t) : 'Todavía no marcaste ninguna.'; b.disabled = !v.length; b.textContent = s.value === '+' ? 'Crear la obra con estas' : 'Pasar a ' + obra(s.value).nom; }
-      fs.appendChild(el('legend', null, P.length === 1 ? '1 comprobante sin obra' : P.length + ' comprobantes sin obra')); filas(fs, P, L, function () { return false; }, function () { return true; }, function () { decir(''); sumar(); }); z.appendChild(fs);
-      pie.appendChild(caja('Obra', s)); pie.appendChild(su); pie.appendChild(b); z.appendChild(pie); s.addEventListener('change', function () { ult = s.value; sumar(); }); sumar();
+      function sumar() { var v = van(), t = 0; v.forEach(function (p) { t += conNotas(p); }); su.textContent = v.length ? (v.length === 1 ? '1 marcada: ' : v.length + ' marcadas: ') + pesos(t) : 'Todavía no marcaste ninguna.'; b.disabled = !v.length; b.textContent = s.value === '+' ? 'Crear la obra con estas' : s.value === '-' ? 'Dejarlas sin obra' : 'Pasar a ' + obra(s.value).nom; }
+      fs.appendChild(el('legend', null, (P.length === 1 ? '1 comprobante' : P.length + ' comprobantes') + (de ? ' en esta obra' : ' sin obra'))); filas(fs, P, L, function () { return false; }, function () { return true; }, function () { decir(''); sumar(); }); z.appendChild(fs);
+      pie.appendChild(caja(de ? 'Pasar a' : 'Obra', s)); pie.appendChild(su); pie.appendChild(b); z.appendChild(pie); s.addEventListener('change', function () { ult = s.value; sumar(); }); sumar();
       f.onsubmit = function (e) {
         e.preventDefault(); var v = van(), id = s.value; if (!v.length) return;
         if (id === '+') { c.d.close(); setTimeout(function () { var d = editar(); Array.prototype.forEach.call(d.querySelectorAll('.sol__pap'), function (l) { if (v.some(function (p) { return p.n === l.dataset.n; })) l.querySelector('input').click(); }); }, 60); return; }
-        uso('obra_asignar'); var an = copia(); v.forEach(function (p) { asignar(p.n, id); }); b.disabled = true;
-        guardarObras(an, function () { pinta(); decir((v.length === 1 ? 'Pasó 1 comprobante a ' : 'Pasaron ' + v.length + ' comprobantes a ') + obra(id).nom + '.'); c.d.scrollTop = 0; }, function (m) { b.disabled = false; decir(m, true); });
+        uso('obra_asignar'); var an = copia(); v.forEach(function (p) { asignar(p.n, id === '-' ? '' : id); }); b.disabled = true;
+        guardarObras(an, function () { pinta(); decir(id === '-' ? (v.length === 1 ? 'Quedó 1 comprobante sin obra.' : 'Quedaron ' + v.length + ' comprobantes sin obra.') : (v.length === 1 ? 'Pasó 1 comprobante a ' : 'Pasaron ' + v.length + ' comprobantes a ') + obra(id).nom + '.'); c.d.scrollTop = 0; }, function (m) { b.disabled = false; decir(m, true); });
       };
     }
     pinta(); mostrar(c.d); return c.d;
   }
   // Un lugar de entrega: sus facturas vienen tildadas; se confirma y pasan a la obra que ya tiene ese lugar o a una nueva
   function porLugar(g) {
-    var nom = dirLinda(g.l), c = capa('lug-t', nom, 'Según tus remitos, estas compras se entregaron acá. Destildá las que no van.'), f = c.f, L = [], fs = el('fieldset', 'sol__arts'), s = opciones(el('select'), OB.l.map(function (o) { return [o.id, o.nom]; }).concat([['+', 'Nueva obra…']])), i = el('input'), cn, av = el('p', 'sol__aviso'), su = el('p', 'sol__suma'), b = el('button', 'btn btn--negro sol__ir'), pie = el('div', 'rep-pie');
+    var nom = dirLinda(g.l), c = capa('lug-t', nom, 'Según tus remitos, estas compras se entregaron acá. Destildá las que no van.' + (g.v.length ? ' También figura como ' + junto(g.v.map(function (q) { return '«' + dirLinda(q) + '»'; })) + '.' : '')), f = c.f, L = [], fs = el('fieldset', 'sol__arts'), s = opciones(el('select'), OB.l.map(function (o) { return [o.id, o.nom]; }).concat([['+', 'Nueva obra…']])), i = el('input'), cn, av = el('p', 'sol__aviso'), su = el('p', 'sol__suma'), b = el('button', 'btn btn--negro sol__ir'), pie = el('div', 'rep-pie');
     fs.appendChild(el('legend', null, g.p.length === 1 ? '1 factura' : g.p.length + ' facturas')); filas(fs, g.p, L, function () { return true; }, function () { return true; }, function () { sumar(); }); f.appendChild(fs);
     s.value = g.obra || '+'; i.value = nom.slice(0, 60); i.maxLength = 60; i.autocomplete = 'off'; cn = caja('Nombre de la obra', i); b.type = 'submit'; su.setAttribute('role', 'status'); av.hidden = true; av.setAttribute('role', 'alert');
     if (OB.l.length) pie.appendChild(caja('Obra', s)); pie.appendChild(cn); pie.appendChild(su); pie.appendChild(av); pie.appendChild(b); f.appendChild(pie);
@@ -733,8 +775,8 @@
     h.appendChild(el('h2', null, 'Tu cuenta')); h.appendChild(boton('btn ' + (esNuevo() ? 'btn--amarillo' : 'btn--linea') + ' btn--sin-flecha', 'Cómo se usa', guia)); k.appendChild(h);
     var nv = el('nav', 'solapas'); nv.setAttribute('aria-label', 'Secciones de tu cuenta'); SOL.forEach(function (y) { var c = boton('solapa', y[1], function () { solapa(y[0]); if (CAJA.getBoundingClientRect().top < 0) CAJA.scrollIntoView({ block: 'start' }); }); c.dataset.s = y[0]; nv.appendChild(c); }); k.appendChild(nv);
     if (OB.l.length) { var ch = el('div', 'obra__chips'); ch.setAttribute('role', 'group'); ch.setAttribute('aria-label', 'Elegí una obra'); [{ id: '', nom: 'Todas' }].concat(OB.l).forEach(function (y) { var c = boton('obra__chip', y.nom, function () { elegir(y.id); }); c.setAttribute('aria-pressed', String(y.id === V)); ch.appendChild(c); }); ch.appendChild(boton('obra__chip obra__chip--mas', '+ Nueva obra', function () { editar(); })); k.appendChild(en('res com mat env', ch)); }
-    var ini = null; if (!OB.l.length) { ini = el('div', 'obra__ini'); var tx = el('div'); tx.appendChild(el('h3', null, 'Separá tus compras por obra')); tx.appendChild(el('p', null, 'Creá una obra, elegí sus facturas y ves el total de cada una, con sus notas de crédito, lo que falta pagar y lo que falta retirar.')); ini.appendChild(tx); ini.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Crear una obra', function () { editar(); })); }
-    var sub = el('div', 'obra__cab obra__cab--sub'), st = el('div'); st.appendChild(el('h3', 'obra__tit', o ? o.nom : 'Todas tus compras')); if (o && (o.dir || o.bar)) st.appendChild(el('p', 'aco__baj', [o.dir, o.bar].filter(Boolean).join(', '))); sub.appendChild(st); sub.appendChild(o ? boton('btn btn--linea btn--chico btn--sin-flecha', 'Editar obra', function () { editar(V); }) : sel); k.appendChild(en(o ? 'res com mat env' : 'res mat', sub));
+    var ig = verIguales(); if (ig) k.appendChild(en('res com', ig)); var ini = null; if (!OB.l.length) { ini = el('div', 'obra__ini'); var tx = el('div'); tx.appendChild(el('h3', null, 'Separá tus compras por obra')); tx.appendChild(el('p', null, 'Creá una obra, elegí sus facturas y ves el total de cada una, con sus notas de crédito, lo que falta pagar y lo que falta retirar.')); ini.appendChild(tx); ini.appendChild(boton('btn btn--amarillo btn--sin-flecha', 'Crear una obra', function () { editar(); })); }
+    var sub = el('div', 'obra__cab obra__cab--sub'), st = el('div'); st.appendChild(el('h3', 'obra__tit', o ? o.nom : 'Todas tus compras')); if (o && (o.dir || o.bar)) st.appendChild(el('p', 'aco__baj', [o.dir, o.bar].filter(Boolean).join(', '))); sub.appendChild(st); var bs = o && el('div', 'obra__bot'); if (o) { bs.appendChild(boton('btn btn--linea btn--chico btn--sin-flecha', 'Editar obra', function () { editar(V); })); if (papeles(D).length) bs.appendChild(boton('btn btn--linea btn--chico btn--sin-flecha', 'Pasar compras a otra obra', function () { repartir(V); })); } sub.appendChild(o ? bs : sel); k.appendChild(en(o ? 'res com mat env' : 'res mat', sub));
     var g = el('div', 'obra__n tot'), m = el('div'); k.appendChild(en('res', g));
     var SL = !o && OB.l.length ? sueltos() : []; if (SL.length) { var av = el('p', 'obra__falta', (SL.length === 1 ? 'Hay 1 comprobante sin obra. ' : 'Hay ' + SL.length + ' comprobantes sin obra. ')); av.appendChild(boton('res__cam', 'Asignar', function () { repartir(); })); k.appendChild(en('res com mat', av)); }
     var LG = !o && verLugares(); if (LG) k.appendChild(en('res com', LG));

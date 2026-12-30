@@ -432,3 +432,11 @@ button.tot__f{cursor:pointer}.tot__q{display:block}
 .fic__e:empty{display:none}
 #numero>.btn{justify-self:start;margin-top:18px}
 #numero>.btn+.res__ayuda{margin-top:12px}
+
+/* Marcar todas, pasar compras de una obra a otra y unir las que son la misma (30/12) */
+.sol__todas{margin-bottom:2px;border-bottom:2px solid var(--negro);font-weight:800}
+.obra__bot{display:flex;flex-wrap:wrap;gap:10px}
+.igu{margin-top:20px;padding:20px;border:2px solid var(--negro);border-radius:4px;background:var(--blanco)}
+.igu h3{font-weight:800;font-size:20px;line-height:1.25}
+.igu p{margin:8px 0 14px;font-weight:500;line-height:1.5}
+.sol__pap input[type=radio]{accent-color:var(--negro)}
