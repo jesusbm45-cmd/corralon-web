@@ -166,7 +166,7 @@
 /* tus obras (25/12) */
 .obra [hidden],.res__filas li[hidden]{display:none!important}
 .obra__chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.obra__chip{min-height:44px;max-width:100%;padding:8px 18px;border:1.5px solid var(--negro);border-radius:999px;background:var(--blanco);color:var(--negro);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer;overflow-wrap:anywhere}
+.obra__chip{min-height:44px;max-width:100%;padding:8px 18px;border:1.5px solid var(--negro);border-radius:8px;background:var(--blanco);color:var(--negro);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer;overflow-wrap:anywhere}
 .obra__chip[aria-pressed="true"]{background:var(--negro);color:var(--amarillo)}
 .obra__chip--mas{border-style:dashed;background:none}
 .obra__chip:focus-visible,.obra__mes--ob:focus-visible{outline:3px solid var(--negro);outline-offset:3px}
@@ -330,7 +330,7 @@ button.obra__mes--ob .obra__nom{text-decoration:underline;text-underline-offset:
 .con__g>span{flex:0 0 100%;font-weight:700;font-size:14px;color:#45413C}
 .con__g .obra__chip{min-height:44px;padding:6px 15px;font-size:17px}
 .con__mi{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.con__mi:empty{display:none}
-.con__f{min-height:44px;padding:8px 16px;border:0;border-radius:999px;background:var(--rojo);color:var(--blanco);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer}
+.con__f{min-height:44px;padding:8px 16px;border:0;border-radius:8px;background:var(--rojo);color:var(--blanco);font:700 15px/1.2 Montserrat,sans-serif;cursor:pointer}
 .con__l{margin-top:16px;padding:6px 18px;background:var(--blanco);border:2px solid var(--negro);border-radius:4px}
 .con__l>.btn{margin:14px 0}.con__l>.aco__baj{margin:14px 0}
 .con__r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:baseline;width:100%;padding:13px 0;border:0;border-bottom:1px solid #DDD6CA;background:none;color:var(--negro);text-align:left;font:500 16px/1.3 Montserrat,sans-serif;cursor:pointer}

@@ -46,7 +46,7 @@ assets/img/  black-coco (artículos) · galeria (más fotos por artículo) · ar
 
 ## Marca
 
-Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #141414, `--carbon` #232220, `--crema`, `--stock` #1F7A3A (solo para «En stock»). Montserrat para texto (800–900 en títulos) y Barlow Condensed (`--display`) en mayúsculas para precios, botones y rótulos. **Botones** (Jesús, 25/12: que coincidan con el de WhatsApp y el carrito): redondeados y con relieve suave, todos definidos en `botones.css`, que va último en cada página; los que llevan a WhatsApp muestran su logo. Campos y tarjetas, 4 px. Recursos propios: techo a 47°, cinta de obra, etiqueta de precio. Logos en `assets/img/logo/` (sobre rojo o negro: amarillo-blanco); no deformar ni recolorear. Logos de terceros, solo los oficiales.
+Variables de `tokens.css`: `--amarillo` #FFE500, `--rojo` #E30613, `--negro` #141414, `--carbon` #232220, `--crema`, `--stock` #1F7A3A (solo para «En stock»). Montserrat para texto (800–900 en títulos) y Barlow Condensed (`--display`) en mayúsculas para precios, botones y rótulos. **Botones** (Jesús, 29/12: «no combinan con el resto de la página»; eligió «Suave» entre tres): color liso, sin brillo ni sombra, esquinas de 8 px (`--radio`), «Agregar» con borde en los listados y lleno en el artículo; todos definidos en `botones.css`, que va último en cada página; los que llevan a WhatsApp muestran su logo. Campos y tarjetas, 4 px. Recursos propios: techo a 47°, cinta de obra, etiqueta de precio. Logos en `assets/img/logo/` (sobre rojo o negro: amarillo-blanco); no deformar ni recolorear. Logos de terceros, solo los oficiales.
 
 ## Artículos y precios
 

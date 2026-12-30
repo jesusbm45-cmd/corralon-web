@@ -1,13 +1,13 @@
 /* Don Coco — botones flotantes y asistente (24/12/2026). Va después de tienda.css. */
 .flotan{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:44;display:grid;gap:10px;justify-items:end}
 /* íconos: siluetas en assets/img/iconos/ui-*.svg pintadas con el color del texto; el de WhatsApp es el oficial */
-.flota{--fondo:var(--amarillo);position:relative;display:inline-flex;align-items:center;gap:12px;min-width:196px;min-height:58px;padding:0 24px 0 7px;border:0;border-radius:999px;background:linear-gradient(180deg,#34312D,var(--negro));color:var(--blanco);font:800 19px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px rgba(20,20,20,.38),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px var(--blanco);transition:transform .18s ease,box-shadow .18s ease}
-.flota::before{content:"";flex:none;width:44px;height:44px;border-radius:50%;background:var(--fondo)}
+.flota{--fondo:var(--amarillo);position:relative;display:inline-flex;align-items:center;gap:12px;min-width:196px;min-height:58px;padding:0 24px 0 7px;border:0;border-radius:8px;background:var(--negro);color:var(--blanco);font:800 19px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px rgba(20,20,20,.3),0 0 0 2px var(--blanco);transition:transform .18s ease,box-shadow .18s ease}
+.flota::before{content:"";flex:none;width:44px;height:44px;border-radius:6px;background:var(--fondo)}
 .flota::after{content:"";position:absolute;left:17px;top:50%;width:24px;height:24px;margin-top:-12px;background:var(--negro);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 .flota--asis{--ico:url(../img/iconos/ui-asistente.svg)}
 .flota--wa{--ico:url(../img/iconos/ui-whatsapp.svg);--fondo:#25D366}
 .flota--wa::after{background:var(--blanco);left:16px;width:26px;height:26px;margin-top:-13px}
-.flota:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(20,20,20,.45),inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px var(--blanco)}
+.flota:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,20,20,.36),0 0 0 2px var(--blanco)}
 .flota:active{transform:none}
 .flota:focus-visible{outline:3px solid var(--amarillo);outline-offset:4px}
 .con-capa .flotan,body:has(.busca--abierta) .flotan{display:none}
