@@ -223,7 +223,7 @@
   function rapidas(l) {   // respuestas para tocar, así el indeciso no tiene que escribir
     if (!l || !l.length) return; var c = crear('div', 'asis__ops asis__ops--rap'); l.forEach(function (o) { var b = crear('button', 'asis__op', o); b.type = 'button'; b.addEventListener('click', function () { if (ocupado) return; if (/^ver (el |mi )?carrito/i.test(o) && CAR()) return CAR().abrir(); if (/calcul/i.test(o)) return calcular(o); preguntar(o); }); c.appendChild(b); }); log.appendChild(c); bajar();
   }
-  function stockDe(p) { return p.stock == null ? 'stock a confirmar' : p.stock <= 0 ? 'sin stock hoy' : p.stock <= 3 ? 'quedan pocas' : 'en stock'; }
+  function stockDe(p) { return p.stock == null ? 'stock a confirmar' : p.stock <= 0 ? 'sin stock hoy' : p.stock <= 1 ? 'quedan pocas' : 'en stock'; }
   function servidor(t, arts) {
     var v = dice('Buscando…'); ocupado = true; arts = arts || [];
     var ult = mostrados;

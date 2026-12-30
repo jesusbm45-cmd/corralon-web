@@ -22,7 +22,7 @@ with sync_playwright() as p:
         A=g.evaluate("()=>{var o=[];DONCOCO_CATALOGO.todos().some(a=>{var q=a.p;if(a.vars.length==1&&q.stock>5&&q.foto&&!q.oportunidad&&q.contado)o.push(q.codigo);return o.length==4});return o}"); a1,a2,a3,a4=A
         hay[a1]=0; hay[a2]=2
         det=lambda c:(g.goto(B+f'precios.html?art={c}'),g.wait_for_timeout(2200),g.locator('.det__info .disp').inner_text())[2]
-        v(f'{w} se agotó',det(a1).startswith('Sin stock')); g.screenshot(path=f'/tmp/sk{w}-1.png'); v(f'{w} quedan pocas',det(a2)=='Quedan pocas'); v(f'{w} sigue en stock',det(a3)=='En stock')
+        v(f'{w} se agotó',det(a1).startswith('Sin stock')); g.screenshot(path=f'/tmp/sk{w}-1.png'); v(f'{w} dos o tres: en stock (29/12)',det(a2)=='En stock'); v(f'{w} sigue en stock',det(a3)=='En stock')
         modo[0]='caido'; v(f'{w} caído: queda el de la noche',det(a1)=='En stock'); modo[0]='viejo'; v(f'{w} servidor viejo: igual',det(a1)=='En stock'); modo[0]='bien'
         g.goto(B+'precios.html'); g.wait_for_timeout(1500)
         g.evaluate("l=>l.forEach(c=>{var a=DONCOCO_CATALOGO.porCodigo(c);DONCOCO_CARRITO.agregar(DONCOCO_TARJETA.item(a.p,a.m),c==l[1]?5:1)})",[a1,a2,a3])

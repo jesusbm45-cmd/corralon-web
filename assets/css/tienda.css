@@ -179,6 +179,7 @@ html.con-capa{overflow:hidden}
 .px__cuotas b{font:800 1.42em/1 var(--display);letter-spacing:.01em}
 @container (max-width:299px){.px__cuotas{grid-template-columns:minmax(0,1fr);justify-items:start}}
 .px__lista{font-size:13px;color:var(--gris)}
+.tarj .px__lista--comun{display:none}   /* listados más livianos (Jesús, 29/12): la lista se ve adentro del artículo; con «25% menos» queda, porque el 25% es sobre ella */
 .px__conf{font:800 26px/1.05 var(--display);text-transform:uppercase}
 
 /* colores y medidas */

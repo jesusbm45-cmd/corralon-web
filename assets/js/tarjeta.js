@@ -12,7 +12,7 @@
   var CAT = window.DONCOCO_CATALOGO;
   if (!CAT) return;
   var IMG = 'assets/img/black-coco/', MARCAS = 'assets/img/marcas/', MP = 'assets/img/pagos/mercado-pago.png';
-  var WA_LUISA = '5493874742440', WA_DANTE = '5493874452416', POCAS = 3;
+  var WA_LUISA = '5493874742440', WA_DANTE = '5493874452416', POCAS = 1;
 
   // el número y su unidad no se separan al cortar el renglón: «20 l», «0,80 m», «12 mm»
   function junto(t) { return String(t || '').replace(/(\d) (?=(?:l|ml|m|m²|m³|mm|mm²|cm|kg|g|W|V|A|Ah|HP|Nm|J|bar|lts?|piezas|unidades|colores|medidas)(?![\wáéíóú²³]))/g, '$1\u00a0').replace(/ × /g, '\u00a0×\u00a0'); }
@@ -102,7 +102,7 @@
       cuo('3', 0);
       cuo('6', 1);
       c.appendChild(t); caja.appendChild(c);
-      caja.appendChild(crear('p', 'px__lista', 'Lista ' + pesos(x.lista)));
+      caja.appendChild(crear('p', 'px__lista px__lista--' + (x.antes > x.n ? 'menos' : 'comun'), 'Lista ' + pesos(x.lista)));
     }
     return caja;
   }
