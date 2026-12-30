@@ -4018,8 +4018,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 107714.34,
      "foto": "IRT001.webp",
      "stock": 0,
-     "v": 3,
-     "liq": 1
+     "liq": 1,
+     "v": 3
     },
     {
      "codigo": "ICT001",
@@ -10621,8 +10621,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 14432.33,
      "foto": "PIH007.webp",
      "stock": 0,
-     "v": 3,
-     "liq": 1
+     "liq": 1,
+     "v": 3
     },
     {
      "codigo": "HAM194",
@@ -10873,8 +10873,8 @@ window.DONCOCO_BLACKCOCO = {
      "contado_normal": 74484.84,
      "foto": "HTQ001.webp",
      "stock": 0,
-     "v": 4,
-     "liq": 1
+     "liq": 1,
+     "v": 4
     },
     {
      "codigo": "HKL002",
